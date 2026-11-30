@@ -200,13 +200,6 @@ async function uploadToHostalia(items) {
   let uploadedCount = 0;
   let skippedCount = 0;
 
-  async function reconnect() {
-    try {
-      client.close();
-    } catch {}
-    client = await createFtpClient(ftpConfig);
-  }
-
   try {
     const remoteRoot = await resolveRemoteDir(client);
     const remoteParentMediaDir = path.posix.join(remoteRoot, "media");
@@ -265,24 +258,20 @@ async function uploadToHostalia(items) {
         continue;
       }
 
-      let success = false;
-      for (let attempt = 1; attempt <= 3 && !success; attempt += 1) {
-        try {
-          await client.uploadFrom(item.localPath, item.filename);
-          uploadedCount += 1;
-          success = true;
-          if (uploadedCount % 25 === 0) {
-            console.log(`   ↳ ${uploadedCount} subidos (${skippedCount} omitidos)...`);
-          }
-        } catch (err) {
-          if (attempt >= 3) throw err;
-          console.warn(
-            `⚠️ Error subiendo ${item.filename} (intento ${attempt}/3): ${err.message}. Reconectando...`,
-          );
-          await new Promise((resolve) => setTimeout(resolve, 1500));
-          await reconnect();
-          await client.ensureDir(remoteMediaDir);
+      // Sin reintentos: Hostalia (Imunify360) bloquea la IP con reconexiones FTP seguidas.
+      // Ante el primer fallo se para y se informa; se relanza a mano con --only tras revisar el motivo.
+      try {
+        await client.uploadFrom(item.localPath, item.filename);
+        uploadedCount += 1;
+        if (uploadedCount % 25 === 0) {
+          console.log(`   ↳ ${uploadedCount} subidos (${skippedCount} omitidos)...`);
         }
+      } catch (err) {
+        console.error(
+          `❌ Error subiendo ${item.filename}: ${err.message}\n` +
+            `   Paro sin reintentar (${uploadedCount} subidos antes del fallo). Revisa el motivo y relanza con --only=${item.filename},...`,
+        );
+        throw err;
       }
     }
 

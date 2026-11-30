@@ -10,7 +10,6 @@ import {
   MCC_COURSE_IMAGE_URL,
   MCC_LESSONS,
 } from "../src/features/learning/content/mcc-course-data.ts";
-import { mccMinSeconds } from "../src/features/learning/content/mcc/slide-builder.ts";
 
 dotenv.config({ path: ".env.local" });
 
@@ -321,21 +320,12 @@ async function upsertLessons(lessons) {
     }
 
     const slides = contentToSave.split(/<!--\s*pagebreak\s*-->/gi);
-    const isPrivateSlide = (s) => /data-slide-visibility=["']private["']/i.test(s);
-    const privateCount = slides.filter(isPrivateSlide).length;
-    // Si la lección mezcla diapositivas públicas y ocultas (p. ej. vídeos pendientes del HT), el alumno solo ve
-    // las públicas: su tiempo mínimo se calcula con ellas para no repartir el de las ocultas entre las visibles.
-    const publicSlides = slides.filter((s) => !isPrivateSlide(s));
-    const publicVideoSeconds = publicSlides.reduce(
-      (sum, s) => sum + [...s.matchAll(/data-video-seconds=["'](\d+)["']/gi)].reduce((t, m) => t + Number(m[1]), 0),
-      0,
-    );
-    const minSecondsToSave =
-      privateCount > 0 && publicSlides.length > 0
-        ? mccMinSeconds(publicSlides.length, publicVideoSeconds)
-        : lesson.min_seconds;
+    const privateCount = slides.filter((s) => /data-slide-visibility=["']private["']/i.test(s)).length;
+    // Decisión 30-nov-2026: el tiempo mínimo incluye siempre todas las diapositivas y vídeos de la lección,
+    // estén ocultos o no (es el min_seconds calculado en el .ts).
+    const minSecondsToSave = lesson.min_seconds;
     console.log(
-      `${DRY_RUN ? "📝 Se guardaría" : "💾 Guardando"}: ${lesson.slug} (orden ${lesson.sequence_order}, ${slides.length} diapositivas, ${privateCount} privadas, ${existsRemotely ? "actualización" : "nueva"}, min_seconds ${minSecondsToSave}${minSecondsToSave !== lesson.min_seconds ? ` (solo públicas; con todas: ${lesson.min_seconds})` : ""})`,
+      `${DRY_RUN ? "📝 Se guardaría" : "💾 Guardando"}: ${lesson.slug} (orden ${lesson.sequence_order}, ${slides.length} diapositivas, ${privateCount} privadas, ${existsRemotely ? "actualización" : "nueva"}, min_seconds ${minSecondsToSave})`,
     );
     if (DRY_RUN) continue;
 
