@@ -78,7 +78,7 @@ export function Header({
               width={720}
               height={180}
               style={{
-                width: "clamp(130px, 32vw, 480px)",
+                width: "clamp(130px, 26vw, 480px)",
                 height: "auto",
                 maxHeight: "108px",
                 objectFit: "contain",
@@ -93,7 +93,7 @@ export function Header({
               width={720}
               height={180}
               style={{
-                width: "clamp(130px, 32vw, 480px)",
+                width: "clamp(130px, 26vw, 480px)",
                 height: "auto",
                 maxHeight: "108px",
                 objectFit: "contain",
@@ -108,7 +108,7 @@ export function Header({
           <nav
             className={`${
               isMenuOpen ? "flex" : "hidden"
-            } absolute left-3 right-3 top-full z-50 flex-col items-stretch gap-1 rounded-2xl border border-slate-200 bg-white/95 p-3 text-xs font-semibold shadow-xl backdrop-blur-lg dark:border-slate-800 dark:bg-[#0b1426]/95 xl:static xl:flex xl:w-auto xl:flex-1 xl:flex-row xl:items-center xl:justify-center xl:gap-4 xl:gap-8 xl:rounded-none xl:border-0 xl:!bg-transparent xl:dark:!bg-transparent xl:!backdrop-blur-none xl:p-0 xl:text-sm xl:shadow-none`}
+            } absolute left-3 right-3 top-full z-50 flex-col items-stretch gap-1 rounded-2xl border border-slate-200 bg-white/95 p-3 text-xs font-semibold shadow-xl backdrop-blur-lg dark:border-slate-800 dark:bg-[#0b1426]/95 xl:static xl:flex xl:w-auto xl:flex-1 xl:flex-row xl:items-center xl:justify-center xl:gap-5 2xl:gap-8 xl:rounded-none xl:border-0 xl:!bg-transparent xl:dark:!bg-transparent xl:!backdrop-blur-none xl:p-0 xl:text-sm xl:shadow-none`}
           >
             <Link
               href="/courses"
