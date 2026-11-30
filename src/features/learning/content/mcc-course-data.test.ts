@@ -71,6 +71,15 @@ describe("MCC lessons", () => {
     expect(html).not.toContain("undefined");
   });
 
+  it("never shows a registration or the airline name in any lesson (text, alt texts or source comments)", () => {
+    for (const lesson of MCC_LESSONS) {
+      const htmlNoUrls = lesson.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
+      expect(htmlNoUrls, lesson.slug).not.toMatch(/\bEC-[A-Z]{3}\b/i);
+      expect(htmlNoUrls, lesson.slug).not.toMatch(/\biberia\b|\bIB ?EXPRESS\b|\bIBS\b|\bvueling\b/i);
+      expect(`${lesson.title} ${lesson.slug}`, lesson.slug).not.toMatch(/\bEC-[A-Z]{3}\b|\biberia\b|\bIBS\b/i);
+    }
+  });
+
   it("expose the 29 active lessons in continuous module order without legacy archive lessons", () => {
     expect(MCC_LESSONS).toEqual(MCC_PDP_LESSONS);
     expect(MCC_LESSONS).toHaveLength(29);

@@ -314,8 +314,8 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "5.10 Secuencia del despegue",
     subtitle: "Takeoff · Overview",
-    leftPct: 42,
-    leftTitle: "TAKEOFF CLEARANCE · EXTERIOR LIGHTS",
+    leftPct: 48,
+    leftTitle: "TAKEOFF CLEARANCE · EXTERIOR LIGHTS · THRUST SETTING",
     rightTitle: "TAKEOFF",
     image: img(183),
     imageAlt: "Takeoff sequence from thrust setting to transition altitude",
@@ -328,6 +328,15 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
       {
         heading: "Exterior lights (PF)",
         bullets: ["NOSE sw ……… T.O", "RWY TURN OFF sw ……… ON", "LAND sw ……… ON"],
+      },
+      {
+        heading: "Thrust setting (PF)",
+        bullets: [
+          "TAKEOFF ……… ANNOUNCE",
+          "THRUST ……… 50 % N1 (1.05 EPR)",
+          "BRAKES ……… RELEASE",
+          "THRUST LEVERS ……… FLX or TOGA. Once the thrust levers are set to FLX or TOGA detent, the Captain maintains the hand on the thrust levers until the aircraft reaches V1.",
+        ],
       },
     ],
   },

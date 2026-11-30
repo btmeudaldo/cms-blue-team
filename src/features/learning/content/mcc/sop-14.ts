@@ -9,7 +9,7 @@
  *
  * Criterio de redacción: la columna izquierda NO repite el texto de la lámina de la derecha; aporta la
  * información complementaria del FCOM en inglés y literal, solo de bloques aplicables a la variante
- * A320ceo CFM56-5B (grupo EC-ILQ).
+ * A320ceo CFM56-5B (su grupo de aplicabilidad).
  * La variante de referencia no tiene modo AP/FD TCAS ni presentación de tráfico ADS-B IN: se usa el
  * procedimiento manual de RA (p552, p555), no se usan las págs. 548–550 y 556, y en p546 se ha tapado
  * la fila "TCAS + ADS-B" y la columna "Surrounding traffic".
@@ -387,7 +387,15 @@ const SOP_14_SLIDES: MccSlideSpec[] = [
     image: img(680),
     imageAlt: "GO AROUND, WINDSHEAR AHEAD with the windshear icon on the ND",
     sourceRef: src("DSC-34-SURV-30-20 Predictive Windshear System", 680),
-    cards: [],
+    cards: [
+      {
+        heading: "Alerts",
+        bullets: [
+          "When the system detects windshear, depending on the range selected on the ND, a warning, caution, or advisory message appears on the ND.",
+          "Predictive windshear warnings and cautions are associated to an aural alert and to a red (warning) or amber (caution) \"W/S AHEAD\" message on the PFD, whereas windshear advisories are only displayed on the ND without message on the PFD.",
+        ],
+      },
+    ],
     table: {
       headers: ["Alert level", "Aural warning", "PFD", "ND"],
       rows: [

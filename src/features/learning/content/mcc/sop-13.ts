@@ -11,7 +11,7 @@
  *
  * Criterio de redacción: la columna izquierda NO repite el texto de la lámina de la derecha; aporta la
  * información complementaria del FCOM en inglés y literal, solo de bloques aplicables a la variante
- * A320ceo CFM56-5B (grupo EC-ILQ).
+ * A320ceo CFM56-5B (su grupo de aplicabilidad).
  * La variante de referencia no lleva BUSS ni NAV B/UP en el MCDU: no se usan las págs. 454, 458, 460 y
  * 563, y en p559 se ha tapado la línea "use reversible BUSS (if installed)" y en p459 la mención al equipo opcional ADF. En p540 se ha aplanado la
  * franja de ruido del efecto de animación del PDF.

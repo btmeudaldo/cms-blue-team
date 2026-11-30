@@ -3,7 +3,7 @@
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Sustituye a CTA-1. Fuentes: FCOM A320 DSC-20 (Aircraft General) y DSC-31 (Indicating/Recording
- * Systems), solo bloques aplicables a la variante de referencia (grupo EC-ILQ).
+ * Systems), solo bloques aplicables a la variante de referencia (su grupo de aplicabilidad).
  *
  * Criterio de redacción: a la derecha, la figura del propio FCOM (imagen incrustada, sin cabecera ni
  * marcas); a la izquierda, el texto FCOM literal en inglés que la explica.

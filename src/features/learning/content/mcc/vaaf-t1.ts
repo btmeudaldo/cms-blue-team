@@ -3,8 +3,8 @@
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Fuente: FCOM 23MAR26 Limitations (LIM-AG, AIR, AFS, APU, ENG, F_CTL, FUEL, ICE_RAIN, LG, NAV, OXY, SURV), solo
- * bloques del grupo EC-ILQ o ALL. La variante de cada figura nueva se ha comprobado con `scratch/fcom_fig_applic.py`
- * (la envolvente ambiental es la del grupo EC-ILQ). El resto de figuras se reutilizan de SIS-01…06.
+ * bloques del grupo de la variante de referencia o ALL. La variante de cada figura nueva se ha comprobado con `scratch/fcom_fig_applic.py`
+ * (la envolvente ambiental es la del grupo de la variante de referencia). El resto de figuras se reutilizan de SIS-01…06.
  * Sin equipos opcionales: sin GLS/MLS, HUD, despegue con derate, ventiladores de frenos, repelente de lluvia ni QFE.
  * Performance (Performance Manual) y planificación (cartas IFR y CFP) van en la lección siguiente.
  */

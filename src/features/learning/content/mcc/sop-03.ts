@@ -768,7 +768,16 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     image: img(152),
     imageAlt: "Fuel on board check",
     sourceRef: both("SOP-06 Fuel On Board", 152),
-    cards: [],
+    cards: [
+      {
+        heading: "* FUEL ON BOARD ……… CHECK (PF-PM)",
+        bullets: [
+          "Check that ECAM FOB corresponds to the block fuel of the computerized flight plan.",
+          "On FUEL SD page, check that the fuel is correctly balanced.",
+          "Crosscheck that the sum of the FOB recorded at the end of the last flight and the fuel uplift (if any) is consistent with the current FOB. If an abnormal difference is found, a maintenance action is due.",
+        ],
+      },
+    ],
     table: {
       headers: ["FOB after refueling", "Abnormal difference above"],
       rows: [

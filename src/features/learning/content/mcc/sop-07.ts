@@ -12,7 +12,7 @@
  * Fuera de esta lección: circling, visual y RNAV visual (SOP-09); FLS no aplica a la variante de referencia.
  * Láminas no usadas: 233, 237 y 258 (ya en SOP-01); 239 (sustituida por diagrama FCOM Pattern Decelerated);
  * 242, 245 y 253 (incluyen valores/líneas A330); 248–251 y 263 (repetidas de 232–235 y 244); 252 (energy
- * circle ya en SOP-06); 244 y 261 usadas en versiones limpias A320 (EC-ILQ).
+ * circle ya en SOP-06); 244 y 261 usadas en versiones limpias A320 (variante de referencia).
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
 import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
@@ -297,12 +297,20 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
     rightTitle: "NAV ACCURACY",
     image: img(235),
     imageAlt: "NAV accuracy indications on the PROG page during the approach",
-    sourceRef: src("PRO-NOR-SOP-18-B Navigation Accuracy", 235),
+    sourceRef: src("PRO-NOR-SOP-18-B Navigation Accuracy / DSC-22_20 PROG Page, NAV ACCUR DOWNGRAD", 235),
     cards: [
       {
         heading: "If GPS PRIMARY LOST: NAVIGATION ACCURACY ……… MONITOR (PM)",
         paragraph:
           "Check on FMS PROGRESS page that the required navigation accuracy is appropriate according to the flown airspace. For more information, Refer to PRO SPO 51 PBN.",
+      },
+      {
+        heading: "PROG page (DSC-22_20)",
+        bullets: [
+          "REQUIRED: default value for the required navigation accuracy level. The pilot can modify it. Provided no pilot entry has been made, the default value changes according to the actual flight area (En route, terminal, approach).",
+          "ACCUR HIGH/LOW: \"HIGH\" indicates that the FMS estimates that the navigational accuracy matches the accuracy criteria of the area currently flown. \"LOW\" indicates that the criteria are not matched.",
+          "NAV ACCUR DOWNGRAD (MCDU and ND): the navigation accuracy changed from HIGH to LOW.",
+        ],
       },
     ],
   },

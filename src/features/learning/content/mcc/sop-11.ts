@@ -9,7 +9,7 @@
  *
  * Criterio de redacción: la columna izquierda NO repite el texto de la lámina de la derecha; aporta la
  * información complementaria del FCOM en inglés y literal, solo de bloques aplicables a la variante
- * A320ceo CFM56-5B (grupo EC-ILQ). El FCOM seleccionado no incluye el QRH: en 11.14 y 11.15 las
+ * A320ceo CFM56-5B (su grupo de aplicabilidad). El FCOM seleccionado no incluye el QRH: en 11.14 y 11.15 las
  * tarjetas resumen el texto PDP de las láminas no usadas del Summary (436, 439–441).
  * Láminas no usadas: 420 y 436 (portadas con otros tipos); 434 y 435 (LAND ASAP y fuel penalty, ya en
  * p428); 437 y 439–441 (Summary, texto en tarjetas). p424 y p425 usan versiones *_a320.webp (sin caja

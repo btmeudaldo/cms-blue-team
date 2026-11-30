@@ -3,7 +3,7 @@
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Sustituye a CTA-4. Fuentes: FCOM 23MAR26 DSC-27 (Flight Controls), DSC-32 (Landing Gear), DSC-52 (Doors) y
- * DSC-35 (Oxygen), solo bloques aplicables a la variante de referencia (grupo EC-ILQ) o ALL. La variante de cada
+ * DSC-35 (Oxygen), solo bloques aplicables a la variante de referencia (su grupo de aplicabilidad) o ALL. La variante de cada
  * figura se ha comprobado con `scratch/fcom_fig_applic.py`.
  * Sin repetir: la filosofía fly-by-wire, las protecciones y el sidestick están en INT-01; las leyes degradadas en
  * situación anormal, en SOP-13; las máscaras de oxígeno de cabina, en SOP-13. Aquí, la arquitectura y los

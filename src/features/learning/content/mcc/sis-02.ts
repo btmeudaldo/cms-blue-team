@@ -3,12 +3,12 @@
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Sustituye a CTA-2. Fuentes: FCOM A320 DSC-24 (Electrical), DSC-29 (Hydraulic) y DSC-28 (Fuel), solo
- * bloques aplicables a la variante de referencia (grupo EC-ILQ).
+ * bloques aplicables a la variante de referencia (su grupo de aplicabilidad).
  *
  * Criterio de redacción: a la derecha, la figura del propio FCOM (imagen incrustada, sin cabecera ni
  * marcas); a la izquierda, el texto FCOM literal en inglés que la explica.
  * Correcciones respecto a CTA-2: depósitos interiores y exteriores con las cantidades usables del grupo
- * EC-ILQ (DSC-28-10-20, densidad 0.785 kg/l); sin ACT (opcional, tapado en las figuras de combustible);
+ * variante de referencia (DSC-28-10-20, densidad 0.785 kg/l); sin ACT (opcional, tapado en las figuras de combustible);
  * sin DC BUS Ent (IFE opcional, tapado en el esquema eléctrico).
  * La generación de emergencia (RAT, EMER GEN) está en SOP-12 y la configuración de humo en SOP-13; aquí
  * solo la arquitectura y las reconfiguraciones que esas lecciones no tratan.

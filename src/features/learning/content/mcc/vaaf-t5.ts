@@ -3,7 +3,7 @@
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Fuente: MEL REV80 (07 OCT 26): General Information (versión inglesa, PDF p. 431–466) y MEL Items 00 Preamble
- * (MI-00-03, 00-04, 00-05, 00-08; p. 706–733). Solo bloques «Applicable to: ALL» o del grupo de EC-ILQ.
+ * (MI-00-03, 00-04, 00-05, 00-08; p. 706–733). Solo bloques «Applicable to: ALL» o del grupo de la variante de referencia.
  * El nombre del operador se sustituye por «the operator» y se omiten las referencias a su manual de operaciones.
  * Figuras: recortes de la MEL por debajo de la cabecera (sin nombre del operador ni matrículas) con el ejemplo
  * AUTO FLT AP OFF → ítem 22-10-01A → procedimiento operacional, y figuras FCOM ya publicadas (SIS-01, SIS-06).

@@ -2,7 +2,7 @@
  * SIS-05 — Motores CFM56-5B, auto flight y navegación (40 min · 0,67 h).
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
- * Sustituye a CTA-5. Fuentes: FCOM 23MAR26 DSC-70 (Engines, solo bloques CFM56-5B / grupo EC-ILQ o ALL),
+ * Sustituye a CTA-5. Fuentes: FCOM 23MAR26 DSC-70 (Engines, solo bloques CFM56-5B / grupo de la variante de referencia o ALL),
  * DSC-22_10 (Auto Flight - General) y DSC-34-NAV (ADIRS, GPS, Radio Nav). La variante de cada figura se ha
  * comprobado con `scratch/fcom_fig_applic.py`; en la figura del sistema de combustible del motor se ha tapado la
  * nota de tipo de avión y en la de sintonía de radioayudas se han eliminado GLS, MLS y ADF.

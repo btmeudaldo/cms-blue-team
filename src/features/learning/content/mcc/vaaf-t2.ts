@@ -273,12 +273,12 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "2.9 Cartas IFR: información general",
     subtitle: "PDP · IFR Charts · General Information",
-    leftPct: 40,
+    leftPct: 46,
     leftTitle: "IFR CHARTS SUMMARY",
     rightTitle: "GENERAL INFORMATION",
     image: chart(44),
     imageAlt: "Airport briefing page: ATIS frequency and other general information",
-    sourceRef: pdp("IFR Charts p. 42–44"),
+    sourceRef: pdp("IFR Charts p. 42–44; FCOM PRO-NOR-SOP-04 Preliminary Cockpit Preparation (ALL)"),
     cards: [
       {
         heading: "Summary of IFR chart pages",
@@ -288,6 +288,10 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
         heading: "General information",
         bullets: ["ATIS frequency.", "Other general information (speed restrictions, noise abatement procedures, night restrictions)."],
       },
+      {
+        heading: "Navigation charts ……… PREPARE (BOTH)",
+        paragraph: "Prepare the necessary charts and verify that both flight crewmembers refer to the same chart reference.",
+      },
     ],
   },
   {
@@ -295,12 +299,12 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "2.10 Carta de altitudes mínimas radar",
     subtitle: "PDP · IFR Charts · Radar Minimum Altitude",
-    leftPct: 38,
-    leftTitle: "RADAR MINIMUM ALTITUDE",
+    leftPct: 46,
+    leftTitle: "RADAR MINIMUM ALTITUDE · ARRIVAL AND DEPARTURE INFORMATION",
     rightTitle: "ALTITUDE CHART",
     image: chart(49),
     imageAlt: "Radar minimum altitude chart: minimum altitude on the red and orange areas and highest terrain on the chart",
-    sourceRef: pdp("IFR Charts p. 45–49"),
+    sourceRef: pdp("IFR Charts p. 45–52; FCOM PRO-NOR-SOP-16 Landing Information (ALL)"),
     cards: [
       {
         heading: "Altitude chart",
@@ -311,19 +315,30 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
           "Highest terrain on the chart.",
         ],
       },
+      {
+        heading: "Arrivals and departures information",
+        bullets: [
+          "Arrivals information page: specific information for arrival operations.",
+          "Departure information page: noise abatement departure procedure and other departure information.",
+        ],
+      },
     ],
+    alert: {
+      level: "NOTE",
+      text: "When the aircraft operates in low OAT conditions, consider altitude corrections for low temperature.",
+    },
   },
   {
     comment: "SLIDE VAAF-T2.11: RNAV STAR chart",
     eyebrow: EYEBROW,
     title: "2.11 Llegadas: carta STAR RNAV",
     subtitle: "PDP · IFR Charts · STAR",
-    leftPct: 38,
+    leftPct: 46,
     leftTitle: "STAR = STANDARD ARRIVAL",
     rightTitle: "RNAV STAR CHART",
     image: chart(57),
     imageAlt: "RNAV STAR chart: arrival trajectory, waypoints with constraints, fly-over and fly-by waypoints",
-    sourceRef: pdp("IFR Charts p. 53–66"),
+    sourceRef: pdp("IFR Charts p. 53–66; FCOM PRO-NOR-SOP-16 Landing Information (ALL)"),
     cards: [
       {
         heading: "STAR charts",
@@ -332,7 +347,14 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
           "STAR information: arrival, runway concerned, additional information.",
           "Waypoints with constraints; FLY-OVER WPT and FLY-BY WPT.",
           "Holding pattern.",
-          "Standard STAR charts show the Minimum Sector Altitude (MSA).",
+          "Standard STAR charts show the Minimum Sector Altitude (MSA). Example: MSA 3000 ft, with 2500 ft for the 10 first inner nautical miles, in a 25 nm circle centered around the VOR.",
+        ],
+      },
+      {
+        heading: "Descent preparation (PM / BOTH)",
+        bullets: [
+          "Weather and landing information: check the weather reports and runway conditions at destination and alternate airports. Airfield data, if any, should include the runway to be used for arrival.",
+          "Navigation charts: prepare the charts for arrival navigation and for the expected approach procedure and verify that both flight crewmembers refer to the same chart reference.",
         ],
       },
     ],
@@ -342,12 +364,12 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "2.12 Salidas: carta SID y gradiente mínimo",
     subtitle: "PDP · IFR Charts · SID",
-    leftPct: 38,
+    leftPct: 46,
     leftTitle: "SID = STANDARD INSTRUMENT DEPARTURE",
     rightTitle: "STANDARD SID CHART",
     image: chart(72),
     imageAlt: "Standard SID chart: departure description and minimum climb gradients required for these departures",
-    sourceRef: pdp("IFR Charts p. 67–72"),
+    sourceRef: pdp("IFR Charts p. 67–72; FCOM PRO-NOR-SOP-06 Active F-PLN Check (ALL)"),
     cards: [
       {
         heading: "SID charts",
@@ -359,6 +381,14 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
           "Minimum performances required for these departures.",
         ],
       },
+      {
+        heading: "Active F-PLN check (PF)",
+        paragraph: "The flight crew must check, modify, or insert (as applicable) the F-PLN in the following order according to the data given by ATIS, ATC, or MET:",
+        bullets: [
+          "Lateral revision at departure airport. Select RWY, then SID, then TRANS using scroll keys.",
+          "Vertical revision. Check or enter climb speed limit and speed constraints according to ATC clearance.",
+        ],
+      },
     ],
   },
   {
@@ -366,12 +396,12 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "2.13 Carta de aeropuerto",
     subtitle: "PDP · IFR Charts · Airport Charts",
-    leftPct: 38,
+    leftPct: 46,
     leftTitle: "AIRPORT CHARTS",
     rightTitle: "AIRPORT PLAN",
     image: chart(77),
     imageAlt: "Airport plan: runway elevation, runway length, taxiway names and runway QFU",
-    sourceRef: pdp("IFR Charts p. 73–79"),
+    sourceRef: pdp("IFR Charts p. 73–79; FCOM PRO-NOR-SOP-04 Preliminary Cockpit Preparation (ALL)"),
     cards: [
       {
         heading: "Airport plan",
@@ -382,8 +412,12 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
         bullets: [
           "PAPI information; runway length/width.",
           "Low visibility procedure information; Runway Visual Range (RVR).",
-          "HIRL: High Intensity Runway Light. CL: Center Light.",
+          "HIRL: High Intensity Runway Light. CL: Center Light. Distances between two lights: HIRL 60 m; CL 15 m.",
         ],
+      },
+      {
+        heading: "Airfield data ……… OBTAIN (CM1-CM2)",
+        paragraph: "Obtain data needed for initializing the system, preparing the cockpit and for preliminary takeoff performance computation. The airfield data should include: RUNWAY IN USE, ALTIMETER SETTING, and WEATHER DATA.",
       },
     ],
   },
@@ -417,12 +451,12 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "2.15 Aproximación RNAV (GNSS)",
     subtitle: "PDP · IFR Charts · RNAV (GNSS)",
-    leftPct: 38,
+    leftPct: 46,
     leftTitle: "RNAV (GNSS) – INITIAL AND FINAL APPROACH",
     rightTitle: "INITIAL APPROACH CHART",
     image: chart(100),
     imageAlt: "RNAV (GNSS) initial approach chart: IAF, initial approach trajectory, IF and waypoints with constraints",
-    sourceRef: pdp("IFR Charts p. 97–108"),
+    sourceRef: pdp("IFR Charts p. 97–108; FCOM PRO-NOR-SOP-18-C Initial/Intermediate/Final Approach (ALL)"),
     cards: [
       {
         heading: "RNAV (GNSS) chart",
@@ -434,6 +468,14 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
           "Missed approach procedure.",
         ],
       },
+      {
+        heading: "Flight parameters ……… MONITOR (PM)",
+        bullets: [
+          "Monitor XTK error on ND and V/DEV on PFD.",
+          "Check altitude crossing at FAF and waypoints of the final approach, as published on the chart.",
+          "The PM calls out if excessive deviation occurs: XTK > 0.1 NM; V/DEV > ½ dot.",
+        ],
+      },
     ],
   },
 
@@ -443,12 +485,16 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "2.16 Plan de vuelo computarizado (CFP)",
     subtitle: "PDP · Computerized Flight Plan",
-    leftPct: 38,
+    leftPct: 46,
     leftTitle: "COMPUTERIZED FLIGHT PLAN",
     rightTitle: "CFP BLOCKS",
     image: cfp(117),
     imageAlt: "Computerized flight plan with its blocks: operational data, alternate airport, fuel calculation, estimated weights, route, navigation log",
-    sourceRef: pdp("Computerized Flight Plan p. 117–119"),
+    sourceRef: pdp("Computerized Flight Plan p. 117–119; FCOM PRO-NOR-SOP-06 Active F-PLN Check (ALL)"),
+    alert: {
+      level: "NOTE",
+      text: "F-PLN ……… CHECK (PF): check the F-PLN using F-PLN page and ND PLAN mode versus the computer (paper) flight plan or navigation chart. Check DIST TO DEST along the F-PLN. Compare it with the total distance computed for the flight with the computer (paper) flight plan.",
+    },
     cards: [
       {
         heading: "CFP blocks",

@@ -10,7 +10,7 @@
  *
  * Criterio de redacción: la columna izquierda NO repite el texto de la lámina de la derecha; aporta la
  * información complementaria del FCOM (textos L1/L2, WARNING/CAUTION/NOTE) en inglés y literal, solo de
- * bloques aplicables a la variante A320ceo CFM56-5B (grupo EC-ILQ).
+ * bloques aplicables a la variante A320ceo CFM56-5B (su grupo de aplicabilidad).
  * El HUD (págs. 319–340) no se incluye: es equipo opcional.
  * Láminas no usadas: 341 y 370 (portadas); 371, 372, 374, 380 y 392 (otros tipos); 398 y 399 (rollout,
  * ya en SOP-08); 376–378 (alineación, ya en SOP-05); resto, secuencias animadas o texto redundante.

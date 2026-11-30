@@ -4,7 +4,7 @@
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Sustituye a CTA-3. Fuentes: FCOM 23MAR26 DSC-36 (Pneumatic), DSC-21 (Air Cond/Press), DSC-49 (APU),
  * DSC-26 (Fire Protection) y DSC-30 (Ice and Rain Protection), solo bloques aplicables a la variante de
- * referencia (grupo EC-ILQ) o ALL. La variante de cada figura se ha comprobado con `scratch/fcom_fig_applic.py`.
+ * referencia (su grupo de aplicabilidad) o ALL. La variante de cada figura se ha comprobado con `scratch/fcom_fig_applic.py`.
  * Sin equipos opcionales en el texto (calefacción de bodegas, FTIS, ACSC, RPCU, rain repellent, barrido
  * intermitente, aislamiento de ventilación de bodega).
  * Sin repetir: el arranque del APU en las SOP y los procedimientos de fuego/humo de SOP-12/13.

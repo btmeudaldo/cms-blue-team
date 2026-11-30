@@ -3,7 +3,7 @@
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Fuente: FCOM 23MAR26 DSC-22_20-20-10-25 (Controls and Indicators - MCDU - Page Description), solo bloques del
- * grupo EC-ILQ. La variante de cada figura se ha comprobado con `scratch/fcom_fig_applic.py`; en RADIO NAV se han
+ * grupo de la variante de referencia. La variante de cada figura se ha comprobado con `scratch/fcom_fig_applic.py`; en RADIO NAV se han
  * tapado las líneas de ADF, en PERF APPR se han recortado las casillas BARO/RADIO y en ARRIVAL se han eliminado
  * GLS07 y LPV-LP/(SLS) (equipos opcionales).
  * Sin repetir: la secuencia de preparación del FMGS (orden de entrada de datos y comprobaciones) está en SOP-03; el

@@ -11,7 +11,7 @@
  *
  * Criterio de redacción: la columna izquierda NO repite el texto de la lámina de la derecha; aporta la
  * información complementaria del FCOM en inglés y literal, solo de bloques aplicables a la variante
- * A320ceo CFM56-5B (grupo EC-ILQ).
+ * A320ceo CFM56-5B (su grupo de aplicabilidad).
  * ROPS (págs. 530–533) no se incluye: ROW/ROP no está instalado en la variante de referencia.
  * Láminas no usadas: portadas 492, 494, 505, 522, 524 y 530; 446, 447 y 500 (texto de otros tipos);
  * 445, 449, 450, 496, 503, 504 y 511 (redundantes); 529 (flujo ya en SOP-02). p443 lleva tapados los
