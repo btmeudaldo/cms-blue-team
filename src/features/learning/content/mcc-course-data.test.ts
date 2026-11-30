@@ -142,7 +142,7 @@ describe("MCC video embeds", () => {
 
   it("renders a privacy-enhanced YouTube iframe instead of the image", () => {
     const html = buildMccSlide(spec);
-    expect(html).toContain('src="https://www.youtube-nocookie.com/embed/abcDEF123_-?rel=0&start=30"');
+    expect(html).toContain('src="https://www.youtube-nocookie.com/embed/abcDEF123_-?rel=0&enablejsapi=1&start=30"');
     expect(html).toContain('referrerpolicy="strict-origin-when-cross-origin"');
     expect(html).toContain('data-video-seconds="245"');
     expect(html).toContain('title="Briefing &quot;demo&quot;"');
@@ -156,7 +156,7 @@ describe("MCC video embeds", () => {
   it("survives the lesson HTML sanitizer", () => {
     const clean = sanitizeLessonHtml(buildMccSlide(spec));
     expect(clean).toContain("<iframe");
-    expect(clean).toContain("youtube-nocookie.com/embed/abcDEF123_-?rel=0&start=30");
+    expect(clean).toContain("youtube-nocookie.com/embed/abcDEF123_-?rel=0&enablejsapi=1&start=30");
   });
 
   it("embeds the proposed videos (pending HT approval) in their lessons, privacy-enhanced", () => {

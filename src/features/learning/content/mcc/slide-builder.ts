@@ -148,13 +148,15 @@ export function youtubeEmbedUrl(video: MccVideo): string {
     throw new Error(`Segundo de inicio no válido para el vídeo ${video.youtubeId}: ${video.start}`);
   }
   const start = video.start && video.start > 0 ? `&start=${Math.floor(video.start)}` : "";
-  return `https://www.youtube-nocookie.com/embed/${video.youtubeId}?rel=0${start}`;
+  // enablejsapi=1: el reproductor de lecciones usa la API de YouTube para contar solo la reproducción real.
+  return `https://www.youtube-nocookie.com/embed/${video.youtubeId}?rel=0&enablejsapi=1${start}`;
 }
 
 export function renderVideo(video: MccVideo): string {
   if (!(video.durationSeconds > 0)) throw new Error(`Duración no válida para el vídeo ${video.youtubeId}`);
   return `
           <div class="w-full flex-1 min-h-0 flex flex-col items-center justify-center gap-1 p-1 lesson-video-wrapper" data-video-seconds="${Math.round(video.durationSeconds)}">
+            <div class="w-full text-center" data-video-status-slot="true"></div>
             <div class="w-full rounded-xl overflow-hidden bg-black" style="aspect-ratio: 16 / 9;">
               <iframe src="${youtubeEmbedUrl(video)}" title="${escapeAttr(video.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full" style="border: 0; width: 100%; height: 100%;"></iframe>
             </div>

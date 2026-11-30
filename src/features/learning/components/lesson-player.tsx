@@ -25,6 +25,7 @@ import {
   canCompleteLesson,
   formatLessonSeconds,
   getSlideTargetSecondsList,
+  getSlideVideoSeconds,
   remainingLessonSeconds,
   restoreSlideProgressFromActiveSeconds,
   type LessonProgress,
@@ -42,6 +43,18 @@ import {
   buildImageRetryUrl,
   imageRetryDelayMs,
 } from "@/features/learning/domain/image-retry";
+import {
+  countWatchedSeconds,
+  createWatchedSeconds,
+  recordPlayback,
+  requiredWatchSeconds,
+} from "@/features/learning/domain/video-watch";
+import {
+  YT_PLAYING,
+  ensureIframeApiParams,
+  loadYouTubeIframeApi,
+  type YouTubePlayer,
+} from "./youtube-iframe-api";
 import { getLessonLayoutClasses } from "@/features/learning/domain/lesson-layout";
 import {
   C172_COURSE_ID,
@@ -358,7 +371,25 @@ export function LessonPlayer({
   const realSecondsPerPage = slideTargets[effectivePageIndex] ?? 0;
   const isStaffFastTimer =
     isStaff && staffTimerMode === "fast" && (totalLessonPages > 1 || isSlideMode);
-  const minSecondsPerPage = isStaffFastTimer ? 1 : realSecondsPerPage;
+  // Diapositivas con vídeo: el tiempo del vídeo no corre con el reloj, sino con la reproducción real
+  // (API de YouTube). El temporizador solo cubre la parte de texto, y además hay que ver el 90 % del vídeo.
+  const currentSlideVideoSeconds = getSlideVideoSeconds(currentSlideHtml);
+  const hasVideoGate =
+    currentSlideVideoSeconds > 0 &&
+    !isStaffFastTimer &&
+    !isAlreadyCompleted &&
+    !isCompletedSuccess;
+  const minSecondsPerPage = isStaffFastTimer
+    ? 1
+    : hasVideoGate
+      ? Math.max(1, realSecondsPerPage - currentSlideVideoSeconds)
+      : realSecondsPerPage;
+  const [videoWatchedSeconds, setVideoWatchedSeconds] = useState<Record<number, number>>({});
+  const videoRequiredSeconds = requiredWatchSeconds(currentSlideVideoSeconds);
+  const videoWatchedOnPage = videoWatchedSeconds[effectivePageIndex] ?? 0;
+  const videoRemainingSeconds = hasVideoGate
+    ? Math.max(0, videoRequiredSeconds - videoWatchedOnPage)
+    : 0;
   const isOnLastSlide = !isSlideMode || effectivePageIndex >= totalLessonPages - 1;
   const isAfterLastSlide = isSlideMode && currentPageIndex >= totalLessonPages;
   const isCurrentPageDone =
@@ -370,7 +401,7 @@ export function LessonPlayer({
   const elapsedOnCurrentPage = pageSecondsElapsed[effectivePageIndex] ?? 0;
   const currentPageRemainingSeconds = isCurrentPageDone
     ? 0
-    : Math.max(0, minSecondsPerPage - elapsedOnCurrentPage);
+    : Math.max(0, minSecondsPerPage - elapsedOnCurrentPage) + videoRemainingSeconds;
   const needsTotalTimeOnSlide =
     !isStaffFastTimer &&
     isOnLastSlide &&
@@ -547,6 +578,7 @@ export function LessonPlayer({
     if (totalLessonPages <= 1 || isStaffFastTimer || isAfterLastSlide) return;
     if (isAlreadyCompleted || isCompletedSuccess) return;
     if (!isCurrentExerciseCompleted) return;
+    if (videoRemainingSeconds > 0) return;
     if (
       minSecondsPerPage > 0 &&
       (pageSecondsElapsed[effectivePageIndex] ?? 0) >= minSecondsPerPage
@@ -565,6 +597,7 @@ export function LessonPlayer({
     pageSecondsElapsed,
     effectivePageIndex,
     minSecondsPerPage,
+    videoRemainingSeconds,
   ]);
 
   useEffect(() => {
@@ -827,6 +860,48 @@ export function LessonPlayer({
       timers.forEach((t) => window.clearTimeout(t));
     };
   }, [safeContentHtml]);
+
+  // Visionado real de vídeos de YouTube: se marca cada segundo reproducido en esta página (no en youtube.com,
+  // ni con la pestaña oculta, ni saltando con la barra). Usa la API del reproductor, que no necesita clave.
+  const [videoStatusContainer, setVideoStatusContainer] = useState<HTMLElement | null>(null);
+  const watchedMapsRef = useRef<Record<number, boolean[]>>({});
+  useEffect(() => {
+    const article = contentRef.current;
+    const iframe = article?.querySelector<HTMLIFrameElement>('iframe[src*="youtube"]') ?? null;
+    const wrapper = iframe?.closest<HTMLElement>(".lesson-video-wrapper") ?? null;
+    // Encima del vídeo para que el aviso se vea sin desplazarse; en contenido antiguo, al final del contenedor.
+    setVideoStatusContainer(wrapper?.querySelector<HTMLElement>("[data-video-status-slot]") ?? wrapper);
+    if (!iframe || currentSlideVideoSeconds <= 0) return;
+
+    const pageIndex = effectivePageIndex;
+    const watched = (watchedMapsRef.current[pageIndex] ??= createWatchedSeconds(currentSlideVideoSeconds));
+    ensureIframeApiParams(iframe);
+
+    let cancelled = false;
+    let poll: number | undefined;
+    let lastTime: number | null = null;
+    loadYouTubeIframeApi()
+      .then((YT) => {
+        if (cancelled) return;
+        const player: YouTubePlayer = new YT.Player(iframe, {});
+        poll = window.setInterval(() => {
+          if (typeof player.getPlayerState !== "function") return; // aún no está listo
+          const playing =
+            player.getPlayerState() === YT_PLAYING && document.visibilityState === "visible";
+          const time = player.getCurrentTime();
+          if (playing && lastTime !== null && recordPlayback(watched, lastTime, time) > 0) {
+            setVideoWatchedSeconds((prev) => ({ ...prev, [pageIndex]: countWatchedSeconds(watched) }));
+          }
+          lastTime = playing ? time : null;
+        }, 1000);
+      })
+      .catch((error) => console.warn("Seguimiento de vídeo no disponible:", error));
+
+    return () => {
+      cancelled = true;
+      if (poll) window.clearInterval(poll);
+    };
+  }, [safeContentHtml, effectivePageIndex, currentSlideVideoSeconds]);
 
   async function handleComplete(event: React.MouseEvent<HTMLButtonElement>) {
     if (!event.isTrusted && process.env.NODE_ENV === "production") {
@@ -1983,6 +2058,26 @@ export function LessonPlayer({
                     }`}
                   dangerouslySetInnerHTML={{ __html: safeContentHtml }}
                 />
+                {videoStatusContainer &&
+                  currentSlideVideoSeconds > 0 &&
+                  createPortal(
+                    <p
+                      data-video-watch-status
+                      data-glossary-skip="true"
+                      className={`my-0 text-[11px] sm:text-xs font-semibold ${
+                        hasVideoGate && videoRemainingSeconds > 0
+                          ? "text-amber-700 dark:text-amber-300"
+                          : "text-emerald-700 dark:text-emerald-300"
+                      }`}
+                    >
+                      {hasVideoGate && videoRemainingSeconds > 0
+                        ? `Visto ${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)} · Para avanzar hay que ver al menos el 90 %. Solo cuenta mientras se reproduce aquí, no en YouTube.`
+                        : hasVideoGate || videoWatchedOnPage > 0
+                          ? `✓ Vídeo visto (${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)})`
+                          : `Vídeo de ${formatLessonSeconds(currentSlideVideoSeconds)}`}
+                    </p>,
+                    videoStatusContainer,
+                  )}
                 {activeGlossary &&
                   typeof document !== "undefined" &&
                   createPortal(
