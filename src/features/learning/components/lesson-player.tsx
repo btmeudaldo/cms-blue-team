@@ -865,6 +865,31 @@ export function LessonPlayer({
   // ni con la pestaña oculta, ni saltando con la barra). Usa la API del reproductor, que no necesita clave.
   const [videoStatusContainer, setVideoStatusContainer] = useState<HTMLElement | null>(null);
   const watchedMapsRef = useRef<Record<number, boolean[]>>({});
+
+  // «Ver en grande»: amplía el vídeo dentro de la página (solo estilos, sin mover el iframe para que no se
+  // recargue), así sigue reproduciéndose aquí y su tiempo cuenta. Se cierra con el botón o con Esc.
+  const [isVideoExpanded, setIsVideoExpanded] = useState(false);
+  useEffect(() => {
+    setIsVideoExpanded(false);
+  }, [effectivePageIndex]);
+  useEffect(() => {
+    const box = contentRef.current?.querySelector<HTMLIFrameElement>('iframe[src*="youtube"]')?.parentElement;
+    if (!box || !isVideoExpanded) return;
+    const previous = box.getAttribute("style") ?? "";
+    box.setAttribute(
+      "style",
+      `${previous}; position: fixed; z-index: 90; top: 50%; left: 50%; transform: translate(-50%, -50%);` +
+        " width: min(96vw, calc((100vh - 96px) * 16 / 9)); aspect-ratio: 16 / 9; box-shadow: 0 20px 60px rgba(0,0,0,.6);",
+    );
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsVideoExpanded(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      box.setAttribute("style", previous);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isVideoExpanded, safeContentHtml]);
   useEffect(() => {
     const article = contentRef.current;
     const iframe = article?.querySelector<HTMLIFrameElement>('iframe[src*="youtube"]') ?? null;
@@ -2061,22 +2086,62 @@ export function LessonPlayer({
                 {videoStatusContainer &&
                   currentSlideVideoSeconds > 0 &&
                   createPortal(
-                    <p
-                      data-video-watch-status
-                      data-glossary-skip="true"
-                      className={`my-0 text-[11px] sm:text-xs font-semibold ${
-                        hasVideoGate && videoRemainingSeconds > 0
-                          ? "text-amber-700 dark:text-amber-300"
-                          : "text-emerald-700 dark:text-emerald-300"
-                      }`}
-                    >
-                      {hasVideoGate && videoRemainingSeconds > 0
-                        ? `Visto ${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)} · Para avanzar hay que ver al menos el 90 %. Solo cuenta mientras se reproduce aquí, no en YouTube.`
-                        : hasVideoGate || videoWatchedOnPage > 0
+                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                      <p
+                        data-video-watch-status
+                        data-glossary-skip="true"
+                        className={`my-0 text-[11px] sm:text-xs font-semibold ${
+                          videoWatchedOnPage < videoRequiredSeconds
+                            ? "text-amber-700 dark:text-amber-300"
+                            : "text-emerald-700 dark:text-emerald-300"
+                        }`}
+                      >
+                        {videoWatchedOnPage >= videoRequiredSeconds
                           ? `✓ Vídeo visto (${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)})`
-                          : `Vídeo de ${formatLessonSeconds(currentSlideVideoSeconds)}`}
-                    </p>,
+                          : hasVideoGate
+                            ? `Visto ${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)} · Para avanzar hay que ver al menos el 90 %. Solo cuenta mientras se reproduce aquí, no en YouTube.`
+                            : `Visto ${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)}`}
+                      </p>
+                      <button
+                        type="button"
+                        data-video-expand
+                        data-glossary-skip="true"
+                        onClick={() => setIsVideoExpanded(true)}
+                        className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-[#1a80ff] hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer"
+                      >
+                        ⤢ Ver en grande
+                      </button>
+                    </div>,
                     videoStatusContainer,
+                  )}
+                {isVideoExpanded &&
+                  typeof document !== "undefined" &&
+                  createPortal(
+                    <div
+                      data-video-expanded-backdrop
+                      className="fixed inset-0 z-[85] bg-black/85"
+                      onClick={() => setIsVideoExpanded(false)}
+                    >
+                      <div className="absolute top-3 left-0 right-0 flex items-center justify-center gap-3 px-4 text-white text-xs sm:text-sm font-semibold">
+                        <span>
+                          {videoWatchedOnPage >= videoRequiredSeconds
+                            ? `✓ Vídeo visto (${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)})`
+                            : `Visto ${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)} · el tiempo sigue contando`}
+                        </span>
+                        <button
+                          type="button"
+                          data-video-collapse
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsVideoExpanded(false);
+                          }}
+                          className="rounded-lg bg-white/15 hover:bg-white/25 px-3 py-1 font-bold cursor-pointer"
+                        >
+                          ✕ Cerrar
+                        </button>
+                      </div>
+                    </div>,
+                    document.body,
                   )}
                 {activeGlossary &&
                   typeof document !== "undefined" &&
