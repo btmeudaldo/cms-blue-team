@@ -9,8 +9,10 @@
  * Uso: npm run check:mcc-images   (sale con código 1 si falta alguna imagen)
  *
  * --http: además pide por HTTP (HEAD) cada URL exacta que usan las lecciones, de una en una y espaciadas
- * (2 s), y comprueba que devuelve image/*. Detecta URLs con ?v=… cacheadas en nginx como HTML aunque el
- * archivo exista. Para en el primer error de red. Unas 400 URLs ≈ 15 min: usarlo solo cuando haga falta.
+ * (4 s), y comprueba que devuelve image/*. Detecta URLs con ?v=… cacheadas en nginx como HTML aunque el
+ * archivo exista. Las que fallan se vuelven a comprobar una vez al final (tras 1 min) y solo se dan por rotas
+ * si fallan las dos veces. Para en el primer error de red, ante un 403/429 o una página anti-bots.
+ * Unas 420 URLs ≈ 30 min: usarlo solo cuando haga falta.
  */
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,7 +29,8 @@ const basePathSegment =
 const PUBLIC_PREFIX = `https://www.blueteam.es/${basePathSegment}/media/mcc/pdp/`;
 
 const CHECK_HTTP = process.argv.includes("--http");
-const HTTP_SPACING_MS = 2000;
+const HTTP_SPACING_MS = 4000;
+const RECHECK_PAUSE_MS = 60000;
 /** URL exacta (con ?v=…) → diapositivas que la usan; solo para --http. */
 const usedUrls = new Map();
 
@@ -128,10 +131,12 @@ if (missing.length || empty.length) {
 console.log("✅ Todas las imágenes del curso MCC están en Hostalia.");
 
 if (CHECK_HTTP) {
-  console.log(`🌐 Comprobando ${usedUrls.size} URLs por HTTP, una cada ${HTTP_SPACING_MS / 1000} s...`);
-  const wrong = [];
-  let checked = 0;
-  for (const [url, slides] of usedUrls) {
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  // «One moment, please...» es la página de verificación anti-bots que sirve Hostalia (detectada el 30-nov-2026).
+  const ANTIBOT = /one moment, please|imunify|captcha|challenge|access denied|too many requests|bot protection|cloudflare/i;
+
+  /** Devuelve null si la URL sirve una imagen; si no, una descripción del problema. Aborta ante bloqueos. */
+  async function checkUrl(url) {
     let res;
     try {
       res = await fetch(url, { method: "HEAD", redirect: "manual" });
@@ -139,22 +144,67 @@ if (CHECK_HTTP) {
       console.error(`❌ Error de red en ${url}: ${error.message}. Paro sin reintentar.`);
       process.exit(2);
     }
-    const type = res.headers.get("content-type") ?? "";
     if (res.status === 403 || res.status === 429) {
       console.error(`❌ Hostalia responde ${res.status}: paro para no provocar un bloqueo de IP.`);
       process.exit(2);
     }
-    if (res.status !== 200 || !type.startsWith("image/")) {
-      wrong.push(url);
-      console.error(`❌ ${res.status} ${type || "(sin tipo)"}: ${url}  ←  ${[...slides].join(", ")}`);
+    const type = res.headers.get("content-type") ?? "";
+    if (res.status === 200 && type.startsWith("image/")) return null;
+
+    // No es una imagen: se lee el HTML para distinguir una página anti-bots de la página de la app.
+    let body = "";
+    try {
+      body = (await (await fetch(url, { redirect: "manual" })).text()).slice(0, 4000);
+    } catch {}
+    if (ANTIBOT.test(body)) {
+      console.error(
+        `❌ Hostalia ha empezado a responder con una página de verificación anti-bots (${url}).\n` +
+          "   Paro: los resultados no serían fiables y seguir podría bloquear la IP. Repetir más tarde.",
+      );
+      process.exit(2);
+    }
+    const title = body.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1]?.trim();
+    return `${res.status} ${type || "(sin tipo)"}${title ? ` «${title}»` : ""}`;
+  }
+
+  console.log(`🌐 Comprobando ${usedUrls.size} URLs por HTTP, una cada ${HTTP_SPACING_MS / 1000} s...`);
+  const suspects = [];
+  let checked = 0;
+  for (const url of usedUrls.keys()) {
+    const problem = await checkUrl(url);
+    if (problem) {
+      suspects.push(url);
+      console.warn(`⚠️  ${problem}: ${url}`);
     }
     checked += 1;
     if (checked % 50 === 0) console.log(`   ↳ ${checked}/${usedUrls.size}`);
-    await new Promise((resolve) => setTimeout(resolve, HTTP_SPACING_MS));
+    await sleep(HTTP_SPACING_MS);
   }
-  if (wrong.length) {
-    console.error(`\n${wrong.length} URLs no devuelven una imagen (posible caché de nginx: subir la ?v= de esa lección).`);
+
+  // Segunda pasada solo con las sospechosas, tras una pausa: un fallo pasajero del servidor no cuenta.
+  const broken = [];
+  if (suspects.length) {
+    console.log(`\n🔁 ${suspects.length} sospechosas. Espero ${RECHECK_PAUSE_MS / 1000} s y las compruebo una vez más...`);
+    await sleep(RECHECK_PAUSE_MS);
+    for (const url of suspects) {
+      const problem = await checkUrl(url);
+      if (problem) {
+        broken.push(url);
+        console.error(`❌ ${problem}: ${url}  ←  ${[...usedUrls.get(url)].join(", ")}`);
+      }
+      await sleep(HTTP_SPACING_MS);
+    }
+  }
+
+  if (broken.length) {
+    console.error(
+      `\n${broken.length} URLs no devuelven una imagen en las dos pasadas ` +
+        "(si el archivo existe, es caché de nginx: subir la ?v= de esa lección).",
+    );
     process.exit(1);
   }
-  console.log("✅ Todas las URLs de imagen devuelven image/*.");
+  const transient = suspects.length - broken.length;
+  console.log(
+    `✅ Todas las URLs de imagen devuelven image/*${transient ? ` (${transient} fallos pasajeros en la primera pasada)` : ""}.`,
+  );
 }

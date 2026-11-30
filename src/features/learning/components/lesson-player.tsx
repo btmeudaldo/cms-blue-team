@@ -37,6 +37,11 @@ import { MaximizeWindowBanner } from "./maximize-window-banner";
 import { withBasePath, withBasePathHtml } from "@/shared/lib/base-path";
 import { getNextAdvanceButtonPosition } from "@/features/learning/domain/advance-button-position";
 import { getLessonScrollProgress } from "@/features/learning/domain/lesson-scroll-progress";
+import {
+  IMAGE_RETRY_MAX,
+  buildImageRetryUrl,
+  imageRetryDelayMs,
+} from "@/features/learning/domain/image-retry";
 import { getLessonLayoutClasses } from "@/features/learning/domain/lesson-layout";
 import {
   C172_COURSE_ID,
@@ -783,6 +788,45 @@ export function LessonPlayer({
     window.addEventListener("scroll", handleWindowScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleWindowScroll);
   }, []);
+
+  // Reintento de imágenes que fallan (página anti-bots de Hostalia o respuesta HTML cacheada por nginx):
+  // hasta IMAGE_RETRY_MAX veces, con un parámetro `_r` que también salta la caché.
+  useEffect(() => {
+    const article = contentRef.current;
+    if (!article) return;
+    const timers = new Set<number>();
+
+    const scheduleRetry = (img: HTMLImageElement) => {
+      const attempt = Number(img.dataset.imgRetry ?? "0") + 1;
+      if (attempt > IMAGE_RETRY_MAX || img.dataset.imgRetryPending === "1") return;
+      img.dataset.imgRetryPending = "1";
+      const timer = window.setTimeout(() => {
+        timers.delete(timer);
+        img.dataset.imgRetry = String(attempt);
+        delete img.dataset.imgRetryPending;
+        img.src = buildImageRetryUrl(img.getAttribute("src") ?? img.src, attempt);
+      }, imageRetryDelayMs(attempt));
+      timers.add(timer);
+    };
+
+    const handleError = (event: Event) => {
+      if (event.target instanceof HTMLImageElement && article.contains(event.target)) {
+        scheduleRetry(event.target);
+      }
+    };
+
+    // Los eventos "error" de <img> no burbujean: se capturan en el contenedor.
+    article.addEventListener("error", handleError, true);
+    // Imágenes que ya fallaron antes de montar el listener.
+    article.querySelectorAll("img").forEach((img) => {
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) scheduleRetry(img);
+    });
+
+    return () => {
+      article.removeEventListener("error", handleError, true);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, [safeContentHtml]);
 
   async function handleComplete(event: React.MouseEvent<HTMLButtonElement>) {
     if (!event.isTrusted && process.env.NODE_ENV === "production") {
