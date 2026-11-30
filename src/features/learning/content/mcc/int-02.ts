@@ -254,6 +254,32 @@ const INT_02_SLIDES: MccSlideSpec[] = [
     },
   },
   {
+    comment: "SLIDE INT-02.7b: Video - Airbus briefing technique",
+    eyebrow: EYEBROW,
+    title: "2.7b Vídeo: la técnica de briefing de Airbus",
+    subtitle: "How to Conduct Briefings · Briefing Technique",
+    leftPct: 42,
+    leftTitle: "BRIEFING TECHNIQUE (AOP-20)",
+    rightTitle: "VÍDEO · BRIEFING TECHNIQUE",
+    video: {
+      youtubeId: "csprlxip1WE",
+      title: "Airbus NEW Briefing Technique",
+      channel: "MindSpaceX Aviation",
+      durationSeconds: 1370,
+    },
+    sourceRef: "Source: FCTM A320 AOP-20 How to Conduct Briefings - Briefing Technique · Video: MindSpaceX Aviation (YouTube csprlxip1WE, pending HT approval)",
+    cards: [
+      {
+        heading: "General",
+        bullets: [
+          "Briefing requires out-of-the-box thinking, beyond the pure reflection of routine and standard operations. It should have a threat-focused view and identify and prioritize likely threats to the intended operation. It should then detail the actions to mitigate these threats.",
+          "A briefing should be conversational, interactive and use open questions that involve all flight crewmembers to share their experience and expectations.",
+        ],
+      },
+    ],
+    alert: { level: "NOTE", text: "A long briefing is not necessarily a good one." },
+  },
+  {
     comment: "SLIDE INT-02.8: Threats",
     eyebrow: EYEBROW,
     title: "2.8 Amenazas: qué son y cómo identificarlas",
@@ -284,6 +310,36 @@ const INT_02_SLIDES: MccSlideSpec[] = [
         ["Terrain", "High terrain · Unfamiliar environment · Complex visual approach"],
       ],
     },
+  },
+  {
+    comment: "SLIDE INT-02.8b: Video - TEM briefing",
+    eyebrow: EYEBROW,
+    title: "2.8b Vídeo: el briefing orientado a amenazas (TEM)",
+    subtitle: "How to Conduct Briefings · Threats",
+    leftPct: 42,
+    leftTitle: "THREATS (AOP-20)",
+    rightTitle: "VÍDEO · TEM BRIEFING",
+    video: {
+      youtubeId: "jhQOnSmXidg",
+      title: "Airbus Threat and Error Management (TEM) Briefing",
+      channel: "flysafe",
+      durationSeconds: 854,
+    },
+    sourceRef: "Source: FCTM A320 AOP-20 How to Conduct Briefings - Threats · Video: flysafe (YouTube jhQOnSmXidg, pending HT approval)",
+    cards: [
+      {
+        heading: "Threats are all of the following",
+        bullets: [
+          "Events or errors that occur beyond the influence of the flight crew.",
+          "Increased operational complexity.",
+          "Situations that must be managed to maintain the margin of safety.",
+        ],
+      },
+      {
+        heading: "Identification",
+        paragraph: "There is no limit to the possible number of threats that may occur. Using a checklist-style tool to identify threats creates an obstruction to the open-mind setting and out-of-the-box consideration. To help with threat identification, memory aids may be of help, provided that they are not used in a checklist style manner.",
+      },
+    ],
   },
   {
     comment: "SLIDE INT-02.9: Types of operational briefing and debriefing",
@@ -374,6 +430,32 @@ const INT_02_SLIDES: MccSlideSpec[] = [
       level: "NOTE",
       text: "If interrupted, the briefing should resume at the beginning of the step where the interruption occurred.",
     },
+  },
+  {
+    comment: "SLIDE INT-02.11b: Video - Departure briefing old vs new",
+    eyebrow: EYEBROW,
+    title: "2.11b Vídeo: departure briefing, antes y ahora",
+    subtitle: "How to Conduct Briefings · Departure Briefing",
+    leftPct: 42,
+    leftTitle: "BRIEFING TECHNIQUE (AOP-20)",
+    rightTitle: "VÍDEO · DEPARTURE BRIEFING OLD vs NEW",
+    video: {
+      youtubeId: "ZNT3MlZmZdY",
+      title: "Airbus: Departure Briefing, Old vs New",
+      channel: "YourVirtualCockpit",
+      durationSeconds: 357,
+    },
+    sourceRef: "Source: FCTM A320 AOP-20 How to Conduct Briefings - Briefing Technique · Video: YourVirtualCockpit (YouTube ZNT3MlZmZdY, pending HT approval)",
+    cards: [
+      {
+        heading: "What the briefing is not",
+        bullets: [
+          "A briefing is complementary to SOPs but is not a repetition of SOP items. A briefing is not to be confused with setting and checking of the aircraft systems for the intended flight phase.",
+          "A review of Memory Items or Operating Techniques should normally only be part of the briefing when they may be potentially required for threat management (e.g. windshear reported in ATIS – a review of [MEM] Windshear).",
+          "A briefing of the techniques for rejected takeoff and/or for engine failure after V1 is normally not required on a routine basis for each takeoff.",
+        ],
+      },
+    ],
   },
   {
     comment: "SLIDE INT-02.12: Departure briefing — notes",
@@ -484,6 +566,60 @@ const INT_02_SLIDES: MccSlideSpec[] = [
           "The PM should brief the THREATS they have identified. The PF highlights additional threats if required.",
           "The PF and PM discuss and agree on the MITIGATION of the identified threats.",
           "MISCELLANEOUS: e.g. Special Operations · Supplementary Procedures if not yet briefed.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE INT-02.14b: Video - Arrival briefing",
+    eyebrow: EYEBROW,
+    title: "2.14b Vídeo: el arrival briefing",
+    subtitle: "How to Conduct Briefings · Arrival Briefing",
+    leftPct: 42,
+    leftTitle: "TYPES OF OPERATIONAL BRIEFING (AOP-20)",
+    rightTitle: "VÍDEO · ARRIVAL BRIEFING",
+    video: {
+      youtubeId: "pNL1h9BRTVk",
+      title: "Airbus: New Arrival Briefing Technique",
+      channel: "YourVirtualCockpit",
+      durationSeconds: 222,
+    },
+    sourceRef: "Source: FCTM A320 AOP-20 How to Conduct Briefings - Types of Operational Briefing · Video: YourVirtualCockpit (YouTube pNL1h9BRTVk, pending HT approval)",
+    cards: [
+      {
+        heading: "For each flight",
+        bullets: [
+          "DEPARTURE BRIEFING during cockpit preparation.",
+          "ARRIVAL BRIEFING during descent preparation.",
+        ],
+      },
+      {
+        heading: "Debriefing",
+        paragraph: "A DEBRIEFING should be considered at the end of each flight. This is in order to check how the plan and the management of expected and unexpected threats and errors worked, and to see if it is possible to enhance next time in a similar scenario. Debriefing is a powerful tool for long-term safety management.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE INT-02.14c: Video - Departure, arrival and approach briefing review",
+    eyebrow: EYEBROW,
+    title: "2.14c Vídeo: repaso de departure, arrival y approach briefing",
+    subtitle: "How to Conduct Briefings · Types of Operational Briefing",
+    leftPct: 42,
+    leftTitle: "OTHER OPERATIONAL BRIEFINGS (AOP-20)",
+    rightTitle: "VÍDEO · FLIGHT CREW BRIEFINGS",
+    video: {
+      youtubeId: "Q9RNqbDEb0A",
+      title: "Departure Briefing, Arrival Briefing, Approach Briefing - Flight crew briefings",
+      channel: "JETLINE Training",
+      durationSeconds: 1062,
+    },
+    sourceRef: "Source: FCTM A320 AOP-20 How to Conduct Briefings - Types of Operational Briefing · Video: JETLINE Training (YouTube Q9RNqbDEb0A, pending HT approval)",
+    cards: [
+      {
+        heading: "Other operational briefings",
+        bullets: [
+          "CRUISE BRIEFING when the aircraft reaches cruise level and the flight crew expects specific operational threats (e.g. high terrain enroute, weather awareness and avoidance).",
+          "RE-BRIEFING in the case of any new identified threats or changes to the planned flight strategy (e.g. when the Departure Change checklist is applied). Also in case of major delay since the briefing was performed or in case of a major deviation from the original flight plan.",
         ],
       },
     ],

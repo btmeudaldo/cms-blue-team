@@ -159,10 +159,15 @@ describe("MCC video embeds", () => {
     expect(clean).toContain("youtube-nocookie.com/embed/abcDEF123_-?rel=0&start=30");
   });
 
-  it("embeds the five proposed videos (pending HT approval) in their lessons, privacy-enhanced", () => {
+  it("embeds the proposed videos (pending HT approval) in their lessons, privacy-enhanced", () => {
     const expected: [string, string][] = [
       [MCC_INT_02.content_html, "DquDO2RRyoo"],
       [MCC_INT_02.content_html, "DOSPGHPrqao"],
+      [MCC_INT_02.content_html, "csprlxip1WE"],
+      [MCC_INT_02.content_html, "jhQOnSmXidg"],
+      [MCC_INT_02.content_html, "ZNT3MlZmZdY"],
+      [MCC_INT_02.content_html, "pNL1h9BRTVk"],
+      [MCC_INT_02.content_html, "Q9RNqbDEb0A"],
       [MCC_INT_03.content_html, "fxlJtiAfk0E"],
       [MCC_SOP_11.content_html, "8aFtIpZGKFA"],
       [MCC_SOP_13.content_html, "jrDFrrhvnKw"],
@@ -171,7 +176,7 @@ describe("MCC video embeds", () => {
       expect(html).toContain(`https://www.youtube-nocookie.com/embed/${id}?rel=0`);
     }
     const all = MCC_PDP_LESSONS.map((l) => l.content_html).join("\n");
-    expect(lessonVideoCount(all)).toBe(5);
+    expect(lessonVideoCount(all)).toBe(expected.length);
     expect(all).not.toContain("www.youtube.com/embed");
   });
 
@@ -251,7 +256,7 @@ describe("INT-02", () => {
       expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_[a-z0-9_]+|p\d{3}_[a-z_]+)\.webp(\?v=\d+)?$/);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE INT-02\.\d+b?: [^>]*\| Source: FCTM A320 AOP-20[^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE INT-02\.\d+[bc]?: [^>]*\| Source: FCTM A320 AOP-20[^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
