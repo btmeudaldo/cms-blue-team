@@ -774,6 +774,38 @@ const SIS_06_SLIDES: MccSlideSpec[] = [
       },
     ],
   },
+  // ── Práctica voluntaria (recurso externo) ───────────────────────────────
+  {
+    comment: "SLIDE SIS-06.28: Optional practice - external MCDU trainer",
+    eyebrow: EYEBROW,
+    title: "6.28 Práctica voluntaria: entrenador de MCDU en el navegador",
+    subtitle: "Recurso externo · Práctica de la MCDU",
+    leftPct: 50,
+    leftTitle: "PRÁCTICA VOLUNTARIA",
+    rightTitle: "MCDU",
+    image: fig("mcdu"),
+    imageAlt: "MCDU with its display and keyboard",
+    sourceRef:
+      "Source: FCOM A320 DSC-22_20-20-10-25 General (figure) · External practice link: SimTuts A320 MCDU Trainer (https://simtuts.com/mcdu-tutor), free, not company material",
+    cards: [
+      {
+        heading: "Entrenador de MCDU (externo)",
+        paragraph:
+          '<a href="https://simtuts.com/mcdu-tutor" target="_blank" rel="noopener noreferrer" data-glossary-skip="true" class="font-bold text-[#1a80ff] underline">Abrir el entrenador de MCDU de SimTuts</a> (se abre en otra pestaña). Es gratuito, funciona en el navegador y no necesita registro ni instalación.',
+      },
+      {
+        heading: "Cómo usarlo",
+        bullets: [
+          "Practica la navegación por las páginas vistas en esta lección: INIT A/B, F-PLN, revisiones laterales y verticales, PERF y PROG.",
+          "Repite la secuencia de preparación del FMGS de SOP-03 antes de la sesión de simulador.",
+        ],
+      },
+    ],
+    alert: {
+      level: "CAUTION",
+      text: "Recurso externo de práctica, no material de la compañía. Si algo difiere del FCOM o del SOP, prevalecen el FCOM y el SOP.",
+    },
+  },
 ];
 
 export const MCC_SIS_06: MccLesson = {
