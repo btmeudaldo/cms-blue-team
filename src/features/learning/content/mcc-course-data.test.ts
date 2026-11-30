@@ -38,6 +38,7 @@ import { MCC_VAAF_T2, VAAF_T2_SLIDE_COUNT } from "./mcc/vaaf-t2";
 import { MCC_VAAF_T3, VAAF_T3_SLIDE_COUNT } from "./mcc/vaaf-t3";
 import { MCC_VAAF_T4, VAAF_T4_SLIDE_COUNT } from "./mcc/vaaf-t4";
 import { MCC_VAAF_T5, VAAF_T5_SLIDE_COUNT } from "./mcc/vaaf-t5";
+import { MCC_VAAF_T6, VAAF_T6_SLIDE_COUNT } from "./mcc/vaaf-t6";
 
 describe("clampLeftPct", () => {
   it("defaults to a 50/50 split", () => {
@@ -70,12 +71,12 @@ describe("MCC lessons", () => {
     expect(html).not.toContain("undefined");
   });
 
-  it("expose the 28 active lessons in continuous module order without legacy archive lessons", () => {
+  it("expose the 29 active lessons in continuous module order without legacy archive lessons", () => {
     expect(MCC_LESSONS).toEqual(MCC_PDP_LESSONS);
-    expect(MCC_LESSONS).toHaveLength(28);
+    expect(MCC_LESSONS).toHaveLength(29);
     const orders = MCC_LESSONS.map((l) => l.sequence_order);
     expect(orders).toEqual(Array.from({ length: MCC_PDP_LESSONS.length }, (_, i) => i + 1));
-    expect(Math.max(...orders)).toBe(28);
+    expect(Math.max(...orders)).toBe(29);
     expect(MCC_SOP_02.sequence_order).toBe(MCC_SOP_01.sequence_order + 1);
     expect(
       [
@@ -1030,6 +1031,42 @@ describe("VAAF-T5", () => {
     const htmlNoUrls = MCC_VAAF_T5.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
     expect(htmlNoUrls).toContain("Ten (10) consecutive calendar days");
     expect(htmlNoUrls).not.toMatch(/\bOM ?B\b|\bCAME\b|\bAESA\b/);
+    expect(htmlNoUrls).not.toMatch(/\b(?:iberia|express|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
+  });
+});
+
+describe("VAAF-T6", () => {
+  const slides = MCC_VAAF_T6.content_html.split("<!-- pagebreak -->");
+
+  it("is a computable lesson (2.5 min/slide) placed right after VAAF-T5", () => {
+    expect(MCC_VAAF_T6.id).toBe("a3200000-0000-0000-0000-000000000406");
+    expect(MCC_VAAF_T6.slug).toBe("vaaf-t6-reactores-ala-flecha");
+    expect(MCC_VAAF_T6.min_seconds).toBe(mccMinSeconds(VAAF_T6_SLIDE_COUNT));
+    expect(slides).toHaveLength(VAAF_T6_SLIDE_COUNT);
+    expect(MCC_VAAF_T6.sequence_order).toBe(MCC_VAAF_T5.sequence_order + 1);
+    expect(MCC_VAAF_T6.module_title).toBe(MCC_MODULES.VAAF);
+  });
+
+  it("uses only figures hosted on Hostalia and keeps the FCTM source in the comment", () => {
+    const images = [...MCC_VAAF_T6.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
+    expect(images).toHaveLength(VAAF_T6_SLIDE_COUNT);
+    for (const url of images) {
+      expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_(vaaf6|sis|sis4|sis5|sis6|int)_[a-z0-9_]+\.webp\?v=\d+$/);
+    }
+    for (const slide of slides) {
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T6\.\d+: [^>]*\| Source: FCTM [^>]*-->/);
+      expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
+      expect(slide).not.toContain("undefined");
+    }
+  });
+
+  it("covers high altitude, swept wing stall and Dutch roll without operator, other types or registrations", () => {
+    const htmlNoUrls = MCC_VAAF_T6.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
+    expect(htmlNoUrls).toContain("thrust margin");
+    expect(htmlNoUrls).toContain("mainly for swept wings and aft CG");
+    expect(htmlNoUrls).toContain("both the AOAstall and CL MAX will decrease");
+    expect(htmlNoUrls).toContain("aural stall warning");
+    expect(htmlNoUrls).toContain("dutch roll oscillations");
     expect(htmlNoUrls).not.toMatch(/\b(?:iberia|express|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
   });
 });

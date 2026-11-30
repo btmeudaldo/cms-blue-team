@@ -28,6 +28,7 @@ import { MCC_VAAF_T2 } from "./mcc/vaaf-t2.ts";
 import { MCC_VAAF_T3 } from "./mcc/vaaf-t3.ts";
 import { MCC_VAAF_T4 } from "./mcc/vaaf-t4.ts";
 import { MCC_VAAF_T5 } from "./mcc/vaaf-t5.ts";
+import { MCC_VAAF_T6 } from "./mcc/vaaf-t6.ts";
 
 export const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 export const MCC_COURSE_SLUG = "aps-mcc-a320";
@@ -81,6 +82,7 @@ export const MCC_VAAF_LESSONS: MccLesson[] = [
   MCC_VAAF_T3,
   MCC_VAAF_T4,
   MCC_VAAF_T5,
+  MCC_VAAF_T6,
 ];
 
 /** Estructura vigente basada en el PDP Jan 2024, FCTM, FCOM y Performance Manual. */
