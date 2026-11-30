@@ -160,7 +160,10 @@ export function renderVideo(video: MccVideo): string {
             <div class="w-full rounded-xl overflow-hidden bg-black" style="aspect-ratio: 16 / 9;">
               <iframe src="${youtubeEmbedUrl(video)}" title="${escapeAttr(video.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full" style="border: 0; width: 100%; height: 100%;"></iframe>
             </div>
-            <p class="text-[11px] text-[#6A7686] dark:text-slate-400 my-0" data-glossary-skip="true">Vídeo: ${escapeAttr(video.channel)} (YouTube)</p>
+            <div class="w-full flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <p class="text-[11px] text-[#6A7686] dark:text-slate-400 my-0" data-glossary-skip="true">Vídeo: ${escapeAttr(video.channel)} (YouTube)</p>
+              <span data-video-actions-slot="true"></span>
+            </div>
           </div>`;
 }
 

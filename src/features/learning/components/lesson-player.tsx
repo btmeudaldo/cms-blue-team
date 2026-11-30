@@ -864,11 +864,23 @@ export function LessonPlayer({
   // Visionado real de vídeos de YouTube: se marca cada segundo reproducido en esta página (no en youtube.com,
   // ni con la pestaña oculta, ni saltando con la barra). Usa la API del reproductor, que no necesita clave.
   const [videoStatusContainer, setVideoStatusContainer] = useState<HTMLElement | null>(null);
+  const [videoActionsContainer, setVideoActionsContainer] = useState<HTMLElement | null>(null);
   const watchedMapsRef = useRef<Record<number, boolean[]>>({});
 
   // «Ver en grande»: amplía el vídeo dentro de la página (solo estilos, sin mover el iframe para que no se
   // recargue), así sigue reproduciéndose aquí y su tiempo cuenta. Se cierra con el botón o con Esc.
   const [isVideoExpanded, setIsVideoExpanded] = useState(false);
+  const videoExpandButton = (
+    <button
+      type="button"
+      data-video-expand
+      data-glossary-skip="true"
+      onClick={() => setIsVideoExpanded(true)}
+      className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-[#1a80ff] hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer"
+    >
+      ⤢ Ver en grande
+    </button>
+  );
   useEffect(() => {
     setIsVideoExpanded(false);
   }, [effectivePageIndex]);
@@ -895,7 +907,10 @@ export function LessonPlayer({
     const iframe = article?.querySelector<HTMLIFrameElement>('iframe[src*="youtube"]') ?? null;
     const wrapper = iframe?.closest<HTMLElement>(".lesson-video-wrapper") ?? null;
     // Encima del vídeo para que el aviso se vea sin desplazarse; en contenido antiguo, al final del contenedor.
-    setVideoStatusContainer(wrapper?.querySelector<HTMLElement>("[data-video-status-slot]") ?? wrapper);
+    const statusSlot = wrapper?.querySelector<HTMLElement>("[data-video-status-slot]") ?? wrapper;
+    setVideoStatusContainer(statusSlot);
+    // «Ver en grande» va debajo del vídeo, junto al crédito; en contenido antiguo, junto al aviso de arriba.
+    setVideoActionsContainer(wrapper?.querySelector<HTMLElement>("[data-video-actions-slot]") ?? null);
     if (!iframe || currentSlideVideoSeconds <= 0) return;
 
     const pageIndex = effectivePageIndex;
@@ -2102,18 +2117,13 @@ export function LessonPlayer({
                             ? `Visto ${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)} · Para avanzar hay que ver al menos el 90 %. Solo cuenta mientras se reproduce aquí, no en YouTube.`
                             : `Visto ${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)}`}
                       </p>
-                      <button
-                        type="button"
-                        data-video-expand
-                        data-glossary-skip="true"
-                        onClick={() => setIsVideoExpanded(true)}
-                        className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-[#1a80ff] hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer"
-                      >
-                        ⤢ Ver en grande
-                      </button>
+                      {!videoActionsContainer && videoExpandButton}
                     </div>,
                     videoStatusContainer,
                   )}
+                {videoActionsContainer &&
+                  currentSlideVideoSeconds > 0 &&
+                  createPortal(videoExpandButton, videoActionsContainer)}
                 {isVideoExpanded &&
                   typeof document !== "undefined" &&
                   createPortal(
