@@ -268,6 +268,38 @@ const SOP_11_SLIDES: MccSlideSpec[] = [
     },
   },
   {
+    comment: "SLIDE SOP-11.8b: Video - ECAM and OEB handling",
+    eyebrow: EYEBROW,
+    title: "11.8b Vídeo: gestión del ECAM y de los OEB",
+    subtitle: "Management of Abnormal Operations · Handling of ECAM/QRH/OEB",
+    leftPct: 45,
+    leftTitle: "HANDLING OF ECAM/QRH/OEB (FCTM AOP-30-30)",
+    rightTitle: "VÍDEO · ECAM / OEB",
+    video: {
+      youtubeId: "8aFtIpZGKFA",
+      title: "A320 Abnormal Procedures: how to manage ECAM / OEB within an ECAM procedure",
+      channel: "JETLINE Training",
+      durationSeconds: 452,
+    },
+    sourceRef: "Source: FCTM A320 AOP-30-30 Handling of ECAM/QRH/OEB - General, Tasksharing Rules · Video: JETLINE Training (YouTube 8aFtIpZGKFA, pending HT approval)",
+    cards: [
+      {
+        heading: "General",
+        bullets: [
+          "When an abnormal situation is detected by the flight crew, the first priority of the flight crew is to maintain a safe flight path before the flight crew performs any READ & DO actions.",
+          "When the flight crew performs a \"READ & DO\" ECAM/QRH/OEB procedure, they must: correctly read and apply the ECAM/QRH/OEB actions · appropriately share tasks · carefully monitor and crosscheck.",
+        ],
+      },
+      {
+        heading: "PM",
+        bullets: [
+          "Read & Do the ECAM/QRH/OEB actions in a spoken voice.",
+          "Obtain PF confirmation before clearing any ECAM.",
+        ],
+      },
+    ],
+  },
+  {
     comment: "SLIDE SOP-11.9: STATUS page",
     eyebrow: EYEBROW,
     title: "11.9 Página STATUS",

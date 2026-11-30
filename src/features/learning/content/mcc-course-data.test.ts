@@ -120,6 +120,11 @@ describe("MCC lessons", () => {
   });
 });
 
+/** Segundos de vídeo y número de diapositivas con vídeo de una lección ya construida. */
+const lessonVideoSeconds = (html: string) =>
+  [...html.matchAll(/data-video-seconds="(\d+)"/g)].reduce((s, m) => s + Number(m[1]), 0);
+const lessonVideoCount = (html: string) => (html.match(/<iframe /g) ?? []).length;
+
 describe("MCC video embeds", () => {
   const video = { youtubeId: "abcDEF123_-", title: 'Briefing "demo"', channel: "Canal de prueba", durationSeconds: 245, start: 30 };
   const spec = {
@@ -152,6 +157,22 @@ describe("MCC video embeds", () => {
     const clean = sanitizeLessonHtml(buildMccSlide(spec));
     expect(clean).toContain("<iframe");
     expect(clean).toContain("youtube-nocookie.com/embed/abcDEF123_-?rel=0&start=30");
+  });
+
+  it("embeds the five proposed videos (pending HT approval) in their lessons, privacy-enhanced", () => {
+    const expected: [string, string][] = [
+      [MCC_INT_02.content_html, "DquDO2RRyoo"],
+      [MCC_INT_02.content_html, "DOSPGHPrqao"],
+      [MCC_INT_03.content_html, "fxlJtiAfk0E"],
+      [MCC_SOP_11.content_html, "8aFtIpZGKFA"],
+      [MCC_SOP_13.content_html, "jrDFrrhvnKw"],
+    ];
+    for (const [html, id] of expected) {
+      expect(html).toContain(`https://www.youtube-nocookie.com/embed/${id}?rel=0`);
+    }
+    const all = MCC_PDP_LESSONS.map((l) => l.content_html).join("\n");
+    expect(lessonVideoCount(all)).toBe(5);
+    expect(all).not.toContain("www.youtube.com/embed");
   });
 
   it("rejects invalid IDs or negative starts and adds the video time to the lesson time", () => {
@@ -220,17 +241,17 @@ describe("INT-02", () => {
     expect(MCC_INT_02.sequence_order).toBe(MCC_INT_01.sequence_order + 1);
     expect(MCC_INT_02.module_title).toBe(MCC_MODULES.INTRO);
     expect(slides).toHaveLength(INT_02_SLIDE_COUNT);
-    expect(MCC_INT_02.min_seconds).toBe(mccMinSeconds(INT_02_SLIDE_COUNT));
+    expect(MCC_INT_02.min_seconds).toBe(mccMinSeconds(INT_02_SLIDE_COUNT, lessonVideoSeconds(MCC_INT_02.content_html)));
   });
 
   it("uses hosted FCOM figures or PDP briefing slides and keeps the FCTM source in the comment", () => {
     const images = [...MCC_INT_02.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(INT_02_SLIDE_COUNT);
+    expect(images).toHaveLength(INT_02_SLIDE_COUNT - lessonVideoCount(MCC_INT_02.content_html));
     for (const url of images) {
       expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_[a-z0-9_]+|p\d{3}_[a-z_]+)\.webp(\?v=\d+)?$/);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE INT-02\.\d+: [^>]*\| Source: FCTM A320 AOP-20[^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE INT-02\.\d+b?: [^>]*\| Source: FCTM A320 AOP-20[^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -252,17 +273,17 @@ describe("INT-03", () => {
     expect(MCC_SOP_01.sequence_order).toBe(MCC_INT_03.sequence_order + 1);
     expect(MCC_INT_03.module_title).toBe(MCC_MODULES.INTRO);
     expect(slides).toHaveLength(INT_03_SLIDE_COUNT);
-    expect(MCC_INT_03.min_seconds).toBe(mccMinSeconds(INT_03_SLIDE_COUNT));
+    expect(MCC_INT_03.min_seconds).toBe(mccMinSeconds(INT_03_SLIDE_COUNT, lessonVideoSeconds(MCC_INT_03.content_html)));
   });
 
   it("uses hosted figures and keeps the FCTM source in the comment", () => {
     const images = [...MCC_INT_03.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(INT_03_SLIDE_COUNT);
+    expect(images).toHaveLength(INT_03_SLIDE_COUNT - lessonVideoCount(MCC_INT_03.content_html));
     for (const url of images) {
       expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_[a-z0-9_]+|p\d{3}_[a-z0-9_]+)\.webp(\?v=\d+)?$/);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE INT-03\.\d+: [^>]*\| Source: FCTM A320 AOP-(30|40)[^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE INT-03\.\d+b?: [^>]*\| Source: FCTM A320 AOP-(30|40)[^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -588,14 +609,14 @@ describe("SOP-11", () => {
   const slides = MCC_SOP_11.content_html.split("<!-- pagebreak -->");
 
   it("is a computable lesson (2.5 min/slide) placed after SOP-10", () => {
-    expect(MCC_SOP_11.min_seconds).toBe(mccMinSeconds(SOP_11_SLIDE_COUNT));
+    expect(MCC_SOP_11.min_seconds).toBe(mccMinSeconds(SOP_11_SLIDE_COUNT, lessonVideoSeconds(MCC_SOP_11.content_html)));
     expect(slides).toHaveLength(SOP_11_SLIDE_COUNT);
     expect(MCC_SOP_11.sequence_order).toBe(MCC_SOP_10.sequence_order + 1);
   });
 
   it("uses abnormal operations / summary PDP images (p.420–442) without the multi-type covers", () => {
     const pages = [...MCC_SOP_11.content_html.matchAll(/<img src="https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/p(\d{3})_(?:management_of_abnormal_operations|use_of_summary)(?:_a320)?\.webp(?:\?v=\d+)?"/g)].map((m) => Number(m[1]));
-    expect(pages).toHaveLength(SOP_11_SLIDE_COUNT);
+    expect(pages).toHaveLength(SOP_11_SLIDE_COUNT - lessonVideoCount(MCC_SOP_11.content_html));
     expect(MCC_SOP_11.content_html).not.toMatch(/\/(?:p424|p425)_management_of_abnormal_operations\.webp/);
     for (const p of pages) {
       expect(p).toBeGreaterThanOrEqual(420);
@@ -603,7 +624,7 @@ describe("SOP-11", () => {
       expect([420, 436]).not.toContain(p);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SOP-11\.\d+: [^>]*\| Source: [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE SOP-11\.\d+b?: [^>]*\| Source: [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -646,20 +667,20 @@ describe("SOP-13", () => {
   const slides = MCC_SOP_13.content_html.split("<!-- pagebreak -->");
 
   it("is a computable lesson (2.5 min/slide) placed after SOP-12", () => {
-    expect(MCC_SOP_13.min_seconds).toBe(mccMinSeconds(SOP_13_SLIDE_COUNT));
+    expect(MCC_SOP_13.min_seconds).toBe(mccMinSeconds(SOP_13_SLIDE_COUNT, lessonVideoSeconds(MCC_SOP_13.content_html)));
     expect(slides).toHaveLength(SOP_13_SLIDE_COUNT);
     expect(MCC_SOP_13.sequence_order).toBe(MCC_SOP_12.sequence_order + 1);
   });
 
   it("uses emergency PDP images without covers, multi-type pages or equipment not fitted", () => {
     const pages = [...MCC_SOP_13.content_html.matchAll(/<img src="https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/p(\d{3})_(?:dual_fmgc_failure|emergency_descent|flight_control_laws|flight_crew_incapacitation|smoke|unreliable_speed_indication)\.webp(?:\?v=\d+)?"/g)].map((m) => Number(m[1]));
-    expect(pages).toHaveLength(SOP_13_SLIDE_COUNT);
+    expect(pages).toHaveLength(SOP_13_SLIDE_COUNT - lessonVideoCount(MCC_SOP_13.content_html));
     for (const p of pages) {
       expect((p >= 451 && p <= 460) || (p >= 483 && p <= 491) || (p >= 512 && p <= 521) || (p >= 534 && p <= 540) || (p >= 557 && p <= 563)).toBe(true);
       expect([451, 454, 458, 460, 483, 491, 512, 513, 516, 534, 535, 539, 563]).not.toContain(p);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SOP-13\.\d+: [^>]*\| Source: [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE SOP-13\.\d+b?: [^>]*\| Source: [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }

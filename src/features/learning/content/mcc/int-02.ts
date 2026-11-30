@@ -54,6 +54,35 @@ const INT_02_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
+    comment: "SLIDE INT-02.1b: Video - Pilot Monitoring",
+    eyebrow: EYEBROW,
+    title: "2.1b Vídeo: el papel del Pilot Monitoring",
+    subtitle: "Tasksharing Rules and Communication · Monitoring",
+    leftPct: 42,
+    leftTitle: "PILOT MONITORING (AOP-20 · AOP-40)",
+    rightTitle: "VÍDEO · PILOT MONITORING",
+    video: {
+      youtubeId: "DquDO2RRyoo",
+      title: "PM – Pilot Monitoring, the power of monitoring",
+      channel: "JETLINE Training",
+      durationSeconds: 558,
+    },
+    sourceRef: "Source: FCTM A320 AOP-20 How to Conduct Briefings & AOP-40 Golden Rules (Fly) · Video: JETLINE Training (YouTube DquDO2RRyoo, pending HT approval)",
+    cards: [
+      {
+        heading: "Fly",
+        bullets: [
+          "The Pilot Monitoring (PM) must assist the PF and must actively monitor flight parameters, and call out any excessive deviation. The PM's role of \"actively monitoring\" is very important.",
+          "Therefore, both flight crewmembers must: focus and concentrate on their tasks to ensure appropriate tasksharing · maintain situational awareness and immediately resolve any uncertainty as a crew.",
+        ],
+      },
+      {
+        heading: "Briefing",
+        paragraph: "The flight crew briefing should provide the PM the expected monitoring framework.",
+      },
+    ],
+  },
+  {
     comment: "SLIDE INT-02.2: Tasksharing — supplementary procedures",
     eyebrow: EYEBROW,
     title: "2.2 Reparto de tareas en los procedimientos suplementarios",
@@ -372,6 +401,32 @@ const INT_02_SLIDES: MccSlideSpec[] = [
           "The PM should brief the THREATS identified throughout the preparation for the mission. The PF highlights additional threats if required.",
           "The PF and PM discuss and agree on the MITIGATION of the identified threats.",
           "MISCELLANEOUS: e.g. intended use of automation after takeoff · Supplementary Procedures if not yet briefed · observer safety briefing and duties · dangerous goods on board.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE INT-02.12b: Video - Departure briefing",
+    eyebrow: EYEBROW,
+    title: "2.12b Vídeo: el departure briefing",
+    subtitle: "How to Conduct Briefings · Departure Briefing",
+    leftPct: 42,
+    leftTitle: "OBJECTIVE OF OPERATIONAL BRIEFINGS (AOP-20)",
+    rightTitle: "VÍDEO · DEPARTURE BRIEFING",
+    video: {
+      youtubeId: "DOSPGHPrqao",
+      title: "Airbus New Departure Briefing Explained",
+      channel: "A320 Knowledge",
+      durationSeconds: 307,
+    },
+    sourceRef: "Source: FCTM A320 AOP-20 How to Conduct Briefings · Video: A320 Knowledge (YouTube DOSPGHPrqao, pending HT approval)",
+    cards: [
+      {
+        heading: "Key points",
+        bullets: [
+          "Briefings should focus on the identification of threats that affect the intended operations and agreement on mitigation (avoidance, management) of those identified threats.",
+          "The briefing should create more capacity in thinking and acting. It should enable team confidence building and minimize the startle effect when non-standard situations are encountered.",
+          "A briefing is complementary to SOPs but is not a repetition of SOP items.",
         ],
       },
     ],

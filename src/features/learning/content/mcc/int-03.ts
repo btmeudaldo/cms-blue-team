@@ -307,6 +307,35 @@ const INT_03_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
+    comment: "SLIDE INT-03.9b: Video - Golden Rules",
+    eyebrow: EYEBROW,
+    title: "3.9b Vídeo: las Golden Rules",
+    subtitle: "Airbus Operational Philosophy · Golden Rules",
+    leftPct: 42,
+    leftTitle: "GOLDEN RULES FOR PILOTS (AOP-40)",
+    rightTitle: "VÍDEO · GOLDEN RULES",
+    video: {
+      youtubeId: "fxlJtiAfk0E",
+      title: "Airbus Golden Rules",
+      channel: "JETLINE Training",
+      durationSeconds: 533,
+    },
+    sourceRef: "Source: FCTM A320 AOP-40 Golden Rules for Pilots · Video: JETLINE Training (YouTube fxlJtiAfk0E, pending HT approval)",
+    cards: [
+      {
+        heading: "Objective",
+        paragraph: "The objective of these Golden Rules is to also take into account the principles of flight crew interaction with automated systems, and the principles of Crew Resource Management (CRM), in order to help prevent the causes of many accidents or incidents and to ensure flight efficiency.",
+      },
+      {
+        heading: "Key message",
+        bullets: [
+          "Fly the Aircraft, Fly the Aircraft, Fly the Aircraft...",
+          "To safely and appropriately perform a flight, both flight crewmembers must have basic flying skills, and must be able to fly with appropriate tasksharing in all situations.",
+        ],
+      },
+    ],
+  },
+  {
     comment: "SLIDE INT-03.10: Golden Rule 1 — Fly",
     eyebrow: EYEBROW,
     title: "3.10 Golden Rule 1: Fly",

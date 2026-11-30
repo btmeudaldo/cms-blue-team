@@ -10,6 +10,7 @@ import {
   MCC_COURSE_IMAGE_URL,
   MCC_LESSONS,
 } from "../src/features/learning/content/mcc-course-data.ts";
+import { mccMinSeconds } from "../src/features/learning/content/mcc/slide-builder.ts";
 
 dotenv.config({ path: ".env.local" });
 
@@ -200,7 +201,8 @@ async function upsertLessons(lessons) {
         const extractSlideKey = (slideText, index) => {
           const commentMatch = slideText.match(/<!--\s*SLIDE\s+([0-9.]+)/i);
           if (commentMatch) return commentMatch[1].trim();
-          const headingMatch = slideText.match(/<h[1-4][^>]*>\s*([0-9.]+)/i);
+          // Incluye la letra de las diapositivas intercaladas («2.1b»), para no confundirlas con la 2.1.
+          const headingMatch = slideText.match(/<h[1-4][^>]*>\s*([0-9]+(?:\.[0-9]+)*[a-z]?)\b/i);
           if (headingMatch) return headingMatch[1].trim();
           return `index_${index}`;
         };
@@ -269,7 +271,11 @@ async function upsertLessons(lessons) {
 
         const mergedSlides = localSlides.map((lSlide, lIdx) => {
           const key = extractSlideKey(lSlide, lIdx);
-          const remoteMeta = remoteMetaMap.get(key) ?? remoteMetaMap.get(`index_${lIdx}`);
+          // Solo se empareja por posición si la diapositiva no tiene número propio: una diapositiva numerada
+          // sin equivalente remoto (p. ej. una intercalada «2.1b») es nueva y no hereda la visibilidad de otra.
+          const remoteMeta = key.startsWith("index_")
+            ? remoteMetaMap.get(`index_${lIdx}`)
+            : remoteMetaMap.get(key);
           const remoteVis = remoteMeta?.vis;
           // Con --private, una diapositiva sin equivalente remoto (nueva) se crea privada.
           const finalVis =
@@ -315,9 +321,21 @@ async function upsertLessons(lessons) {
     }
 
     const slides = contentToSave.split(/<!--\s*pagebreak\s*-->/gi);
-    const privateCount = slides.filter((s) => /data-slide-visibility=["']private["']/i.test(s)).length;
+    const isPrivateSlide = (s) => /data-slide-visibility=["']private["']/i.test(s);
+    const privateCount = slides.filter(isPrivateSlide).length;
+    // Si la lección mezcla diapositivas públicas y ocultas (p. ej. vídeos pendientes del HT), el alumno solo ve
+    // las públicas: su tiempo mínimo se calcula con ellas para no repartir el de las ocultas entre las visibles.
+    const publicSlides = slides.filter((s) => !isPrivateSlide(s));
+    const publicVideoSeconds = publicSlides.reduce(
+      (sum, s) => sum + [...s.matchAll(/data-video-seconds=["'](\d+)["']/gi)].reduce((t, m) => t + Number(m[1]), 0),
+      0,
+    );
+    const minSecondsToSave =
+      privateCount > 0 && publicSlides.length > 0
+        ? mccMinSeconds(publicSlides.length, publicVideoSeconds)
+        : lesson.min_seconds;
     console.log(
-      `${DRY_RUN ? "📝 Se guardaría" : "💾 Guardando"}: ${lesson.slug} (orden ${lesson.sequence_order}, ${slides.length} diapositivas, ${privateCount} privadas, ${existsRemotely ? "actualización" : "nueva"}, min_seconds ${lesson.min_seconds})`,
+      `${DRY_RUN ? "📝 Se guardaría" : "💾 Guardando"}: ${lesson.slug} (orden ${lesson.sequence_order}, ${slides.length} diapositivas, ${privateCount} privadas, ${existsRemotely ? "actualización" : "nueva"}, min_seconds ${minSecondsToSave}${minSecondsToSave !== lesson.min_seconds ? ` (solo públicas; con todas: ${lesson.min_seconds})` : ""})`,
     );
     if (DRY_RUN) continue;
 
@@ -337,7 +355,7 @@ async function upsertLessons(lessons) {
         module_title: lesson.module_title ?? null,
         content_html: contentToSave,
         word_count: wordCount,
-        min_seconds: lesson.min_seconds,
+        min_seconds: minSecondsToSave,
         updated_at: new Date().toISOString(),
       },
       { onConflict: "id" }

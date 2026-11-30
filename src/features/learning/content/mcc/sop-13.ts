@@ -458,6 +458,35 @@ const SOP_13_SLIDES: MccSlideSpec[] = [
       },
     ],
   },
+  {
+    comment: "SLIDE SOP-13.15b: Video - Unreliable airspeed",
+    eyebrow: EYEBROW,
+    title: "13.15b Vídeo: velocidad poco fiable",
+    subtitle: "Unreliable Speed Indication · In-Service Experience",
+    leftPct: 45,
+    leftTitle: "UNRELIABLE SPEED INDICATION (FCTM PR-AEP-NAV)",
+    rightTitle: "VÍDEO · UNRELIABLE AIRSPEED",
+    video: {
+      youtubeId: "jrDFrrhvnKw",
+      title: "A320 Unreliable Airspeed Explained",
+      channel: "A320 Knowledge",
+      durationSeconds: 526,
+    },
+    sourceRef: "Source: FCTM A320 PR-AEP-NAV Unreliable Speed Indication - In-Service Experience, Potential Effects on the Barometric Altitude · Video: A320 Knowledge (YouTube jrDFrrhvnKw, pending HT approval)",
+    cards: [
+      {
+        heading: "In-service experience of high altitude pitot obstructions",
+        bullets: [
+          "The majority of unreliable speed events at low altitude are permanent situations, due to the obstruction of pitot probes by rain, severe icing, or foreign objects.",
+          "At high altitude, typically above FL 250, the cases of unreliable speed situation are mostly a temporary phenomenon: they are usually due to contamination of the pitots, by water or ice, in particular meteorological conditions. Such a contamination typically disappears after few minutes.",
+        ],
+      },
+      {
+        heading: "Barometric altitude",
+        paragraph: "If the barometric altitude is unreliable, the ATC transponder may transmit an incorrect altitude to ATC or to other aircraft, which can lead to confusion. Therefore, the flight crew should advise ATC of the situation without delay.",
+      },
+    ],
+  },
 ];
 
 export const MCC_SOP_13: MccLesson = {
