@@ -24,7 +24,8 @@ const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
 const EYEBROW = "APS MCC · A320 · SOP-11";
 
 /** Versión común de caché para las láminas de esta lección (pie recortado). */
-const IMG_VERSION = 1795626000;
+// 1795626001: nueva versión para saltar una respuesta HTML cacheada en nginx para p421 (?v=1795626000).
+const IMG_VERSION = 1795626001;
 const chapter = (page: number) => (page <= 435 ? "management_of_abnormal_operations" : "use_of_summary");
 const CHAPTER_NAME: Record<string, string> = {
   management_of_abnormal_operations: "Management of Abnormal Operations",
