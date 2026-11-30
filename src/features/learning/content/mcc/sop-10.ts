@@ -17,7 +17,7 @@
  * p353, p368 y p397 usan versiones *_a320.webp (limpias de botones UI recortados arriba y de rotulación A340).
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -35,7 +35,7 @@ const imgA320 = (page: number) => `${PDP_IMG}/p${String(page).padStart(3, "0")}_
 const src = (sections: string, page: number) =>
   `Source: FCOM A320 ${sections} & Airbus Tutorial PDP Jan 2024 — ${CHAPTER_NAME[chapter(page)]} (p.${page})`;
 
-const SOP_10_SLIDES: MccSlideSpec[] = [
+const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. ILS raw data ──────────────────────────────────────────────────────
   {
     comment: "SLIDE SOP-10.1: ILS raw data technique",
@@ -320,6 +320,12 @@ const SOP_10_SLIDES: MccSlideSpec[] = [
     },
   },
 ];
+
+/** Vídeos de baja visibilidad (30-nov-2026, a petición del HT). Públicos; el HT revisa su contenido. */
+const SOP_10_SLIDES = insertVideoSlides(SOP_10_BASE_SLIDES, [
+  { after: "10.5", suffix: "b", title: "Vídeo: procedimientos de aproximación CAT II", video: { youtubeId: "LJMR32VH1Jw", title: "Airbus Type Rating Course - CAT II Approach Procedures", channel: "TheGlobalflight", durationSeconds: 391 } },
+  { after: "10.10", suffix: "b", title: "Vídeo: aproximación CAT IIIB y motor y al aire", video: { youtubeId: "Fb1jpRvIlIU", title: "Airbus Type Rating Course - CAT IIIB Approach and Go Around", channel: "TheGlobalflight", durationSeconds: 381 } },
+]);
 
 export const MCC_SOP_10: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000110",

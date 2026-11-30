@@ -17,7 +17,7 @@
  * resto, texto redundante.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -37,7 +37,7 @@ const img = (page: number) => `${PDP_IMG}/p${String(page).padStart(3, "0")}_${ch
 const src = (sections: string, page: number) =>
   `Source: FCOM A320 ${sections} & Airbus Tutorial PDP Jan 2024 — ${CHAPTER_NAME[chapter(page)]} (p.${page})`;
 
-const SOP_14_SLIDES: MccSlideSpec[] = [
+const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. EGPWS ─────────────────────────────────────────────────────────────
   {
     comment: "SLIDE SOP-14.1: GPWS overview and mode 1",
@@ -456,6 +456,13 @@ const SOP_14_SLIDES: MccSlideSpec[] = [
     ],
   },
 ];
+
+/** Vídeos de anormales (30-nov-2026, a petición del HT). Públicos; el HT revisa su contenido. */
+const SOP_14_SLIDES = insertVideoSlides(SOP_14_BASE_SLIDES, [
+  { after: "14.9", suffix: "b", title: "Vídeo: TCAS RA", video: { youtubeId: "0LmVp6LCW8o", title: "A320 TCAS RA", channel: "1StepPrepAcademy", durationSeconds: 124 } },
+  { after: "14.11", suffix: "b", title: "Vídeo: windshear, reconocimiento y recuperación", video: { youtubeId: "WbfPZckhbUY", title: "A320 Windshear: Recognition + Recovery", channel: "Airbus Cockpit Coach", durationSeconds: 818 } },
+  { after: "14.15", suffix: "b", title: "Vídeo: windshear predictiva y reactiva", video: { youtubeId: "Z-ptBJD326M", title: "V-Prep: A320 Predictive and Reactive Windshear", channel: "V-Prep Visual Training", durationSeconds: 129 } },
+]);
 
 export const MCC_SOP_14: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000114",

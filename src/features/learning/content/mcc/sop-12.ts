@@ -18,7 +18,7 @@
  * rótulos de tipo de la barra y la caja de alerta del otro tipo.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -50,7 +50,7 @@ const img = (page: number) => `${PDP_IMG}/p${String(page).padStart(3, "0")}_${ch
 const src = (sections: string, page: number) =>
   `Source: FCOM A320 ${sections} & Airbus Tutorial PDP Jan 2024 — ${CHAPTER_NAME[chapter(page)]} (p.${page})`;
 
-const SOP_12_SLIDES: MccSlideSpec[] = [
+const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. Despegue abortado ─────────────────────────────────────────────────
   {
     comment: "SLIDE SOP-12.1: Rejected takeoff decision management",
@@ -559,6 +559,20 @@ const SOP_12_SLIDES: MccSlideSpec[] = [
     },
   },
 ];
+
+/** Vídeos de anormales (30-nov-2026, a petición del HT). Públicos; el HT revisa su contenido. */
+const SOP_12_SLIDES = insertVideoSlides(SOP_12_BASE_SLIDES, [
+  { after: "12.1", suffix: "b", title: "Vídeo: rejected take-off", video: { youtubeId: "7LItvhSOitU", title: "Airbus Type Rating Course - Rejected Take-Off", channel: "TheGlobalflight", durationSeconds: 147 } },
+  { after: "12.3", suffix: "b", title: "Vídeo: el RTO explicado", video: { youtubeId: "_3s9P7On55Y", title: "A320 Rejected Takeoff Explained", channel: "A320 Knowledge", durationSeconds: 890 } },
+  { after: "12.5", suffix: "b", title: "Vídeo: evacuación de emergencia", video: { youtubeId: "cIXeIzDwNW4", title: "A320 Emergency Evacuation: When to Evacuate + Captain Commands", channel: "Airbus Cockpit Coach", durationSeconds: 654 } },
+  { after: "12.6", suffix: "b", title: "Vídeo: fallo de motor tras el despegue sin daño", video: { youtubeId: "O8sNLe1yH4c", title: "A320 Engine Failure after Take-Off (no damage, packs off)", channel: "trubufu4420", durationSeconds: 364 } },
+  { after: "12.9", suffix: "b", title: "Vídeo: fallo de motor tras el despegue con daño", video: { youtubeId: "-yDnbXFrEio", title: "Airbus Type Rating Course - Engine Failure After Take Off With Damage, Packs Off", channel: "TheGlobalflight", durationSeconds: 335 } },
+  { after: "12.10", suffix: "b", title: "Vídeo: fallo de motor durante la retracción de flaps", video: { youtubeId: "nKk9lbytQlg", title: "Airbus Type Rating Course - Engine Failure During Flaps Retraction", channel: "TheGlobalflight", durationSeconds: 205 } },
+  { after: "12.11", suffix: "b", title: "Vídeo: del fallo de motor al vuelo estabilizado", video: { youtubeId: "rh68T6Qyuck", title: "Airbus A320: EFATO (Engine Failure After Take-off) to stable flight", channel: "Waypoints Aviation", durationSeconds: 652 } },
+  { after: "12.11", suffix: "c", title: "Vídeo: fuego de motor por debajo de 400 ft", video: { youtubeId: "zMdgieZa-pE", title: "Airbus Type Rating Course - Engine Fire Below 400 ft", channel: "TheGlobalflight", durationSeconds: 487 } },
+  { after: "12.12", suffix: "b", title: "Vídeo: fallo de motor en crucero", video: { youtubeId: "w3fGEWaNzFc", title: "Airbus Type Rating Course - Engine Failure in Cruise, Packs Off", channel: "TheGlobalflight", durationSeconds: 67 } },
+  { after: "12.17", suffix: "b", title: "Vídeo: fallo de ambos motores", video: { youtubeId: "g8eLDJVQkUE", title: "V-Prep: A320 Dual Engine Failure", channel: "V-Prep Visual Training", durationSeconds: 160 } },
+]);
 
 export const MCC_SOP_12: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000112",

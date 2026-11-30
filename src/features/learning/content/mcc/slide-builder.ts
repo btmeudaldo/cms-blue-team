@@ -219,15 +219,68 @@ export function buildMccSlide(spec: MccSlideSpec): string {
 </div>`;
 }
 
+/** Vídeo que se intercala después de la diapositiva numerada `after` (p. ej. "12.6"). */
+export interface MccVideoInsert {
+  /** Número de la diapositiva tras la que va el vídeo, tal como empieza su título ("12.6"). */
+  after: string;
+  /** Letra de la diapositiva intercalada: "b", "c"… */
+  suffix: string;
+  /** Título en español, sin número (p. ej. "Vídeo: fallo de motor tras V1"). */
+  title: string;
+  video: MccVideo;
+}
+
+/**
+ * Intercala diapositivas de vídeo. Cada una repite a la izquierda el texto literal de la diapositiva a la que
+ * acompaña (misma fuente y aplicabilidad) y muestra el vídeo a la derecha.
+ */
+export function insertVideoSlides(slides: MccSlideSpec[], inserts: MccVideoInsert[]): MccSlideSpec[] {
+  const result = [...slides];
+  for (const insert of inserts) {
+    const anchorTitle = `${insert.after} `;
+    const anchorIdx = result.findIndex((s) => s.title.startsWith(anchorTitle));
+    if (anchorIdx < 0) throw new Error(`No existe la diapositiva ${insert.after} para el vídeo ${insert.video.youtubeId}`);
+    // Tras la ancla y las intercaladas que ya tenga («12.6b» antes que «12.6c»).
+    let insertAt = anchorIdx + 1;
+    while (insertAt < result.length && new RegExp(`^${insert.after.replace(".", "\\.")}[a-z] `).test(result[insertAt].title)) {
+      insertAt += 1;
+    }
+    const anchor = result[anchorIdx];
+    // El comentario lleva el código de lección y el índice («SOP-10.5»); el título, el número visible («10.5»).
+    const anchorCommentId = anchor.comment.match(/^SLIDE ([A-Z0-9-]+\.\d+)/)?.[1];
+    if (!anchorCommentId) throw new Error(`Comentario sin código de lección: ${anchor.comment}`);
+    const number = `${insert.after}${insert.suffix}`;
+    result.splice(insertAt, 0, {
+      comment: `SLIDE ${anchorCommentId}${insert.suffix}: Video - ${insert.video.title.replace(/[|>]/g, " ")}`,
+      eyebrow: anchor.eyebrow,
+      title: `${number} ${insert.title}`,
+      subtitle: anchor.subtitle,
+      leftPct: anchor.leftPct,
+      leftTitle: anchor.leftTitle,
+      rightTitle: `VÍDEO · ${insert.video.title.toUpperCase()}`.slice(0, 70),
+      video: insert.video,
+      sourceRef: `${anchor.sourceRef} · Video: ${insert.video.channel} (YouTube ${insert.video.youtubeId})`,
+      cards: anchor.cards,
+      splitCards: anchor.splitCards,
+      table: anchor.table,
+      alert: anchor.alert,
+    });
+  }
+  return result;
+}
+
 export function joinSlides(slides: MccSlideSpec[]): string {
   return slides.map(buildMccSlide).join("\n\n<!-- pagebreak -->\n\n");
 }
 
-/** Ritmo de estudio acordado con el HT (26-nov-2026): ~2,5 min por diapositiva. */
-export const MCC_SECONDS_PER_SLIDE = 150;
+/**
+ * Ritmo de estudio: 2 min por diapositiva de texto (30-nov-2026; antes 2,5 min). El HT ve excesivo el tiempo de la
+ * parte escrita y prefiere dedicar ese tiempo a vídeos.
+ */
+export const MCC_SECONDS_PER_SLIDE = 120;
 
 /**
- * Tiempo mínimo computable de una lección: diapositivas × 150 s más la duración de los vídeos,
+ * Tiempo mínimo computable de una lección: diapositivas × MCC_SECONDS_PER_SLIDE más la duración de los vídeos,
  * redondeado a 5 min.
  */
 export function mccMinSeconds(slideCount: number, videoSeconds = 0): number {

@@ -19,7 +19,7 @@
  * (texto de otros tipos); resto, texto redundante.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -51,7 +51,7 @@ const img = (page: number) => `${PDP_IMG}/p${String(page).padStart(3, "0")}_${ch
 const src = (sections: string, page: number) =>
   `Source: FCOM A320 ${sections} & Airbus Tutorial PDP Jan 2024 — ${CHAPTER_NAME[chapter(page)]} (p.${page})`;
 
-const SOP_13_SLIDES: MccSlideSpec[] = [
+const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. Descenso de emergencia ────────────────────────────────────────────
   {
     comment: "SLIDE SOP-13.1: Emergency descent protect and passenger oxygen",
@@ -488,6 +488,15 @@ const SOP_13_SLIDES: MccSlideSpec[] = [
     ],
   },
 ];
+
+/** Vídeos de anormales (30-nov-2026, a petición del HT). Públicos; el HT revisa su contenido. */
+const SOP_13_SLIDES = insertVideoSlides(SOP_13_BASE_SLIDES, [
+  { after: "13.1", suffix: "b", title: "Vídeo: fallo de presurización y descenso de emergencia", video: { youtubeId: "mSoTZo6WgvA", title: "Airbus Type Rating Course - Cabin Pressure Sys 1+2 Fault, Emergency Descent", channel: "TheGlobalflight", durationSeconds: 216 } },
+  { after: "13.3", suffix: "b", title: "Vídeo: el descenso de emergencia explicado", video: { youtubeId: "d1NmOKplQCE", title: "A320 Emergency Descent Explained (Memory Items + Real-World Flow)", channel: "Airbus Cockpit Coach", durationSeconds: 499 } },
+  { after: "13.6", suffix: "b", title: "Vídeo: configuración eléctrica de emergencia", video: { youtubeId: "jgQunsKRLlY", title: "Airbus Type Rating Course - Electrical Emergency Configuration", channel: "TheGlobalflight", durationSeconds: 782 } },
+  { after: "13.10", suffix: "b", title: "Vídeo: fallo doble de FMGC", video: { youtubeId: "oI_LMAAe2yQ", title: "Airbus Type Rating Course - Dual FMGC Failure", channel: "TheGlobalflight", durationSeconds: 126 } },
+  { after: "13.12", suffix: "b", title: "Vídeo: fallo hidráulico G+B", video: { youtubeId: "WzVKjd46U_w", title: "Airbus Type Rating Course - Hyd G+B Failure", channel: "TheGlobalflight", durationSeconds: 721 } },
+]);
 
 export const MCC_SOP_13: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000113",

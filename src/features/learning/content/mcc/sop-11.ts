@@ -17,7 +17,7 @@
  * (A330 / A340)" y su botón.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -36,7 +36,7 @@ const imgA320 = (page: number) => `${PDP_IMG}/p${String(page).padStart(3, "0")}_
 const src = (sections: string, page: number) =>
   `Source: FCOM A320 ${sections} & Airbus Tutorial PDP Jan 2024 — ${CHAPTER_NAME[chapter(page)]} (p.${page})`;
 
-const SOP_11_SLIDES: MccSlideSpec[] = [
+const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.1: Advisory and warning classification",
     eyebrow: EYEBROW,
@@ -495,6 +495,11 @@ const SOP_11_SLIDES: MccSlideSpec[] = [
     ],
   },
 ];
+
+/** Vídeo largo de gestión de anormales (30-nov-2026, a petición del HT). Público; el HT revisa su contenido. */
+const SOP_11_SLIDES = insertVideoSlides(SOP_11_BASE_SLIDES, [
+  { after: "11.8", suffix: "c", title: "Vídeo: gestión de anormales con el ECAM (versión larga)", video: { youtubeId: "1YhNBeTBr5U", title: "A320 Type Rating course: ECAM Handling, Abnormal SOP", channel: "JETLINE Training", durationSeconds: 1049 } },
+]);
 
 export const MCC_SOP_11: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000111",

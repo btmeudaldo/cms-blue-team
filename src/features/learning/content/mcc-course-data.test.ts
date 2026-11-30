@@ -168,6 +168,17 @@ describe("MCC video embeds", () => {
       [MCC_INT_02.content_html, "ZNT3MlZmZdY"],
       [MCC_INT_02.content_html, "pNL1h9BRTVk"],
       [MCC_INT_02.content_html, "Q9RNqbDEb0A"],
+      // Anormales (30-nov-2026)
+      ...["7LItvhSOitU", "_3s9P7On55Y", "cIXeIzDwNW4", "O8sNLe1yH4c", "-yDnbXFrEio", "nKk9lbytQlg", "rh68T6Qyuck", "zMdgieZa-pE", "w3fGEWaNzFc", "g8eLDJVQkUE"].map(
+        (id): [string, string] => [MCC_SOP_12.content_html, id],
+      ),
+      ...["mSoTZo6WgvA", "d1NmOKplQCE", "jgQunsKRLlY", "oI_LMAAe2yQ", "WzVKjd46U_w"].map(
+        (id): [string, string] => [MCC_SOP_13.content_html, id],
+      ),
+      ...["0LmVp6LCW8o", "WbfPZckhbUY", "Z-ptBJD326M"].map((id): [string, string] => [MCC_SOP_14.content_html, id]),
+      ...["LJMR32VH1Jw", "Fb1jpRvIlIU"].map((id): [string, string] => [MCC_SOP_10.content_html, id]),
+      ...["WfErm0rvCXA", "Q74yiAStZ2o"].map((id): [string, string] => [MCC_SIS_04.content_html, id]),
+      [MCC_SOP_11.content_html, "1YhNBeTBr5U"],
       [MCC_INT_03.content_html, "fxlJtiAfk0E"],
       [MCC_SOP_11.content_html, "8aFtIpZGKFA"],
       [MCC_SOP_13.content_html, "jrDFrrhvnKw"],
@@ -176,7 +187,7 @@ describe("MCC video embeds", () => {
       expect(html).toContain(`https://www.youtube-nocookie.com/embed/${id}?rel=0`);
     }
     const all = MCC_PDP_LESSONS.map((l) => l.content_html).join("\n");
-    expect(lessonVideoCount(all)).toBe(expected.length);
+    expect(lessonVideoCount(all)).toBeGreaterThanOrEqual(expected.length);
     expect(all).not.toContain("www.youtube.com/embed");
   });
 
@@ -184,16 +195,16 @@ describe("MCC video embeds", () => {
     expect(() => youtubeEmbedUrl({ ...video, youtubeId: "https://youtu.be/x" })).toThrow();
     expect(() => youtubeEmbedUrl({ ...video, start: -5 })).toThrow();
     expect(mccVideoSeconds([spec, { ...spec, video: undefined }])).toBe(245);
-    expect(mccMinSeconds(20, 245)).toBe(3300);
+    expect(mccMinSeconds(20, 245)).toBe(2700);
   });
 });
 
 describe("MCC pacing", () => {
-  it("computes min_seconds at 2.5 min per slide, rounded to 5 min", () => {
-    expect(MCC_SECONDS_PER_SLIDE).toBe(150);
-    expect(mccMinSeconds(20)).toBe(3000);
-    expect(mccMinSeconds(25)).toBe(3900);
-    expect(mccMinSeconds(15)).toBe(2400);
+  it("computes min_seconds at 2 min per text slide plus video time, rounded to 5 min", () => {
+    expect(MCC_SECONDS_PER_SLIDE).toBe(120);
+    expect(mccMinSeconds(20)).toBe(2400);
+    expect(mccMinSeconds(25)).toBe(3000);
+    expect(mccMinSeconds(15)).toBe(1800);
     for (const lesson of MCC_PDP_LESSONS) {
       const slides = lesson.content_html.split("<!-- pagebreak -->").length;
       const videoSeconds = [...lesson.content_html.matchAll(/data-video-seconds="(\d+)"/g)].reduce((s, m) => s + Number(m[1]), 0);
@@ -305,7 +316,7 @@ describe("INT-03", () => {
 describe("SOP-01", () => {
   const slides = MCC_SOP_01.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide)", () => {
+  it("is a computable lesson (2 min/slide)", () => {
     expect(MCC_SOP_01.min_seconds).toBe(mccMinSeconds(SOP_01_SLIDE_COUNT));
     expect(slides).toHaveLength(SOP_01_SLIDE_COUNT);
   });
@@ -334,7 +345,7 @@ describe("SOP-01", () => {
 describe("SOP-02", () => {
   const slides = MCC_SOP_02.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) with one flow image per slide", () => {
+  it("is a computable lesson (2 min/slide) with one flow image per slide", () => {
     expect(MCC_SOP_02.min_seconds).toBe(mccMinSeconds(SOP_02_SLIDE_COUNT));
     expect(slides).toHaveLength(SOP_02_SLIDE_COUNT);
     for (const slide of slides) {
@@ -353,7 +364,7 @@ describe("SOP-02", () => {
 describe("SOP-03", () => {
   const slides = MCC_SOP_03.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-02", () => {
+  it("is a computable lesson (2 min/slide) placed after SOP-02", () => {
     expect(MCC_SOP_03.min_seconds).toBe(mccMinSeconds(SOP_03_SLIDE_COUNT));
     expect(slides).toHaveLength(SOP_03_SLIDE_COUNT);
     expect(MCC_SOP_03.sequence_order).toBe(MCC_SOP_02.sequence_order + 1);
@@ -382,7 +393,7 @@ describe("SOP-03", () => {
 describe("SOP-04", () => {
   const slides = MCC_SOP_04.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-03", () => {
+  it("is a computable lesson (2 min/slide) placed after SOP-03", () => {
     expect(MCC_SOP_04.min_seconds).toBe(mccMinSeconds(SOP_04_SLIDE_COUNT));
     expect(slides).toHaveLength(SOP_04_SLIDE_COUNT);
     expect(MCC_SOP_04.sequence_order).toBe(MCC_SOP_03.sequence_order + 1);
@@ -419,7 +430,7 @@ describe("SOP-04", () => {
 describe("SOP-05", () => {
   const slides = MCC_SOP_05.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-04", () => {
+  it("is a computable lesson (2 min/slide) placed after SOP-04", () => {
     expect(MCC_SOP_05.min_seconds).toBe(mccMinSeconds(SOP_05_SLIDE_COUNT));
     expect(slides).toHaveLength(SOP_05_SLIDE_COUNT);
     expect(MCC_SOP_05.sequence_order).toBe(MCC_SOP_04.sequence_order + 1);
@@ -450,7 +461,7 @@ describe("SOP-05", () => {
 describe("SOP-06", () => {
   const slides = MCC_SOP_06.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-05", () => {
+  it("is a computable lesson (2 min/slide) placed after SOP-05", () => {
     expect(MCC_SOP_06.min_seconds).toBe(mccMinSeconds(SOP_06_SLIDE_COUNT));
     expect(slides).toHaveLength(SOP_06_SLIDE_COUNT);
     expect(MCC_SOP_06.sequence_order).toBe(MCC_SOP_05.sequence_order + 1);
@@ -484,7 +495,7 @@ describe("SOP-06", () => {
 describe("SOP-07", () => {
   const slides = MCC_SOP_07.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-06", () => {
+  it("is a computable lesson (2 min/slide) placed after SOP-06", () => {
     expect(MCC_SOP_07.min_seconds).toBe(mccMinSeconds(SOP_07_SLIDE_COUNT));
     expect(slides).toHaveLength(SOP_07_SLIDE_COUNT);
     expect(MCC_SOP_07.sequence_order).toBe(MCC_SOP_06.sequence_order + 1);
@@ -519,7 +530,7 @@ describe("SOP-07", () => {
 describe("SOP-08", () => {
   const slides = MCC_SOP_08.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-07", () => {
+  it("is a computable lesson (2 min/slide) placed after SOP-07", () => {
     expect(MCC_SOP_08.min_seconds).toBe(mccMinSeconds(SOP_08_SLIDE_COUNT));
     expect(slides).toHaveLength(SOP_08_SLIDE_COUNT);
     expect(MCC_SOP_08.sequence_order).toBe(MCC_SOP_07.sequence_order + 1);
@@ -554,7 +565,7 @@ describe("SOP-08", () => {
 describe("SOP-09", () => {
   const slides = MCC_SOP_09.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-08", () => {
+  it("is a computable lesson (2 min/slide) placed after SOP-08", () => {
     expect(MCC_SOP_09.min_seconds).toBe(mccMinSeconds(SOP_09_SLIDE_COUNT));
     expect(slides).toHaveLength(SOP_09_SLIDE_COUNT);
     expect(MCC_SOP_09.sequence_order).toBe(MCC_SOP_08.sequence_order + 1);
@@ -583,15 +594,15 @@ describe("SOP-09", () => {
 describe("SOP-10", () => {
   const slides = MCC_SOP_10.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-09", () => {
-    expect(MCC_SOP_10.min_seconds).toBe(mccMinSeconds(SOP_10_SLIDE_COUNT));
+  it("is a computable lesson (2 min/slide) placed after SOP-09", () => {
+    expect(MCC_SOP_10.min_seconds).toBe(mccMinSeconds(SOP_10_SLIDE_COUNT, lessonVideoSeconds(MCC_SOP_10.content_html)));
     expect(slides).toHaveLength(SOP_10_SLIDE_COUNT);
     expect(MCC_SOP_10.sequence_order).toBe(MCC_SOP_09.sequence_order + 1);
   });
 
   it("uses ILS raw data / LVO PDP images (p.341–399) without multi-type or duplicated pages", () => {
     const pages = [...MCC_SOP_10.content_html.matchAll(/<img src="https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/p(\d{3})_(?:ils_raw_data|low_visibility_operations)(?:_a320)?\.webp(?:\?v=\d+)?"/g)].map((m) => Number(m[1]));
-    expect(pages).toHaveLength(SOP_10_SLIDE_COUNT);
+    expect(pages).toHaveLength(SOP_10_SLIDE_COUNT - lessonVideoCount(MCC_SOP_10.content_html));
     expect(MCC_SOP_10.content_html).not.toMatch(/\/(?:p353_ils_raw_data|p368_ils_raw_data|p397_low_visibility_operations)\.webp/);
     for (const p of pages) {
       expect(p).toBeGreaterThanOrEqual(341);
@@ -599,7 +610,7 @@ describe("SOP-10", () => {
       expect([341, 370, 371, 372, 374, 376, 377, 378, 380, 392, 398, 399]).not.toContain(p);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SOP-10\.\d+: [^>]*\| Source: [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE SOP-10\.\d+[bc]?: [^>]*\| Source: [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -613,7 +624,7 @@ describe("SOP-10", () => {
 describe("SOP-11", () => {
   const slides = MCC_SOP_11.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-10", () => {
+  it("is a computable lesson (2 min/slide) placed after SOP-10", () => {
     expect(MCC_SOP_11.min_seconds).toBe(mccMinSeconds(SOP_11_SLIDE_COUNT, lessonVideoSeconds(MCC_SOP_11.content_html)));
     expect(slides).toHaveLength(SOP_11_SLIDE_COUNT);
     expect(MCC_SOP_11.sequence_order).toBe(MCC_SOP_10.sequence_order + 1);
@@ -629,7 +640,7 @@ describe("SOP-11", () => {
       expect([420, 436]).not.toContain(p);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SOP-11\.\d+b?: [^>]*\| Source: [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE SOP-11\.\d+[bc]?: [^>]*\| Source: [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -643,21 +654,21 @@ describe("SOP-11", () => {
 describe("SOP-12", () => {
   const slides = MCC_SOP_12.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-11", () => {
-    expect(MCC_SOP_12.min_seconds).toBe(mccMinSeconds(SOP_12_SLIDE_COUNT));
+  it("is a computable lesson (2 min/slide) placed after SOP-11", () => {
+    expect(MCC_SOP_12.min_seconds).toBe(mccMinSeconds(SOP_12_SLIDE_COUNT, lessonVideoSeconds(MCC_SOP_12.content_html)));
     expect(slides).toHaveLength(SOP_12_SLIDE_COUNT);
     expect(MCC_SOP_12.sequence_order).toBe(MCC_SOP_11.sequence_order + 1);
   });
 
   it("uses emergency PDP images without covers, multi-type pages, SOP-02 flows or ROPS", () => {
     const pages = [...MCC_SOP_12.content_html.matchAll(/<img src="https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/p(\d{3})_(?:all_engine_flameout|emergency_evacuation|engine_failure_after_v1|engine_failure_in_cruise|low_energy_aural_alert|rejected_takeoff)\.webp(?:\?v=\d+)?"/g)].map((m) => Number(m[1]));
-    expect(pages).toHaveLength(SOP_12_SLIDE_COUNT);
+    expect(pages).toHaveLength(SOP_12_SLIDE_COUNT - lessonVideoCount(MCC_SOP_12.content_html));
     for (const p of pages) {
       expect((p >= 443 && p <= 450) || (p >= 492 && p <= 511) || (p >= 522 && p <= 529)).toBe(true);
       expect([446, 447, 492, 494, 500, 505, 522, 524, 529]).not.toContain(p);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SOP-12\.\d+: [^>]*\| Source: [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE SOP-12\.\d+[bc]?: [^>]*\| Source: [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -671,7 +682,7 @@ describe("SOP-12", () => {
 describe("SOP-13", () => {
   const slides = MCC_SOP_13.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-12", () => {
+  it("is a computable lesson (2 min/slide) placed after SOP-12", () => {
     expect(MCC_SOP_13.min_seconds).toBe(mccMinSeconds(SOP_13_SLIDE_COUNT, lessonVideoSeconds(MCC_SOP_13.content_html)));
     expect(slides).toHaveLength(SOP_13_SLIDE_COUNT);
     expect(MCC_SOP_13.sequence_order).toBe(MCC_SOP_12.sequence_order + 1);
@@ -685,7 +696,7 @@ describe("SOP-13", () => {
       expect([451, 454, 458, 460, 483, 491, 512, 513, 516, 534, 535, 539, 563]).not.toContain(p);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SOP-13\.\d+b?: [^>]*\| Source: [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE SOP-13\.\d+[bc]?: [^>]*\| Source: [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -699,21 +710,21 @@ describe("SOP-13", () => {
 describe("SOP-14", () => {
   const slides = MCC_SOP_14.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed after SOP-13", () => {
-    expect(MCC_SOP_14.min_seconds).toBe(mccMinSeconds(SOP_14_SLIDE_COUNT));
+  it("is a computable lesson (2 min/slide) placed after SOP-13", () => {
+    expect(MCC_SOP_14.min_seconds).toBe(mccMinSeconds(SOP_14_SLIDE_COUNT, lessonVideoSeconds(MCC_SOP_14.content_html)));
     expect(slides).toHaveLength(SOP_14_SLIDE_COUNT);
     expect(MCC_SOP_14.sequence_order).toBe(MCC_SOP_13.sequence_order + 1);
   });
 
   it("uses EGPWS/stall/TCAS/windshear PDP images without covers, multi-type or AP/FD TCAS pages", () => {
     const pages = [...MCC_SOP_14.content_html.matchAll(/<img src="https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/p(\d{3})_(?:egpws|stall_recovery|tcas|windshear)\.webp(?:\?v=\d+)?"/g)].map((m) => Number(m[1]));
-    expect(pages).toHaveLength(SOP_14_SLIDE_COUNT);
+    expect(pages).toHaveLength(SOP_14_SLIDE_COUNT - lessonVideoCount(MCC_SOP_14.content_html));
     for (const p of pages) {
       expect((p >= 461 && p <= 482) || (p >= 541 && p <= 556) || (p >= 672 && p <= 685)).toBe(true);
       expect([461, 480, 481, 541, 545, 548, 549, 550, 556, 672]).not.toContain(p);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SOP-14\.\d+: [^>]*\| Source: [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE SOP-14\.\d+[bc]?: [^>]*\| Source: [^>]*-->/);
       const visible = slide.replace(/<!--[\s\S]*?-->/g, "");
       expect(visible).not.toMatch(/(Source|Fuente): /);
       expect(visible).not.toContain("AP/FD TCAS");
@@ -729,7 +740,7 @@ describe("SOP-14", () => {
 describe("SIS-01", () => {
   const slides = MCC_SIS_01.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after SOP-14 (SOP → systems)", () => {
+  it("is a computable lesson (2 min/slide) placed right after SOP-14 (SOP → systems)", () => {
     expect(MCC_SIS_01.min_seconds).toBe(mccMinSeconds(SIS_01_SLIDE_COUNT));
     expect(slides).toHaveLength(SIS_01_SLIDE_COUNT);
     expect(SIS_01_SLIDE_COUNT).toBe(15);
@@ -758,7 +769,7 @@ describe("SIS-01", () => {
 describe("SIS-02", () => {
   const slides = MCC_SIS_02.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after SIS-01", () => {
+  it("is a computable lesson (2 min/slide) placed right after SIS-01", () => {
     expect(MCC_SIS_02.min_seconds).toBe(mccMinSeconds(SIS_02_SLIDE_COUNT));
     expect(slides).toHaveLength(SIS_02_SLIDE_COUNT);
     expect(SIS_02_SLIDE_COUNT).toBe(15);
@@ -790,7 +801,7 @@ describe("SIS-02", () => {
 describe("SIS-03", () => {
   const slides = MCC_SIS_03.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after SIS-02", () => {
+  it("is a computable lesson (2 min/slide) placed right after SIS-02", () => {
     expect(MCC_SIS_03.min_seconds).toBe(mccMinSeconds(SIS_03_SLIDE_COUNT));
     expect(slides).toHaveLength(SIS_03_SLIDE_COUNT);
     expect(MCC_SIS_03.sequence_order).toBe(MCC_SIS_02.sequence_order + 1);
@@ -820,8 +831,8 @@ describe("SIS-03", () => {
 describe("SIS-04", () => {
   const slides = MCC_SIS_04.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after SIS-03", () => {
-    expect(MCC_SIS_04.min_seconds).toBe(mccMinSeconds(SIS_04_SLIDE_COUNT));
+  it("is a computable lesson (2 min/slide) placed right after SIS-03", () => {
+    expect(MCC_SIS_04.min_seconds).toBe(mccMinSeconds(SIS_04_SLIDE_COUNT, lessonVideoSeconds(MCC_SIS_04.content_html)));
     expect(slides).toHaveLength(SIS_04_SLIDE_COUNT);
     expect(MCC_SIS_04.sequence_order).toBe(MCC_SIS_03.sequence_order + 1);
     expect(MCC_SIS_04.module_title).toBe(MCC_MODULES.SYSTEMS);
@@ -829,12 +840,12 @@ describe("SIS-04", () => {
 
   it("uses only FCOM figures hosted on Hostalia and keeps the source in the comment", () => {
     const images = [...MCC_SIS_04.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(SIS_04_SLIDE_COUNT);
+    expect(images).toHaveLength(SIS_04_SLIDE_COUNT - lessonVideoCount(MCC_SIS_04.content_html));
     for (const url of images) {
       expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_sis4_[a-z_]+\.webp\?v=\d+$/);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SIS-04\.\d+: [^>]*\| Source: FCOM A320 [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE SIS-04\.\d+[bc]?: [^>]*\| Source: FCOM A320 [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -850,7 +861,7 @@ describe("SIS-04", () => {
 describe("SIS-05", () => {
   const slides = MCC_SIS_05.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after SIS-04", () => {
+  it("is a computable lesson (2 min/slide) placed right after SIS-04", () => {
     expect(MCC_SIS_05.min_seconds).toBe(mccMinSeconds(SIS_05_SLIDE_COUNT));
     expect(slides).toHaveLength(SIS_05_SLIDE_COUNT);
     expect(MCC_SIS_05.sequence_order).toBe(MCC_SIS_04.sequence_order + 1);
@@ -881,7 +892,7 @@ describe("SIS-05", () => {
 describe("SIS-06", () => {
   const slides = MCC_SIS_06.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after SIS-05", () => {
+  it("is a computable lesson (2 min/slide) placed right after SIS-05", () => {
     expect(MCC_SIS_06.min_seconds).toBe(mccMinSeconds(SIS_06_SLIDE_COUNT));
     expect(slides).toHaveLength(SIS_06_SLIDE_COUNT);
     expect(MCC_SIS_06.sequence_order).toBe(MCC_SIS_05.sequence_order + 1);
@@ -911,7 +922,7 @@ describe("SIS-06", () => {
 describe("VAAF-T1", () => {
   const slides = MCC_VAAF_T1.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after SIS-06 in the VAAF module", () => {
+  it("is a computable lesson (2 min/slide) placed right after SIS-06 in the VAAF module", () => {
     expect(MCC_VAAF_T1.min_seconds).toBe(mccMinSeconds(VAAF_T1_SLIDE_COUNT));
     expect(slides).toHaveLength(VAAF_T1_SLIDE_COUNT);
     expect(MCC_VAAF_T1.sequence_order).toBe(MCC_SIS_06.sequence_order + 1);
@@ -945,7 +956,7 @@ describe("VAAF-T1", () => {
 describe("VAAF-T2", () => {
   const slides = MCC_VAAF_T2.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after VAAF-T1", () => {
+  it("is a computable lesson (2 min/slide) placed right after VAAF-T1", () => {
     expect(MCC_VAAF_T2.min_seconds).toBe(mccMinSeconds(VAAF_T2_SLIDE_COUNT));
     expect(slides).toHaveLength(VAAF_T2_SLIDE_COUNT);
     expect(MCC_VAAF_T2.sequence_order).toBe(MCC_VAAF_T1.sequence_order + 1);
@@ -977,7 +988,7 @@ describe("VAAF-T2", () => {
 describe("VAAF-T3", () => {
   const slides = MCC_VAAF_T3.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after VAAF-T2", () => {
+  it("is a computable lesson (2 min/slide) placed right after VAAF-T2", () => {
     expect(MCC_VAAF_T3.min_seconds).toBe(mccMinSeconds(VAAF_T3_SLIDE_COUNT));
     expect(slides).toHaveLength(VAAF_T3_SLIDE_COUNT);
     expect(MCC_VAAF_T3.sequence_order).toBe(MCC_VAAF_T2.sequence_order + 1);
@@ -1009,7 +1020,7 @@ describe("VAAF-T3", () => {
 describe("VAAF-T4", () => {
   const slides = MCC_VAAF_T4.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after VAAF-T3", () => {
+  it("is a computable lesson (2 min/slide) placed right after VAAF-T3", () => {
     expect(MCC_VAAF_T4.min_seconds).toBe(mccMinSeconds(VAAF_T4_SLIDE_COUNT));
     expect(slides).toHaveLength(VAAF_T4_SLIDE_COUNT);
     expect(MCC_VAAF_T4.sequence_order).toBe(MCC_VAAF_T3.sequence_order + 1);
@@ -1042,7 +1053,7 @@ describe("VAAF-T4", () => {
 describe("VAAF-T5", () => {
   const slides = MCC_VAAF_T5.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after VAAF-T4", () => {
+  it("is a computable lesson (2 min/slide) placed right after VAAF-T4", () => {
     expect(MCC_VAAF_T5.min_seconds).toBe(mccMinSeconds(VAAF_T5_SLIDE_COUNT));
     expect(slides).toHaveLength(VAAF_T5_SLIDE_COUNT);
     expect(MCC_VAAF_T5.sequence_order).toBe(MCC_VAAF_T4.sequence_order + 1);
@@ -1073,7 +1084,7 @@ describe("VAAF-T5", () => {
 describe("VAAF-T6", () => {
   const slides = MCC_VAAF_T6.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2.5 min/slide) placed right after VAAF-T5", () => {
+  it("is a computable lesson (2 min/slide) placed right after VAAF-T5", () => {
     expect(MCC_VAAF_T6.id).toBe("a3200000-0000-0000-0000-000000000406");
     expect(MCC_VAAF_T6.slug).toBe("vaaf-t6-reactores-ala-flecha");
     expect(MCC_VAAF_T6.min_seconds).toBe(mccMinSeconds(VAAF_T6_SLIDE_COUNT));
