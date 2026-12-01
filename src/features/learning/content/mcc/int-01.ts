@@ -282,9 +282,9 @@ const INT_01_SLIDES: MccSlideSpec[] = [
     subtitle: "Cockpit Philosophy · Cockpit Controls",
     leftPct: 58,
     leftTitle: "COCKPIT CONTROLS - BEST PRACTICES (AOP-10-20-30)",
-    rightTitle: "ENG MASTER PANEL",
-    image: pubFig("eng_master_panel"),
-    imageAlt: "ENG MASTER levers and ENG MODE selector on the pedestal",
+    rightTitle: "SIDESTICKS — AP ENGAGED (LOCKED IN NEUTRAL)",
+    image: fig("int_sidestick_ap"),
+    imageAlt: "Both sidesticks locked in neutral with AP1 engaged on the FCU: applying force disengages the autopilot with audio and visual warnings",
     sourceRef: src("AOP-10-20-30 Cockpit Controls - Best Practices"),
     cards: [
       {
