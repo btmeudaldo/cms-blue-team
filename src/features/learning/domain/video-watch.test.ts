@@ -5,8 +5,10 @@ import {
   VIDEO_WATCH_THRESHOLD,
   countWatchedSeconds,
   createWatchedSeconds,
+  mergeSavedBits,
   recordPlayback,
   requiredWatchSeconds,
+  watchedToBits,
 } from "./video-watch";
 
 describe("video watch tracking", () => {
@@ -35,6 +37,23 @@ describe("video watch tracking", () => {
     const watched = createWatchedSeconds(5);
     recordPlayback(watched, 4, 6);
     expect(countWatchedSeconds(watched)).toBe(1);
+  });
+
+  it("converts the watched map to bits and merges saved progress", () => {
+    const watched = createWatchedSeconds(5);
+    recordPlayback(watched, 0, 2);
+    expect(watchedToBits(watched)).toBe("11000");
+    expect(mergeSavedBits(watched, "00011")).toBe(true);
+    expect(watchedToBits(watched)).toBe("11011");
+    expect(mergeSavedBits(watched, "11011")).toBe(false);
+  });
+
+  it("ignores saved progress of a different length or malformed", () => {
+    const watched = createWatchedSeconds(5);
+    expect(mergeSavedBits(watched, "111")).toBe(false);
+    expect(mergeSavedBits(watched, "1x111")).toBe(false);
+    expect(mergeSavedBits(watched, null)).toBe(false);
+    expect(countWatchedSeconds(watched)).toBe(0);
   });
 
   it("requires 90 % of the video to advance", () => {

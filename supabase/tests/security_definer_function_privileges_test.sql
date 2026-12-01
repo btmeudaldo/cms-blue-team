@@ -45,7 +45,8 @@ select ok(
         'public.complete_lesson(uuid)',
         'public.pause_lesson(uuid)',
         'public.resume_lesson(uuid)',
-        'public.heartbeat_lesson(uuid)'
+        'public.heartbeat_lesson(uuid)',
+        'public.save_video_progress(uuid,text,integer,text)'
       ]
     ) as function_name
     where not has_function_privilege('authenticated', function_name, 'EXECUTE')

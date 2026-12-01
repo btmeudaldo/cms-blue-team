@@ -16,8 +16,12 @@ import { updateSlideVisibilityAction } from "@/app/actions/lesson.actions";
 
 import {
   completeLessonAction,
+  getVideoProgressAction,
+  getVideoSaveTokenAction,
   heartbeatLessonAction,
   pauseLessonAction,
+  saveVideoProgressAction,
+  saveVideoProgressOnUnload,
   resumeLessonAction,
   startLessonAction,
 } from "@/app/actions/progress.actions";
@@ -46,8 +50,10 @@ import {
 import {
   countWatchedSeconds,
   createWatchedSeconds,
+  mergeSavedBits,
   recordPlayback,
   requiredWatchSeconds,
+  watchedToBits,
 } from "@/features/learning/domain/video-watch";
 import {
   YT_PLAYING,
@@ -867,6 +873,38 @@ export function LessonPlayer({
   const [videoActionsContainer, setVideoActionsContainer] = useState<HTMLElement | null>(null);
   const watchedMapsRef = useRef<Record<number, boolean[]>>({});
 
+  // Visionado guardado en Supabase (user_video_progress): se carga al abrir la lección y se une a lo que se vea.
+  const savedVideoBitsRef = useRef<Record<string, string>>({});
+  const [savedVideoVersion, setSavedVideoVersion] = useState(0);
+  // Token de sesión para el guardado final con keepalive (se renueva cada 5 min; el de Supabase dura 1 h).
+  const videoSaveTokenRef = useRef<string | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const refresh = () =>
+      void getVideoSaveTokenAction().then((token) => {
+        if (cancelled) return;
+        videoSaveTokenRef.current = token;
+        timer = setTimeout(refresh, 5 * 60_000);
+      });
+    refresh();
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, [lessonId]);
+  useEffect(() => {
+    let cancelled = false;
+    void getVideoProgressAction(lessonId).then((saved) => {
+      if (cancelled || Object.keys(saved).length === 0) return;
+      savedVideoBitsRef.current = saved;
+      setSavedVideoVersion((v) => v + 1);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lessonId]);
+
   // «Ver en grande»: amplía el vídeo dentro de la página (solo estilos, sin mover el iframe para que no se
   // recargue), así sigue reproduciéndose aquí y su tiempo cuenta. Se cierra con el botón o con Esc.
   const [isVideoExpanded, setIsVideoExpanded] = useState(false);
@@ -914,12 +952,56 @@ export function LessonPlayer({
     if (!iframe || currentSlideVideoSeconds <= 0) return;
 
     const pageIndex = effectivePageIndex;
+    const videoId = iframe.getAttribute("src")?.match(/\/embed\/([\w-]{11})/)?.[1] ?? null;
     const watched = (watchedMapsRef.current[pageIndex] ??= createWatchedSeconds(currentSlideVideoSeconds));
+    // Lo ya visto en sesiones anteriores (si coincide la duración del vídeo).
+    if (videoId) mergeSavedBits(watched, savedVideoBitsRef.current[videoId]);
+    setVideoWatchedSeconds((prev) =>
+      prev[pageIndex] === countWatchedSeconds(watched)
+        ? prev
+        : { ...prev, [pageIndex]: countWatchedSeconds(watched) },
+    );
     ensureIframeApiParams(iframe);
 
     let cancelled = false;
     let poll: number | undefined;
+    let saveTimer: number | undefined;
     let lastTime: number | null = null;
+    let dirty = false;
+    const save = () => {
+      if (!dirty || !videoId) return;
+      dirty = false;
+      const watchedBits = watchedToBits(watched);
+      void saveVideoProgressAction({
+        lessonId,
+        videoId,
+        durationSeconds: currentSlideVideoSeconds,
+        watchedBits,
+      }).then((result) => {
+        if ("error" in result) dirty = true; // se reintenta en el siguiente guardado
+        else savedVideoBitsRef.current[videoId] = watchedBits;
+      });
+    };
+    // Al ocultar, recargar o cerrar la pestaña la página puede descargarse antes de que termine una acción
+    // normal: se usa una petición con keepalive, que el navegador completa igualmente.
+    const saveOnUnload = () => {
+      const token = videoSaveTokenRef.current;
+      if (!dirty || !videoId) return;
+      if (!token) return save();
+      dirty = false;
+      const watchedBits = watchedToBits(watched);
+      saveVideoProgressOnUnload(
+        { lessonId, videoId, durationSeconds: currentSlideVideoSeconds, watchedBits },
+        token,
+      );
+      savedVideoBitsRef.current[videoId] = watchedBits;
+    };
+    const onHidden = () => {
+      if (document.visibilityState === "hidden") saveOnUnload();
+    };
+    document.addEventListener("visibilitychange", onHidden);
+    window.addEventListener("pagehide", saveOnUnload);
+
     loadYouTubeIframeApi()
       .then((YT) => {
         if (cancelled) return;
@@ -930,18 +1012,25 @@ export function LessonPlayer({
             player.getPlayerState() === YT_PLAYING && document.visibilityState === "visible";
           const time = player.getCurrentTime();
           if (playing && lastTime !== null && recordPlayback(watched, lastTime, time) > 0) {
+            dirty = true;
             setVideoWatchedSeconds((prev) => ({ ...prev, [pageIndex]: countWatchedSeconds(watched) }));
           }
           lastTime = playing ? time : null;
         }, 1000);
+        // Guardado en Supabase cada 10 s si hay segundos nuevos.
+        saveTimer = window.setInterval(save, 10_000);
       })
       .catch((error) => console.warn("Seguimiento de vídeo no disponible:", error));
 
     return () => {
       cancelled = true;
       if (poll) window.clearInterval(poll);
+      if (saveTimer) window.clearInterval(saveTimer);
+      document.removeEventListener("visibilitychange", onHidden);
+      window.removeEventListener("pagehide", saveOnUnload);
+      save(); // al cambiar de diapositiva o salir de la lección
     };
-  }, [safeContentHtml, effectivePageIndex, currentSlideVideoSeconds]);
+  }, [safeContentHtml, effectivePageIndex, currentSlideVideoSeconds, lessonId, savedVideoVersion]);
 
   async function handleComplete(event: React.MouseEvent<HTMLButtonElement>) {
     if (!event.isTrusted && process.env.NODE_ENV === "production") {

@@ -42,6 +42,27 @@ export function countWatchedSeconds(watched: boolean[]): number {
   return watched.reduce((sum, seen) => sum + (seen ? 1 : 0), 0);
 }
 
+/** Mapa de segundos vistos → cadena de bits ("0101…") para guardarlo en user_video_progress. */
+export function watchedToBits(watched: boolean[]): string {
+  return watched.map((seen) => (seen ? "1" : "0")).join("");
+}
+
+/**
+ * Une en `watched` lo guardado en el servidor (cadena de bits). Si la duración no coincide (vídeo sustituido),
+ * se ignora lo guardado. Devuelve true si ha añadido algún segundo.
+ */
+export function mergeSavedBits(watched: boolean[], bits: string | null | undefined): boolean {
+  if (!bits || bits.length !== watched.length || !/^[01]+$/.test(bits)) return false;
+  let added = false;
+  for (let s = 0; s < bits.length; s += 1) {
+    if (bits[s] === "1" && !watched[s]) {
+      watched[s] = true;
+      added = true;
+    }
+  }
+  return added;
+}
+
 /** Segundos que hay que ver de un vídeo de `durationSeconds` para poder avanzar. */
 export function requiredWatchSeconds(durationSeconds: number, threshold = VIDEO_WATCH_THRESHOLD): number {
   return Math.ceil(Math.max(0, durationSeconds) * threshold);

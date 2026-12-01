@@ -42,6 +42,10 @@ vi.mock("@/app/actions/progress.actions", () => ({
   resumeLessonAction: harness.resume,
   heartbeatLessonAction: harness.heartbeat,
   completeLessonAction: harness.complete,
+  getVideoProgressAction: async () => ({}),
+  saveVideoProgressAction: async () => ({ success: true, watchedSeconds: 0 }),
+  getVideoSaveTokenAction: async () => null,
+  saveVideoProgressOnUnload: () => {},
 }));
 import { LessonPlayer } from "./lesson-player";
 const progress = {
