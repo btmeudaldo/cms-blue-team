@@ -28,6 +28,7 @@ const img = (page: number) =>
 const fcom = (sections: string) => `Source: FCOM A320 PRO-NOR-${sections}`;
 /** Figuras FCOM ya publicadas en otras lecciones (misma URL y versión) para las diapositivas 3.2–3.8. */
 const pub = (name: string, version: number) => `${PDP_IMG}/fcom_a320_${name}.webp?v=${version}`;
+const pubRaw = (name: string) => `${PDP_IMG}/fcom_a320_${name}.webp`;
 const SIS1 = 1795630001;
 const SIS2 = 1795631001;
 const SIS3 = 1795635001;
@@ -72,15 +73,15 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SOP-03.2: Safety exterior inspection and aircraft setup",
+    comment: "SLIDE SOP-03.2: Safety exterior inspection",
     eyebrow: EYEBROW,
-    title: "3.2 Inspección exterior de seguridad y configuración inicial",
-    subtitle: "PRO-NOR-SOP-03 · SOP-04 Aircraft Setup",
+    title: "3.2 Inspección exterior de seguridad",
+    subtitle: "PRO-NOR-SOP-03 · Safety Exterior Inspection",
     leftPct: 52,
     leftTitle: "SAFETY EXTERIOR INSPECTION (CM2)",
-    rightTitle: "LANDING GEAR",
-    image: pub("sis4_lg_general", SIS4),
-    imageAlt: "Main and nose landing gear with their doors",
+    rightTitle: "AIRCRAFT EXTERIOR — OVERVIEW",
+    image: pub("sis_dimensions", SIS1),
+    imageAlt: "A320 exterior three-view showing nose and main landing gear, engines and tail cone APU area",
     sourceRef: fcom("SOP-03 Safety Exterior Inspection"),
     table: {
       headers: ["Item", "Action"],
@@ -111,9 +112,9 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     subtitle: "PRO-NOR-SOP-04 · Aircraft Setup",
     leftPct: 48,
     leftTitle: "AIRCRAFT SETUP (CM2)",
-    rightTitle: "L/G LEVER AND INDICATIONS",
-    image: pub("sis4_lg_panel", SIS4),
-    imageAlt: "Landing gear lever and landing gear indicator panel",
+    rightTitle: "ENG MASTER & MODE PANEL",
+    image: pubRaw("eng_master_panel"),
+    imageAlt: "Pedestal ENG panel with MASTER 1 and 2 levers OFF and ENG MODE selector in NORM",
     sourceRef: fcom("SOP-04 Aircraft Setup"),
     cards: [],
     table: {
@@ -189,7 +190,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE SOP-03.4: APU fire test, APU start and air conditioning",
+    comment: "SLIDE SOP-03.4: APU fire test",
     eyebrow: EYEBROW,
     title: "3.4 Test de fuego de la APU",
     subtitle: "PRO-NOR-SOP-04 · APU Fire Test",
@@ -230,9 +231,9 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     subtitle: "PRO-NOR-SOP-04 · APU Start",
     leftPct: 48,
     leftTitle: "APU START (CM2)",
-    rightTitle: "ECAM APU PAGE",
+    rightTitle: "APU PANEL",
     image: pub("sis3_ecam_apu", SIS3),
-    imageAlt: "ECAM APU system display page",
+    imageAlt: "Overhead APU panel with MASTER SW and START pushbuttons",
     sourceRef: fcom("SOP-04 APU Start"),
     cards: [
       {
@@ -268,7 +269,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SOP-03.5: Aircraft acceptance and preliminary performance",
+    comment: "SLIDE SOP-03.5: Aircraft acceptance",
     eyebrow: EYEBROW,
     title: "3.5 Aceptación del avión",
     subtitle: "PRO-NOR-SOP-04 · Aircraft Acceptance",
@@ -316,7 +317,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
         bullets: [
           "* AIRFIELD DATA ……… OBTAIN — RUNWAY IN USE, ALTIMETER SETTING, and WEATHER DATA.",
           "* NAVIGATION CHARTS ……… PREPARE — Prepare the necessary charts and verify that both flight crewmembers refer to the same chart reference.",
-          "* PRELIMINARY TAKEOFF PERF DATA ……… COMPUTE — RWY to be used · RWY intersection · Flaps setting · Use of anti-ice · Use of packs · Takeoff thrust setting options (FLEX, TOGA, DERATE).",
+          "* PRELIMINARY TAKEOFF PERF DATA ……… COMPUTE — RWY to be used · RWY intersection · Flaps setting · Use of anti-ice · Use of packs · Takeoff thrust setting options (FLEX, TOGA).",
           "* PRELIMINARY TAKEOFF PERF DATA ……… CROSSCHECK — The PF and the PM compare and ensure that the computations are the same.",
         ],
       },
@@ -329,9 +330,9 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     subtitle: "PRO-NOR-SOP-04 · Before Walkaround",
     leftPct: 55,
     leftTitle: "ECAM PAGES · F/CTL (PM)",
-    rightTitle: "SYSTEM DISPLAY PAGES",
-    image: pub("sis_sd_page", SIS1),
-    imageAlt: "ECAM system display page",
+    rightTitle: "ECAM CONTROL PANEL",
+    image: pubRaw("ecam_control_panel"),
+    imageAlt: "ECAM Control Panel with ENG, HYD, DOOR and F/CTL system page pushbuttons",
     sourceRef: fcom("SOP-04 Before Walkaround"),
     cards: [
       {
@@ -371,7 +372,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
         heading: "Parking brake",
         bullets: [
           "* ACCU PRESS indicator ……… CHECK — The ACCU PRESS indication must be in the green band.",
-          "* PARK BRK handle ……… ON — When one brake temperature is above 500 °C (or 350 °C with brake fans ON), avoid applying the parking brake, unless operationally necessary.",
+          "* PARK BRK handle ……… ON — When one brake temperature is above 500 °C, avoid applying the parking brake, unless operationally necessary.",
           "* BRAKES PRESS indicator ……… CHECK",
         ],
       },
@@ -462,9 +463,9 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     subtitle: "PRO-NOR-SOP-05 · Exterior Walkaround Items",
     leftPct: 52,
     leftTitle: "FWD FUSELAGE · NOSE · NOSE L/G",
-    rightTitle: "PROBES",
-    image: pub("sis3_probes", SIS3),
-    imageAlt: "Location of the pitot probes, static ports, AOA and TAT probes on the forward fuselage",
+    rightTitle: "ADIRS PROBES & PORTS",
+    image: pub("sis5_adirs", SIS5),
+    imageAlt: "ADIRS probes and static ports layout: CAPT, F/O and STBY AOA, TAT, Pitot probes and static ports",
     sourceRef: fcom("SOP-05 Exterior Walkaround"),
     cards: [
       {
@@ -503,9 +504,9 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     subtitle: "PRO-NOR-SOP-05 · Exterior Walkaround Items",
     leftPct: 52,
     leftTitle: "ENGINES · MAIN L/G · TAIL · APU",
-    rightTitle: "ENGINE",
-    image: pub("sis5_eng_overview", SIS5),
-    imageAlt: "CFM56-5B engine general view",
+    rightTitle: "EXTERIOR VIEW — ENGINES, GEAR & TAIL",
+    image: pub("sis4_doors", SIS4),
+    imageAlt: "Left and right A320 exterior profiles showing engines, main landing gear, doors and tail cone",
     sourceRef: fcom("SOP-05 Exterior Walkaround"),
     cards: [
       {
@@ -741,7 +742,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
       {
         heading: "* RADIO NAV ……… CHECK",
         paragraph:
-          "Check the VOR, ILS and ADF tuned by the FMGC. Modify them if required, and check that the correct identifier is displayed on the ND and PFD.",
+          "Check the VOR and ILS tuned by the FMGC. Modify them if required, and check that the correct identifier is displayed on the ND and PFD.",
       },
       {
         heading: "INIT B · PERF TAKEOFF (PF)",
@@ -780,7 +781,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
         bullets: [
           "Set QNH on the EFIS control panel and on the standby altimeter.",
           "Check the barometric reference and altitude indications on the PFDs and on the standby altimeter.",
-          "The maximum difference is: ±20 ft between both PFDs, and ±100 ft between ISIS and PFDs, or ±300 ft between mechanical standby altimeter and PFDs.",
+          "The maximum difference is: ±20 ft between both PFDs, and ±100 ft between ISIS and PFDs.",
         ],
       },
       {
@@ -851,7 +852,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
       },
       {
         heading: "* ND ……… CHECK",
-        bullets: ["Check for correct display.", "Check heading, initial waypoint, VOR/ADF indications."],
+        bullets: ["Check for correct display.", "Check heading, initial waypoint, VOR/ILS indications."],
       },
       {
         heading: "LOUDSPEAKER knob ……… SET",
