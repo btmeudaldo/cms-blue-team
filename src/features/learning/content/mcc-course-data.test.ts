@@ -169,13 +169,13 @@ describe("MCC video embeds", () => {
       [MCC_INT_02.content_html, "pNL1h9BRTVk"],
       [MCC_INT_02.content_html, "Q9RNqbDEb0A"],
       // Anormales (30-nov-2026)
-      ...["7LItvhSOitU", "_3s9P7On55Y", "cIXeIzDwNW4", "O8sNLe1yH4c", "-yDnbXFrEio", "nKk9lbytQlg", "rh68T6Qyuck", "zMdgieZa-pE", "w3fGEWaNzFc", "g8eLDJVQkUE"].map(
+      ...["7LItvhSOitU", "_3s9P7On55Y", "VkWHrJIrC1U", "O8sNLe1yH4c", "-yDnbXFrEio", "nKk9lbytQlg", "rh68T6Qyuck", "zMdgieZa-pE", "w3fGEWaNzFc", "g8eLDJVQkUE"].map(
         (id): [string, string] => [MCC_SOP_12.content_html, id],
       ),
       ...["mSoTZo6WgvA", "d1NmOKplQCE", "jgQunsKRLlY", "oI_LMAAe2yQ", "WzVKjd46U_w"].map(
         (id): [string, string] => [MCC_SOP_13.content_html, id],
       ),
-      ...["0LmVp6LCW8o", "WbfPZckhbUY", "Z-ptBJD326M"].map((id): [string, string] => [MCC_SOP_14.content_html, id]),
+      ...["0LmVp6LCW8o", "vPdY8CMpsNo", "Z-ptBJD326M"].map((id): [string, string] => [MCC_SOP_14.content_html, id]),
       ...["LJMR32VH1Jw", "Fb1jpRvIlIU"].map((id): [string, string] => [MCC_SOP_10.content_html, id]),
       ...["WfErm0rvCXA", "Q74yiAStZ2o"].map((id): [string, string] => [MCC_SIS_04.content_html, id]),
       [MCC_SOP_11.content_html, "1YhNBeTBr5U"],
@@ -189,6 +189,8 @@ describe("MCC video embeds", () => {
     const all = MCC_PDP_LESSONS.map((l) => l.content_html).join("\n");
     expect(lessonVideoCount(all)).toBeGreaterThanOrEqual(expected.length);
     expect(all).not.toContain("www.youtube.com/embed");
+    // Pasaron a ser solo para miembros de pago del canal (1-dic-2026): nadie puede verlos.
+    for (const id of ["cIXeIzDwNW4", "WbfPZckhbUY"]) expect(all).not.toContain(id);
   });
 
   it("rejects invalid IDs or negative starts and adds the video time to the lesson time", () => {

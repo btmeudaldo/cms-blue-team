@@ -564,7 +564,8 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
 const SOP_12_SLIDES = insertVideoSlides(SOP_12_BASE_SLIDES, [
   { after: "12.1", suffix: "b", title: "Vídeo: rejected take-off", video: { youtubeId: "7LItvhSOitU", title: "Airbus Type Rating Course - Rejected Take-Off", channel: "TheGlobalflight", durationSeconds: 147 } },
   { after: "12.3", suffix: "b", title: "Vídeo: el RTO explicado", video: { youtubeId: "_3s9P7On55Y", title: "A320 Rejected Takeoff Explained", channel: "A320 Knowledge", durationSeconds: 890 } },
-  { after: "12.5", suffix: "b", title: "Vídeo: evacuación de emergencia", video: { youtubeId: "cIXeIzDwNW4", title: "A320 Emergency Evacuation: When to Evacuate + Captain Commands", channel: "Airbus Cockpit Coach", durationSeconds: 654 } },
+  // 1-dic-2026: sustituye a cIXeIzDwNW4 (Airbus Cockpit Coach), que pasó a ser solo para miembros de pago del canal.
+  { after: "12.5", suffix: "b", title: "Vídeo: evacuación de emergencia", video: { youtubeId: "VkWHrJIrC1U", title: "A320 Emergency Evacuation: What Pilots Need to Know", channel: "WingMentor", durationSeconds: 199 } },
   { after: "12.6", suffix: "b", title: "Vídeo: fallo de motor tras el despegue sin daño", video: { youtubeId: "O8sNLe1yH4c", title: "A320 Engine Failure after Take-Off (no damage, packs off)", channel: "trubufu4420", durationSeconds: 364 } },
   { after: "12.9", suffix: "b", title: "Vídeo: fallo de motor tras el despegue con daño", video: { youtubeId: "-yDnbXFrEio", title: "Airbus Type Rating Course - Engine Failure After Take Off With Damage, Packs Off", channel: "TheGlobalflight", durationSeconds: 335 } },
   { after: "12.10", suffix: "b", title: "Vídeo: fallo de motor durante la retracción de flaps", video: { youtubeId: "nKk9lbytQlg", title: "Airbus Type Rating Course - Engine Failure During Flaps Retraction", channel: "TheGlobalflight", durationSeconds: 205 } },

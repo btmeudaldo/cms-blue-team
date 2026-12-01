@@ -460,7 +460,8 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
 /** Vídeos de anormales (30-nov-2026, a petición del HT). Públicos; el HT revisa su contenido. */
 const SOP_14_SLIDES = insertVideoSlides(SOP_14_BASE_SLIDES, [
   { after: "14.9", suffix: "b", title: "Vídeo: TCAS RA", video: { youtubeId: "0LmVp6LCW8o", title: "A320 TCAS RA", channel: "1StepPrepAcademy", durationSeconds: 124 } },
-  { after: "14.11", suffix: "b", title: "Vídeo: windshear, reconocimiento y recuperación", video: { youtubeId: "WbfPZckhbUY", title: "A320 Windshear: Recognition + Recovery", channel: "Airbus Cockpit Coach", durationSeconds: 818 } },
+  // 1-dic-2026: sustituye a WbfPZckhbUY (Airbus Cockpit Coach), que pasó a ser solo para miembros de pago del canal.
+  { after: "14.11", suffix: "b", title: "Vídeo: el sistema de windshear, predictivo y reactivo", video: { youtubeId: "vPdY8CMpsNo", title: "Airbus A320 Windshear system explained - Predictive and Reactive", channel: "Tech Tips A320", durationSeconds: 181 } },
   { after: "14.15", suffix: "b", title: "Vídeo: windshear predictiva y reactiva", video: { youtubeId: "Z-ptBJD326M", title: "V-Prep: A320 Predictive and Reactive Windshear", channel: "V-Prep Visual Training", durationSeconds: 129 } },
 ]);
 
