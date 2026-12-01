@@ -234,7 +234,7 @@ describe("INT-01", () => {
 
   it("uses FCOM/FCTM figures hosted on Hostalia and keeps the FCTM source in the comment", () => {
     const images = [...MCC_INT_01.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(INT_01_SLIDE_COUNT);
+    expect(images).toHaveLength(INT_01_SLIDE_COUNT - 1);
     for (const url of images) {
       expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_[a-z0-9_]+\.webp(\?v=\d+)?$/);
     }

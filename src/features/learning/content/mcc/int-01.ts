@@ -55,11 +55,9 @@ const INT_01_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "1.2 Los 10 requisitos de diseño de la cabina",
     subtitle: "Cockpit Philosophy · Objective",
-    leftPct: 58,
-    leftTitle: "10 HIGH LEVEL DESIGN REQUIREMENTS (AOP-10-20-10)",
-    rightTitle: "PFD — HUMAN MACHINE INTERFACE",
-    image: sisFig("pfd_attitude"),
-    imageAlt: "Primary flight display attitude data",
+    leftPct: 50,
+    leftTitle: "REQUIREMENTS 1–5 · AUTHORITY & AWARENESS (AOP-10-20-10)",
+    rightTitle: "REQUIREMENTS 6–10 · AUTOMATION, HMI & HUMAN FACTORS",
     sourceRef: src("AOP-10-20-10 Cockpit Philosophy - Objective"),
     cards: [
       {
@@ -70,6 +68,13 @@ const INT_01_SLIDES: MccSlideSpec[] = [
           "3. Accommodate for a wide range of pilot skill levels and experience acquired on previous aircraft",
           "4. Ensure safety, passenger comfort, and efficiency, in that order of priority",
           "5. Simplify the tasks of the flight crew, by enhancing situation and aircraft status awareness",
+        ],
+      },
+    ],
+    rightCards: [
+      {
+        heading: "Automation, Human Machine Interfaces (HMI) and crew teamwork",
+        bullets: [
           "6. The automation is considered as an additional feature available to the flight crew, who can decide when to delegate and what level of assistance they need in accordance with the situation",
           "7. The design of the Human Machine Interfaces (HMI) takes into account system features together with the strengths and weaknesses of the flight crew",
           "8. The state of the art of the human factors considerations are applied in the system design process, in order to manage the potential errors of the flight crew",

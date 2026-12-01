@@ -85,6 +85,15 @@ test.describe("06: Curso APS MCC (Airbus A320)", () => {
     ).toHaveCount(0);
     await expect(page.getByRole("button", { name: /Glosario/i })).toBeVisible();
 
+    // Verificar imagen cargada en la diapositiva 1.1
+    const img = page.locator("article img").first();
+    await expect(img).toBeVisible();
+    await expect
+      .poll(async () =>
+        img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
+      )
+      .toBe(true);
+
     // Avance a diapositiva 2 mediante el dock inferior (tras temporizador rápido 1s de staff)
     const advanceDock = page.getByRole("region", { name: "Avance de lección" });
     await expect(advanceDock).toBeVisible({ timeout: 5000 });
@@ -97,15 +106,6 @@ test.describe("06: Curso APS MCC (Airbus A320)", () => {
     await glossaryButtons.first().click();
     await expect(page.locator("[data-glossary-popover]")).toBeVisible();
     await page.keyboard.press("Escape");
-
-    // Verificar imagen cargada y sin overflow horizontal
-    const img = page.locator("article img").first();
-    await expect(img).toBeVisible();
-    await expect
-      .poll(async () =>
-        img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
-      )
-      .toBe(true);
 
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 2,
