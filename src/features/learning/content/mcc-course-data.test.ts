@@ -380,7 +380,7 @@ describe("SOP-03", () => {
       expect(p).toBeLessThanOrEqual(155);
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SOP-03\.\d+: [^>]*\| Source: [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE SOP-03\.\d+[a-z]?: [^>]*\| Source: [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }

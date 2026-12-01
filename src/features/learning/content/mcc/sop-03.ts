@@ -9,8 +9,10 @@
  * Criterio de redacción: la columna izquierda NO repite el texto de la lámina de la derecha; aporta la
  * información complementaria del FCOM (textos L1/L2, WARNING/CAUTION/NOTE) en inglés y literal. Solo se
  * repite algo de la lámina cuando es crítico. De las variantes por avión del FCOM se toma la del A320ceo.
- * Las diapositivas 3.2–3.8 (tareas del CM2 según FCOM) no tienen lámina equivalente en el PDP: llevan
- * texto en ambas columnas.
+ * Las diapositivas 3.2–3.8 (tareas del CM2 según FCOM) no tienen lámina equivalente en el PDP. Desde el
+ * 1-dic-2026 se dividen por bloque del FCOM (3.2b, 3.3b, 3.4b/c, 3.5b, 3.6b, 3.7b, 3.8b) con el texto literal
+ * a la izquierda y a la derecha una figura FCOM del sistema correspondiente, ya publicada en SIS/VAAF, o el
+ * esquema de la vuelta exterior (FCOM PRO-NOR-SOP-05, Applicable to: ALL).
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
 import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
@@ -24,6 +26,18 @@ const IMG_VERSION = 1795612605;
 const img = (page: number) =>
   `${PDP_IMG}/p${String(page).padStart(3, "0")}_cockpit_preparation.webp?v=${IMG_VERSION}`;
 const fcom = (sections: string) => `Source: FCOM A320 PRO-NOR-${sections}`;
+/** Figuras FCOM ya publicadas en otras lecciones (misma URL y versión) para las diapositivas 3.2–3.8. */
+const pub = (name: string, version: number) => `${PDP_IMG}/fcom_a320_${name}.webp?v=${version}`;
+const SIS1 = 1795630001;
+const SIS2 = 1795631001;
+const SIS3 = 1795635001;
+const SIS4 = 1795636001;
+const SIS5 = 1795637001;
+const VAAF2 = 1795640002;
+const VAAF5 = 1795641000;
+/** Figura nueva de esta lección: esquema del recorrido de la vuelta exterior (FCOM PRO-NOR-SOP-05, ALL). */
+const SOP3_FIG_VERSION = 1795643000;
+const WALKAROUND_FIG = `${PDP_IMG}/fcom_a320_sop3_walkaround.webp?v=${SOP3_FIG_VERSION}`;
 const both = (sections: string, page: number) => `Source: FCOM A320 PRO-NOR-${sections} & ${PDP} (p.${page})`;
 
 const SOP_03_SLIDES: MccSlideSpec[] = [
@@ -62,9 +76,12 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "3.2 Inspección exterior de seguridad y configuración inicial",
     subtitle: "PRO-NOR-SOP-03 · SOP-04 Aircraft Setup",
+    leftPct: 52,
     leftTitle: "SAFETY EXTERIOR INSPECTION (CM2)",
-    rightTitle: "AIRCRAFT SETUP (CM2)",
-    sourceRef: fcom("SOP-03 Safety Exterior Inspection / SOP-04 Aircraft Setup"),
+    rightTitle: "LANDING GEAR",
+    image: pub("sis4_lg_general", SIS4),
+    imageAlt: "Main and nose landing gear with their doors",
+    sourceRef: fcom("SOP-03 Safety Exterior Inspection"),
     table: {
       headers: ["Item", "Action"],
       rows: [
@@ -86,7 +103,20 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
       level: "WARNING",
       text: "If any landing gear door is open, do not pressurize the hydraulic systems until clearance is obtained from ground personnel.",
     },
-    rightTable: {
+  },
+  {
+    comment: "SLIDE SOP-03.2b: Aircraft setup",
+    eyebrow: EYEBROW,
+    title: "3.2b Configuración inicial del avión",
+    subtitle: "PRO-NOR-SOP-04 · Aircraft Setup",
+    leftPct: 48,
+    leftTitle: "AIRCRAFT SETUP (CM2)",
+    rightTitle: "L/G LEVER AND INDICATIONS",
+    image: pub("sis4_lg_panel", SIS4),
+    imageAlt: "Landing gear lever and landing gear indicator panel",
+    sourceRef: fcom("SOP-04 Aircraft Setup"),
+    cards: [],
+    table: {
       headers: ["Item", "Action"],
       rows: [
         ["ENG 1, 2 MASTER LEVERS", "OFF"],
@@ -103,10 +133,13 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.3: Batteries check and external power",
     eyebrow: EYEBROW,
-    title: "3.3 Comprobación de baterías y alimentación exterior",
+    title: "3.3 Comprobación de baterías",
     subtitle: "PRO-NOR-SOP-04 · Batteries Check / External Power",
+    leftPct: 55,
     leftTitle: "NOT ELECTRICALLY SUPPLIED FOR 6 H OR MORE",
-    rightTitle: "BATTERY VOLTAGE OK · SUPPLIED IN THE LAST 6 H",
+    rightTitle: "ELEC PANEL",
+    image: pub("sis_elec_overhead", SIS2),
+    imageAlt: "Overhead ELEC panel with BAT 1 and BAT 2 pushbuttons and EXT PWR pushbutton",
     sourceRef: fcom("SOP-04 Batteries Check/External Power"),
     cards: [
       {
@@ -128,7 +161,19 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
         ],
       },
     ],
-    rightCards: [
+  },
+  {
+    comment: "SLIDE SOP-03.3b: Batteries to AUTO and external power",
+    eyebrow: EYEBROW,
+    title: "3.3b Baterías en AUTO y alimentación exterior",
+    subtitle: "PRO-NOR-SOP-04 · Batteries Check / External Power",
+    leftPct: 50,
+    leftTitle: "BATTERY VOLTAGE OK · SUPPLIED IN THE LAST 6 H",
+    rightTitle: "ECAM ELEC PAGE",
+    image: pub("sis_ecam_elec", SIS2),
+    imageAlt: "ECAM ELEC system display page",
+    sourceRef: fcom("SOP-04 Batteries Check/External Power"),
+    cards: [
       {
         heading: "If the battery voltage is above 25.5 V",
         bullets: ["BAT 1 pb-sw and BAT 2 pb-sw ……… AUTO"],
@@ -138,7 +183,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
         bullets: ["BAT 1 pb-sw and BAT 2 pb-sw ……… AUTO", "If the AVAIL light is on: EXT PWR pb-sw ……… ON"],
       },
     ],
-    rightAlert: {
+    alert: {
       level: "NOTE",
       text: "If the APU is started on batteries only, it should be started within 30 min after the selection of batteries to AUTO (35 min after battery selection to AUTO, the battery charge is less than 25 % of maximum capacity).",
     },
@@ -146,11 +191,14 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.4: APU fire test, APU start and air conditioning",
     eyebrow: EYEBROW,
-    title: "3.4 Test de fuego de la APU, arranque y aire acondicionado",
-    subtitle: "PRO-NOR-SOP-04 · APU Fire Test / APU Start",
+    title: "3.4 Test de fuego de la APU",
+    subtitle: "PRO-NOR-SOP-04 · APU Fire Test",
+    leftPct: 52,
     leftTitle: "APU FIRE TEST (CM2)",
-    rightTitle: "APU START · AIR COND (CM2)",
-    sourceRef: fcom("SOP-04 APU Fire Test/APU Start · Air Cond"),
+    rightTitle: "FIRE PANEL",
+    image: pub("sis3_fire_panel", SIS3),
+    imageAlt: "Overhead FIRE panel with APU FIRE pushbutton, AGENT pushbutton and TEST pushbutton",
+    sourceRef: fcom("SOP-04 APU Fire Test"),
     alert: {
       level: "WARNING",
       text: "The automatic shutdown of the APU and the discharge of the APU fire extinguisher bottle may occur if the flight crew presses the APU FIRE test pb for more than 3 seconds.",
@@ -174,7 +222,19 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
         ],
       },
     ],
-    rightCards: [
+  },
+  {
+    comment: "SLIDE SOP-03.4b: APU start",
+    eyebrow: EYEBROW,
+    title: "3.4b Arranque de la APU",
+    subtitle: "PRO-NOR-SOP-04 · APU Start",
+    leftPct: 48,
+    leftTitle: "APU START (CM2)",
+    rightTitle: "ECAM APU PAGE",
+    image: pub("sis3_ecam_apu", SIS3),
+    imageAlt: "ECAM APU system display page",
+    sourceRef: fcom("SOP-04 APU Start"),
+    cards: [
       {
         heading: "APU start",
         bullets: [
@@ -183,6 +243,20 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
           "* EXT PWR pb-sw ……… AS RQRD — The flight crew should keep ON the external power units to reduce the APU load, particularly in hot weather conditions.",
         ],
       },
+    ],
+  },
+  {
+    comment: "SLIDE SOP-03.4c: Air conditioning when the APU is available",
+    eyebrow: EYEBROW,
+    title: "3.4c Aire acondicionado con la APU disponible",
+    subtitle: "PRO-NOR-SOP-04 · Air Cond",
+    leftPct: 48,
+    leftTitle: "AIR COND — WHEN THE APU IS AVAIL (CM2)",
+    rightTitle: "AIR COND PANEL",
+    image: pub("sis3_bleed_overhead", SIS3),
+    imageAlt: "Overhead AIR COND panel with APU BLEED, X BLEED selector and temperature selectors",
+    sourceRef: fcom("SOP-04 Air Cond"),
+    cards: [
       {
         heading: "Air cond — when the APU is AVAIL",
         bullets: [
@@ -196,11 +270,14 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.5: Aircraft acceptance and preliminary performance",
     eyebrow: EYEBROW,
-    title: "3.5 Aceptación del avión y performance preliminar",
+    title: "3.5 Aceptación del avión",
     subtitle: "PRO-NOR-SOP-04 · Aircraft Acceptance",
+    leftPct: 55,
     leftTitle: "AIRCRAFT ACCEPTANCE",
-    rightTitle: "PRELIMINARY PERFORMANCE DETERMINATION",
-    sourceRef: fcom("SOP-04 Aircraft Acceptance / Preliminary Performance Determination"),
+    rightTitle: "MEL ITEM",
+    image: pub("vaaf5_mel_item", VAAF5),
+    imageAlt: "Example of an MEL item with its dispatch condition, repair interval and placard",
+    sourceRef: fcom("SOP-04 Aircraft Acceptance"),
     cards: [
       {
         heading: "Aircraft acceptance",
@@ -216,7 +293,19 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
       level: "NOTE",
       text: "The aircraft acceptance can be performed later, but must be completed at the end of the Cockpit Preparation.",
     },
-    rightCards: [
+  },
+  {
+    comment: "SLIDE SOP-03.5b: Preliminary performance determination",
+    eyebrow: EYEBROW,
+    title: "3.5b Performance preliminar",
+    subtitle: "PRO-NOR-SOP-04 · Preliminary Performance Determination",
+    leftPct: 55,
+    leftTitle: "PRELIMINARY PERFORMANCE DETERMINATION",
+    rightTitle: "TAKEOFF FLIGHT PATH",
+    image: pub("vaaf2_tof_path", VAAF2),
+    imageAlt: "Takeoff flight path segments used in takeoff performance",
+    sourceRef: fcom("SOP-04 Preliminary Performance Determination"),
+    cards: [
       {
         heading: "Independent computation",
         paragraph:
@@ -236,10 +325,13 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.6: Before walkaround",
     eyebrow: EYEBROW,
-    title: "3.6 Antes de la vuelta exterior",
+    title: "3.6 Antes de la vuelta exterior: páginas ECAM y mandos de vuelo",
     subtitle: "PRO-NOR-SOP-04 · Before Walkaround",
+    leftPct: 55,
     leftTitle: "ECAM PAGES · F/CTL (PM)",
-    rightTitle: "PARKING BRAKE · EMER EQPT · GEAR PINS (PM)",
+    rightTitle: "SYSTEM DISPLAY PAGES",
+    image: pub("sis_sd_page", SIS1),
+    imageAlt: "ECAM system display page",
     sourceRef: fcom("SOP-04 Before Walkaround"),
     cards: [
       {
@@ -262,7 +354,19 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
       level: "WARNING",
       text: "If flight control surface positions do not agree with the control handle positions, check with the maintenance crew before applying hydraulic power.",
     },
-    rightCards: [
+  },
+  {
+    comment: "SLIDE SOP-03.6b: Before walkaround - parking brake, emergency equipment and gear pins",
+    eyebrow: EYEBROW,
+    title: "3.6b Antes de la vuelta exterior: freno, equipo de emergencia y pasadores",
+    subtitle: "PRO-NOR-SOP-04 · Before Walkaround",
+    leftPct: 55,
+    leftTitle: "PARKING BRAKE · EMER EQPT · GEAR PINS (PM)",
+    rightTitle: "BRAKES",
+    image: pub("sis4_brakes", SIS4),
+    imageAlt: "Braking system with the parking brake and the brake accumulator",
+    sourceRef: fcom("SOP-04 Before Walkaround"),
+    cards: [
       {
         heading: "Parking brake",
         bullets: [
@@ -281,7 +385,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
         paragraph: "Check that the three gear pins are on board and stowed.",
       },
     ],
-    rightAlert: {
+    alert: {
       level: "WARNING",
       text: "Yellow and green hydraulic systems are pressurized from yellow electric pump. Get ground crew clearance before using the electric pump.",
     },
@@ -291,9 +395,11 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "3.7 Vuelta exterior: objetivo y recorrido",
     subtitle: "PRO-NOR-SOP-05 · Exterior Walkaround",
-    leftPct: 48,
+    leftPct: 52,
     leftTitle: "GENERAL",
-    rightTitle: "WALKAROUND SEQUENCE (1) – (21)",
+    rightTitle: "EXTERIOR WALKAROUND — SCHEMATIC",
+    image: WALKAROUND_FIG,
+    imageAlt: "Exterior walkaround schematic with the route around the aircraft and zones 1 to 21",
     sourceRef: fcom("SOP-05 Exterior Walkaround General / Schematic"),
     cards: [
       {
@@ -319,7 +425,20 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
       level: "WARNING",
       text: "If any landing gear door is open, do not apply hydraulic power until clearance is obtained from ground personnel.",
     },
-    rightTable: {
+  },
+  {
+    comment: "SLIDE SOP-03.7b: Exterior walkaround zones",
+    eyebrow: EYEBROW,
+    title: "3.7b Vuelta exterior: las 21 zonas del recorrido",
+    subtitle: "PRO-NOR-SOP-05 · Exterior Walkaround Schematic",
+    leftPct: 48,
+    leftTitle: "WALKAROUND SEQUENCE (1) – (21)",
+    rightTitle: "EXTERIOR WALKAROUND — SCHEMATIC",
+    image: WALKAROUND_FIG,
+    imageAlt: "Exterior walkaround schematic with the route around the aircraft and zones 1 to 21",
+    sourceRef: fcom("SOP-05 Exterior Walkaround Schematic"),
+    cards: [],
+    table: {
       headers: ["#", "Zone", "#", "Zone"],
       rows: [
         ["1", "LH FWD Fuselage", "12", "RH AFT Fuselage"],
@@ -339,10 +458,13 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.8: Exterior walkaround key items",
     eyebrow: EYEBROW,
-    title: "3.8 Vuelta exterior: puntos clave",
+    title: "3.8 Vuelta exterior: fuselaje delantero, morro y tren de morro",
     subtitle: "PRO-NOR-SOP-05 · Exterior Walkaround Items",
+    leftPct: 52,
     leftTitle: "FWD FUSELAGE · NOSE · NOSE L/G",
-    rightTitle: "ENGINES · MAIN L/G · TAIL · APU",
+    rightTitle: "PROBES",
+    image: pub("sis3_probes", SIS3),
+    imageAlt: "Location of the pitot probes, static ports, AOA and TAT probes on the forward fuselage",
     sourceRef: fcom("SOP-05 Exterior Walkaround"),
     cards: [
       {
@@ -373,7 +495,19 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
         ],
       },
     ],
-    rightCards: [
+  },
+  {
+    comment: "SLIDE SOP-03.8b: Exterior walkaround - engines, main gear, tail and APU",
+    eyebrow: EYEBROW,
+    title: "3.8b Vuelta exterior: motores, tren principal, cola y APU",
+    subtitle: "PRO-NOR-SOP-05 · Exterior Walkaround Items",
+    leftPct: 52,
+    leftTitle: "ENGINES · MAIN L/G · TAIL · APU",
+    rightTitle: "ENGINE",
+    image: pub("sis5_eng_overview", SIS5),
+    imageAlt: "CFM56-5B engine general view",
+    sourceRef: fcom("SOP-05 Exterior Walkaround"),
+    cards: [
       {
         heading: "ENG 1 / ENG 2",
         bullets: [
