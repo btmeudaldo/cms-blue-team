@@ -1066,7 +1066,9 @@ describe("VAAF-T5", () => {
     const images = [...MCC_VAAF_T5.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
     expect(images).toHaveLength(VAAF_T5_SLIDE_COUNT);
     for (const url of images) {
-      expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_(vaaf5|sis|sis6)_[a-z0-9_]+\.webp\?v=\d+$/);
+      expect(url).toMatch(
+        /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(vaaf5|sis|sis6)_[a-z0-9_]+\.webp\?v=\d+|p433_management_of_abnormal_operations\.webp)$/,
+      );
     }
     for (const slide of slides) {
       expect(slide).toMatch(/<!-- SLIDE VAAF-T5\.\d+: [^>]*\| Source: MEL REV80 [^>]*-->/);
@@ -1099,7 +1101,9 @@ describe("VAAF-T6", () => {
     const images = [...MCC_VAAF_T6.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
     expect(images).toHaveLength(VAAF_T6_SLIDE_COUNT);
     for (const url of images) {
-      expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_(vaaf6|sis|sis4|sis5|sis6|int)_[a-z0-9_]+\.webp\?v=\d+$/);
+      expect(url).toMatch(
+        /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_((vaaf6|sis|sis4|sis5|sis6|int)_[a-z0-9_]+|ewd_cfm)\.webp\?v=\d+$/,
+      );
     }
     for (const slide of slides) {
       expect(slide).toMatch(/<!-- SLIDE VAAF-T6\.\d+: [^>]*\| Source: FCTM [^>]*-->/);

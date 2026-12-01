@@ -185,7 +185,7 @@ const VAAF_T6_SLIDES: MccSlideSpec[] = [
     leftPct: 56,
     leftTitle: "ENGINE STALL",
     rightTitle: "ENGINE INDICATIONS",
-    image: sisFig("sis5_eng_overview", SIS5),
+    image: sisFig("ewd_cfm", SIS1),
     imageAlt: "Engine primary parameters on the E/WD",
     sourceRef: src("PR-AEP-ENG Engine Stall (p. 434–436)"),
     cards: [

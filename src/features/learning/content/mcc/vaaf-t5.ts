@@ -19,8 +19,9 @@ const IMG_VERSION = 1795641000;
 const fig = (name: string) => `${IMG_BASE}/fcom_a320_vaaf5_${name}.webp?v=${IMG_VERSION}`;
 /** Figuras FCOM ya publicadas (misma URL y versión que en su lección). */
 const sisFig = (name: string, version: number) => `${IMG_BASE}/fcom_a320_${name}.webp?v=${version}`;
-const SIS1 = 1795630000;
-const SIS6 = 1795638000;
+const SIS1 = 1795630001;
+const SIS6 = 1795638001;
+const STATUS_FIG = `${IMG_BASE}/p433_management_of_abnormal_operations.webp`;
 const src = (sections: string) => `Source: MEL REV80 ${sections}`;
 
 const VAAF_T5_SLIDES: MccSlideSpec[] = [
@@ -59,8 +60,8 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
     leftPct: 58,
     leftTitle: "INTRODUCTION TO THE MEL",
     rightTitle: "STATUS SD PAGE",
-    image: sisFig("sis_sd_page", SIS1),
-    imageAlt: "System display page",
+    image: STATUS_FIG,
+    imageAlt: "ECAM STATUS page showing Limitations, Deferred Procedures, Information and INOP SYS",
     sourceRef: src("GEN Introduction to the MEL (p. 431–432)"),
     cards: [
       {
@@ -304,8 +305,8 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
     leftPct: 58,
     leftTitle: "CRITERIA FOR DISPATCH · MAINTENANCE ACTION",
     rightTitle: "STATUS SD PAGE",
-    image: sisFig("sis_sd_page", SIS1),
-    imageAlt: "System display page",
+    image: STATUS_FIG,
+    imageAlt: "ECAM STATUS page showing Limitations, Deferred Procedures, Information and INOP SYS",
     sourceRef: src("MI-00-03 Criteria for Dispatch (p. 706); MI-00-04 Maintenance Action (p. 710)"),
     cards: [
       {
@@ -332,8 +333,8 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
     leftPct: 58,
     leftTitle: "ECAM AND MAINTENANCE STATUS",
     rightTitle: "STATUS SD PAGE",
-    image: sisFig("sis_sd_page", SIS1),
-    imageAlt: "System display page where the STATUS page shows MAINTENANCE messages",
+    image: STATUS_FIG,
+    imageAlt: "ECAM STATUS page showing Limitations, Deferred Procedures, Information and INOP SYS including maintenance items",
     sourceRef: src("MI-00-08 ECAM and Maintenance Status, bloque de la variante de referencia (p. 731–732)"),
     cards: [
       {
