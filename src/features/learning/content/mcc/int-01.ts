@@ -3,7 +3,9 @@
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Fuente del texto: FCTM 23MAR26, capítulo «Airbus Operational Philosophy — Design Philosophy»
- * (AOP-10-10 a AOP-10-40), bloques «Applicable to: ALL».
+ * (AOP-10-10 a AOP-10-40), bloques «Applicable to: ALL». En el bloque de fly-by-wire (1.10–1.13), además, texto del
+ * FCOM 23MAR26 DSC-27-10-10 y DSC-27-20 (normal law en cabeceo y alabeo, reconfiguración), solo bloques ALL o de la
+ * variante de referencia. El detalle de cada protección está en SOP-09 y el de las leyes degradadas en SOP-13.
  * Imágenes: figuras del FCOM 23MAR26 (DSC-27 Flight Controls y figuras ya publicadas de SIS-01/02 y SOP-04)
  * y la figura de tipos de procedimientos del propio FCTM (AOP-10-40).
  * Petición del HT (26-nov-2026): módulo de introducción a la filosofía Airbus antes de las SOP.
@@ -22,6 +24,8 @@ const fig = (name: string) => `${IMG_BASE}/fcom_a320_${name}.webp?v=${IMG_VERSIO
 const sisFig = (name: string) => `${IMG_BASE}/fcom_a320_sis_${name}.webp?v=1795630000`;
 const sis2Fig = (name: string) => `${IMG_BASE}/fcom_a320_sis_${name}.webp?v=1795631000`;
 const pubFig = (name: string) => `${IMG_BASE}/fcom_a320_${name}.webp`;
+/** Figura de arquitectura de mandos de vuelo publicada en SIS-04 (misma URL y versión). */
+const sis4Fig = (name: string) => `${IMG_BASE}/fcom_a320_sis4_${name}.webp?v=1795636001`;
 const src = (sections: string) => `Source: FCTM A320 ${sections}`;
 
 const INT_01_SLIDES: MccSlideSpec[] = [
@@ -310,40 +314,114 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   },
   // ── B. Fly-by-wire ───────────────────────────────────────────────────────
   {
-    comment: "SLIDE INT-01.10: Fly-by-wire — control law",
+    comment: "SLIDE INT-01.10: Fly-by-wire — basic principle and control law",
     eyebrow: EYEBROW,
-    title: "1.10 Fly-by-wire: la ley de control",
+    title: "1.10 Fly-by-wire: principio básico y ley de control",
     subtitle: "Fly-By-Wire · Design Principles",
-    leftPct: 45,
-    leftTitle: "FLY-BY-WIRE (AOP-10-30-10)",
-    rightTitle: "NORMAL LAW — LOAD FACTOR DEMAND",
-    image: fig("int_fctl_normal_law"),
-    imageAlt: "Normal law pitch: sidestick pulled, released and pushed, with the resulting load factor",
-    sourceRef: "Source: FCTM A320 AOP-10-30-10 Fly-By-Wire & FCOM A320 DSC-27-20-10 Normal Law",
+    leftPct: 58,
+    leftTitle: "FLY-BY-WIRE (AOP-10-30-10 · DSC-27-10-10)",
+    rightTitle: "FLIGHT CONTROL ARCHITECTURE",
+    image: sis4Fig("fctl_computers"),
+    imageAlt:
+      "Flight control architecture: ELAC, SEC and FAC computers, hydraulic power of each surface, and the mechanical control of the THS and the rudder",
+    sourceRef:
+      "Source: FCTM A320 AOP-10-30-10 Fly-By-Wire & FCOM A320 DSC-27-10-10 General / Basic Principle & DSC-27-20-10-10 Normal Law General",
     cards: [
       {
-        heading: "General",
+        heading: "Basic principle",
         paragraph:
-          "The relationship between the pilot input on the sidestick, and the aircraft response, is called the control law. The control law determines the handling characteristics of the aircraft.",
+          "The fly-by-wire system was designed and certified to render the new generation of aircraft even more safe, cost effective, and pleasant to fly.",
+        bullets: [
+          "Flight control surfaces are all electrically-controlled, and hydraulically-actuated. The stabilizer and rudder can also be mechanically-controlled.",
+          "Pilots use sidesticks to fly the aircraft in pitch and roll (and in yaw, indirectly, through turn coordination).",
+          "Computers interpret pilot input and move the flight control surfaces, as necessary, to follow their orders.",
+          "However, when in normal law, regardless of the pilot’s input, the computers will prevent excessive maneuvers and exceedance of the safe envelope in pitch and roll axis. However, as on conventional aircraft, the rudder has no such protection.",
+        ],
       },
       {
-        heading: "One of the PF's primary tasks",
+        heading: "Control law",
         paragraph:
-          "One of the PF's primary tasks is to maintain the aircraft within the limits of the normal flight envelope. However, some circumstances, due to extreme situations or aircraft mishandling, may provoke the violation of these limits.",
+          "The relationship between the pilot input on the sidestick, and the aircraft response, is called the control law. The control law determines the handling characteristics of the aircraft. Flight control normal law covers: three-axis control, flight envelope protection, and alleviation of maneuver loads.",
       },
     ],
   },
   {
-    comment: "SLIDE INT-01.11: Flight control protections",
+    comment: "SLIDE INT-01.11: Normal law — pitch control",
     eyebrow: EYEBROW,
-    title: "1.11 Protecciones de los mandos de vuelo",
+    title: "1.11 Normal law en cabeceo: el sidestick pide factor de carga",
+    subtitle: "Fly-By-Wire · Normal Law · Pitch Control",
+    leftPct: 60,
+    leftTitle: "NORMAL LAW — PITCH (DSC-27-20-10-20)",
+    rightTitle: "NORMAL LAW — LOAD FACTOR DEMAND",
+    image: fig("int_fctl_normal_law"),
+    imageAlt: "Normal law pitch: sidestick pulled, released and pushed, with the resulting load factor",
+    sourceRef: "Source: FCTM A320 AOP-10-30-10 Fly-By-Wire & FCOM A320 DSC-27-20-10-20 Pitch Control (Ground / Flight / Flare Mode)",
+    cards: [
+      {
+        heading: "Flight mode",
+        paragraph:
+          "The normal-law flight mode is a load-factor-demand mode with automatic trim and protection throughout the flight envelope.",
+        bullets: [
+          "The sidestick controllers set the elevator and THS to maintain load factor proportional to stick deflection and independent of speed.",
+          "With the sidestick at neutral, wings level, the system maintains 1 g in pitch (corrected for pitch attitude), and there is no need for the flight crew to trim by changing speed or configuration.",
+          "The flight crew only need to perform minor corrections on the sidestick, if the aircraft deviates from its intended flight path. If the flight crew senses an overcontrol, the sidestick should be released.",
+          "Pitch trim is automatic both in manual mode and when the autopilot is engaged. In normal turns (up to 33° of bank) the flight crew does not have to make any pitch corrections once the turn is established.",
+        ],
+      },
+      {
+        heading: "Ground mode · Flare mode",
+        bullets: [
+          "Ground mode is a direct relationship between sidestick deflection and elevator deflection. There is no auto trim.",
+          "When the aircraft passes 50 ft RA, the THS is frozen and the normal flight mode changes to flare mode. As the aircraft descends through 30 ft, the system begins to reduce the pitch attitude to -2° nose down over a period of 8 s. Consequently, to flare the aircraft, a gentle nose-up action by the pilot is required.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE INT-01.12: Normal law — lateral control",
+    eyebrow: EYEBROW,
+    title: "1.12 Normal law en alabeo: régimen de alabeo y viraje coordinado",
+    subtitle: "Fly-By-Wire · Normal Law · Lateral Control",
+    leftPct: 58,
+    leftTitle: "NORMAL LAW — LATERAL (DSC-27-20-10-30)",
+    rightTitle: "BANK ANGLE — 33° / 67°",
+    image: fig("int_fctl_bank_angle"),
+    imageAlt:
+      "Normal law lateral control: automatic turn coordination, automatic pitch trim and constant pitch and bank up to 33°, return to 33° beyond it, and bank angle limit of 67°",
+    sourceRef: "Source: FCTM A320 AOP-10-30-10 Fly-By-Wire & FCOM A320 DSC-27-20-10-30 Lateral Control (Normal Law / Bank Angle Protection)",
+    cards: [
+      {
+        heading: "In flight mode",
+        paragraph:
+          "Normal law combines control of the ailerons, spoilers (except N° 1 spoilers), and rudder (for turn coordination) in the sidestick. The pilot does not need to use the rudder for turn coordination.",
+        bullets: [
+          "While the system gives the pilot control of the roll and heading, it also limits the roll rate and bank angle, coordinates the turns, and damps the dutch roll.",
+          "The roll rate requested by the pilot during flight is proportional to the sidestick deflection, with a maximum rate of 15°/s when the sidestick is at the stop.",
+          "Up to 33°, the system holds the roll attitude constant when the sidestick is at neutral. If the flight crew releases the sidestick at a bank angle greater than 33°, the bank angle automatically reduces to 33°.",
+          "If the flight crew holds full lateral sidestick deflection, the bank angle goes to 67° and no further.",
+        ],
+      },
+      {
+        heading: "Ground · Flight · Flare",
+        bullets: [
+          "On the ground, the sidestick commands the aileron and roll spoiler surface deflection. The aircraft smoothly transitions to “in flight” mode shortly after liftoff.",
+          "When the aircraft is in “flare” mode, the lateral control is the same as in “in flight” mode. After touchdown, the aircraft smoothly transitions from “in flight” mode to “ground” mode.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE INT-01.13: Flight control protections",
+    eyebrow: EYEBROW,
+    title: "1.13 Protecciones de los mandos de vuelo",
     subtitle: "Fly-By-Wire · Flight Control Protections",
-    leftPct: 45,
+    leftPct: 66,
     leftTitle: "FLIGHT CONTROL PROTECTIONS (AOP-10-30-10)",
     rightTitle: "PITCH CONTROL — PROTECTIONS",
     image: fig("int_fctl_protections"),
     imageAlt: "Pitch control law with load factor, pitch attitude, high speed and AOA protections",
-    sourceRef: "Source: FCTM A320 AOP-10-30-10 Flight Control Protections & FCOM A320 DSC-27-20-10 Protections",
+    sourceRef:
+      "Source: FCTM A320 AOP-10-30-10 Flight Control Protections & FCOM A320 DSC-27-20-10 Protections & DSC-27-20-20 General (Reconfiguration Control Laws)",
     cards: [
       {
         heading: "The purpose of the flight control protections is to",
@@ -352,16 +430,25 @@ const INT_01_SLIDES: MccSlideSpec[] = [
           "Minimize the possibility of over-controlling, overstressing, or damaging the aircraft.",
         ],
       },
+      {
+        heading: "When protections are lost: 3 levels of reconfiguration",
+        paragraph:
+          "Depending on the failures occurring to the flight control system, or on its peripherals, there are 3 levels of reconfiguration: alternate law (two levels: with and without reduced protections), direct law, and mechanical. The ECAM and PFD indicate any control law degradation.",
+        bullets: [
+          "ECAM: FLT CTL ALTN LAW (PROT LOST) · FLT CTL DIRECT LAW (PROT LOST) · MAN PITCH TRIM USE.",
+          "PFD: amber crosses (X) appear, instead of the green protection symbols (=). When automatic pitch trim is no longer available, an amber “USE MAN PITCH TRIM” message appears below the FMA.",
+        ],
+      },
     ],
     alert: {
       level: "CAUTION",
-      text: "Despite system protections, the PF must not deliberately exceed the normal flight envelope. In addition, these protections are not designed to be structural limit protections (e.g. opposite rudder pedal inputs). Rather, they are designed to assist the PF in emergency and stressful situations, where only instinctive and rapid reactions will be effective.",
+      text: "One of the PF's primary tasks is to maintain the aircraft within the limits of the normal flight envelope. However, some circumstances, due to extreme situations or aircraft mishandling, may provoke the violation of these limits. Despite system protections, the PF must not deliberately exceed the normal flight envelope. In addition, these protections are not designed to be structural limit protections (e.g. opposite rudder pedal inputs). Rather, they are designed to assist the PF in emergency and stressful situations, where only instinctive and rapid reactions will be effective.",
     },
   },
   {
-    comment: "SLIDE INT-01.12: Sidestick operational benefits",
+    comment: "SLIDE INT-01.14: Sidestick operational benefits",
     eyebrow: EYEBROW,
-    title: "1.12 Sidestick: ventajas operativas",
+    title: "1.14 Sidestick: ventajas operativas",
     subtitle: "Fly-By-Wire · Sidestick",
     leftPct: 50,
     leftTitle: "SIDESTICK (AOP-10-30-10)",
@@ -390,9 +477,9 @@ const INT_01_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE INT-01.13: Use of sidestick",
+    comment: "SLIDE INT-01.15: Use of sidestick",
     eyebrow: EYEBROW,
-    title: "1.13 Uso del sidestick: solo vuela un piloto",
+    title: "1.15 Uso del sidestick: solo vuela un piloto",
     subtitle: "Fly-By-Wire · Utilization Principles",
     leftPct: 50,
     leftTitle: "USE OF SIDESTICK (AOP-10-30-20)",
@@ -420,9 +507,9 @@ const INT_01_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE INT-01.14: Non back-driven thrust lever concept",
+    comment: "SLIDE INT-01.16: Non back-driven thrust lever concept",
     eyebrow: EYEBROW,
-    title: "1.14 Palancas de empuje que no se mueven con el autothrust",
+    title: "1.16 Palancas de empuje que no se mueven con el autothrust",
     subtitle: "Fly-By-Wire · Thrust/Autothrust",
     leftPct: 52,
     leftTitle: "NON BACK-DRIVEN THRUST LEVER CONCEPT (AOP-10-30-10)",
@@ -442,9 +529,9 @@ const INT_01_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE INT-01.15: Flying in reconfiguration laws and mechanical backup",
+    comment: "SLIDE INT-01.17: Flying in reconfiguration laws and mechanical backup",
     eyebrow: EYEBROW,
-    title: "1.15 Volar en leyes degradadas y con mechanical backup",
+    title: "1.17 Volar en leyes degradadas y con mechanical backup",
     subtitle: "Fly-By-Wire · Reconfiguration Laws",
     leftPct: 55,
     leftTitle: "RECONFIGURATION LAWS (AOP-10-30-20)",
@@ -476,9 +563,9 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   },
   // ── C. Procedimientos ────────────────────────────────────────────────────
   {
-    comment: "SLIDE INT-01.16: Procedures design — SOP and supplementary procedures",
+    comment: "SLIDE INT-01.18: Procedures design — SOP and supplementary procedures",
     eyebrow: EYEBROW,
-    title: "1.16 Diseño de procedimientos: SOP y suplementarios",
+    title: "1.18 Diseño de procedimientos: SOP y suplementarios",
     subtitle: "Procedures Design · Normal Procedures",
     leftPct: 52,
     leftTitle: "PROCEDURES DESIGN (AOP-10-40)",
@@ -510,9 +597,9 @@ const INT_01_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE INT-01.17: Abnormal and emergency procedures design",
+    comment: "SLIDE INT-01.19: Abnormal and emergency procedures design",
     eyebrow: EYEBROW,
-    title: "1.17 Diseño de los procedimientos anormales y de emergencia",
+    title: "1.19 Diseño de los procedimientos anormales y de emergencia",
     subtitle: "Procedures Design · Abnormal and Emergency Procedures",
     leftPct: 52,
     leftTitle: "ABNORMAL AND EMERGENCY PROCEDURES (AOP-10-40)",
