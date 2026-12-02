@@ -284,7 +284,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "2.8 Amenazas: qué son y cómo identificarlas",
     subtitle: "How to Conduct Briefings · Threats",
-    leftPct: 58,
+    leftPct: 63,
     leftTitle: "THREATS (AOP-20)",
     rightTitle: "THREATS IN THE BRIEFING",
     image: pdp("p154_cockpit_preparation", 1795612605),
@@ -294,7 +294,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
       {
         heading: "Threats are all of the following",
         paragraph:
-          "Events or errors that occur beyond the influence of the flight crew · Increased operational complexity · Situations that must be managed to maintain the margin of safety. Using a checklist-style tool to identify threats creates an obstruction to the open-mind setting; memory aids may help, provided that they are not used in a checklist style manner.",
+          "Events or errors that occur beyond the influence of the flight crew · Increased operational complexity · Situations that must be managed to maintain the margin of safety. There is no limit to the possible number of threats that may occur. Using a checklist-style tool to identify threats creates an obstruction to the open-mind setting and out-of-the-box consideration; memory aids may help, provided that they are not used in a checklist style manner.",
       },
     ],
     table: {
@@ -310,36 +310,6 @@ const INT_02_SLIDES: MccSlideSpec[] = [
         ["Terrain", "High terrain · Unfamiliar environment · Complex visual approach"],
       ],
     },
-  },
-  {
-    comment: "SLIDE INT-02.8b: Video - TEM briefing",
-    eyebrow: EYEBROW,
-    title: "2.8b Vídeo: el briefing orientado a amenazas (TEM)",
-    subtitle: "How to Conduct Briefings · Threats",
-    leftPct: 42,
-    leftTitle: "THREATS (AOP-20)",
-    rightTitle: "VÍDEO · TEM BRIEFING",
-    video: {
-      youtubeId: "jhQOnSmXidg",
-      title: "Airbus Threat and Error Management (TEM) Briefing",
-      channel: "flysafe",
-      durationSeconds: 854,
-    },
-    sourceRef: "Source: FCTM A320 AOP-20 How to Conduct Briefings - Threats · Video: flysafe (YouTube jhQOnSmXidg, pending HT approval)",
-    cards: [
-      {
-        heading: "Threats are all of the following",
-        bullets: [
-          "Events or errors that occur beyond the influence of the flight crew.",
-          "Increased operational complexity.",
-          "Situations that must be managed to maintain the margin of safety.",
-        ],
-      },
-      {
-        heading: "Identification",
-        paragraph: "There is no limit to the possible number of threats that may occur. Using a checklist-style tool to identify threats creates an obstruction to the open-mind setting and out-of-the-box consideration. To help with threat identification, memory aids may be of help, provided that they are not used in a checklist style manner.",
-      },
-    ],
   },
   {
     comment: "SLIDE INT-02.9: Types of operational briefing and debriefing",

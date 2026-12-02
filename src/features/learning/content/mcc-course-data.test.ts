@@ -165,7 +165,6 @@ describe("MCC video embeds", () => {
       [MCC_INT_02.content_html, "DquDO2RRyoo"],
       [MCC_INT_02.content_html, "DOSPGHPrqao"],
       [MCC_INT_02.content_html, "csprlxip1WE"],
-      [MCC_INT_02.content_html, "jhQOnSmXidg"],
       [MCC_INT_02.content_html, "ZNT3MlZmZdY"],
       [MCC_INT_02.content_html, "pNL1h9BRTVk"],
       [MCC_INT_02.content_html, "Q9RNqbDEb0A"],
