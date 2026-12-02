@@ -519,7 +519,9 @@ const INT_02_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "ARRIVAL BRIEFING — NOTES (AOP-20)",
     rightTitle: "TEM — ARRIVAL BRIEFING",
-    image: pdp("p217_descent"),
+    // Cropped from the web editor on 2026-12-02 (lesson_media; original: pdp("p217_descent")).
+    image:
+      "https://wkxylgsauhruoopclfwm.supabase.co/storage/v1/object/public/course-covers/0cff202a-c552-4c1f-ae31-a2bc1635cac1/lessons/7951902f-7eb9-4d3d-8514-3e78400bc9a5.webp",
     imageAlt: "Threat and error management structure of the arrival briefing",
     sourceRef: "Source: FCTM A320 AOP-20 Arrival Briefing & Airbus Tutorial PDP Jan 2024 — Descent (p.217)",
     cards: [

@@ -262,7 +262,10 @@ describe("INT-02", () => {
     const images = [...MCC_INT_02.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
     expect(images).toHaveLength(INT_02_SLIDE_COUNT - lessonVideoCount(MCC_INT_02.content_html));
     for (const url of images) {
-      expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_[a-z0-9_]+|p\d{3}_[a-z_]+)\.webp(\?v=\d+)?$/);
+      // Hostalia PDP/FCOM figures, or an image cropped from the web editor (Supabase Storage).
+      expect(url).toMatch(
+        /^(https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_[a-z0-9_]+|p\d{3}_[a-z_]+)\.webp(\?v=\d+)?|https:\/\/wkxylgsauhruoopclfwm\.supabase\.co\/storage\/v1\/object\/public\/course-covers\/[0-9a-f-]+\/lessons\/[0-9a-f-]+\.webp)$/,
+      );
     }
     for (const slide of slides) {
       expect(slide).toMatch(/<!-- SLIDE INT-02\.\d+[bc]?: [^>]*\| Source: FCTM A320 AOP-20[^>]*-->/);

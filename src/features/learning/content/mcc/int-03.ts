@@ -99,10 +99,13 @@ const INT_03_SLIDES: MccSlideSpec[] = [
     subtitle: "Management of Abnormal Operations · Handling of Cockpit Controls",
     leftPct: 52,
     leftTitle: "HANDLING OF COCKPIT CONTROLS (AOP-30-20)",
-    rightTitle: "ENG MASTER LEVERS",
-    image: pubFig("eng_master_panel"),
-    imageAlt: "ENG MASTER levers, one of the controls crosschecked before any action",
-    sourceRef: src("AOP-30-20 General / Tasksharing Rules for Cockpit Controls Operation"),
+    rightTitle: "ACTIONS CONFIRMED BY BOTH PILOTS",
+    image: pdp("p432_management_of_abnormal_operations"),
+    imageAlt:
+      "Actions to be confirmed by both pilots: thrust levers, guarded controls, ENG MASTER levers, IR MODE selectors and cockpit CBs, with the PM request and PF confirmation sequence",
+    sourceRef: src(
+      "AOP-30-20 General / Tasksharing Rules for Cockpit Controls Operation & Airbus Tutorial PDP Jan 2024 — ECAM Procedure Actions to Be Confirmed by Both Pilots (p.432)",
+    ),
     cards: [
       {
         heading: "In flight, the PF and PM must crosscheck before any action on",
@@ -130,9 +133,10 @@ const INT_03_SLIDES: MccSlideSpec[] = [
     subtitle: "Management of Abnormal Operations · Handling of Cockpit Controls",
     leftPct: 55,
     leftTitle: "THRUST LEVERS / OVERHEAD PANEL (AOP-30-20)",
-    rightTitle: "AIR BLEED PANEL — X BLEED",
-    image: pubFig("air_bleed_panel"),
-    imageAlt: "AIR bleed panel with the crossbleed selector",
+    rightTitle: "OVERHEAD ACTION → SD CHECK",
+    image: pubFig("int3_overhead_sd"),
+    imageAlt:
+      "AIR COND overhead panel with the X BLEED selector (PM: AIR, X BLEED, CLOSE) and the BLEED SD page where the PM checks the crossbleed valve",
     sourceRef: src("AOP-30-20 Tasksharing Rules for Thrust Levers Operation / Handling Overhead Panel Control"),
     cards: [
       {
@@ -222,10 +226,13 @@ const INT_03_SLIDES: MccSlideSpec[] = [
     subtitle: "Management of Abnormal Operations · Stop ECAM",
     leftPct: 58,
     leftTitle: "STOP ECAM (AOP-30-30)",
-    rightTitle: "ELEC PANEL — SYSTEM RESET",
-    image: sis2Fig("elec_overhead"),
-    imageAlt: "ELEC overhead panel used for a system reset",
-    sourceRef: src("AOP-30-30 Stop ECAM / If the ECAM Warning Disappears / Handling of QRH"),
+    rightTitle: "STATUS PAGE — STOP ECAM",
+    image: pdp("p426_management_of_abnormal_operations"),
+    imageAlt:
+      "STATUS page tasksharing: PM announces STATUS, PF orders STOP ECAM, consider the acceleration flow pattern, normal checklists, system reset (refer to QRH) or engine relight, then CONTINUE ECAM and STATUS READ",
+    sourceRef: src(
+      "AOP-30-30 Stop ECAM / If the ECAM Warning Disappears / Handling of QRH & Airbus Tutorial PDP Jan 2024 — Status Page (p.426)",
+    ),
     cards: [
       {
         heading: "In all cases, the flight crew must stop the ECAM actions before reading the STATUS page, in order to",
