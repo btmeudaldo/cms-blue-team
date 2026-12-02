@@ -203,7 +203,7 @@ describe("MCC video embeds", () => {
 });
 
 describe("MCC pacing", () => {
-  it("computes min_seconds from per-slide words + image (120 wpm + 20 s) or full video duration, rounded to 1 min", () => {
+  it("computes min_seconds from per-slide words + image (135 wpm + 20 s) or full video duration, rounded to 1 min", () => {
     expect(MCC_SECONDS_PER_SLIDE).toBe(120);
     expect(mccMinSeconds(20)).toBe(2400);
     for (const lesson of MCC_PDP_LESSONS) {

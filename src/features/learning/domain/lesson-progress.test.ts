@@ -109,11 +109,11 @@ describe("server acknowledged lesson time", () => {
     expect(hasSlideImage(mediumSlide)).toBe(false);
     expect(hasSlideImage(mediumWithImg)).toBe(true);
 
-    // Pausado: 120 ppm (0.5 s/palabra) + 20 s por imagen, acotado a 35..180 s
-    expect(estimateSlideSeconds(shortSlide)).toBe(35);
-    expect(estimateSlideSeconds(mediumSlide)).toBe(55);
-    expect(estimateSlideSeconds(mediumWithImg)).toBe(75);
-    expect(estimateSlideSeconds(denseSlide)).toBe(115);
+    // Equilibrado: 135 ppm (~0.44 s/palabra) + 20 s por imagen, acotado a 30..160 s
+    expect(estimateSlideSeconds(shortSlide)).toBe(30);
+    expect(estimateSlideSeconds(mediumSlide)).toBe(49);
+    expect(estimateSlideSeconds(mediumWithImg)).toBe(69);
+    expect(estimateSlideSeconds(denseSlide)).toBe(102);
 
     const targets = getSlideTargetSecondsList(900, [shortSlide, mediumSlide, denseSlide]);
     expect(targets).toHaveLength(3);

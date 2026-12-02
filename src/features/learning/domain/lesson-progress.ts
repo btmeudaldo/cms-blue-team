@@ -36,11 +36,11 @@ export function getSlideVideoSeconds(slideHtml: string): number {
   return total;
 }
 
-/** Perfil inicial (pausado): 120 ppm (0,5 s/palabra) + 20 s por imagen, acotado a 35–180 s. */
-export const SLIDE_READING_WPM = 120;
+/** Perfil equilibrado: 135 ppm (~0,44 s/palabra) + 20 s por imagen, acotado a 30–160 s. */
+export const SLIDE_READING_WPM = 135;
 export const SLIDE_IMAGE_SECONDS = 20;
-export const SLIDE_MIN_SECONDS = 35;
-export const SLIDE_MAX_SECONDS = 180;
+export const SLIDE_MIN_SECONDS = 30;
+export const SLIDE_MAX_SECONDS = 160;
 
 export function hasSlideImage(slideHtml: string): boolean {
   if (!slideHtml) return false;
