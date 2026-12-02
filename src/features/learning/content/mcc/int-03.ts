@@ -259,10 +259,13 @@ const INT_03_SLIDES: MccSlideSpec[] = [
     subtitle: "Management of Abnormal Operations · Advisory / Spurious Caution",
     leftPct: 52,
     leftTitle: "ADVISORY / SPURIOUS CAUTION (AOP-30-40 · AOP-30-50)",
-    rightTitle: "ECAM CONTROL PANEL — EMER CANC",
-    image: pubFig("ecam_control_panel"),
-    imageAlt: "ECAM control panel with the EMER CANC pushbutton",
-    sourceRef: src("AOP-30-40 Handling of Advisory / AOP-30-50 Spurious Caution"),
+    rightTitle: "ADVISORY · EMER CANC",
+    image: `${pubFig("int3_advisory_emer_canc")}?v=1795700000`,
+    imageAlt:
+      "Advisory tasksharing: announce ADVISORY ON system, PM analyzes the SD page and monitors the drifting parameter, QRH advisory conditions if time permits; below, the ECAM control panel with the EMER CANC pushbutton for a spurious caution",
+    sourceRef: src(
+      "AOP-30-40 Handling of Advisory / AOP-30-50 Spurious Caution & Airbus Tutorial PDP Jan 2024 — Advisory (p.421)",
+    ),
     cards: [
       {
         heading: "Advisory",
