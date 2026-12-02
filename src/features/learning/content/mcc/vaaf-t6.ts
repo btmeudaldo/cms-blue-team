@@ -10,7 +10,7 @@
  * Figuras: tres nuevas del FCTM (CL–AOA, efecto de speed brakes y hielo, estrategias de step climb) y figuras
  * FCOM ya publicadas.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -394,7 +394,7 @@ export const MCC_VAAF_T6: MccLesson = {
   slug: "vaaf-t6-reactores-ala-flecha",
   sequence_order: 29,
   lesson_order: 29,
-  min_seconds: mccMinSeconds(VAAF_T6_SLIDES.length, mccVideoSeconds(VAAF_T6_SLIDES)),
+  min_seconds: mccLessonMinSeconds(VAAF_T6_SLIDES),
   module_title: MCC_MODULES.VAAF,
   content_html: joinSlides(VAAF_T6_SLIDES),
 };

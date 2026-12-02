@@ -15,7 +15,7 @@
  * circle ya en SOP-06); 244 y 261 usadas en versiones limpias A320 (variante de referencia).
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -831,7 +831,7 @@ export const MCC_SOP_07: MccLesson = {
   slug: "sop-07-aproximacion-2d-3d",
   sequence_order: 10,
   lesson_order: 10,
-  min_seconds: mccMinSeconds(SOP_07_SLIDES.length, mccVideoSeconds(SOP_07_SLIDES)),
+  min_seconds: mccLessonMinSeconds(SOP_07_SLIDES),
   module_title: MCC_MODULES.NORMAL_SOP,
   content_html: joinSlides(SOP_07_SLIDES),
 };

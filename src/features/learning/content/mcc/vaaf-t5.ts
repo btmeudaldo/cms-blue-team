@@ -8,7 +8,7 @@
  * Figuras: recortes de la MEL por debajo de la cabecera (sin nombre del operador ni matrículas) con el ejemplo
  * AUTO FLT AP OFF → ítem 22-10-01A → procedimiento operacional, y figuras FCOM ya publicadas (SIS-01, SIS-06).
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -388,7 +388,7 @@ export const MCC_VAAF_T5: MccLesson = {
   slug: "vaaf-t5-uso-mel",
   sequence_order: 28,
   lesson_order: 28,
-  min_seconds: mccMinSeconds(VAAF_T5_SLIDES.length, mccVideoSeconds(VAAF_T5_SLIDES)),
+  min_seconds: mccLessonMinSeconds(VAAF_T5_SLIDES),
   module_title: MCC_MODULES.VAAF,
   content_html: joinSlides(VAAF_T5_SLIDES),
 };

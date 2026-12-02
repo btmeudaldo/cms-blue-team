@@ -9,7 +9,7 @@
  * intermitente, aislamiento de ventilación de bodega).
  * Sin repetir: el arranque del APU en las SOP y los procedimientos de fuego/humo de SOP-12/13.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -485,7 +485,7 @@ export const MCC_SIS_03: MccLesson = {
   slug: "sis-03-neumatico-aire-apu-fuego-hielo",
   sequence_order: 20,
   lesson_order: 20,
-  min_seconds: mccMinSeconds(SIS_03_SLIDES.length, mccVideoSeconds(SIS_03_SLIDES)),
+  min_seconds: mccLessonMinSeconds(SIS_03_SLIDES),
   module_title: MCC_MODULES.SYSTEMS,
   content_html: joinSlides(SIS_03_SLIDES),
 };

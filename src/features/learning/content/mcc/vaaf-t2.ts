@@ -8,7 +8,7 @@
  * y referencias a su manual de operaciones. No se usan las capturas de la EFB del Performance Manual porque muestran
  * matrículas. Los límites del avión están en VAAF-T1; las páginas del MCDU, en SIS-06.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -613,7 +613,7 @@ export const MCC_VAAF_T2: MccLesson = {
   slug: "vaaf-t2-performance-planificacion",
   sequence_order: 25,
   lesson_order: 25,
-  min_seconds: mccMinSeconds(VAAF_T2_SLIDES.length, mccVideoSeconds(VAAF_T2_SLIDES)),
+  min_seconds: mccLessonMinSeconds(VAAF_T2_SLIDES),
   module_title: MCC_MODULES.VAAF,
   content_html: joinSlides(VAAF_T2_SLIDES),
 };

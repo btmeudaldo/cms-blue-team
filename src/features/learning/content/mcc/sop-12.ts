@@ -18,7 +18,7 @@
  * rótulos de tipo de la barra y la caja de alerta del otro tipo.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, insertVideoSlides, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -582,7 +582,7 @@ export const MCC_SOP_12: MccLesson = {
   slug: "sop-12-emergencias-i",
   sequence_order: 15,
   lesson_order: 15,
-  min_seconds: mccMinSeconds(SOP_12_SLIDES.length, mccVideoSeconds(SOP_12_SLIDES)),
+  min_seconds: mccLessonMinSeconds(SOP_12_SLIDES),
   module_title: MCC_MODULES.ABNORMAL_SOP,
   content_html: joinSlides(SOP_12_SLIDES),
 };

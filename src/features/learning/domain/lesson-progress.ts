@@ -36,16 +36,47 @@ export function getSlideVideoSeconds(slideHtml: string): number {
   return total;
 }
 
+/** Perfil inicial (pausado): 120 ppm (0,5 s/palabra) + 20 s por imagen, acotado a 35–180 s. */
+export const SLIDE_READING_WPM = 120;
+export const SLIDE_IMAGE_SECONDS = 20;
+export const SLIDE_MIN_SECONDS = 35;
+export const SLIDE_MAX_SECONDS = 180;
+
+export function hasSlideImage(slideHtml: string): boolean {
+  if (!slideHtml) return false;
+  const noComments = slideHtml.replace(/<!--[\s\S]*?-->/g, "");
+  return /<img\s/i.test(noComments);
+}
+
 export function getSlideWordCount(slideHtml: string): number {
   if (!slideHtml) return 0;
   const noComments = slideHtml.replace(/<!--[\s\S]*?-->/g, "");
-  const leftBodyMatch = noComments.match(
-    /<div class="space-y-1\.5 py-0\.5[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/,
-  );
-  const target = leftBodyMatch ? leftBodyMatch[0] : noComments;
+  const gridAttrIdx = noComments.indexOf("data-left-pct=");
+  const gridContentStart =
+    gridAttrIdx >= 0 ? noComments.indexOf(">", gridAttrIdx) : -1;
+  const target =
+    gridContentStart >= 0 ? noComments.slice(gridContentStart + 1) : noComments;
   const plainText = target.replace(/<[^>]+>/g, " ").trim();
   if (!plainText) return 0;
   return plainText.split(/\s+/).filter(Boolean).length;
+}
+
+/**
+ * Tiempo estimado de estudio de una diapositiva:
+ * - Si contiene vídeo (`data-video-seconds`), toma exactamente todo el tiempo del vídeo.
+ * - Si es de texto o texto + imagen, suma tiempo de lectura por palabras (`SLIDE_READING_WPM`)
+ *   más `SLIDE_IMAGE_SECONDS` si lleva imagen, acotado entre `SLIDE_MIN_SECONDS` y `SLIDE_MAX_SECONDS`.
+ */
+export function estimateSlideSeconds(slideHtml: string): number {
+  const videoSeconds = getSlideVideoSeconds(slideHtml);
+  if (videoSeconds > 0) return videoSeconds;
+  const words = getSlideWordCount(slideHtml);
+  const readingSeconds = Math.round((words / SLIDE_READING_WPM) * 60);
+  const imageSeconds = hasSlideImage(slideHtml) ? SLIDE_IMAGE_SECONDS : 0;
+  return Math.max(
+    SLIDE_MIN_SECONDS,
+    Math.min(SLIDE_MAX_SECONDS, readingSeconds + imageSeconds),
+  );
 }
 
 export function getSlideTargetSecondsList(
@@ -59,17 +90,20 @@ export function getSlideTargetSecondsList(
   const videoSecondsList = slides.map(getSlideVideoSeconds);
   const totalVideoSeconds = videoSecondsList.reduce((sum, s) => sum + s, 0);
   const remainingBudget = Math.max(0, safeMin - totalVideoSeconds);
-  const weights = slides.map(
-    (s) => Math.max(25, Math.min(220, getSlideWordCount(s))) + 25,
+  const weights = slides.map((s, idx) =>
+    videoSecondsList[idx] > 0 ? 0 : estimateSlideSeconds(s),
   );
   const totalWeight = weights.reduce((sum, w) => sum + w, 0);
 
   return weights.map((weight, idx) => {
+    if (videoSecondsList[idx] > 0) {
+      return Math.max(1, videoSecondsList[idx]);
+    }
     const base =
       remainingBudget > 0 && totalWeight > 0
         ? Math.ceil((remainingBudget * weight) / totalWeight)
         : 0;
-    return Math.max(1, base + videoSecondsList[idx]);
+    return Math.max(1, base);
   });
 }
 

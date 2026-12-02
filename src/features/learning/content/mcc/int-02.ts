@@ -9,7 +9,7 @@
  * Sin repetir: el punto «DEPARTURE/ARRIVAL BRIEFING … PERFORM» de las SOP (SOP-03, SOP-07) remite aquí para
  * la técnica y la estructura del briefing.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -633,7 +633,7 @@ export const MCC_INT_02: MccLesson = {
   slug: "int-02-reparto-tareas-briefings",
   sequence_order: 2,
   lesson_order: 2,
-  min_seconds: mccMinSeconds(INT_02_SLIDES.length, mccVideoSeconds(INT_02_SLIDES)),
+  min_seconds: mccLessonMinSeconds(INT_02_SLIDES),
   module_title: MCC_MODULES.INTRO,
   content_html: joinSlides(INT_02_SLIDES),
 };

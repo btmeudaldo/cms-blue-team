@@ -14,7 +14,7 @@
  * (callouts ya cubiertos en SOP-01). La 184 se reutiliza de SOP-01.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -594,7 +594,7 @@ export const MCC_SOP_05: MccLesson = {
   slug: "sop-05-rodaje-despegue",
   sequence_order: 8,
   lesson_order: 8,
-  min_seconds: mccMinSeconds(SOP_05_SLIDES.length, mccVideoSeconds(SOP_05_SLIDES)),
+  min_seconds: mccLessonMinSeconds(SOP_05_SLIDES),
   module_title: MCC_MODULES.NORMAL_SOP,
   content_html: joinSlides(SOP_05_SLIDES),
 };

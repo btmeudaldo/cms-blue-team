@@ -9,7 +9,7 @@
  * Petición del HT (26-nov-2026): módulo de introducción a la filosofía Airbus antes de las SOP.
  * Sin repetir: las Golden Rules y el reparto PF/PM están en SOP-01; la gestión ECAM/QRH/OEB en SOP-11.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -550,7 +550,7 @@ export const MCC_INT_01: MccLesson = {
   slug: "int-01-filosofia-diseno-airbus",
   sequence_order: 1,
   lesson_order: 1,
-  min_seconds: mccMinSeconds(INT_01_SLIDES.length, mccVideoSeconds(INT_01_SLIDES)),
+  min_seconds: mccLessonMinSeconds(INT_01_SLIDES),
   module_title: MCC_MODULES.INTRO,
   content_html: joinSlides(INT_01_SLIDES),
 };

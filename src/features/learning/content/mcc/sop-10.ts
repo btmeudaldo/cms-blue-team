@@ -17,7 +17,7 @@
  * p353, p368 y p397 usan versiones *_a320.webp (limpias de botones UI recortados arriba y de rotulación A340).
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, insertVideoSlides, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -334,7 +334,7 @@ export const MCC_SOP_10: MccLesson = {
   slug: "sop-10-ils-raw-data-lvo",
   sequence_order: 13,
   lesson_order: 13,
-  min_seconds: mccMinSeconds(SOP_10_SLIDES.length, mccVideoSeconds(SOP_10_SLIDES)),
+  min_seconds: mccLessonMinSeconds(SOP_10_SLIDES),
   module_title: MCC_MODULES.NORMAL_SOP,
   content_html: joinSlides(SOP_10_SLIDES),
 };

@@ -7,6 +7,7 @@
  * Los imports relativos llevan extensión `.ts` para que los scripts de siembra
  * (`node scripts/seed_mcc_course.mjs`) puedan cargar estos módulos sin compilar.
  */
+import { estimateSlideSeconds } from "../../domain/lesson-progress.ts";
 
 export interface MccCard {
   heading: string;
@@ -279,14 +280,27 @@ export function joinSlides(slides: MccSlideSpec[]): string {
 }
 
 /**
- * Ritmo de estudio: 2 min por diapositiva de texto (30-nov-2026; antes 2,5 min). El HT ve excesivo el tiempo de la
- * parte escrita y prefiere dedicar ese tiempo a vídeos.
+ * Tiempo mínimo computable de una lección MCC según su contenido real:
+ * suma `estimateSlideSeconds` de cada diapositiva (palabras + imagen, o duración íntegra si es vídeo),
+ * redondeado al minuto (`60 s`).
+ */
+export function mccLessonMinSeconds(slidesOrHtml: MccSlideSpec[] | string): number {
+  const htmlSlides =
+    typeof slidesOrHtml === "string"
+      ? slidesOrHtml.split("<!-- pagebreak -->")
+      : slidesOrHtml.map(buildMccSlide);
+  if (htmlSlides.length === 0) return 0;
+  const total = htmlSlides.reduce((sum, html) => sum + estimateSlideSeconds(html), 0);
+  return Math.max(60, Math.round(total / 60) * 60);
+}
+
+/**
+ * Ritmo de estudio: 2 min por diapositiva de texto (referencia legada para pruebas unitarias).
  */
 export const MCC_SECONDS_PER_SLIDE = 120;
 
 /**
- * Tiempo mínimo computable de una lección: diapositivas × MCC_SECONDS_PER_SLIDE más la duración de los vídeos,
- * redondeado a 5 min.
+ * Tiempo mínimo computable de una lección (fórmula legada por conteo fijo de diapositivas).
  */
 export function mccMinSeconds(slideCount: number, videoSeconds = 0): number {
   return Math.round((slideCount * MCC_SECONDS_PER_SLIDE + videoSeconds) / 300) * 300;

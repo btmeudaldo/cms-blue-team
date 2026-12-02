@@ -8,7 +8,7 @@
  * figuras ya publicadas (INT-01, SIS-05).
  * Sin repetir: AoA, régimen de vuelo y VA están en VAAF-T3.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -450,7 +450,7 @@ export const MCC_VAAF_T4: MccLesson = {
   slug: "vaaf-t4-uprt-recuperacion-actitudes-extremas",
   sequence_order: 27,
   lesson_order: 27,
-  min_seconds: mccMinSeconds(VAAF_T4_SLIDES.length, mccVideoSeconds(VAAF_T4_SLIDES)),
+  min_seconds: mccLessonMinSeconds(VAAF_T4_SLIDES),
   module_title: MCC_MODULES.VAAF,
   content_html: joinSlides(VAAF_T4_SLIDES),
 };

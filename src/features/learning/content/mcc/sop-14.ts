@@ -17,7 +17,7 @@
  * resto, texto redundante.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, insertVideoSlides, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -472,7 +472,7 @@ export const MCC_SOP_14: MccLesson = {
   slug: "sop-14-avisos-trayectoria",
   sequence_order: 17,
   lesson_order: 17,
-  min_seconds: mccMinSeconds(SOP_14_SLIDES.length, mccVideoSeconds(SOP_14_SLIDES)),
+  min_seconds: mccLessonMinSeconds(SOP_14_SLIDES),
   module_title: MCC_MODULES.ABNORMAL_SOP,
   content_html: joinSlides(SOP_14_SLIDES),
 };

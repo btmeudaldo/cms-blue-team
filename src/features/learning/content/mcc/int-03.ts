@@ -10,7 +10,7 @@
  * Sin repetir: el «cómo» paso a paso del ECAM, la STATUS, el QRH y el Summary está en SOP-11 (PDP);
  * aquí va el «por qué» del FCTM (secuencia, manejo de mandos, reparto de tareas, parar el ECAM).
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -492,7 +492,7 @@ export const MCC_INT_03: MccLesson = {
   slug: "int-03-anormales-golden-rules",
   sequence_order: 3,
   lesson_order: 3,
-  min_seconds: mccMinSeconds(INT_03_SLIDES.length, mccVideoSeconds(INT_03_SLIDES)),
+  min_seconds: mccLessonMinSeconds(INT_03_SLIDES),
   module_title: MCC_MODULES.INTRO,
   content_html: joinSlides(INT_03_SLIDES),
 };

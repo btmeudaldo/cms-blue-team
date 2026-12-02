@@ -15,7 +15,7 @@
  * esquema de la vuelta exterior (FCOM PRO-NOR-SOP-05, Applicable to: ALL).
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -965,7 +965,7 @@ export const MCC_SOP_03: MccLesson = {
   slug: "sop-03-inspeccion-exterior-preparacion-cabina",
   sequence_order: 6,
   lesson_order: 6,
-  min_seconds: mccMinSeconds(SOP_03_SLIDES.length, mccVideoSeconds(SOP_03_SLIDES)),
+  min_seconds: mccLessonMinSeconds(SOP_03_SLIDES),
   module_title: MCC_MODULES.NORMAL_SOP,
   content_html: joinSlides(SOP_03_SLIDES),
 };

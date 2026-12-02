@@ -9,7 +9,7 @@
  * Sin repetir: arranque, ignición y FADEC en el arranque están en SOP-04; EGPWS y TCAS, en SOP-14; las palancas
  * de empuje desde la filosofía, en INT-01. Sin equipos opcionales (tercera MCDU, ADF, GLS/MLS, RMP3).
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -450,7 +450,7 @@ export const MCC_SIS_05: MccLesson = {
   slug: "sis-05-motores-auto-flight-navegacion",
   sequence_order: 22,
   lesson_order: 22,
-  min_seconds: mccMinSeconds(SIS_05_SLIDES.length, mccVideoSeconds(SIS_05_SLIDES)),
+  min_seconds: mccLessonMinSeconds(SIS_05_SLIDES),
   module_title: MCC_MODULES.SYSTEMS,
   content_html: joinSlides(SIS_05_SLIDES),
 };

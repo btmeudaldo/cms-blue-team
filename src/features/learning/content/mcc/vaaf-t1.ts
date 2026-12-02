@@ -8,7 +8,7 @@
  * Sin equipos opcionales: sin GLS/MLS, HUD, despegue con derate, ventiladores de frenos, repelente de lluvia ni QFE.
  * Performance (Performance Manual) y planificación (cartas IFR y CFP) van en la lección siguiente.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -604,7 +604,7 @@ export const MCC_VAAF_T1: MccLesson = {
   slug: "vaaf-t1-limitaciones-a320",
   sequence_order: 24,
   lesson_order: 24,
-  min_seconds: mccMinSeconds(VAAF_T1_SLIDES.length, mccVideoSeconds(VAAF_T1_SLIDES)),
+  min_seconds: mccLessonMinSeconds(VAAF_T1_SLIDES),
   module_title: MCC_MODULES.VAAF,
   content_html: joinSlides(VAAF_T1_SLIDES),
 };

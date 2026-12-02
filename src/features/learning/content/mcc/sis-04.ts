@@ -9,7 +9,7 @@
  * situación anormal, en SOP-13; las máscaras de oxígeno de cabina, en SOP-13. Aquí, la arquitectura y los
  * paneles/páginas ECAM. Sin equipos opcionales (puerta de carga trasera tapada en la figura, cuarta máscara).
  */
-import { MCC_MODULES, insertVideoSlides, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -483,7 +483,7 @@ export const MCC_SIS_04: MccLesson = {
   slug: "sis-04-mandos-tren-puertas-oxigeno",
   sequence_order: 21,
   lesson_order: 21,
-  min_seconds: mccMinSeconds(SIS_04_SLIDES.length, mccVideoSeconds(SIS_04_SLIDES)),
+  min_seconds: mccLessonMinSeconds(SIS_04_SLIDES),
   module_title: MCC_MODULES.SYSTEMS,
   content_html: joinSlides(SIS_04_SLIDES),
 };

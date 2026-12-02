@@ -8,7 +8,7 @@
  * texto, así que esas diapositivas reutilizan figuras FCOM ya publicadas en SIS-01, SIS-04, SIS-06 e INT-01.
  * Sin repetir: las leyes y protecciones en detalle están en INT-01 y SIS-04; la recuperación, en VAAF-T4.
  */
-import { MCC_MODULES, joinSlides, mccMinSeconds, mccVideoSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -388,7 +388,7 @@ export const MCC_VAAF_T3: MccLesson = {
   slug: "vaaf-t3-uprt-monitorizacion-aerodinamica",
   sequence_order: 26,
   lesson_order: 26,
-  min_seconds: mccMinSeconds(VAAF_T3_SLIDES.length, mccVideoSeconds(VAAF_T3_SLIDES)),
+  min_seconds: mccLessonMinSeconds(VAAF_T3_SLIDES),
   module_title: MCC_MODULES.VAAF,
   content_html: joinSlides(VAAF_T3_SLIDES),
 };

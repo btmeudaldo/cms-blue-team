@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   canCompleteLesson,
+  estimateSlideSeconds,
   formatLessonSeconds,
   getSlideRealMinSeconds,
   getSlideRealMinSecondsForIndex,
   getSlideTargetSecondsList,
   getSlideVideoSeconds,
   getSlideWordCount,
+  hasSlideImage,
   remainingLessonSeconds,
   restoreSlideProgressFromActiveSeconds,
 } from "./lesson-progress";
@@ -67,7 +69,7 @@ describe("server acknowledged lesson time", () => {
     ).toBe(true);
   });
 
-  it("allocates data-video-seconds to the video slide instead of inflating text slides", () => {
+  it("allocates exact data-video-seconds to video slides and splits remaining budget across text slides", () => {
     const textSlide = '<div class="lesson-slide-container"><p>Text</p></div>';
     const videoSlide =
       '<div class="lesson-slide-container"><div class="lesson-video-wrapper" data-video-seconds="452"></div></div>';
@@ -78,29 +80,40 @@ describe("server acknowledged lesson time", () => {
 
     const slidesOneVideo = slidesNoVideo.map((s, idx) => (idx === 4 ? videoSlide : s));
     expect(getSlideVideoSeconds(videoSlide)).toBe(452);
-    expect(getSlideRealMinSecondsForIndex(2700, slidesOneVideo, 0)).toBe(150);
-    expect(getSlideRealMinSecondsForIndex(2700, slidesOneVideo, 4)).toBe(602);
+    expect(getSlideRealMinSecondsForIndex(2700, slidesOneVideo, 0)).toBe(161);
+    expect(getSlideRealMinSecondsForIndex(2700, slidesOneVideo, 4)).toBe(452);
 
     const secondVideoSlide =
       '<div class="lesson-slide-container"><div class="lesson-video-wrapper" data-video-seconds="300"></div></div>';
     const slidesTwoVideos = slidesOneVideo.map((s, idx) => (idx === 10 ? secondVideoSlide : s));
-    expect(getSlideRealMinSecondsForIndex(3000, slidesTwoVideos, 1)).toBe(150);
-    expect(getSlideRealMinSecondsForIndex(3000, slidesTwoVideos, 4)).toBe(602);
-    expect(getSlideRealMinSecondsForIndex(3000, slidesTwoVideos, 10)).toBe(450);
+    expect(getSlideRealMinSecondsForIndex(3000, slidesTwoVideos, 1)).toBe(173);
+    expect(getSlideRealMinSecondsForIndex(3000, slidesTwoVideos, 4)).toBe(452);
+    expect(getSlideRealMinSecondsForIndex(3000, slidesTwoVideos, 10)).toBe(300);
 
     expect(getSlideRealMinSecondsForIndex(300, [textSlide, videoSlide], 0)).toBe(1);
     expect(getSlideRealMinSecondsForIndex(300, [textSlide, videoSlide], 1)).toBe(452);
   });
 
-  it("weights per-slide target times by content density while preserving lesson totals", () => {
-    const makeSlide = (words: number) =>
-      `<div class="lesson-slide-container"><div class="space-y-1.5 py-0.5 text-sm">${Array.from({ length: words }, (_, i) => `w${i}`).join(" ")}</div></div></div>`;
+  it("estimates slide time from word count (both columns), image presence, or full video duration", () => {
+    const makeSlide = (words: number, withImg = false) =>
+      `<div class="lesson-slide-container"><div class="grid" data-left-pct="50"><div>${Array.from({ length: words }, (_, i) => `w${i}`).join(" ")}</div>${withImg ? '<img src="fig.webp" alt="fig" />' : ""}</div></div>`;
     const shortSlide = makeSlide(54);
     const mediumSlide = makeSlide(110);
+    const mediumWithImg = makeSlide(110, true);
     const denseSlide = makeSlide(229);
+    const twoColSlide = `<div class="lesson-slide-container"><h1>Header ignored</h1><div class="grid" data-left-pct="50"><div>${Array.from({ length: 100 }, (_, i) => `l${i}`).join(" ")}</div><div>${Array.from({ length: 120 }, (_, i) => `r${i}`).join(" ")}</div></div></div>`;
 
     expect(getSlideWordCount(shortSlide)).toBe(54);
     expect(getSlideWordCount(denseSlide)).toBe(229);
+    expect(getSlideWordCount(twoColSlide)).toBe(220);
+    expect(hasSlideImage(mediumSlide)).toBe(false);
+    expect(hasSlideImage(mediumWithImg)).toBe(true);
+
+    // Pausado: 120 ppm (0.5 s/palabra) + 20 s por imagen, acotado a 35..180 s
+    expect(estimateSlideSeconds(shortSlide)).toBe(35);
+    expect(estimateSlideSeconds(mediumSlide)).toBe(55);
+    expect(estimateSlideSeconds(mediumWithImg)).toBe(75);
+    expect(estimateSlideSeconds(denseSlide)).toBe(115);
 
     const targets = getSlideTargetSecondsList(900, [shortSlide, mediumSlide, denseSlide]);
     expect(targets).toHaveLength(3);
@@ -108,9 +121,13 @@ describe("server acknowledged lesson time", () => {
     expect(targets[1]).toBeLessThan(targets[2]);
     expect(targets.reduce((a, b) => a + b, 0)).toBeGreaterThanOrEqual(900);
 
-    const withVideo = `${mediumSlide}<div class="lesson-video-wrapper" data-video-seconds="300"></div>`;
-    const targetsWithVideo = getSlideTargetSecondsList(1200, [shortSlide, withVideo, denseSlide]);
-    expect(targetsWithVideo[1] - targets[1]).toBe(300);
+    const targetsImg = getSlideTargetSecondsList(300, [mediumSlide, mediumWithImg]);
+    expect(targetsImg[1]).toBeGreaterThan(targetsImg[0]);
+
+    const withVideo = `${mediumWithImg}<div class="lesson-video-wrapper" data-video-seconds="300"></div>`;
+    expect(estimateSlideSeconds(withVideo)).toBe(300);
+    const targetsWithVideo = getSlideTargetSecondsList(900, [shortSlide, withVideo, denseSlide]);
+    expect(targetsWithVideo[1]).toBe(300);
   });
 
   it("restores completed slides, partial elapsed time and resume index from active_seconds", () => {
