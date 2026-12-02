@@ -16,14 +16,22 @@ import { updateSlideVisibilityAction } from "@/app/actions/lesson.actions";
 
 import {
   completeLessonAction,
+  getVideoProgressAction,
+  getVideoSaveTokenAction,
   heartbeatLessonAction,
   pauseLessonAction,
+  saveVideoProgressAction,
+  saveVideoProgressOnUnload,
   resumeLessonAction,
   startLessonAction,
 } from "@/app/actions/progress.actions";
 import {
   canCompleteLesson,
+  formatLessonSeconds,
+  getSlideTargetSecondsList,
+  getSlideVideoSeconds,
   remainingLessonSeconds,
+  restoreSlideProgressFromActiveSeconds,
   type LessonProgress,
   type ProgressResult,
 } from "@/features/learning/domain/lesson-progress";
@@ -34,6 +42,25 @@ import { MaximizeWindowBanner } from "./maximize-window-banner";
 import { withBasePath, withBasePathHtml } from "@/shared/lib/base-path";
 import { getNextAdvanceButtonPosition } from "@/features/learning/domain/advance-button-position";
 import { getLessonScrollProgress } from "@/features/learning/domain/lesson-scroll-progress";
+import {
+  IMAGE_RETRY_MAX,
+  buildImageRetryUrl,
+  imageRetryDelayMs,
+} from "@/features/learning/domain/image-retry";
+import {
+  countWatchedSeconds,
+  createWatchedSeconds,
+  mergeSavedBits,
+  recordPlayback,
+  requiredWatchSeconds,
+  watchedToBits,
+} from "@/features/learning/domain/video-watch";
+import {
+  YT_PLAYING,
+  ensureIframeApiParams,
+  loadYouTubeIframeApi,
+  type YouTubePlayer,
+} from "./youtube-iframe-api";
 import { getLessonLayoutClasses } from "@/features/learning/domain/lesson-layout";
 import {
   C172_COURSE_ID,
@@ -41,12 +68,28 @@ import {
   C172_DOCUMENTATION,
   type CourseDocumentationItem,
 } from "@/features/learning/content/c172-course-data";
+import {
+  MCC_COURSE_ID,
+  MCC_COURSE_SLUG,
+} from "@/features/learning/content/mcc-course-data";
+import {
+  MCC_GLOSSARY,
+  MCC_GLOSSARY_MAP,
+  type GlossaryEntry,
+} from "@/features/learning/content/mcc-glossary";
+import { annotateGlossaryHtml } from "@/features/learning/domain/glossary-markup";
+import {
+  groupLessonsByModule,
+  isArchiveModule,
+} from "@/features/learning/domain/lesson-modules";
+import { GlossaryDrawer, GlossaryPopover } from "./glossary-popover";
 
 export type LessonSummary = {
   id: string;
   title: string;
   sequence_order: number;
   slug?: string;
+  module_title?: string | null;
 };
 
 type LessonPlayerProps = {
@@ -105,6 +148,8 @@ export function LessonPlayer({
   const progressQueue = useRef(Promise.resolve());
   const completingRef = useRef(false);
   const hasUserScrolledRef = useRef(true);
+  const hasHydratedServerProgressRef = useRef(false);
+  const prevLessonIdRef = useRef(lessonId);
 
   const [serverProgress, setServerProgress] = useState<LessonProgress | null>(
     null,
@@ -127,6 +172,8 @@ export function LessonPlayer({
   const [isActivityPaused, setIsActivityPaused] = useState(false);
   const [retryVersion, setRetryVersion] = useState(0);
   const [isAdvanceArmed, setIsAdvanceArmed] = useState(isAlreadyCompleted);
+  const [staffTimerMode, setStaffTimerMode] = useState<"fast" | "real">("fast");
+  const [isPreviewFinished, setIsPreviewFinished] = useState(false);
 
   // Focus & Visibility state
   const [isWindowFocused, setIsWindowFocused] = useState(true);
@@ -144,9 +191,34 @@ export function LessonPlayer({
   // Documentation Drawer State (POH & flight manuals)
   const isC172Course =
     courseId === C172_COURSE_SLUG || courseId === C172_COURSE_ID;
-  const activeDocs =
-    courseDocs ?? (isC172Course ? C172_DOCUMENTATION : undefined);
+  const isMccCourse =
+    courseId === MCC_COURSE_SLUG || courseId === MCC_COURSE_ID;
+  // The APS MCC course has no POH documentation drawer (hidden on request).
+  const activeDocs = isMccCourse
+    ? undefined
+    : (courseDocs ?? (isC172Course ? C172_DOCUMENTATION : undefined));
   const [isDocsOpen, setIsDocsOpen] = useState(false);
+
+  // Interactive Glossary State (hover + click/tap + drawer)
+  const [isGlossaryDrawerOpen, setIsGlossaryDrawerOpen] = useState(false);
+  const [activeGlossary, setActiveGlossary] = useState<{
+    entry: GlossaryEntry;
+    rect: { top: number; bottom: number; left: number; width: number };
+    pinned: boolean;
+  } | null>(null);
+  const glossaryOpenTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const glossaryCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearGlossaryTimers = () => {
+    if (glossaryOpenTimerRef.current) {
+      clearTimeout(glossaryOpenTimerRef.current);
+      glossaryOpenTimerRef.current = null;
+    }
+    if (glossaryCloseTimerRef.current) {
+      clearTimeout(glossaryCloseTimerRef.current);
+      glossaryCloseTimerRef.current = null;
+    }
+  };
 
   // Hydration-safe random horizontal & vertical position for anti-cheating button
   const [horizontalPosition, setHorizontalPosition] = useState(50);
@@ -168,7 +240,7 @@ export function LessonPlayer({
 
   const isSuperAdmin = Boolean(isSuperAdminProp || role === "superadmin");
   const isStaff =
-    role === "superadmin" || role === "admin" || role === "instructor";
+    isSuperAdmin || role === "admin" || role === "instructor";
   const { visibleSlides, visibleToOriginalIndexMap } = useMemo(
     () => getVisibleSlidesForUser(rawLessonPages, role),
     [rawLessonPages, role],
@@ -181,9 +253,38 @@ export function LessonPlayer({
   );
   const currentSlideHtml =
     lessonPages[effectivePageIndex] ?? lessonPages[0] ?? "";
-  const safeContentHtml = withBasePathHtml(
-    sanitizeLessonHtml(currentSlideHtml),
+  const sanitizedSlideHtml = useMemo(
+    () => withBasePathHtml(sanitizeLessonHtml(currentSlideHtml)),
+    [currentSlideHtml],
   );
+  const safeContentHtml = useMemo(
+    () =>
+      isMccCourse
+        ? annotateGlossaryHtml(sanitizedSlideHtml, MCC_GLOSSARY)
+        : sanitizedSlideHtml,
+    [isMccCourse, sanitizedSlideHtml],
+  );
+
+  useEffect(() => {
+    clearGlossaryTimers();
+    setActiveGlossary(null);
+  }, [effectivePageIndex]);
+
+  useEffect(() => {
+    if (!activeGlossary?.pinned) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (
+        el?.closest("[data-glossary-term]") ||
+        el?.closest("[data-glossary-popover]")
+      ) {
+        return;
+      }
+      setActiveGlossary(null);
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, [activeGlossary?.pinned]);
 
   // Interactive simulator widget state & gating
   const [exerciseContainer, setExerciseContainer] = useState<HTMLElement | null>(null);
@@ -265,13 +366,37 @@ export function LessonPlayer({
     }
   };
 
-  // 1 second per page for fast review as requested
-  const minSecondsPerPage = 1;
-  const effectiveMinSeconds = 1;
   const isSlideMode =
     totalLessonPages > 1 ||
     contentHtml.includes("lesson-slide-container") ||
     contentHtml.includes("<!-- DIAPOSITIVA");
+  const slideTargets = useMemo(
+    () => getSlideTargetSecondsList(minSeconds, lessonPages),
+    [minSeconds, lessonPages],
+  );
+  const realSecondsPerPage = slideTargets[effectivePageIndex] ?? 0;
+  const isStaffFastTimer =
+    isStaff && staffTimerMode === "fast" && (totalLessonPages > 1 || isSlideMode);
+  // Diapositivas con vídeo: el tiempo del vídeo no corre con el reloj, sino con la reproducción real
+  // (API de YouTube). El temporizador solo cubre la parte de texto, y además hay que ver el 90 % del vídeo.
+  const currentSlideVideoSeconds = getSlideVideoSeconds(currentSlideHtml);
+  const hasVideoGate =
+    currentSlideVideoSeconds > 0 &&
+    !isStaffFastTimer &&
+    !isAlreadyCompleted &&
+    !isCompletedSuccess;
+  const minSecondsPerPage = isStaffFastTimer
+    ? 1
+    : hasVideoGate
+      ? Math.max(1, realSecondsPerPage - currentSlideVideoSeconds)
+      : realSecondsPerPage;
+  const [videoWatchedSeconds, setVideoWatchedSeconds] = useState<Record<number, number>>({});
+  const videoRequiredSeconds = requiredWatchSeconds(currentSlideVideoSeconds);
+  const videoWatchedOnPage = videoWatchedSeconds[effectivePageIndex] ?? 0;
+  const videoRemainingSeconds = hasVideoGate
+    ? Math.max(0, videoRequiredSeconds - videoWatchedOnPage)
+    : 0;
+  const isOnLastSlide = !isSlideMode || effectivePageIndex >= totalLessonPages - 1;
   const isAfterLastSlide = isSlideMode && currentPageIndex >= totalLessonPages;
   const isCurrentPageDone =
     isAfterLastSlide ||
@@ -282,9 +407,30 @@ export function LessonPlayer({
   const elapsedOnCurrentPage = pageSecondsElapsed[effectivePageIndex] ?? 0;
   const currentPageRemainingSeconds = isCurrentPageDone
     ? 0
-    : Math.max(0, minSecondsPerPage - elapsedOnCurrentPage);
+    : Math.max(0, minSecondsPerPage - elapsedOnCurrentPage) + videoRemainingSeconds;
+  const needsTotalTimeOnSlide =
+    !isStaffFastTimer &&
+    isOnLastSlide &&
+    !isAlreadyCompleted &&
+    !isCompletedSuccess &&
+    remainingSeconds > 0;
   const activeRemainingSeconds =
-    totalLessonPages > 1 ? currentPageRemainingSeconds : remainingSeconds;
+    totalLessonPages > 1 && !needsTotalTimeOnSlide
+      ? currentPageRemainingSeconds
+      : remainingSeconds;
+
+  const handleStaffTimerModeChange = (mode: "fast" | "real") => {
+    if (!isStaff) return;
+    setStaffTimerMode(mode);
+    setIsPreviewFinished(false);
+    if (mode === "fast") {
+      setErrorMessage(null);
+      setIsActivityPaused(false);
+    }
+    try {
+      localStorage.setItem("cms_lesson_staff_timer_mode", mode);
+    } catch { }
+  };
 
   const completedLessonSet = new Set(completedLessonIds);
   const lessonLayoutClasses = getLessonLayoutClasses(isIndexOpen, isSlideMode);
@@ -310,8 +456,14 @@ export function LessonPlayer({
       if (savedLayout === "top-header" || savedLayout === "vertical-left") {
         setLayoutMode(savedLayout);
       }
+      if (isStaff) {
+        const savedTimerMode = localStorage.getItem("cms_lesson_staff_timer_mode");
+        if (savedTimerMode === "real" || savedTimerMode === "fast") {
+          setStaffTimerMode(savedTimerMode);
+        }
+      }
     } catch (e) { }
-  }, []);
+  }, [isStaff]);
 
   const toggleLayoutMode = (mode: "top-header" | "vertical-left") => {
     setLayoutMode(mode);
@@ -343,6 +495,53 @@ export function LessonPlayer({
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
+
+  useEffect(() => {
+    if (prevLessonIdRef.current === lessonId) return;
+    prevLessonIdRef.current = lessonId;
+    hasHydratedServerProgressRef.current = false;
+    setCurrentPageIndex(0);
+    setCompletedPages({});
+    setPageSecondsElapsed({});
+  }, [lessonId]);
+
+  useEffect(() => {
+    if (
+      isAlreadyCompleted ||
+      isCompletedSuccess ||
+      isStaffFastTimer ||
+      !serverProgress ||
+      serverProgress.lesson_id !== lessonId ||
+      hasHydratedServerProgressRef.current ||
+      totalLessonPages <= 1
+    )
+      return;
+    hasHydratedServerProgressRef.current = true;
+    if (serverProgress.active_seconds > 0) {
+      const restored = restoreSlideProgressFromActiveSeconds(
+        serverProgress.active_seconds,
+        slideTargets,
+      );
+      setCompletedPages((prev) => ({ ...restored.completedPages, ...prev }));
+      setPageSecondsElapsed((prev) => {
+        const next = { ...prev };
+        for (const [k, v] of Object.entries(restored.pageSecondsElapsed)) {
+          const idx = Number(k);
+          next[idx] = Math.max(next[idx] ?? 0, v);
+        }
+        return next;
+      });
+      setCurrentPageIndex((prev) => Math.max(prev, restored.resumePageIndex));
+    }
+  }, [
+    isAlreadyCompleted,
+    isCompletedSuccess,
+    isStaffFastTimer,
+    serverProgress,
+    lessonId,
+    totalLessonPages,
+    slideTargets,
+  ]);
 
   // Per-slide countdown timer when lesson has multiple pages
   useEffect(() => {
@@ -382,7 +581,33 @@ export function LessonPlayer({
   ]);
 
   useEffect(() => {
+    if (totalLessonPages <= 1 || isStaffFastTimer || isAfterLastSlide) return;
     if (isAlreadyCompleted || isCompletedSuccess) return;
+    if (!isCurrentExerciseCompleted) return;
+    if (videoRemainingSeconds > 0) return;
+    if (
+      minSecondsPerPage > 0 &&
+      (pageSecondsElapsed[effectivePageIndex] ?? 0) >= minSecondsPerPage
+    ) {
+      setCompletedPages((prev) =>
+        prev[effectivePageIndex] ? prev : { ...prev, [effectivePageIndex]: true },
+      );
+    }
+  }, [
+    totalLessonPages,
+    isStaffFastTimer,
+    isAfterLastSlide,
+    isAlreadyCompleted,
+    isCompletedSuccess,
+    isCurrentExerciseCompleted,
+    pageSecondsElapsed,
+    effectivePageIndex,
+    minSecondsPerPage,
+    videoRemainingSeconds,
+  ]);
+
+  useEffect(() => {
+    if (isAlreadyCompleted || isCompletedSuccess || isStaffFastTimer) return;
     let mounted = true;
     let started = false;
     let activityConfirmed = false;
@@ -514,10 +739,10 @@ export function LessonPlayer({
           : { error: "Registro no iniciado" },
       );
     };
-  }, [isAlreadyCompleted, isCompletedSuccess, lessonId, retryVersion]);
+  }, [isAlreadyCompleted, isCompletedSuccess, lessonId, retryVersion, isStaffFastTimer]);
 
   const requirementsMet =
-    (totalLessonPages > 1
+    (totalLessonPages > 1 && (!isOnLastSlide || isStaffFastTimer)
       ? currentPageRemainingSeconds === 0
       : remainingSeconds === 0) && reachedScrollThreshold;
   const canAdvance =
@@ -525,7 +750,7 @@ export function LessonPlayer({
     (isCurrentExerciseCompleted &&
       canCompleteLesson(
         serverProgress,
-        effectiveMinSeconds,
+        minSeconds,
         reachedScrollThreshold,
         isAdvanceArmed,
         isCompleting || Boolean(errorMessage) || !isWindowFocused,
@@ -603,6 +828,210 @@ export function LessonPlayer({
     return () => window.removeEventListener("scroll", handleWindowScroll);
   }, []);
 
+  // Reintento de imágenes que fallan (página anti-bots de Hostalia o respuesta HTML cacheada por nginx):
+  // hasta IMAGE_RETRY_MAX veces, con un parámetro `_r` que también salta la caché.
+  useEffect(() => {
+    const article = contentRef.current;
+    if (!article) return;
+    const timers = new Set<number>();
+
+    const scheduleRetry = (img: HTMLImageElement) => {
+      const attempt = Number(img.dataset.imgRetry ?? "0") + 1;
+      if (attempt > IMAGE_RETRY_MAX || img.dataset.imgRetryPending === "1") return;
+      img.dataset.imgRetryPending = "1";
+      const timer = window.setTimeout(() => {
+        timers.delete(timer);
+        img.dataset.imgRetry = String(attempt);
+        delete img.dataset.imgRetryPending;
+        img.src = buildImageRetryUrl(img.getAttribute("src") ?? img.src, attempt);
+      }, imageRetryDelayMs(attempt));
+      timers.add(timer);
+    };
+
+    const handleError = (event: Event) => {
+      if (event.target instanceof HTMLImageElement && article.contains(event.target)) {
+        scheduleRetry(event.target);
+      }
+    };
+
+    // Los eventos "error" de <img> no burbujean: se capturan en el contenedor.
+    article.addEventListener("error", handleError, true);
+    // Imágenes que ya fallaron antes de montar el listener.
+    article.querySelectorAll("img").forEach((img) => {
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) scheduleRetry(img);
+    });
+
+    return () => {
+      article.removeEventListener("error", handleError, true);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, [safeContentHtml]);
+
+  // Visionado real de vídeos de YouTube: se marca cada segundo reproducido en esta página (no en youtube.com,
+  // ni con la pestaña oculta, ni saltando con la barra). Usa la API del reproductor, que no necesita clave.
+  const [videoStatusContainer, setVideoStatusContainer] = useState<HTMLElement | null>(null);
+  const [videoActionsContainer, setVideoActionsContainer] = useState<HTMLElement | null>(null);
+  const watchedMapsRef = useRef<Record<number, boolean[]>>({});
+
+  // Visionado guardado en Supabase (user_video_progress): se carga al abrir la lección y se une a lo que se vea.
+  const savedVideoBitsRef = useRef<Record<string, string>>({});
+  const [savedVideoVersion, setSavedVideoVersion] = useState(0);
+  // Token de sesión para el guardado final con keepalive (se renueva cada 5 min; el de Supabase dura 1 h).
+  const videoSaveTokenRef = useRef<string | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const refresh = () =>
+      void getVideoSaveTokenAction().then((token) => {
+        if (cancelled) return;
+        videoSaveTokenRef.current = token;
+        timer = setTimeout(refresh, 5 * 60_000);
+      });
+    refresh();
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, [lessonId]);
+  useEffect(() => {
+    let cancelled = false;
+    void getVideoProgressAction(lessonId).then((saved) => {
+      if (cancelled || Object.keys(saved).length === 0) return;
+      savedVideoBitsRef.current = saved;
+      setSavedVideoVersion((v) => v + 1);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lessonId]);
+
+  // «Ver en grande»: amplía el vídeo dentro de la página (solo estilos, sin mover el iframe para que no se
+  // recargue), así sigue reproduciéndose aquí y su tiempo cuenta. Se cierra con el botón o con Esc.
+  const [isVideoExpanded, setIsVideoExpanded] = useState(false);
+  const videoExpandButton = (
+    <button
+      type="button"
+      data-video-expand
+      data-glossary-skip="true"
+      onClick={() => setIsVideoExpanded(true)}
+      className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2 py-0.5 text-[11px] sm:text-xs font-bold text-[#1a80ff] hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer"
+    >
+      ⤢ Ver en grande
+    </button>
+  );
+  useEffect(() => {
+    setIsVideoExpanded(false);
+  }, [effectivePageIndex]);
+  useEffect(() => {
+    const box = contentRef.current?.querySelector<HTMLIFrameElement>('iframe[src*="youtube"]')?.parentElement;
+    if (!box || !isVideoExpanded) return;
+    const previous = box.getAttribute("style") ?? "";
+    box.setAttribute(
+      "style",
+      `${previous}; position: fixed; z-index: 90; top: 50%; left: 50%; transform: translate(-50%, -50%);` +
+        " width: min(96vw, calc((100vh - 96px) * 16 / 9)); aspect-ratio: 16 / 9; box-shadow: 0 20px 60px rgba(0,0,0,.6);",
+    );
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsVideoExpanded(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      box.setAttribute("style", previous);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isVideoExpanded, safeContentHtml]);
+  useEffect(() => {
+    const article = contentRef.current;
+    const iframe = article?.querySelector<HTMLIFrameElement>('iframe[src*="youtube"]') ?? null;
+    const wrapper = iframe?.closest<HTMLElement>(".lesson-video-wrapper") ?? null;
+    // Encima del vídeo para que el aviso se vea sin desplazarse; en contenido antiguo, al final del contenedor.
+    const statusSlot = wrapper?.querySelector<HTMLElement>("[data-video-status-slot]") ?? wrapper;
+    setVideoStatusContainer(statusSlot);
+    // «Ver en grande» va debajo del vídeo, junto al crédito; en contenido antiguo, junto al aviso de arriba.
+    setVideoActionsContainer(wrapper?.querySelector<HTMLElement>("[data-video-actions-slot]") ?? null);
+    if (!iframe || currentSlideVideoSeconds <= 0) return;
+
+    const pageIndex = effectivePageIndex;
+    const videoId = iframe.getAttribute("src")?.match(/\/embed\/([\w-]{11})/)?.[1] ?? null;
+    const watched = (watchedMapsRef.current[pageIndex] ??= createWatchedSeconds(currentSlideVideoSeconds));
+    // Lo ya visto en sesiones anteriores (si coincide la duración del vídeo).
+    if (videoId) mergeSavedBits(watched, savedVideoBitsRef.current[videoId]);
+    setVideoWatchedSeconds((prev) =>
+      prev[pageIndex] === countWatchedSeconds(watched)
+        ? prev
+        : { ...prev, [pageIndex]: countWatchedSeconds(watched) },
+    );
+    ensureIframeApiParams(iframe);
+
+    let cancelled = false;
+    let poll: number | undefined;
+    let saveTimer: number | undefined;
+    let lastTime: number | null = null;
+    let dirty = false;
+    const save = () => {
+      if (!dirty || !videoId) return;
+      dirty = false;
+      const watchedBits = watchedToBits(watched);
+      void saveVideoProgressAction({
+        lessonId,
+        videoId,
+        durationSeconds: currentSlideVideoSeconds,
+        watchedBits,
+      }).then((result) => {
+        if ("error" in result) dirty = true; // se reintenta en el siguiente guardado
+        else savedVideoBitsRef.current[videoId] = watchedBits;
+      });
+    };
+    // Al ocultar, recargar o cerrar la pestaña la página puede descargarse antes de que termine una acción
+    // normal: se usa una petición con keepalive, que el navegador completa igualmente.
+    const saveOnUnload = () => {
+      const token = videoSaveTokenRef.current;
+      if (!dirty || !videoId) return;
+      if (!token) return save();
+      dirty = false;
+      const watchedBits = watchedToBits(watched);
+      saveVideoProgressOnUnload(
+        { lessonId, videoId, durationSeconds: currentSlideVideoSeconds, watchedBits },
+        token,
+      );
+      savedVideoBitsRef.current[videoId] = watchedBits;
+    };
+    const onHidden = () => {
+      if (document.visibilityState === "hidden") saveOnUnload();
+    };
+    document.addEventListener("visibilitychange", onHidden);
+    window.addEventListener("pagehide", saveOnUnload);
+
+    loadYouTubeIframeApi()
+      .then((YT) => {
+        if (cancelled) return;
+        const player: YouTubePlayer = new YT.Player(iframe, {});
+        poll = window.setInterval(() => {
+          if (typeof player.getPlayerState !== "function") return; // aún no está listo
+          const playing =
+            player.getPlayerState() === YT_PLAYING && document.visibilityState === "visible";
+          const time = player.getCurrentTime();
+          if (playing && lastTime !== null && recordPlayback(watched, lastTime, time) > 0) {
+            dirty = true;
+            setVideoWatchedSeconds((prev) => ({ ...prev, [pageIndex]: countWatchedSeconds(watched) }));
+          }
+          lastTime = playing ? time : null;
+        }, 1000);
+        // Guardado en Supabase cada 10 s si hay segundos nuevos.
+        saveTimer = window.setInterval(save, 10_000);
+      })
+      .catch((error) => console.warn("Seguimiento de vídeo no disponible:", error));
+
+    return () => {
+      cancelled = true;
+      if (poll) window.clearInterval(poll);
+      if (saveTimer) window.clearInterval(saveTimer);
+      document.removeEventListener("visibilitychange", onHidden);
+      window.removeEventListener("pagehide", saveOnUnload);
+      save(); // al cambiar de diapositiva o salir de la lección
+    };
+  }, [safeContentHtml, effectivePageIndex, currentSlideVideoSeconds, lessonId, savedVideoVersion]);
+
   async function handleComplete(event: React.MouseEvent<HTMLButtonElement>) {
     if (!event.isTrusted && process.env.NODE_ENV === "production") {
       alert("Operación denegada: Clic automatizado detectado.");
@@ -655,7 +1084,7 @@ export function LessonPlayer({
   }, [showCompletionToast]);
 
   const timerPct =
-    totalLessonPages > 1
+    totalLessonPages > 1 && !needsTotalTimeOnSlide
       ? minSecondsPerPage > 0
         ? Math.min(
           100,
@@ -671,39 +1100,97 @@ export function LessonPlayer({
         : 100;
 
   // Render Lesson Navigation list component
-  const renderLessonsNav = () => (
-    <nav className="space-y-1.5">
-      {lessonsSummary.map((les, index) => {
-        const isCurrent = les.id === lessonId || les.slug === lessonId;
-        const isDone = completedLessonSet.has(les.id);
-        return (
-          <Link
-            key={les.id}
-            href={`/courses/${courseId}/lessons/${les.slug || les.id}`}
-            onClick={() => setIsMobileSidebarOpen(false)}
-            className={`flex items-center gap-3 p-2.5 rounded-2xl text-xs font-semibold transition-colors ${isCurrent
-                ? "bg-blue-50 dark:bg-blue-950/60 text-[#1a80ff] border border-blue-200 dark:border-blue-900/40"
+  const renderLessonsNav = () => {
+    const { hasModules, groups } = groupLessonsByModule(lessonsSummary);
+
+    const renderNavItem = (les: LessonSummary, index: number) => {
+      const isCurrent = les.id === lessonId || les.slug === lessonId;
+      const isDone = completedLessonSet.has(les.id);
+      return (
+        <Link
+          key={les.id}
+          href={`/courses/${courseId}/lessons/${les.slug || les.id}`}
+          onClick={() => setIsMobileSidebarOpen(false)}
+          className={`flex items-center gap-3 p-2.5 rounded-2xl text-xs font-semibold transition-colors ${isCurrent
+              ? "bg-blue-50 dark:bg-blue-950/60 text-[#1a80ff] border border-blue-200 dark:border-blue-900/40"
+              : isDone
+                ? "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                : "text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60"
+            }`}
+        >
+          <span
+            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${isCurrent
+                ? "bg-[#1a80ff] text-white"
                 : isDone
-                  ? "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"
-                  : "text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                  ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-400"
               }`}
           >
-            <span
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${isCurrent
-                  ? "bg-[#1a80ff] text-white"
-                  : isDone
-                    ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-400"
-                }`}
-            >
-              {isDone ? "✓" : index + 1}
-            </span>
-            <span className="line-clamp-2 flex-1">{les.title}</span>
-          </Link>
-        );
-      })}
-    </nav>
-  );
+            {isDone ? "✓" : index + 1}
+          </span>
+          <span className="line-clamp-2 flex-1">{les.title}</span>
+        </Link>
+      );
+    };
+
+    if (!hasModules) {
+      return (
+        <nav className="space-y-1.5">
+          {lessonsSummary.map((les, index) => renderNavItem(les, index))}
+        </nav>
+      );
+    }
+
+    return (
+      <nav className="space-y-4">
+        {groups.map((group, groupIndex) => {
+          if (isArchiveModule(group.moduleTitle)) {
+            const hasCurrent = group.items.some(
+              ({ lesson: les }) => les.id === lessonId || les.slug === lessonId,
+            );
+            return (
+              <details
+                key={group.moduleTitle ?? `group-${groupIndex}`}
+                open={hasCurrent ? true : undefined}
+                className="group"
+              >
+                <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition-colors">
+                  <span className="truncate">
+                    {group.moduleTitle} ({group.items.length})
+                  </span>
+                  <svg
+                    className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-90"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2.5}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </summary>
+                <div className="space-y-1.5 mt-1.5">
+                  {group.items.map(({ lesson: les, index }) => renderNavItem(les, index))}
+                </div>
+              </details>
+            );
+          }
+
+          return (
+            <div key={group.moduleTitle ?? `group-${groupIndex}`} className="space-y-1.5">
+              <div className="px-2.5 pt-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                {group.moduleTitle ?? "Otros temas"}
+              </div>
+              {group.items.map(({ lesson: les, index }) => renderNavItem(les, index))}
+            </div>
+          );
+        })}
+      </nav>
+    );
+  };
 
   return (
     <div
@@ -849,13 +1336,13 @@ export function LessonPlayer({
               : undefined
           }
         >
-          <div className="mx-auto max-w-[1400px] flex flex-wrap items-center justify-between gap-4">
-            {/* Title & Index Toggle */}
-            <div className="flex items-center gap-3">
+          <div className="mx-auto max-w-[1400px] flex flex-wrap lg:flex-nowrap items-center justify-between gap-4">
+            {/* Title & Index Toggle (min-w-0: long lesson titles truncate instead of wrapping the bar) */}
+            <div className="flex min-w-0 flex-1 items-center gap-3">
               {layoutMode === "top-header" && (
                 <Link
                   href={`/courses/${courseId}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                   title="Volver al curso"
                 >
                   &larr;
@@ -871,7 +1358,7 @@ export function LessonPlayer({
                     toggleIndexOpen();
                   }
                 }}
-                className={`flex h-9 px-2.5 sm:px-3 items-center gap-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${isIndexOpen || isMobileSidebarOpen
+                className={`flex h-9 shrink-0 whitespace-nowrap px-2.5 sm:px-3 items-center gap-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${isIndexOpen || isMobileSidebarOpen
                     ? "bg-[#1a80ff] text-white border-blue-600 shadow-xs"
                     : "border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                   }`}
@@ -886,8 +1373,11 @@ export function LessonPlayer({
               {activeDocs && activeDocs.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setIsDocsOpen((prev) => !prev)}
-                  className={`flex h-9 px-2.5 sm:px-3 items-center gap-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${isDocsOpen
+                  onClick={() => {
+                    setActiveGlossary(null);
+                    setIsDocsOpen((prev) => !prev);
+                  }}
+                  className={`flex h-9 shrink-0 whitespace-nowrap px-2.5 sm:px-3 items-center gap-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${isDocsOpen
                       ? "bg-sky-600 text-white border-sky-600 shadow-xs"
                       : "border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
@@ -899,18 +1389,41 @@ export function LessonPlayer({
                 </button>
               )}
 
-              <div>
-                <h2 className="text-sm font-extrabold text-slate-900 dark:text-white line-clamp-1">
+              {/* Toggle Glossary Drawer Button (APS MCC) */}
+              {isMccCourse && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveGlossary(null);
+                    setIsGlossaryDrawerOpen((prev) => !prev);
+                  }}
+                  className={`flex h-9 shrink-0 whitespace-nowrap px-2.5 sm:px-3 items-center gap-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${isGlossaryDrawerOpen
+                      ? "bg-sky-600 text-white border-sky-600 shadow-xs"
+                      : "border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    }`}
+                  title="Mostrar u Ocultar Glosario A320 (siglas y conceptos)"
+                >
+                  <span>📖</span>
+                  <span className="hidden sm:inline">{isGlossaryDrawerOpen ? "Ocultar Glosario" : "Glosario A320"}</span>
+                  <span className="sm:hidden">Glosario</span>
+                </button>
+              )}
+
+              <div className="min-w-0">
+                <h2
+                  className="text-sm font-extrabold text-slate-900 dark:text-white truncate"
+                  title={lessonTitle}
+                >
                   {lessonTitle}
                 </h2>
-                <p className="text-[11px] text-slate-400 dark:text-slate-500 font-medium">
+                <p className="text-[11px] text-slate-400 dark:text-slate-500 font-medium truncate">
                   {courseTitle}
                 </p>
               </div>
             </div>
 
             {/* Monitor Badges */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex shrink-0 flex-wrap lg:flex-nowrap items-center gap-3">
               {/* Timer Countdown Badge */}
               <div className="flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-1.5 border border-slate-200 dark:border-slate-700">
                 <div className="relative flex h-5 w-5 items-center justify-center">
@@ -944,9 +1457,9 @@ export function LessonPlayer({
                 </div>
                 <div className="flex flex-col leading-tight">
                   <span className="text-[10px] font-bold uppercase text-slate-400 dark:text-slate-500">
-                    {totalLessonPages > 1 || isSlideMode
-                      ? `Tiempo Diapositiva ${activeRemainingSeconds > 0 ? `(${activeRemainingSeconds}s)` : ""}`
-                      : "Tiempo Exigido"}
+                    {(totalLessonPages > 1 || isSlideMode) && !needsTotalTimeOnSlide
+                      ? `Tiempo Diapositiva ${activeRemainingSeconds > 0 ? `(${formatLessonSeconds(activeRemainingSeconds)})` : ""}`
+                      : `Tiempo Exigido ${activeRemainingSeconds > 0 ? `(${formatLessonSeconds(activeRemainingSeconds)})` : ""}`}
                   </span>
                   <span className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
                     {activeRemainingSeconds === 0
@@ -1112,6 +1625,14 @@ export function LessonPlayer({
           </div>
         )}
 
+        {isMccCourse && (
+          <GlossaryDrawer
+            open={isGlossaryDrawerOpen}
+            onClose={() => setIsGlossaryDrawerOpen(false)}
+            entries={MCC_GLOSSARY}
+          />
+        )}
+
         {/* Panoramic layout: the index reserves space and aligns with the lesson card. */}
         <div className={lessonLayoutClasses.outer}>
           {layoutMode === "top-header" && isIndexOpen && (
@@ -1208,14 +1729,15 @@ export function LessonPlayer({
             {(totalLessonPages > 1 || isSlideMode) ? (
               <nav
                 aria-label="Navegación de diapositivas"
-                className="relative flex items-center justify-between gap-3 px-4 py-2 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-2xs backdrop-blur-sm min-h-[44px]"
+                className="relative flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-2xs backdrop-blur-sm min-h-[44px]"
               >
-                {/* Left: Previous Button */}
-                <div className="flex items-center">
+                {/* Left: Previous Button + Staff Slide Timer Mode Selector (1s vs Real) */}
+                <div className="flex items-center gap-2 shrink-0 z-10">
                   <button
                     type="button"
                     disabled={currentPageIndex === 0}
                     onClick={() => {
+                      setIsPreviewFinished(false);
                       setCurrentPageIndex((prev) => Math.max(0, prev - 1));
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
@@ -1228,23 +1750,67 @@ export function LessonPlayer({
                     <span>&larr;</span>
                     <span className="hidden sm:inline">Anterior</span>
                   </button>
+
+                  {isStaff && (
+                    <div
+                      role="group"
+                      aria-label="Modo de tiempo por diapositiva"
+                      className="flex items-center gap-0.5 rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => handleStaffTimerModeChange("fast")}
+                        aria-pressed={staffTimerMode === "fast"}
+                        title="Modo revisión rápida (1s por diapositiva; no registra la lección ni el curso como realizados)"
+                        className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+                          staffTimerMode === "fast"
+                            ? "bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-2xs border border-sky-200 dark:border-sky-800"
+                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                        }`}
+                      >
+                        <span>⚡</span>
+                        <span>1s</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleStaffTimerModeChange("real")}
+                        aria-pressed={staffTimerMode === "real"}
+                        title={`Modo tiempo real (${formatLessonSeconds(realSecondsPerPage)} por diapositiva, igual que el alumno)`}
+                        className={`flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${
+                          staffTimerMode === "real"
+                            ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-2xs border border-emerald-200 dark:border-emerald-800"
+                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                        }`}
+                      >
+                        <span>⏱️</span>
+                        <span>Real</span>
+                        <span className="hidden md:inline opacity-75">
+                          ({formatLessonSeconds(realSecondsPerPage)})
+                        </span>
+                      </button>
+                    </div>
+                  )}
                 </div>
 
-                {/* Center: Slide Indicator strictly centered */}
-                <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 pointer-events-auto max-w-[55vw] sm:max-w-none">
+                {/* Center: Slide Indicator cleanly centered without overlapping left/right controls */}
+                <div className="flex-1 min-w-0 flex items-center justify-center gap-2 pointer-events-auto">
                   <span className="text-xs font-extrabold text-slate-700 dark:text-slate-300 whitespace-nowrap truncate">
                     {isAfterLastSlide
-                      ? "Fin de la Lección · Evaluación"
+                      ? isPreviewFinished && !isAlreadyCompleted && !isCompletedSuccess
+                        ? "Vista previa finalizada · Sin registrar"
+                        : "Fin de la Lección · Evaluación"
                       : `Diapositiva ${effectivePageIndex + 1} de ${totalLessonPages}`}
                   </span>
                   <div className="hidden md:flex items-center gap-1">
                     {lessonPages.map((slide, idx) => {
+                      const isCompletedSlide = Boolean(completedPages[idx]);
                       const isClickable =
                         isStaff ||
                         idx <= effectivePageIndex ||
                         isAlreadyCompleted ||
                         isCompletedSuccess ||
-                        Boolean(completedPages[idx]);
+                        isCompletedSlide ||
+                        (idx > 0 && Boolean(completedPages[idx - 1]));
                       const isPrivate =
                         isStaff && getSlideVisibility(slide) === "private";
                       return (
@@ -1254,6 +1820,7 @@ export function LessonPlayer({
                           disabled={!isClickable}
                           onClick={() => {
                             if (isClickable) {
+                              setIsPreviewFinished(false);
                               setCurrentPageIndex(idx);
                               window.scrollTo({ top: 0, behavior: "smooth" });
                             }
@@ -1264,16 +1831,20 @@ export function LessonPlayer({
                                 : "w-6 bg-[#1a80ff]"
                               : isPrivate
                                 ? "w-2.5 bg-amber-400 dark:bg-amber-600 hover:bg-amber-500 cursor-pointer"
-                                : isClickable
-                                  ? "w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 cursor-pointer"
-                                  : "w-2.5 bg-slate-200 dark:bg-slate-800 opacity-40 cursor-not-allowed"
+                                : isCompletedSlide
+                                  ? "w-2.5 bg-emerald-400 dark:bg-emerald-600 hover:bg-emerald-500 cursor-pointer"
+                                  : isClickable
+                                    ? "w-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 cursor-pointer"
+                                    : "w-2.5 bg-slate-200 dark:bg-slate-800 opacity-40 cursor-not-allowed"
                             }`}
                           title={
                             isPrivate
                               ? `Ir a Diapositiva ${idx + 1} (🔒 Solo visible para mí)`
-                              : isClickable
-                                ? `Ir a Diapositiva ${idx + 1}`
-                                : `Diapositiva ${idx + 1} bloqueada (completa el tiempo de las anteriores)`
+                              : isCompletedSlide
+                                ? `Ir a Diapositiva ${idx + 1} (✓ completada)`
+                                : isClickable
+                                  ? `Ir a Diapositiva ${idx + 1}`
+                                  : `Diapositiva ${idx + 1} bloqueada (completa el tiempo de las anteriores)`
                           }
                         />
                       );
@@ -1282,6 +1853,7 @@ export function LessonPlayer({
                       <button
                         type="button"
                         onClick={() => {
+                          setIsPreviewFinished(false);
                           setCurrentPageIndex(totalLessonPages);
                           window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
@@ -1295,45 +1867,43 @@ export function LessonPlayer({
                   </div>
                 </div>
 
-                {/* Right: SuperAdmin Visibility Selector or Balance spacer */}
-                {isSuperAdmin ? (
-                  <div className="flex items-center gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700 pointer-events-auto">
-                    <button
-                      type="button"
-                      disabled={isUpdatingVisibility}
-                      onClick={() => handleLiveVisibilityChange("public")}
-                      className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${currentSlideVisibility === "public"
-                          ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-2xs border border-emerald-200 dark:border-emerald-800"
-                          : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
-                        }`}
-                      aria-label="Visible para todos los alumnos y personal"
-                      title="Visible para todos los alumnos y personal"
-                    >
-                      <span>🌐</span>
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isUpdatingVisibility}
-                      onClick={() => handleLiveVisibilityChange("private")}
-                      className={`flex items-center justify-center px-2.5 py-1 rounded-lg text-sm transition-all cursor-pointer ${currentSlideVisibility === "private"
-                          ? "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 shadow-2xs border border-amber-300 dark:border-amber-700"
-                          : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
-                        }`}
-                      aria-label="Solo a la vista para mí (Borrador de instructor)"
-                      title="Solo a la vista para mí (Borrador de instructor)"
-                    >
-                      <span>🔒</span>
-                    </button>
+                {/* Right: Maximize + SuperAdmin Visibility Selector */}
+                <div className="flex items-center gap-2 shrink-0 z-10">
+                  <div className="hidden xl:block">
+                    <MaximizeWindowBanner compact />
                   </div>
-                ) : (
-                  <div className="w-16 hidden sm:block pointer-events-none" />
-                )}
-                <div
-                  className={`hidden xl:block absolute top-1/2 -translate-y-1/2 z-30 ${
-                    isSuperAdmin ? "right-[116px]" : "right-[32px]"
-                  }`}
-                >
-                  <MaximizeWindowBanner compact />
+                  {isSuperAdmin ? (
+                    <div className="flex items-center gap-1 rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200 dark:border-slate-700 pointer-events-auto">
+                      <button
+                        type="button"
+                        disabled={isUpdatingVisibility}
+                        onClick={() => handleLiveVisibilityChange("public")}
+                        className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${currentSlideVisibility === "public"
+                            ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-2xs border border-emerald-200 dark:border-emerald-800"
+                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                          }`}
+                        aria-label="Visible para todos los alumnos y personal"
+                        title="Visible para todos los alumnos y personal"
+                      >
+                        <span>🌐</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isUpdatingVisibility}
+                        onClick={() => handleLiveVisibilityChange("private")}
+                        className={`flex items-center justify-center px-2.5 py-1 rounded-lg text-sm transition-all cursor-pointer ${currentSlideVisibility === "private"
+                            ? "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 shadow-2xs border border-amber-300 dark:border-amber-700"
+                            : "text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+                          }`}
+                        aria-label="Solo a la vista para mí (Borrador de instructor)"
+                        title="Solo a la vista para mí (Borrador de instructor)"
+                      >
+                        <span>🔒</span>
+                      </button>
+                    </div>
+                  ) : !isStaff ? (
+                    <div className="w-16 hidden sm:block pointer-events-none" />
+                  ) : null}
                 </div>
               </nav>
             ) : (
@@ -1351,7 +1921,59 @@ export function LessonPlayer({
               </div>
             ) : isAfterLastSlide ? (
               <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-6 sm:p-10 flex flex-col justify-center items-center my-auto min-h-[460px] max-w-3xl mx-auto w-full text-center space-y-6 animate-in fade-in zoom-in-95 duration-200">
-                {quiz ? (
+                {isPreviewFinished && !isAlreadyCompleted && !isCompletedSuccess ? (
+                  <div className="space-y-6 w-full">
+                    <div className="w-16 h-16 rounded-2xl bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-300 flex items-center justify-center text-3xl mx-auto shadow-inner">
+                      👁️
+                    </div>
+                    <div className="space-y-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 dark:bg-amber-950 px-3.5 py-1 text-xs font-extrabold text-amber-800 dark:text-amber-300">
+                        ⚡ Modo revisión (1s) · Sin registro en progreso
+                      </span>
+                      <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                        Vista previa finalizada
+                      </h2>
+                      <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+                        Has recorrido todas las diapositivas en modo rápido (1s). Esta lección y el curso <strong>no</strong> se han registrado como completados.
+                      </p>
+                    </div>
+                    <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsPreviewFinished(false);
+                          setCurrentPageIndex(totalLessonPages - 1);
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
+                        className="w-full sm:w-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-5 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition-all text-center cursor-pointer"
+                      >
+                        &larr; Repasar Diapositivas
+                      </button>
+                      <Link
+                        href={`/courses/${courseId}`}
+                        className="w-full sm:w-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-center"
+                      >
+                        Volver al Panel de Lecciones
+                      </Link>
+                      {quiz && (
+                        <Link
+                          href={`/quizzes/${quiz.id}`}
+                          className="w-full sm:w-auto rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/60 px-5 py-2.5 text-xs font-bold text-sky-800 dark:text-sky-200 hover:bg-sky-100 transition-all text-center"
+                        >
+                          📝 Abrir Examen (Vista previa)
+                        </Link>
+                      )}
+                      {nextLessonId && (
+                        <Link
+                          href={`/courses/${courseId}/lessons/${nextLessonId}`}
+                          className="w-full sm:w-auto rounded-2xl bg-[#1a80ff] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#0066e6] transition-all text-center shadow-xs"
+                        >
+                          Siguiente Lección &rarr;
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                ) : quiz ? (
                   quizAttempt?.passed ? (
                     <div className="space-y-6 w-full">
                       <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-3xl mx-auto shadow-inner">
@@ -1475,7 +2097,85 @@ export function LessonPlayer({
               <>
                 <article
                   ref={contentRef}
+                  onMouseOver={(e) => {
+                    if (!isMccCourse) return;
+                    const trigger = (e.target as HTMLElement).closest<HTMLElement>("[data-glossary-term]");
+                    if (!trigger || !contentRef.current?.contains(trigger)) return;
+                    const termKey = trigger.getAttribute("data-glossary-term");
+                    const entry = termKey ? MCC_GLOSSARY_MAP.get(termKey) : undefined;
+                    if (!entry) return;
+                    if (glossaryCloseTimerRef.current) {
+                      clearTimeout(glossaryCloseTimerRef.current);
+                      glossaryCloseTimerRef.current = null;
+                    }
+                    const rect = trigger.getBoundingClientRect();
+                    const snap = { top: rect.top, bottom: rect.bottom, left: rect.left, width: rect.width };
+                    if (activeGlossary?.pinned && activeGlossary.entry.term !== entry.term) return;
+                    const delay = activeGlossary ? 0 : 120;
+                    if (glossaryOpenTimerRef.current) clearTimeout(glossaryOpenTimerRef.current);
+                    glossaryOpenTimerRef.current = setTimeout(() => {
+                      setActiveGlossary((prev) =>
+                        prev?.pinned && prev.entry.term !== entry.term
+                          ? prev
+                          : { entry, rect: snap, pinned: prev?.pinned ?? false },
+                      );
+                    }, delay);
+                  }}
+                  onMouseOut={(e) => {
+                    if (!isMccCourse) return;
+                    const trigger = (e.target as HTMLElement).closest<HTMLElement>("[data-glossary-term]");
+                    if (!trigger) return;
+                    if (glossaryOpenTimerRef.current) {
+                      clearTimeout(glossaryOpenTimerRef.current);
+                      glossaryOpenTimerRef.current = null;
+                    }
+                    if (activeGlossary?.pinned) return;
+                    glossaryCloseTimerRef.current = setTimeout(() => {
+                      setActiveGlossary((prev) => (prev?.pinned ? prev : null));
+                    }, 160);
+                  }}
+                  onFocus={(e) => {
+                    if (!isMccCourse) return;
+                    const trigger = (e.target as HTMLElement).closest<HTMLElement>("[data-glossary-term]");
+                    if (!trigger || !contentRef.current?.contains(trigger)) return;
+                    const termKey = trigger.getAttribute("data-glossary-term");
+                    const entry = termKey ? MCC_GLOSSARY_MAP.get(termKey) : undefined;
+                    if (!entry) return;
+                    const rect = trigger.getBoundingClientRect();
+                    setActiveGlossary({
+                      entry,
+                      rect: { top: rect.top, bottom: rect.bottom, left: rect.left, width: rect.width },
+                      pinned: false,
+                    });
+                  }}
+                  onBlur={(e) => {
+                    if (!isMccCourse || activeGlossary?.pinned) return;
+                    const nextTarget = e.relatedTarget as HTMLElement | null;
+                    if (nextTarget?.closest("[data-glossary-popover]") || nextTarget?.closest("[data-glossary-term]")) {
+                      return;
+                    }
+                    setActiveGlossary(null);
+                  }}
                   onClick={(e) => {
+                    const trigger = (e.target as HTMLElement).closest<HTMLElement>("[data-glossary-term]");
+                    if (trigger && contentRef.current?.contains(trigger)) {
+                      e.stopPropagation();
+                      const termKey = trigger.getAttribute("data-glossary-term");
+                      const entry = termKey ? MCC_GLOSSARY_MAP.get(termKey) : undefined;
+                      if (!entry) return;
+                      clearGlossaryTimers();
+                      const rect = trigger.getBoundingClientRect();
+                      setActiveGlossary((prev) =>
+                        prev?.pinned && prev.entry.term === entry.term
+                          ? null
+                          : {
+                              entry,
+                              rect: { top: rect.top, bottom: rect.bottom, left: rect.left, width: rect.width },
+                              pinned: true,
+                            },
+                      );
+                      return;
+                    }
                     const img = (e.target as HTMLElement).closest("img");
                     if (img && contentRef.current?.contains(img)) {
                       setLightboxImage({ src: img.currentSrc || img.src, alt: img.alt || "" });
@@ -1487,6 +2187,84 @@ export function LessonPlayer({
                     }`}
                   dangerouslySetInnerHTML={{ __html: safeContentHtml }}
                 />
+                {videoStatusContainer &&
+                  currentSlideVideoSeconds > 0 &&
+                  createPortal(
+                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                      <p
+                        data-video-watch-status
+                        data-glossary-skip="true"
+                        className={`my-0 text-[11px] sm:text-xs font-semibold ${
+                          videoWatchedOnPage < videoRequiredSeconds
+                            ? "text-amber-700 dark:text-amber-300"
+                            : "text-emerald-700 dark:text-emerald-300"
+                        }`}
+                      >
+                        {videoWatchedOnPage >= videoRequiredSeconds
+                          ? `✓ Vídeo visto (${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)})`
+                          : hasVideoGate
+                            ? `Visto ${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)} · Para avanzar hay que ver al menos el 90 %. Solo cuenta mientras se reproduce aquí, no en YouTube.`
+                            : `Visto ${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)}`}
+                      </p>
+                      {!videoActionsContainer && videoExpandButton}
+                    </div>,
+                    videoStatusContainer,
+                  )}
+                {videoActionsContainer &&
+                  currentSlideVideoSeconds > 0 &&
+                  createPortal(videoExpandButton, videoActionsContainer)}
+                {isVideoExpanded &&
+                  typeof document !== "undefined" &&
+                  createPortal(
+                    <div
+                      data-video-expanded-backdrop
+                      className="fixed inset-0 z-[85] bg-black/85"
+                      onClick={() => setIsVideoExpanded(false)}
+                    >
+                      <div className="absolute top-3 left-0 right-0 flex items-center justify-center gap-3 px-4 text-white text-xs sm:text-sm font-semibold">
+                        <span>
+                          {videoWatchedOnPage >= videoRequiredSeconds
+                            ? `✓ Vídeo visto (${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)})`
+                            : `Visto ${formatLessonSeconds(videoWatchedOnPage)} de ${formatLessonSeconds(currentSlideVideoSeconds)} · el tiempo sigue contando`}
+                        </span>
+                        <button
+                          type="button"
+                          data-video-collapse
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsVideoExpanded(false);
+                          }}
+                          className="rounded-lg bg-white/15 hover:bg-white/25 px-3 py-1 font-bold cursor-pointer"
+                        >
+                          ✕ Cerrar
+                        </button>
+                      </div>
+                    </div>,
+                    document.body,
+                  )}
+                {activeGlossary &&
+                  typeof document !== "undefined" &&
+                  createPortal(
+                    <GlossaryPopover
+                      entry={activeGlossary.entry}
+                      anchorRect={activeGlossary.rect}
+                      pinned={activeGlossary.pinned}
+                      onClose={() => setActiveGlossary(null)}
+                      onMouseEnter={() => {
+                        if (glossaryCloseTimerRef.current) {
+                          clearTimeout(glossaryCloseTimerRef.current);
+                          glossaryCloseTimerRef.current = null;
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (activeGlossary.pinned) return;
+                        glossaryCloseTimerRef.current = setTimeout(() => {
+                          setActiveGlossary((prev) => (prev?.pinned ? prev : null));
+                        }, 160);
+                      }}
+                    />,
+                    document.body,
+                  )}
                 {exerciseContainer && activeExerciseType && createPortal(
                   <PreflightInteractiveHub
                     key={`${activeAircraft}_${activeExerciseType}_slide_${effectivePageIndex}`}
@@ -1650,7 +2428,7 @@ export function LessonPlayer({
         </div>
 
         {/* Requirements Checklist Floating Capsule for Mobile Screens */}
-        {!canAdvance && (
+        {!canAdvance && !isStaffFastTimer && (
           <div className="lg:hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 dark:bg-slate-900/95 text-white backdrop-blur-xl px-5 py-2 rounded-full shadow-2xl border border-slate-700/80 text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap pointer-events-none max-w-[95vw] overflow-x-auto">
             <span
               className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold transition-all whitespace-nowrap shrink-0 ${activeRemainingSeconds === 0
@@ -1723,38 +2501,83 @@ export function LessonPlayer({
                     )}
                   </button>
                 ) : isSlideMode ? (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      if (!isCurrentExerciseCompleted) {
-                        setShowExercisePendingModal(true);
-                      } else if (isAlreadyCompleted || isCompletedSuccess) {
-                        setCurrentPageIndex(totalLessonPages);
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                      } else {
-                        handleComplete(e);
-                      }
-                    }}
-                    disabled={!canAdvance && isCurrentExerciseCompleted}
-                    className={`inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-2.5 text-xs font-extrabold shadow-lg transition-all whitespace-nowrap cursor-pointer ${!isCurrentExerciseCompleted
-                        ? "bg-amber-600 hover:bg-amber-700 text-white shadow-amber-500/20 hover:scale-105 active:scale-95"
-                        : canAdvance
-                          ? "bg-[#1a80ff] hover:bg-[#0066e6] text-white shadow-blue-500/30 hover:scale-105 active:scale-95"
-                          : "bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-500 cursor-not-allowed shadow-none"
-                      }`}
-                  >
-                    {!isCurrentExerciseCompleted ? (
-                      <span>🔒 Ejercicios pendientes (pulsa para info)</span>
-                    ) : isCompleting ? (
-                      "Verificando en servidor..."
-                    ) : isCompletedSuccess || isAlreadyCompleted ? (
-                      "Finalizar y Ver Examen ➔"
-                    ) : quiz && !quizAttempt?.passed ? (
-                      "Completar y Ver Examen ➔"
-                    ) : (
-                      "Completar y Salir ➔"
-                    )}
-                  </button>
+                  isStaffFastTimer && !isAlreadyCompleted && !isCompletedSuccess ? (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!isCurrentExerciseCompleted) {
+                            setShowExercisePendingModal(true);
+                          } else {
+                            setIsPreviewFinished(true);
+                            setCurrentPageIndex(totalLessonPages);
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }
+                        }}
+                        className={`inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-2.5 text-xs font-extrabold shadow-lg transition-all whitespace-nowrap cursor-pointer ${!isCurrentExerciseCompleted
+                            ? "bg-amber-600 hover:bg-amber-700 text-white shadow-amber-500/20 hover:scale-105 active:scale-95"
+                            : "bg-[#1a80ff] hover:bg-[#0066e6] text-white shadow-blue-500/30 hover:scale-105 active:scale-95"
+                          }`}
+                      >
+                        {!isCurrentExerciseCompleted
+                          ? "🔒 Ejercicios pendientes (pulsa para info)"
+                          : "Finalizar vista previa (sin registrar) ➔"}
+                      </button>
+                      {nextLessonId && (
+                        <Link
+                          href={`/courses/${courseId}/lessons/${nextLessonId}`}
+                          className="inline-flex items-center justify-center rounded-2xl px-4 py-2.5 text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
+                        >
+                          Siguiente lección ➔
+                        </Link>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          if (!isCurrentExerciseCompleted) {
+                            setShowExercisePendingModal(true);
+                          } else if (isAlreadyCompleted || isCompletedSuccess) {
+                            setCurrentPageIndex(totalLessonPages);
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          } else {
+                            handleComplete(e);
+                          }
+                        }}
+                        disabled={!canAdvance && isCurrentExerciseCompleted}
+                        className={`inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-2.5 text-xs font-extrabold shadow-lg transition-all whitespace-nowrap cursor-pointer ${!isCurrentExerciseCompleted
+                            ? "bg-amber-600 hover:bg-amber-700 text-white shadow-amber-500/20 hover:scale-105 active:scale-95"
+                            : canAdvance
+                              ? "bg-[#1a80ff] hover:bg-[#0066e6] text-white shadow-blue-500/30 hover:scale-105 active:scale-95"
+                              : "bg-slate-300 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed shadow-none"
+                          }`}
+                      >
+                        {!isCurrentExerciseCompleted ? (
+                          <span>🔒 Ejercicios pendientes (pulsa para info)</span>
+                        ) : isCompleting ? (
+                          "Verificando en servidor..."
+                        ) : isCompletedSuccess || isAlreadyCompleted ? (
+                          "Finalizar y Ver Examen ➔"
+                        ) : !canAdvance && remainingSeconds > 0 ? (
+                          `⏳ Tiempo mínimo restante: ${formatLessonSeconds(remainingSeconds)}`
+                        ) : quiz && !quizAttempt?.passed ? (
+                          "Completar y Ver Examen ➔"
+                        ) : (
+                          "Completar y Salir ➔"
+                        )}
+                      </button>
+                      {isStaff && !canAdvance && !isAlreadyCompleted && !isCompletedSuccess && (
+                        <Link
+                          href={`/courses/${courseId}`}
+                          className="inline-flex items-center justify-center rounded-2xl px-4 py-2.5 text-xs font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
+                        >
+                          Salir (vista previa)
+                        </Link>
+                      )}
+                    </div>
+                  )
                 ) : (
                   <button
                     type="button"

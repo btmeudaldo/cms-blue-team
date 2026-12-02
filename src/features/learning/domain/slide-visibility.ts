@@ -1,4 +1,7 @@
+import { splitLessonPages } from "./lesson-pages";
+
 export type SlideVisibility = "public" | "private";
+export type LessonVisibilityState = "public" | "private" | "mixed";
 
 /**
  * Extracts the visibility of a slide HTML string.
@@ -88,4 +91,70 @@ export function getVisibleSlidesForUser(
   });
 
   return { visibleSlides, visibleToOriginalIndexMap };
+}
+
+/**
+ * Returns "public", "private", or "mixed" depending on the slides in contentHtml.
+ * Lessons without content_html default to "public".
+ */
+export function getLessonVisibilityState(
+  contentHtml?: string | null,
+): LessonVisibilityState {
+  if (!contentHtml || typeof contentHtml !== "string" || contentHtml.trim() === "") {
+    return "public";
+  }
+  const slides = splitLessonPages(contentHtml);
+  if (slides.length === 0) return "public";
+  let privateCount = 0;
+  for (const slide of slides) {
+    if (getSlideVisibility(slide) === "private") {
+      privateCount += 1;
+    }
+  }
+  if (privateCount === 0) return "public";
+  if (privateCount === slides.length) return "private";
+  return "mixed";
+}
+
+/**
+ * Sets the visibility of every slide in a lesson's contentHtml.
+ */
+export function setLessonVisibility(
+  contentHtml: string,
+  visibility: SlideVisibility,
+): string {
+  if (!contentHtml || typeof contentHtml !== "string" || contentHtml.trim() === "") {
+    return contentHtml;
+  }
+  const slides = splitLessonPages(contentHtml);
+  if (slides.length === 0) return contentHtml;
+  return slides
+    .map((slide) => setSlideVisibility(slide, visibility))
+    .join("\n\n<!-- pagebreak -->\n\n");
+}
+
+/**
+ * Returns true only when a lesson has non-empty content and every slide is marked private.
+ * Lessons without content_html default to false (public).
+ */
+export function isLessonFullyPrivate(contentHtml?: string | null): boolean {
+  if (!contentHtml || typeof contentHtml !== "string" || contentHtml.trim() === "") {
+    return false;
+  }
+  const slides = splitLessonPages(contentHtml);
+  return slides.length > 0 && slides.every((slide) => getSlideVisibility(slide) === "private");
+}
+
+/**
+ * Excludes 100%-private lessons for everyone except superadmins.
+ */
+export function filterVisibleLessonsForUser<T extends { content_html?: string | null }>(
+  lessons: T[],
+  role?: string,
+  isSuperAdmin?: boolean,
+): T[] {
+  if (isSuperAdmin || role === "superadmin") {
+    return lessons;
+  }
+  return lessons.filter((lesson) => !isLessonFullyPrivate(lesson.content_html));
 }

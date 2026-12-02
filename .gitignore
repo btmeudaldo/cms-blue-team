@@ -6,12 +6,15 @@ coverage
 .env.*
 !.env.example
 *.tsbuildinfo
+next-env.d.ts
 debug.log
 test-results/
 playwright-report/
 
 .vercel
 /Manuales/
+/MCC/
+/docs/mcc/
 scratch/
 *.pptx
 backups/

@@ -1,5 +1,6 @@
 import { LessonPlayer } from "@/features/learning/components/lesson-player";
 import { resolveLessonByIdentifier } from "@/features/learning/domain/lesson-route";
+import { filterVisibleLessonsForUser } from "@/features/learning/domain/slide-visibility";
 import { notFound } from "next/navigation";
 import {
   C172_COURSE_ID,
@@ -16,6 +17,11 @@ import {
   DA42_COURSE_SLUG,
   DA42_DOCUMENTATION,
 } from "@/features/learning/content/da42-course-data";
+import {
+  MCC_COURSE_ID,
+  MCC_COURSE_SLUG,
+  MCC_DOCUMENTATION,
+} from "@/features/learning/content/mcc-course-data";
 import {
   getResilientCourseDetail,
   getResilientQuizAttempts,
@@ -67,15 +73,21 @@ export async function renderStudentLessonPage({
     } catch {}
   }
 
-  const lessons = (course.lessons || []).sort(
+  const isSuperAdmin =
+    profile?.role === "superadmin" || user?.email === "btmeudaldo@gmail.com";
+
+  const sortedLessons = [...(course.lessons || [])].sort(
     (a: any, b: any) => a.sequence_order - b.sequence_order,
+  );
+  const lessons = filterVisibleLessonsForUser(
+    sortedLessons,
+    profile?.role,
+    isSuperAdmin,
   );
 
   const currentLesson = resolveLessonByIdentifier<any>(lessons, lessonId);
   if (!currentLesson) notFound();
   const currentIndex = lessons.indexOf(currentLesson);
-
-  const isSuperAdmin = user?.email === "btmeudaldo@gmail.com";
 
   const [quiz, quizAttempts] = await Promise.all([
     getResilientQuizForLesson(currentLesson.id),
@@ -111,6 +123,7 @@ export async function renderStudentLessonPage({
     title: l.title,
     sequence_order: l.sequence_order,
     slug: l.slug,
+    ...(l.module_title ? { module_title: l.module_title } : {}),
   }));
 
   const courseLessonIds = new Set(lessons.map((lesson: any) => lesson.id));
@@ -124,6 +137,8 @@ export async function renderStudentLessonPage({
     course.slug === DA40_COURSE_SLUG || course.id === DA40_COURSE_ID;
   const isDA42 =
     course.slug === DA42_COURSE_SLUG || course.id === DA42_COURSE_ID;
+  const isMCC =
+    course.slug === MCC_COURSE_SLUG || course.id === MCC_COURSE_ID;
 
   const lessonContentHtml = currentLesson.content_html;
 
@@ -154,7 +169,9 @@ export async function renderStudentLessonPage({
             ? DA40_DOCUMENTATION
             : isDA42
               ? DA42_DOCUMENTATION
-              : undefined
+              : isMCC
+                ? MCC_DOCUMENTATION
+                : undefined
       }
       isSuperAdmin={isSuperAdmin}
     />
