@@ -286,10 +286,10 @@ const INT_02_SLIDES: MccSlideSpec[] = [
     subtitle: "How to Conduct Briefings · Threats",
     leftPct: 58,
     leftTitle: "THREATS (AOP-20)",
-    rightTitle: "ND — TERRAIN / WEATHER",
-    image: sisFig("nd_rose"),
-    imageAlt: "Navigation display in ROSE mode",
-    sourceRef: src("AOP-20 Briefing Technique - Threats"),
+    rightTitle: "THREATS IN THE BRIEFING",
+    image: pdp("p154_cockpit_preparation", 1795612605),
+    imageAlt: "Structure of the departure briefing: identified threats by the PM and the PF, followed by mitigations",
+    sourceRef: "Source: FCTM A320 AOP-20 Briefing Technique - Threats & Airbus Tutorial PDP Jan 2024 — Cockpit Preparation (p.154)",
     cards: [
       {
         heading: "Threats are all of the following",
