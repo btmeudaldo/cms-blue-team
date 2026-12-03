@@ -8,7 +8,7 @@
  * lado a lado en el panel izquierdo junto con acciones, verificaciones y notas literales del FCOM.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccAlert, type MccCard, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccAlert, type MccCard, type MccLesson, type MccTable, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const PDP_IMG = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -31,6 +31,7 @@ function flowSlide(opts: {
   cards?: MccCard[];
   rightTitle?: string;
   sourceRef?: string;
+  table?: MccTable;
   alert?: MccAlert;
   note?: string;
   leftPct?: number;
@@ -48,6 +49,7 @@ function flowSlide(opts: {
     sourceRef: opts.sourceRef ?? `${SRC} (p.${opts.page})`,
     splitCards: opts.splitCards,
     cards: opts.cards ?? [],
+    table: opts.table,
     alert: opts.alert ?? (opts.note ? { level: "NOTE", text: opts.note } : undefined),
   };
 }
@@ -61,7 +63,9 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
     leftPct: 48,
     leftTitle: "PANEL SCAN & TASKSHARING PHILOSOPHY",
     rightTitle: "FLOW PATTERNS — INDEX",
-    image: img(23),
+    // Recorte hecho desde el editor web (2-dic-2026) sobre la lámina p.23; se conserva al sembrar.
+    image:
+      "https://wkxylgsauhruoopclfwm.supabase.co/storage/v1/object/public/course-covers/0cff202a-c552-4c1f-ae31-a2bc1635cac1/lessons/77b58218-544d-480f-a168-63143cb6cdb0.webp",
     imageAlt: "Flow patterns index",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-06 General & Airbus Tutorial PDP Flow Patterns (p.23)",
     cards: [
@@ -92,15 +96,18 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
     title: "Preparación de cabina: overhead panel",
     subtitle: "Cockpit Preparation – Overhead Panel",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-06 C Overhead Panel & PDP Flow Patterns (p.24)",
-    cards: [
-      {
-        heading: "PF — Overhead Scan (Columns 1 · 2 · 3, bottom to top)",
-        bullets: [
-          "<strong>1</strong> · STROBE ……… AUTO · BEACON ……… OFF · REMAINING EXT LT … AS RQRD → CVR TEST pb … PRESS · *RCDR GND CTL … ON → CAPT &amp; PURS/CAPT … AS RQRD",
-          "<strong>2</strong> · LDG ELEV ……… AUTO · PROBE/WINDOW HEAT … AUTO → * PACK FLOW … AS RQRD → ELEC PANEL … CHECK · BAT … CHECK → ENG FIRE … CHECK/TEST → AUDIO SWITCHING … NORM",
-          "<strong>3</strong> · * SIGNS ……… ON/AUTO · * EMER EXIT LT … ARM → VENT … CHECK → PA … RECEPT → MAINT PANEL … CHECK",
+    table: {
+      alignTop: true,
+      headers: ["Column 1 ↑", "Column 2 ↑", "Column 3 ↑"],
+      rows: [
+        [
+          "<div class=\"pb-1\">STROBE … AUTO</div><div class=\"pb-1\">BEACON … OFF</div><div class=\"pb-1\">REMAINING EXT LT … AS RQRD</div><div class=\"pb-1\">CVR TEST pb … PRESS</div><div class=\"pb-1\">*RCDR GND CTL … ON</div><div class=\"pb-1\">CAPT &amp; PURS/CAPT … AS RQRD</div>",
+          "<div class=\"pb-1\">LDG ELEV … AUTO</div><div class=\"pb-1\">PROBE/WINDOW HEAT … AUTO</div><div class=\"pb-1\">* PACK FLOW … AS RQRD</div><div class=\"pb-1\">ELEC PANEL … CHECK</div><div class=\"pb-1\">BAT … CHECK</div><div class=\"pb-1\">ENG FIRE … CHECK/TEST</div><div class=\"pb-1\">AUDIO SWITCHING … NORM</div>",
+          "<div class=\"pb-1\">* SIGNS … ON/AUTO</div><div class=\"pb-1\">* EMER EXIT LT … ARM</div><div class=\"pb-1\">VENT … CHECK</div><div class=\"pb-1\">PA … RECEPT</div><div class=\"pb-1\">MAINT PANEL … CHECK</div>",
         ],
-      },
+      ],
+    },
+    cards: [
       {
         heading: "White Lights Rule (FCOM PRO-NOR-SOP-06)",
         paragraph:
@@ -132,17 +139,19 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
     page: 26,
     title: "Preparación de cabina: pedestal",
     subtitle: "Cockpit Preparation – Pedestal",
+    leftPct: 54,
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-06 E Pedestal & PDP Flow Patterns (p.26)",
-    cards: [
-      {
-        heading: "PF — Pedestal Scan (Columns 1 · 2 · 3, top to bottom)",
-        bullets: [
-          "<strong>1</strong> · ACP ……… CHECK ON/SET (INT knob PRESS OUT/VOLUME CHECK to enable contact with ground crew; VHF/HF CHECK) → COCKPIT DOOR sw ……… NORM",
-          "<strong>2</strong> · SWITCHING PANEL ……… NORM → *THRUST levers ……… IDLE → *ENG MASTER levers ……… OFF → *ENG MODE selector ……… NORM → *PARK BRK handle ……… AS RQRD → GRAVITY GEAR EXTN ……… CHECK STOWED",
-          "<strong>3</strong> · *ATC ……… STBY · Center Instrument Panel: *ACCU PRESS indicator ……… CHECK",
+    table: {
+      alignTop: true,
+      headers: ["Column 1 ↓", "Column 2 ↓", "Column 3 ↓"],
+      rows: [
+        [
+          "<div class=\"pb-1\">ACP … CHECK ON/SET (INT knob PRESS OUT/VOLUME CHECK to enable contact with ground crew; VHF/HF CHECK)</div><div class=\"pb-1\">COCKPIT DOOR sw … NORM</div>",
+          "<div class=\"pb-1\">SWITCHING PANEL … NORM</div><div class=\"pb-1\">*THRUST levers … IDLE</div><div class=\"pb-1\">*ENG MASTER levers … OFF</div><div class=\"pb-1\">*ENG MODE selector … NORM</div><div class=\"pb-1\">*PARK BRK handle … AS RQRD</div><div class=\"pb-1\">GRAVITY GEAR EXTN … CHECK STOWED</div>",
+          "<div class=\"pb-1\">*ATC … STBY</div><div class=\"pb-1\">Center instrument panel: *ACCU PRESS indicator … CHECK</div>",
         ],
-      },
-    ],
+      ],
+    },
     alert: {
       level: "CAUTION",
       text: "Do not transmit on HF during refueling operations (i.e. refueling, defueling, fuel transfer). Only perform HF radio checks when appropriate (i.e. no personnel in the immediate vicinity).",

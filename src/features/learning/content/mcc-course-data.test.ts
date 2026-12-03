@@ -356,16 +356,22 @@ describe("SOP-02", () => {
   it("is a computable lesson (2 min/slide) with one flow image per slide", () => {
     expect(MCC_SOP_02.min_seconds).toBe(mccLessonMinSeconds(MCC_SOP_02.content_html));
     expect(slides).toHaveLength(SOP_02_SLIDE_COUNT);
-    for (const slide of slides) {
+    // 2.1: recorte del índice (p.23) hecho desde el editor web y guardado en Supabase Storage.
+    expect(slides[0]).toMatch(
+      /<img src="https:\/\/wkxylgsauhruoopclfwm\.supabase\.co\/storage\/v1\/object\/public\/course-covers\/[0-9a-f-]+\/lessons\/[0-9a-f-]+\.webp"/,
+    );
+    for (const slide of slides.slice(1)) {
       expect(slide).toMatch(/<img src="https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/p0[2-4]\d_flow_patterns\.webp"/);
+    }
+    for (const slide of slides) {
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
   });
 
-  it("covers every flow pattern page of the PDP (p.23–41)", () => {
+  it("covers every flow pattern page of the PDP (p.24–41; p.23 is the web crop on 2.1)", () => {
     const pages = [...MCC_SOP_02.content_html.matchAll(/p0(\d\d)_flow_patterns/g)].map((m) => Number(m[1]));
-    expect(new Set(pages)).toEqual(new Set([23, ...Array.from({ length: 18 }, (_, i) => 24 + i)]));
+    expect(new Set(pages)).toEqual(new Set(Array.from({ length: 18 }, (_, i) => 24 + i)));
   });
 });
 
