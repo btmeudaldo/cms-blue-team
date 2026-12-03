@@ -7,6 +7,21 @@ export interface GlossaryEntry {
   definition: string;
   category: GlossaryCategory;
   source: string;
+  /**
+   * Clave única cuando dos entradas comparten sigla (p. ej. RA). Por defecto, `term`.
+   */
+  id?: string;
+  /**
+   * Solo para siglas con dos significados: la entrada se aplica si el texto inmediatamente
+   * anterior casa con `before` o el posterior con `after`. La entrada sin `when` de la misma
+   * sigla es la que se usa por defecto.
+   */
+  when?: { before?: RegExp; after?: RegExp };
+}
+
+/** Clave con la que se marca y se busca una entrada del glosario. */
+export function glossaryKey(entry: GlossaryEntry): string {
+  return entry.id ?? entry.term;
 }
 
 /**
@@ -607,6 +622,20 @@ export const MCC_GLOSSARY: GlossaryEntry[] = [
     definition: "Aviso de resolución TCAS (cuadrado rojo en ND y banda verde/roja en V/S del PFD); requiere maniobra vertical inmediata incluso contra ATC.",
     category: "acronym",
     source: "FCOM GEN p.225 · ATA 34",
+  },
+  {
+    // Misma sigla que el RA del TCAS. Se elige por contexto: «50 ft RA», «RA alive»,
+    // «RA antennas», «RA indicates», «RA auto-callouts», «keep RA in scan».
+    term: "RA",
+    id: "RA (Radio Altimeter)",
+    expansion: "Radio Altimeter",
+    definition: "Radioaltímetro: mide la altura sobre el terreno. Su aparición en el PFD se anuncia con «RADIO ALTIMETER ALIVE» y da las alturas de referencia de la aproximación (p. ej. LAND a 350 ft RA, FLARE, callouts automáticos).",
+    category: "acronym",
+    source: "Standard Callouts · FCOM DSC-22-30",
+    when: {
+      before: /\bft\s*$/i,
+      after: /^\s+(?:alive|antennas?|indicat\w*|in scan|auto-callouts?)\b/i,
+    },
   },
   {
     term: "EGPWS",
@@ -1662,7 +1691,7 @@ export const MCC_GLOSSARY: GlossaryEntry[] = [
     expansion: "Estimated Position Uncertainty",
     definition: "Incertidumbre estimada de posición (equivalente operativo de EPE/ANP en navegación RNP) comparada con la precisión requerida.",
     category: "acronym",
-    source: "FCOM ATA 22-20 · SIS-06",
+    source: "FCOM ATA 22-20 · SIS-13",
   },
   {
     term: "GPWS",
@@ -1676,21 +1705,21 @@ export const MCC_GLOSSARY: GlossaryEntry[] = [
     expansion: "Terrain Awareness and Display",
     definition: "Función predictiva del EGPWS que compara la trayectoria futura del avión con la base de datos de terreno y genera alertas 'TERRAIN AHEAD'.",
     category: "acronym",
-    source: "FCOM ATA 34 · SIS-05",
+    source: "FCOM ATA 34 · PROCEDURES SOP-14",
   },
   {
     term: "TCF",
     expansion: "Terrain Clearance Floor",
     definition: "Función del EGPWS que protege frente a descenso prematuro por debajo de la envolvente segura alrededor de la pista ('TOO LOW TERRAIN').",
     category: "acronym",
-    source: "FCOM ATA 34 · SIS-05",
+    source: "FCOM ATA 34 · PROCEDURES SOP-14",
   },
   {
     term: "REV",
     expansion: "Thrust Reverser",
     definition: "Inversor de empuje de cada motor (accionado hidráulicamente: Motor 1 por sistema Green; Motor 2 por sistema Yellow).",
     category: "acronym",
-    source: "FCOM ATA 78 · SIS-05",
+    source: "FCOM ATA 78 · SIS-10",
   },
   {
     term: "MAN START",
@@ -1902,5 +1931,5 @@ export const MCC_GLOSSARY: GlossaryEntry[] = [
 ];
 
 export const MCC_GLOSSARY_MAP = new Map<string, GlossaryEntry>(
-  MCC_GLOSSARY.map((entry) => [entry.term, entry]),
+  MCC_GLOSSARY.map((entry) => [glossaryKey(entry), entry]),
 );

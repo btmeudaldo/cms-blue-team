@@ -261,7 +261,7 @@ export function GlossaryDrawer({
               const cat = CATEGORY_LABELS[entry.category];
               return (
                 <div
-                  key={entry.term}
+                  key={entry.id ?? entry.term}
                   className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60 space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">

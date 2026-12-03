@@ -2110,12 +2110,12 @@ export function LessonPlayer({
                     }
                     const rect = trigger.getBoundingClientRect();
                     const snap = { top: rect.top, bottom: rect.bottom, left: rect.left, width: rect.width };
-                    if (activeGlossary?.pinned && activeGlossary.entry.term !== entry.term) return;
+                    if (activeGlossary?.pinned && activeGlossary.entry !== entry) return;
                     const delay = activeGlossary ? 0 : 120;
                     if (glossaryOpenTimerRef.current) clearTimeout(glossaryOpenTimerRef.current);
                     glossaryOpenTimerRef.current = setTimeout(() => {
                       setActiveGlossary((prev) =>
-                        prev?.pinned && prev.entry.term !== entry.term
+                        prev?.pinned && prev.entry !== entry
                           ? prev
                           : { entry, rect: snap, pinned: prev?.pinned ?? false },
                       );
@@ -2166,7 +2166,7 @@ export function LessonPlayer({
                       clearGlossaryTimers();
                       const rect = trigger.getBoundingClientRect();
                       setActiveGlossary((prev) =>
-                        prev?.pinned && prev.entry.term === entry.term
+                        prev?.pinned && prev.entry === entry
                           ? null
                           : {
                               entry,

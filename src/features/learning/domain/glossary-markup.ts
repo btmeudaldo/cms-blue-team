@@ -1,4 +1,4 @@
-import type { GlossaryEntry } from "@/features/learning/content/mcc-glossary";
+import { glossaryKey, type GlossaryEntry } from "@/features/learning/content/mcc-glossary";
 
 function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -14,7 +14,8 @@ function escapeHtmlAttr(value: string): string {
 
 interface CompiledGlossaryMatcher {
   regex: RegExp;
-  lookup: Map<string, string>;
+  /** Forma → entradas candidatas; las que tienen `when` van antes que la de por defecto. */
+  lookup: Map<string, GlossaryEntry[]>;
 }
 
 export function compileGlossaryMatcher(
@@ -22,16 +23,21 @@ export function compileGlossaryMatcher(
 ): CompiledGlossaryMatcher | null {
   if (!entries.length) return null;
 
-  const lookup = new Map<string, string>();
+  const lookup = new Map<string, GlossaryEntry[]>();
   const forms: string[] = [];
 
   for (const entry of entries) {
     const allForms = [entry.term, ...(entry.aliases ?? [])];
     for (const form of allForms) {
       if (!form) continue;
-      if (!lookup.has(form)) {
-        lookup.set(form, entry.term);
+      const candidates = lookup.get(form);
+      if (!candidates) {
+        lookup.set(form, [entry]);
         forms.push(form);
+      } else if (entry.when) {
+        candidates.unshift(entry);
+      } else if (!candidates.some((c) => !c.when)) {
+        candidates.push(entry);
       }
     }
   }
@@ -119,9 +125,17 @@ export function annotateGlossaryHtml(
       continue;
     }
 
-    const replaced = part.replace(matcher.regex, (matched) => {
-      const canonical = matcher.lookup.get(matched);
-      if (!canonical) return matched;
+    const replaced = part.replace(matcher.regex, (matched, offset: number, whole: string) => {
+      const candidates = matcher.lookup.get(matched);
+      if (!candidates) return matched;
+      const before = whole.slice(0, offset);
+      const after = whole.slice(offset + matched.length);
+      const entry =
+        candidates.find(
+          (c) => c.when && (c.when.before?.test(before) || c.when.after?.test(after)),
+        ) ?? candidates.find((c) => !c.when);
+      if (!entry) return matched;
+      const canonical = glossaryKey(entry);
       return `<button type="button" class="mcc-glossary-term inline border-b border-dotted border-sky-500/75 dark:border-sky-400/75 text-inherit font-inherit leading-inherit p-0 m-0 bg-transparent cursor-help hover:text-[#1a80ff] dark:hover:text-sky-300 hover:border-solid focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/60 rounded-[2px] transition-colors" data-glossary-term="${escapeHtmlAttr(canonical)}">${matched}</button>`;
     });
     out.push(replaced);
