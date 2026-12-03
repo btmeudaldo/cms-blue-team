@@ -23,6 +23,13 @@ import { MCC_SIS_03 } from "./mcc/sis-03.ts";
 import { MCC_SIS_04 } from "./mcc/sis-04.ts";
 import { MCC_SIS_05 } from "./mcc/sis-05.ts";
 import { MCC_SIS_06 } from "./mcc/sis-06.ts";
+import { MCC_SIS_07 } from "./mcc/sis-07.ts";
+import { MCC_SIS_08 } from "./mcc/sis-08.ts";
+import { MCC_SIS_09 } from "./mcc/sis-09.ts";
+import { MCC_SIS_10 } from "./mcc/sis-10.ts";
+import { MCC_SIS_11 } from "./mcc/sis-11.ts";
+import { MCC_SIS_12 } from "./mcc/sis-12.ts";
+import { MCC_SIS_13 } from "./mcc/sis-13.ts";
 import { MCC_VAAF_T1 } from "./mcc/vaaf-t1.ts";
 import { MCC_VAAF_T2 } from "./mcc/vaaf-t2.ts";
 import { MCC_VAAF_T3 } from "./mcc/vaaf-t3.ts";
@@ -65,7 +72,7 @@ export { clampLeftPct } from "./mcc/slide-builder.ts";
 /** Bloque de introducción (FCTM, filosofía Airbus): va antes de las SOP. */
 export const MCC_INT_LESSONS: MccLesson[] = [MCC_INT_01, MCC_INT_02, MCC_INT_03];
 
-/** Bloque de sistemas (SIS-01…06), basado en figuras y texto literal del FCOM. */
+/** Bloque de sistemas (SIS-01…13, una lección por sistema), basado en figuras y texto literal del FCOM. */
 export const MCC_SIS_LESSONS: MccLesson[] = [
   MCC_SIS_01,
   MCC_SIS_02,
@@ -73,6 +80,13 @@ export const MCC_SIS_LESSONS: MccLesson[] = [
   MCC_SIS_04,
   MCC_SIS_05,
   MCC_SIS_06,
+  MCC_SIS_07,
+  MCC_SIS_08,
+  MCC_SIS_09,
+  MCC_SIS_10,
+  MCC_SIS_11,
+  MCC_SIS_12,
+  MCC_SIS_13,
 ];
 
 /** Bloque VAAF teórico (limitaciones, performance, planificación y UPRT). */

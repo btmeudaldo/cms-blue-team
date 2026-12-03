@@ -1,17 +1,19 @@
 /**
- * SIS-02 — Eléctrico, hidráulico y combustible (0,67 h · 40 min).
+ * SIS-02 — Pantallas: EIS, EFIS y ECAM.
+ *
+ * Reparto del 3-dic-2026: una lección por sistema. Diapositivas 1.5–1.15 de la antigua SIS-01,
+ * sin cambios de texto. Fuente: FCOM 23MAR26 DSC-31 (Indicating/Recording Systems).
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
- * Sustituye a CTA-2. Fuentes: FCOM A320 DSC-24 (Electrical), DSC-29 (Hydraulic) y DSC-28 (Fuel), solo
- * bloques aplicables a la variante de referencia (su grupo de aplicabilidad).
+ * Sustituye a CTA-1. Fuentes: FCOM A320 DSC-20 (Aircraft General) y DSC-31 (Indicating/Recording
+ * Systems), solo bloques aplicables a la variante de referencia (su grupo de aplicabilidad).
  *
  * Criterio de redacción: a la derecha, la figura del propio FCOM (imagen incrustada, sin cabecera ni
  * marcas); a la izquierda, el texto FCOM literal en inglés que la explica.
- * Correcciones respecto a CTA-2: depósitos interiores y exteriores con las cantidades usables del grupo
- * variante de referencia (DSC-28-10-20, densidad 0.785 kg/l); sin ACT (opcional, tapado en las figuras de combustible);
- * sin DC BUS Ent (IFE opcional, tapado en el esquema eléctrico).
- * La generación de emergencia (RAT, EMER GEN) está en SOP-12 y la configuración de humo en SOP-13; aquí
- * solo la arquitectura y las reconfiguraciones que esas lecciones no tratan.
+ * Correcciones respecto a CTA-1: altura 11.755 m y envergadura 34.1 m de la figura del FCOM; DUs de tubo
+ * de rayos catódicos y DMC con canal EFIS y canal ECAM en esta variante; sin Golden Rules (ya en INT-03),
+ * sin contenedores LD3 ni otros datos sin fuente. La clasificación de avisos, los botones del ECP y la
+ * página STATUS están en SOP-11 y no se repiten.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
 import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
@@ -21,488 +23,329 @@ const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
 const EYEBROW = "APS MCC · A320 · SIS-02";
 
 /** Versión común de caché de las figuras FCOM de esta lección. */
-const IMG_VERSION = 1795631001;
+const IMG_VERSION = 1795630001;
 const fig = (name: string) => `${IMG_BASE}/fcom_a320_sis_${name}.webp?v=${IMG_VERSION}`;
 const src = (sections: string) => `Source: FCOM A320 ${sections}`;
 
 const SIS_02_SLIDES: MccSlideSpec[] = [
-  // ── A. Eléctrico (ATA 24) ────────────────────────────────────────────────
+  // ── B. EIS (ATA 31-05) ───────────────────────────────────────────────────
   {
-    comment: "SLIDE SIS-02.1: Electrical system general and generation",
+    comment: "SLIDE SIS-02.1: EIS introduction and cockpit arrangement",
     eyebrow: EYEBROW,
-    title: "2.1 Sistema eléctrico: generalidades y generación",
-    subtitle: "ATA 24 · Electrical",
+    title: "2.1 EIS: introducción y disposición en cabina",
+    subtitle: "ATA 31 · EIS General",
+    leftPct: 45,
+    leftTitle: "INTRODUCTION (DSC-31-05-10)",
+    rightTitle: "COCKPIT ARRANGEMENT",
+    image: fig("cockpit_arrangement"),
+    imageAlt: "Cockpit arrangement of PFDs, NDs, E/WD, SD, ECAM control panel and switching panel",
+    sourceRef: src("DSC-31-05-10 Introduction / DSC-31-05-20 Cockpit Arrangement"),
+    cards: [
+      {
+        heading: "The Electronic Instrument System (EIS) presents data on six identical Display Units (DUs):",
+        bullets: [
+          "The Electronic Flight Instrument System (EFIS) displays mostly flight parameters and navigation data on the Primary Flight Displays (PFDs) and Navigation Displays (NDs).",
+          "The Electronic Centralized Aircraft Monitor (ECAM) presents data on the Engine/Warning Display (E/WD) and System Display (SD): primary engine indications, fuel quantity, flap and slat position; warning and caution alerts, or memos; synoptic diagrams of aircraft systems, and status messages; permanent flight data.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-02.2: EIS architecture",
+    eyebrow: EYEBROW,
+    title: "2.2 Arquitectura del EIS",
+    subtitle: "ATA 31 · EIS Architecture",
     leftPct: 50,
-    leftTitle: "GENERAL / GENERATION (DSC-24-10)",
-    rightTitle: "ELECTRICAL SYSTEM SCHEMATIC",
-    image: fig("elec_overview"),
-    imageAlt: "Schematic of the electrical network: generators, AC and DC buses, transformer rectifiers and batteries",
-    sourceRef: src("DSC-24-10-10 General / DSC-24-10-20 Generation of Electrical Power"),
+    leftTitle: "ARCHITECTURE (DSC-31-05-30)",
+    rightTitle: "EIS BLOCK DIAGRAM",
+    image: fig("eis_block_diagram"),
+    imageAlt: "EIS block diagram with three DMCs, two FWCs, two SDACs and the six display units",
+    sourceRef: src("DSC-31-05-30 Architecture"),
+    cards: [
+      {
+        heading: "Display Unit (DU)",
+        paragraph: "The instrument panels have six identical units. These DUs are full-color cathode ray tubes.",
+      },
+      {
+        heading: "Display Management Computer (DMC)",
+        paragraph:
+          "Three identical Display Management Computers acquire and process all the signals received from sensors and other computers to generate the images to be displayed. Each DMC has two independent channels: an EFIS channel and an ECAM channel. Each DMC is able to simultaneously drive one PFD, one ND, and either one of the ECAMs.",
+      },
+      {
+        heading: "System Data Acquisition Concentrator (SDAC)",
+        paragraph:
+          "The two identical SDACs acquire data, then generate signals. Some of these signals go to the three DMCs, which use them to generate displays of system pages and engines parameters. Others go to the flight warning computers, which use them to generate ECAM messages and aural alerts.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-02.3: Switching panel",
+    eyebrow: EYEBROW,
+    title: "2.3 Panel SWITCHING",
+    subtitle: "ATA 31 · Controls and Switching",
+    leftPct: 45,
+    leftTitle: "SWITCHING PANEL (DSC-31-30 · DSC-31-05-40)",
+    rightTitle: "SWITCHING PANEL",
+    image: fig("switching_panel"),
+    imageAlt: "Switching panel with ATT HDG, AIR DATA, EIS DMC and ECAM/ND XFR selectors",
+    sourceRef: src("DSC-31-30 Switching Panel / DSC-31-05-40 Controls and Switching"),
+    cards: [
+      {
+        heading: "EIS DMC rotsel",
+        bullets: [
+          "NORM: DMC 1 drives the CAPT's PFD, the CAPT's ND, and the upper ECAM DU. DMC 2 drives the F/O's PFD and the F/O's ND, and the lower ECAM DU.",
+          "CAPT 3: DMC 3 replaces DMC 1. F/O 3: DMC 3 replaces DMC 2.",
+          "If a DMC fails, each of its associated DUs displays a diagonal line.",
+        ],
+      },
+      {
+        heading: "ECAM/ND XFR rotsel",
+        paragraph:
+          "Transfers the system/status display to either the Captain's or the First Officer's ND. If both ECAM DUs (E/WD and SD) fail, the flight crew can use this switch to transfer the E/WD display to either navigation display.",
+      },
+      {
+        heading: "EFIS switching",
+        paragraph: "A PFD/ND XFR pushbutton on each side console enables the pilot to swap displays to the respective onside DUs.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-02.4: DU reconfiguration",
+    eyebrow: EYEBROW,
+    title: "2.4 Reconfiguración de pantallas",
+    subtitle: "ATA 31 · Reconfiguring DUs",
+    leftPct: 50,
+    leftTitle: "RECONFIGURING DUs (DSC-31-05-60)",
+    rightTitle: "DU RECONFIGURATION",
+    image: fig("du_reconfig"),
+    imageAlt: "Automatic and manual transfer of PFD, ND, E/WD and SD images after a display unit failure",
+    sourceRef: src("DSC-31-05-60 Reconfiguring DUs"),
+    cards: [
+      {
+        heading: "Failure of upper ECAM DU",
+        paragraph:
+          "The engine/warning page automatically replaces the system/status page on the lower ECAM DU. The flight crew can display the system/status page by using the \"ECAM/ND XFR\" switch to move it to a Navigation Display Unit (NDU), or pushing and holding (for a maximum of 3 min) the related system page pushbutton on the ECAM control panel.",
+      },
+      {
+        heading: "Failure of lower ECAM DU",
+        paragraph:
+          "The flight crew can display the system/status page by using the \"ECAM/ND XFR\" switch to display it on the NDU, or pushing and holding (for a maximum of 3 min) the related system page pushbutton to temporarily display it on the upper ECAM DU.",
+      },
+      {
+        heading: "PFDU/NDU reconfiguration",
+        paragraph:
+          "If a PFDU fails, the system automatically transfers the PFD image to the NDU. The pilot can also make this transfer manually by turning the PFD ON-OFF/brightness control OFF, or pressing the PFD/ND XFR pushbutton. If an NDU fails, the pilot can use the PFD/ND XFR pushbutton to transfer the ND image to the PFDU.",
+      },
+    ],
+  },
+  // ── C. PFD, ND y panel EFIS ──────────────────────────────────────────────
+  {
+    comment: "SLIDE SIS-02.5: PFD general and attitude data",
+    eyebrow: EYEBROW,
+    title: "2.5 PFD: actitud",
+    subtitle: "ATA 31 · Indications on PFD",
+    leftPct: 50,
+    leftTitle: "PFD GENERAL · ATTITUDE DATA (DSC-31-40)",
+    rightTitle: "ATTITUDE DATA",
+    image: fig("pfd_attitude"),
+    imageAlt: "Attitude data: aircraft symbol, roll scale and index, pitch scale, protection symbols and sideslip index",
+    sourceRef: src("DSC-31-40 General / Attitude Data"),
+    cards: [
+      {
+        heading: "The PFD provides:",
+        paragraph:
+          "Attitude and guidance · airspeed · altitude (BARO and radio) and vertical speed · heading and track · FMGS modes (Flight Mode Annunciator) · vertical and lateral deviations · radio navigation information (ILS, DME).",
+      },
+      {
+        heading: "Attitude data",
+        bullets: [
+          "Roll index: when the bank angle exceeds 45 °, all the PFD symbols, except those for attitude, speed, heading, altitude, and vertical speed, disappear. The display returns to normal when the bank angle decreases below 40 °.",
+          "Pitch scale: beyond 30 °, large red arrowheads indicate that the attitude has become excessive and show the direction to move the nose in order to reduce it.",
+          "Flight control protection symbols (=) in green; an amber x replaces these symbols if the corresponding protection is lost.",
+          "Sideslip index (yellow): in case of engine failure at takeoff or go around, it changes from yellow to blue (β target).",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-02.6: PFD airspeed scale",
+    eyebrow: EYEBROW,
+    title: "2.6 PFD: escala de velocidad",
+    subtitle: "ATA 31 · Airspeed",
+    leftPct: 50,
+    leftTitle: "AIRSPEED (DSC-31-40)",
+    rightTitle: "AIRSPEED",
+    image: fig("pfd_airspeed"),
+    imageAlt: "Airspeed scale in normal law and alternate/direct law: VMAX, VLS, Alpha Prot, Alpha MAX and VSW",
+    sourceRef: src("DSC-31-40 Airspeed"),
+    cards: [
+      {
+        heading: "Speed indications",
+        bullets: [
+          "Speed trend: the tip indicates the speed that the aircraft will reach in 10 s if its acceleration remains constant.",
+          "Target airspeed: managed (magenta triangle) or selected on the FCU (blue triangle).",
+          "VLS: the top of the amber strip; the lowest selectable speed providing an appropriate margin to the stall speed. Inhibited from touchdown until 10 s after liftoff.",
+          "Alpha protection speed (black and amber strip) and alpha max speed (red strip): displayed when in pitch normal law. In alternate and direct law, stall warning speed (VSW, red and black strip) replaces alpha protection.",
+          "VMAX: the lower end of a red and black strip; the lowest of VMO (or the speed corresponding to MMO), VLE and VFE.",
+          "F and S: minimum flap and slat retraction speeds. VFE next: amber = for the next flap lever position.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-02.7: ND general and ROSE modes",
+    eyebrow: EYEBROW,
+    title: "2.7 ND: modos ROSE",
+    subtitle: "ATA 31 · Indications on ND",
+    leftPct: 45,
+    leftTitle: "ND GENERAL · ROSE MODES (DSC-31-45)",
+    rightTitle: "ROSE MODES",
+    image: fig("nd_rose"),
+    imageAlt: "ROSE mode symbols: heading, selected heading, track, GS and TAS, wind, navaids and range marks",
+    sourceRef: src("DSC-31-45 General / ROSE Modes"),
     cards: [
       {
         heading: "General",
         paragraph:
-          "The electrical power system consists of a three-phase 115/200 V 400 Hz constant-frequency AC system and a 28 V DC system.",
+          "There are five different displays: ROSE LS, ROSE VOR, ROSE NAV, ARC and PLAN. The ND can provide a weather radar image in all modes, except PLAN.",
       },
       {
-        heading: "AC generation",
+        heading: "ROSE modes",
         bullets: [
-          "Two AC generators (GEN 1, GEN 2), one driven by each main engine through an integrated drive. Each generator can supply up to 90 KVA.",
-          "A third generator (APU GEN) can replace either or both main engine generators at any time.",
-          "The blue hydraulic circuit drives an emergency generator (5 KVA), if all main generators fail.",
-        ],
-      },
-      {
-        heading: "DC generation",
-        bullets: [
-          "TR 1 and TR 2 supply the aircraft's electrical system, with up to 200 A of DC current.",
-          "The ESS TR can power the essential DC circuit from the emergency generator, or if TR 1 or TR 2 fails.",
-          "Two main batteries, each with a normal capacity of 23 Ah, are permanently connected to the two hot buses.",
+          "Aircraft heading: the fixed yellow lubber line points to the aircraft magnetic heading on the moving white compass rose. \"TRU\" appears when it is displaying true heading.",
+          "Selected heading or track (blue); actual aircraft track (small green diamond).",
+          "Ground speed and true air speed (green), from ADIRS.",
+          "Wind direction and speed: the digital direction reflects the true north reference, the green arrow the magnetic north reference; the arrow only appears if the wind speed is above two knots.",
         ],
       },
     ],
   },
   {
-    comment: "SLIDE SIS-02.2: Normal configuration and priorities",
+    comment: "SLIDE SIS-02.8: ND ROSE NAV and ARC modes",
     eyebrow: EYEBROW,
-    title: "2.2 Configuración normal y prioridades",
-    subtitle: "ATA 24 · Normal Configuration",
-    leftPct: 45,
-    leftTitle: "OPERATIONS (DSC-24-10-30)",
-    rightTitle: "ELEC PAGE · NORMAL IN FLIGHT",
-    image: fig("elec_normal_flight"),
-    imageAlt: "ELEC system page in the normal in-flight configuration, both engine generators supplying",
-    sourceRef: src("DSC-24-10-30-10 General / DSC-24-10-30-20 Normal Configuration"),
+    title: "2.8 ND: ROSE NAV y ARC",
+    subtitle: "ATA 31 · ROSE NAV Mode / ARC Mode",
+    leftPct: 40,
+    leftTitle: "ROSE NAV MODE / ARC MODE (DSC-31-45)",
+    rightTitle: "ARC MODE",
+    image: fig("nd_arc"),
+    imageAlt: "ND in ARC mode with flight plan, waypoints and range arcs",
+    sourceRef: src("DSC-31-45 ROSE NAV Mode/ARC Mode"),
     cards: [
       {
-        heading: "General",
-        bullets: [
-          "GEN 1 and 2 when operating have priority over the APU generator and over external power.",
-          "External power has priority over the APU generator when the EXT PWR pb switch is ON.",
-          "The APU generator or external power can supply the entire network.",
-          "The generators cannot be connected in parallel.",
-        ],
+        heading: "ROSE NAV and ARC",
+        paragraph: "ROSE NAV and ARC modes provide the same information to the flight crew, but ARC mode limits it to the forward 90 ° sector.",
       },
       {
-        heading: "In flight",
+        heading: "Range marks and values",
         bullets: [
-          "Each engine-driven generator supplies its associated AC BUS (1 and 2) via its generator line contactor (GLC 1 and GLC 2).",
-          "AC BUS 1 normally supplies the AC ESS BUS via a contactor.",
-          "TR 1 normally supplies DC BUS 1, DC BAT BUS, and DC ESS BUS. TR 2 normally supplies DC BUS 2.",
-          "The two batteries are connected to the DC BAT BUS, if they need charging.",
+          "ROSE NAV mode: 1/4 of the selected range for the inner circle; 1/2 of the selected range for the heading scale circle.",
+          "ARC mode: 1/4, 1/2 and 3/4 of the selected range for the first, second and third inner arcs.",
         ],
-      },
-      {
-        heading: "On ground",
-        paragraph: "Either the APU generator, or external power, may supply the complete system.",
       },
     ],
   },
   {
-    comment: "SLIDE SIS-02.3: Failure of one engine generator and of AC BUS 1",
+    comment: "SLIDE SIS-02.9: EFIS control panel",
     eyebrow: EYEBROW,
-    title: "2.3 Fallo de un generador y de AC BUS 1",
-    subtitle: "ATA 24 · Abnormal Configurations",
-    leftPct: 45,
-    leftTitle: "ABNORMAL CONFIGURATIONS (DSC-24-10-30-30)",
-    rightTitle: "ELEC PAGE · GEN 1 FAILED",
-    image: fig("elec_gen_failure"),
-    imageAlt: "ELEC system page with GEN 1 off and GEN 2 supplying both AC buses, galley shed",
-    sourceRef: src("DSC-24-10-30-30 Failure of One Engine Generator / Failure of AC BUS 1"),
-    cards: [
-      {
-        heading: "Failure of one engine generator",
-        bullets: [
-          "The system automatically replaces the failed generator, with the APU GEN, if available, or other engine generator.",
-          "Part of the galley load is automatically shed.",
-        ],
-      },
-      {
-        heading: "Failure of AC BUS 1",
-        bullets: [
-          "AC BUS 2 can supply AC ESS BUS, and ESS TR can supply DC ESS BUS, both via the AC ESS FEED pb.",
-          "DC BUS 2 supplies DC BUS 1 and DC BAT BUS automatically after 5 s.",
-        ],
-      },
-    ],
-    alert: {
-      level: "NOTE",
-      text: "One engine generator can supply the entire network.",
-    },
-  },
-  {
-    comment: "SLIDE SIS-02.4: TR failures and batteries only",
-    eyebrow: EYEBROW,
-    title: "2.4 Fallo de TR y vuelo con solo baterías",
-    subtitle: "ATA 24 · Abnormal Configurations",
+    title: "2.9 Panel de control EFIS",
+    subtitle: "ATA 31 · EFIS Controls",
     leftPct: 50,
-    leftTitle: "ABNORMAL CONFIGURATIONS (DSC-24-10-30-30)",
-    rightTitle: "ELEC PAGE · TR 1 FAILED",
-    image: fig("elec_tr_failure"),
-    imageAlt: "ELEC system page with TR 1 at 0 V and the ESS TR supplying the DC ESS BUS",
-    sourceRef: src("DSC-24-10-30-30 Failure of One TR / Failure of TR 1 and TR 2 / DSC-24-10-20 Static Inverter"),
+    leftTitle: "EFIS CONTROL PANEL (DSC-31-50)",
+    rightTitle: "EFIS CONTROL PANEL",
+    image: fig("efis_cp"),
+    imageAlt: "EFIS control panel: barometer reference, FD and LS pushbuttons, mode and range selectors, ADF/VOR switches, option pushbuttons",
+    sourceRef: src("DSC-31-50 EFIS Control Panel / DSC-31-45 PLAN Mode"),
     cards: [
       {
-        heading: "Failure of one TR",
+        heading: "Barometer reference",
         bullets: [
-          "The contactor of each TR opens automatically, in case of overheat or minimum current.",
-          "The other TR automatically replaces the faulty one. The ESS TR supplies the DC ESS BUS.",
+          "The minimum QNH value that can be selected is 745 hPa (22.00 inHg) and the maximum is 1 100 hPa (32.48 inHg).",
+          "When the flight crew pulls the barometric reference knob, the barometric reference value is set to STD; when it pushes it, the barometric reference is set to QNH.",
         ],
       },
       {
-        heading: "Failure of TR 1 and TR 2",
-        paragraph:
-          "If TR 1 and TR 2 are lost, DC BUS 1, DC BUS 2, and DC BAT BUS are lost. The DC ESS BUS is supplied by the ESS TR.",
-      },
-      {
-        heading: "Batteries only (static inverter)",
+        heading: "Other controls",
         bullets: [
-          "When the aircraft speed is above 50 kt, the inverter is automatically activated, if only the batteries are supplying electrical power to the aircraft, regardless of the BAT 1 and BAT 2 pushbutton positions.",
-          "When the aircraft speed is below 50 kt, the inverter is activated, if only the batteries are supplying electrical power to the aircraft, and both BAT 1 and BAT 2 pushbuttons are on.",
+          "FD pb: the PFD displays the FD bars (or the FPD symbol if the TRK FPA reference is selected).",
+          "LS pb: the PFD displays the landing system data: deviation scales, deviation signals, course pointer, information.",
+          "Range selector: if the mode or the range data fails, the default selection is the ROSE NAV mode and 80 NM range.",
+          "Optional data display pushbuttons (CSTR, WPT, VOR.D, NDB, ARPT): only one option can be activated at a time. In PLAN mode the ND does not display terrain, weather, or traffic information.",
         ],
       },
     ],
   },
+  // ── D. ECAM (ATA 31-10/20) ───────────────────────────────────────────────
   {
-    comment: "SLIDE SIS-02.5: ELEC overhead panel",
+    comment: "SLIDE SIS-02.10: ECAM DU arrangement, colour code and FWC",
     eyebrow: EYEBROW,
-    title: "2.5 Panel ELEC del techo",
-    subtitle: "ATA 24 · Controls and Indicators",
-    leftPct: 45,
-    leftTitle: "OVERHEAD PANEL (DSC-24-20)",
-    rightTitle: "ELEC PANEL (35VU)",
-    image: fig("elec_overhead"),
-    imageAlt: "ELEC overhead panel with battery indications, IDG, GEN, APU GEN, BUS TIE, EXT PWR and AC ESS FEED pushbuttons",
-    sourceRef: src("DSC-24-20 Overhead Panel"),
+    title: "2.10 ECAM: disposición y código de colores",
+    subtitle: "ATA 31 · ECAM Description",
+    leftPct: 50,
+    leftTitle: "COLOR CODE · FWC (DSC-31-10 · DSC-31-05-30)",
+    rightTitle: "ECAM DU ARRANGEMENT",
+    image: fig("ecam_du_arrangement"),
+    imageAlt: "Engine/warning display and system display contents: engine indications, fuel, flaps, memos, warnings, synoptics, status and permanent data",
+    sourceRef: src("DSC-31-10 ECAM DU Arrangement / Color Code / DSC-31-05-30 Flight Warning Computer"),
     cards: [],
     table: {
-      headers: ["Control", "Function"],
+      headers: ["Color", "Meaning"],
       rows: [
-        ["BAT 1(2) pb-sw", "Controls the operation of the corresponding battery charge limiter."],
-        ["IDG 1(2) pb-sw (guarded)", "Disconnects the IDG from its driveshaft: only maintenance personnel can reconnect it. Maintaining it during more than 3 s may damage the IDG disconnection mechanism."],
-        ["GEN 1(2) pb-sw", "The generator field is energized and the line contactor closes if electrical parameters are normal."],
-        ["APU GEN pb-sw", "The line contactor closes if parameters are normal and the EXT PWR line contactor is open."],
-        ["BUS TIE pb", "The bus tie contactors automatically open or close to maintain power supply to both AC BUS 1 and 2."],
-        ["AC ESS FEED pb", "Normal: AC ESS BUS supplied by AC BUS 1. ALTN: supplied by AC BUS 2."],
-        ["GALLEY / GALY & CAB pb", "FAULT: the load on any generator is more than 100 % of rated output."],
-        ["EXT PWR pb", "When pressed, the external power line contactor closes."],
-      ],
-    },
-  },
-  {
-    comment: "SLIDE SIS-02.6: ECAM ELEC page",
-    eyebrow: EYEBROW,
-    title: "2.6 Página ECAM ELEC",
-    subtitle: "ATA 24 · ECAM ELEC Page",
-    leftPct: 50,
-    leftTitle: "ECAM ELEC PAGE (DSC-24-20)",
-    rightTitle: "ECAM ELEC PAGE",
-    image: fig("ecam_elec"),
-    imageAlt: "ECAM ELEC page with numbered callouts for batteries, buses, TRs, EMER GEN, generators and IDGs",
-    sourceRef: src("DSC-24-20 ECAM ELEC Page"),
-    cards: [],
-    table: {
-      headers: ["Callout · Indication", "Abnormal / threshold"],
-      rows: [
-        ["(1)-(2) BAT 1(2) & current", "Voltage < 25 V or > 31 V; discharge current > 5 A."],
-        ["(3) DC BAT", "Voltage ≤ 25 V."],
-        ["(4) Bus bars", "Bus bar not powered. SHED appears when AC or DC SHED ESS BUS is shed."],
-        ["(5)-(6) TR 1(2) & ESS TR", "Voltage < 25 V or > 31 V; current ≤ 5 A; ESS TR contactor open."],
-        ["(7) EMER GEN", "Voltage < 110 V or > 120 V; frequency < 390 Hz or > 410 Hz."],
-        ["(8)-(9) GEN 1(2) & APU GEN", "Load > 100 %; voltage < 110 V or > 120 V; frequency < 390 Hz or > 410 Hz."],
-        ["(10) EXT PWR", "Voltage < 110 V or > 120 V; frequency < 390 Hz or > 410 Hz."],
-        ["(11) IDG 1(2)", "Oil outlet temp > 147 °C (pulsing advisory) or > 180 °C (OVHT); LO PR; DISC."],
-        ["(12) GALLEY SHED", "GALLEY pb-sw OFF, or main galleys shed (1 gen in flight, or 1 eng gen on ground)."],
-      ],
-    },
-  },
-  // ── B. Hidráulico (ATA 29) ───────────────────────────────────────────────
-  {
-    comment: "SLIDE SIS-02.7: Hydraulic system general and generation",
-    eyebrow: EYEBROW,
-    title: "2.7 Sistema hidráulico: generalidades y generación",
-    subtitle: "ATA 29 · Hydraulic",
-    leftPct: 45,
-    leftTitle: "GENERAL / GENERATION (DSC-29-10)",
-    rightTitle: "HYDRAULIC GENERATION",
-    image: fig("hyd_generation"),
-    imageAlt: "Green, blue and yellow hydraulic systems with reservoirs, pumps, PTU, RAT and accumulators",
-    sourceRef: src("DSC-29-10-10 General / DSC-29-10-20 Generation"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "The aircraft has three continuously operating hydraulic systems : blue, green, and yellow. Each system has its own hydraulic reservoir. Normal system operating pressure is 3 000 PSI (2 500 PSI when powered by the RAT). Hydraulic fluid cannot be transferred from one system to another.",
-      },
-      {
-        heading: "Pumps",
-        bullets: [
-          "Green: a pump driven by engine 1 pressurizes the green system.",
-          "Blue: an electric pump pressurizes the blue system. A pump driven by a ram air turbine (RAT) pressurizes this system in an emergency.",
-          "Yellow: a pump driven by engine 2. An electric pump can also pressurize the yellow system on the ground when the engines are stopped. A hand pump operates the cargo doors when no electrical power is available.",
-        ],
-      },
-      {
-        heading: "Reservoir pressurization",
-        paragraph:
-          "Normally, HP bleed air from engine 1 pressurizes the hydraulic reservoirs automatically. If the bleed air pressure is too low, the system takes bleed air pressure from the crossbleed duct.",
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-02.8: PTU, RAT and HYD overhead panel",
-    eyebrow: EYEBROW,
-    title: "2.8 PTU, RAT y panel HYD",
-    subtitle: "ATA 29 · Generation / Controls",
-    leftPct: 55,
-    leftTitle: "PTU / RAT / OVERHEAD PANEL (DSC-29)",
-    rightTitle: "HYD PANEL (40VU)",
-    image: fig("hyd_overhead"),
-    imageAlt: "HYD overhead panel: ENG 1 and ENG 2 PUMP, BLUE and YELLOW ELEC PUMP, PTU and RAT MAN ON",
-    sourceRef: src("DSC-29-10-20 PTU / RAT / DSC-29-20 Overhead Panel"),
-    cards: [
-      {
-        heading: "Power transfer unit (PTU)",
-        paragraph:
-          "A bidirectional power transfer unit enables the yellow system to pressurize the green system and vice versa. The power transfer unit comes into action automatically when the differential pressure between the green and the yellow systems is greater than 500 PSI.",
-      },
-      {
-        heading: "Ram air turbine (RAT)",
-        paragraph:
-          "The RAT deploys automatically if AC BUS 1 and AC BUS 2 are both lost. It can be deployed manually from the overhead panel. It can be stowed only when the aircraft is on the ground.",
-      },
-      {
-        heading: "Overhead panel",
-        bullets: [
-          "(1) ENG 1(2) PUMP pb: FAULT if reservoir level, overheat, air pressure or pump pressure is low.",
-          "(2) BLUE ELEC PUMP pb (guarded): in AUTO, the pump operates in flight, or on the ground if one engine is running.",
-          "(3) YELLOW ELEC PUMP pb sw: the electric pump is ON.",
-          "(4) PTU pb sw: inhibited during the first engine start and automatically tested during the second engine start.",
-          "(5) RAT MAN ON pb: manual RAT extension.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-02.9: Hydraulic distribution and valves",
-    eyebrow: EYEBROW,
-    title: "2.9 Distribución hidráulica y válvulas",
-    subtitle: "ATA 29 · Distribution",
-    leftPct: 45,
-    leftTitle: "SYSTEM COMPONENTS (DSC-29-10-20)",
-    rightTitle: "HYDRAULIC DISTRIBUTION",
-    image: fig("hyd_distribution"),
-    imageAlt: "Users of the green, blue and yellow hydraulic systems with priority valves and leak measurement valves",
-    sourceRef: src("DSC-29-10-20 Generation / DSC-29-10-30 Distribution"),
-    cards: [
-      {
-        heading: "System accumulators",
-        paragraph:
-          "An accumulator in each system helps to maintain a constant pressure by covering transient demands during normal operation.",
-      },
-      {
-        heading: "Priority valves",
-        paragraph: "Priority valves cut off hydraulic power to heavy load users if hydraulic pressure in a system gets low.",
-      },
-      {
-        heading: "Fire shutoff valves",
-        paragraph:
-          "Each of the green and yellow systems has a fire shutoff valve in its line upstream of its engine-driven pump. The flight crew can close it by pushing the ENG 1(2) FIRE pushbutton.",
-      },
-      {
-        heading: "Leak measurement valves",
-        paragraph:
-          "Each system has a leak measurement valve upstream of the primary flight controls, closed by operation of the LEAK MEASUREMENT VALVES pushbutton switch on the maintenance panel.",
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-02.10: ECAM HYD page",
-    eyebrow: EYEBROW,
-    title: "2.10 Página ECAM HYD",
-    subtitle: "ATA 29 · ECAM HYD Page",
-    leftPct: 55,
-    leftTitle: "ECAM HYD PAGE (DSC-29-20)",
-    rightTitle: "ECAM HYD PAGE",
-    image: fig("ecam_hyd"),
-    imageAlt: "ECAM HYD page with the green, blue and yellow systems, PTU, RAT, pumps and reservoirs",
-    sourceRef: src("DSC-29-20 ECAM HYD Page"),
-    cards: [],
-    table: {
-      headers: ["Callout · Indication", "Meaning"],
-      rows: [
-        ["(1) Reservoir quantity", "Green; amber below warning level."],
-        ["(2)-(3) LO AIR PRESS / OVHT", "Amber (with ECAM caution): reservoir air press low, or return fluid temp high."],
-        ["(4) FIRE VALVE", "Cross line amber: fully closed (in line green: not fully closed)."],
-        ["(5)-(7) ELEC & OVHT", "ELEC amber: power supply fails; OVHT amber: B/Y electric pump overheats."],
-        ["(6) RAT", "White: stowed. Green: not stowed. Amber: stowing press or pump not available."],
-        ["(8) YELLOW ELEC PUMP", "White: OFF. Green: ON. Amber: ON with yellow low pressure."],
-        ["(9) PTU", "Green: AUTO (idle or supplying G/Y). Amber: PTU pb-sw OFF."],
-        ["(10)-(13) ENG PUMP & ID", "Cross line amber: OFF. \"LO\" amber: ON, low press. ID amber if N2 < idle."],
-        ["(11)-(12) System label & press", "Amber when system pressure < 1 450 PSI."],
-      ],
-    },
-  },
-  // ── C. Combustible (ATA 28) ──────────────────────────────────────────────
-  {
-    comment: "SLIDE SIS-02.11: Fuel system general and tanks",
-    eyebrow: EYEBROW,
-    title: "2.11 Sistema de combustible: depósitos",
-    subtitle: "ATA 28 · Fuel",
-    leftPct: 50,
-    leftTitle: "GENERAL / TANKS (DSC-28-10)",
-    rightTitle: "FUEL TANKS",
-    image: fig("fuel_tanks"),
-    imageAlt: "Fuel tanks: vent, outer and inner tanks in each wing and the center tank",
-    sourceRef: src("DSC-28-10-10 General / DSC-28-10-20 Tanks"),
-    cards: [
-      {
-        heading: "General",
-        bullets: [
-          "Supplies fuel to the engines and the Auxiliary Power Unit (APU).",
-          "Circulates fuel to cool the Integrated Drive Generator (IDG).",
-          "Keeps fuel in the outer tanks for wing bending and flutter relief.",
-        ],
-      },
-      {
-        heading: "Tanks",
-        paragraph:
-          "The wings have inner and outer tanks. There is a vent surge tank outboard of the outer tank in each wing. When the aircraft has been refueled to maximum capacity, the fuel can expand by 2 % (20 °C temperature rise) without spilling.",
-      },
-    ],
-    table: {
-      headers: ["Usable fuel", "Liters", "KG"],
-      rows: [
-        ["Outer tanks", "880 x 2", "691 x 2"],
-        ["Inner tanks", "6 924 x 2", "5 435 x 2"],
-        ["Center tank", "8 250", "6 476"],
-        ["Total", "23 859", "18 729"],
+        ["RED", "The configuration or failure requires immediate action."],
+        ["AMBER", "The flight crew should be aware of the configuration or failure, but need not take immediate action."],
+        ["GREEN", "The item is operating normally."],
+        ["WHITE", "These titles and remarks guide the flight crew, as they execute various procedures."],
+        ["BLUE", "These are actions to be carried out, or limitations."],
+        ["MAGENTA", "Particular messages that apply to particular pieces of equipment or situations (inhibition messages, for example)."],
       ],
     },
     alert: {
       level: "NOTE",
-      text: "Fuel density : 0.785 kg/l or 6.551 lb/US Gal.",
+      text: "The two identical FWCs generate alert messages, memos, aural alerts, and synthetic voice messages: directly from aircraft sensors, or systems, to generate red warnings; through the SDACs to generate amber cautions. They also generate radio height callouts, decision height callouts, and landing distance and landing speed increments.",
     },
   },
   {
-    comment: "SLIDE SIS-02.12: Engine feed",
+    comment: "SLIDE SIS-02.11: SD system pages and permanent data",
     eyebrow: EYEBROW,
-    title: "2.12 Alimentación de los motores",
-    subtitle: "ATA 28 · Engine Feed",
-    leftPct: 45,
-    leftTitle: "ENGINE FEED (DSC-28-10-30)",
-    rightTitle: "ENGINE FEED",
-    image: fig("fuel_engine_feed"),
-    imageAlt: "Engine feed schematic with inner and outer tanks, pumps, sequence valves, crossfeed valve and LP valves",
-    sourceRef: src("DSC-28-10-30 Engine Feed"),
-    cards: [
-      {
-        heading: "Tank pumps",
-        paragraph:
-          "The system has six main fuel pumps. In normal operation each engine is supplied by one pump in the center tank or two pumps in its own side inner tank. All wing tank pumps remain on throughout the flight. They are fitted with pressure relief sequence valves which ensure that, when all pumps are running, the center tank pumps will deliver fuel preferentially.",
-      },
-      {
-        heading: "Valves",
-        bullets: [
-          "Intertank transfer valves: two electrical transfer valves in each wing permit fuel transfer from outer to inner tank.",
-          "Cross feed valve: allows both engines to be fed from one side or one engine to be fed from both sides.",
-          "Engine LP valves: closed by either the engine master switch, or the ENG FIRE PUSH pushbutton.",
-          "Suction valves: allow engines to be fed by gravity if the inner tank pumps fail.",
-        ],
-      },
-    ],
-    alert: {
-      level: "NOTE",
-      text: "Center tank pumps are not fitted with suction valves. Therefore, gravity feeding is not possible from the center tank.",
-    },
-  },
-  {
-    comment: "SLIDE SIS-02.13: Fuel feed sequence and recirculation",
-    eyebrow: EYEBROW,
-    title: "2.13 Secuencia de alimentación y recirculación",
-    subtitle: "ATA 28 · Feed Sequence",
-    leftPct: 55,
-    leftTitle: "FUEL FEED SEQUENCE / RECIRCULATION (DSC-28-10)",
-    rightTitle: "FUEL RECIRCULATION",
-    image: fig("fuel_recirculation"),
-    imageAlt: "Fuel recirculation through the IDG cooler and the fuel return valve back to the outer tank",
-    sourceRef: src("DSC-28-10-30 Fuel Feed Sequence / DSC-28-10-60 Fuel Recirculation System"),
-    cards: [
-      {
-        heading: "Feed sequence",
-        bullets: [
-          "The center tank feeds the engines, when the center tank pumps are not stopped by the control logic. The inner tanks feed the engines when the center tank pumps are stopped.",
-          "When an inner tank reaches full level (overflow), each center tank pump stops until approximately 500 kg (1 100 lb) of the fuel in its associated inner tank has been used (when the fuel level reaches the underfull sensors).",
-          "Each inner tank empties down to 750 kg (1 650 lb). The transfer valves then open and the outer tanks drain into the inner tanks. When open, the valves are latched open; they close at the next refueling.",
-        ],
-      },
-      {
-        heading: "Recirculation",
-        paragraph:
-          "Some of the fuel supplied to each engine goes from the high-pressure fuel line, through the IDG heat exchanger, to the fuel return valve and back to the outer fuel tank. The FADEC controls the fuel return valve.",
-      },
-    ],
-    alert: {
-      level: "NOTE",
-      text: "With the MODE SEL in the MAN position, the center tank pumps will run. In manual mode, the CTR TK PUMP pb-sw must be selected OFF, when the center tank is empty.",
-    },
-  },
-  {
-    comment: "SLIDE SIS-02.14: FUEL overhead panel",
-    eyebrow: EYEBROW,
-    title: "2.14 Panel FUEL del techo",
-    subtitle: "ATA 28 · Controls and Indicators",
+    title: "2.11 SD: páginas de sistema y datos permanentes",
+    subtitle: "ATA 31 · Indications on SD",
     leftPct: 50,
-    leftTitle: "OVERHEAD PANEL (DSC-28-20)",
-    rightTitle: "FUEL PANEL",
-    image: fig("fuel_overhead"),
-    imageAlt: "FUEL overhead panel with L and R TK PUMPS, CTR TK PUMP 1 and 2, MODE SEL and X FEED pushbuttons",
-    sourceRef: src("DSC-28-20 Overhead Panel"),
-    cards: [],
-    table: {
-      headers: ["Control", "Function"],
-      rows: [
-        ["L(R) TK PUMPS 1(2) pb-sw", "Pump is on (but only fuel feeds) when the delivery pressure of the center tank pumps drops below the threshold. FAULT: delivery pressure drops."],
-        ["CTR TK PUMP 1(2) pb-sw", "Pump is automatically controlled when AUTO mode is selected. FAULT: the pump is in operation and the delivery pressure drops."],
-        ["MODE SEL pb-sw · AUTO", "Center tank pumps run at engine start for 2 min; run if the slats are retracted; stop 5 min after center tank low level is reached."],
-        ["MODE SEL pb-sw · MAN", "Flight crew manually controls the center tank pumps."],
-        ["MODE SEL FAULT", "Center tank has more than 250 kg (550 lb) and the left or right wing tank has less than 5 000 kg (11 000 lb)."],
-        ["X FEED pb-sw", "ON: the valve opens. OPEN light (green): the valve is fully open."],
-      ],
-    },
-  },
-  {
-    comment: "SLIDE SIS-02.15: ECAM FUEL page",
-    eyebrow: EYEBROW,
-    title: "2.15 Página ECAM FUEL",
-    subtitle: "ATA 28 · ECAM FUEL Page",
-    leftPct: 45,
-    leftTitle: "ECAM FUEL PAGE (DSC-28-20)",
-    rightTitle: "ECAM FUEL PAGE",
-    image: fig("ecam_fuel"),
-    imageAlt: "ECAM FUEL page with fuel used, FOB, LP valves, crossfeed, pumps, transfer valves, quantities and temperatures",
-    sourceRef: src("DSC-28-20 ECAM FUEL Page"),
-    cards: [],
-    table: {
-      headers: ["Indication", "Meaning"],
-      rows: [
-        ["Wing pump · \"LO\" amber", "Pump pressure is low (pump contactor on)."],
-        ["Wing pump · crossline amber", "Pump contactor is off."],
-        ["CTR pump · crossline green", "Pump contactor is off, and auto shut-off is required."],
-        ["CTR pump · crossline amber", "Pump contactor is off, and auto shut-off is not required."],
-        ["LP valve · inline amber", "The valve is open when the associated ENG MASTER lever (APU MASTER SW pb-sw) is set to OFF, or the ENG FIRE pb-sw (APU FIRE pb-sw) is released."],
-        ["LP valve · crossline amber", "The ENG valve is fully closed, or the APU valve is closed with the APU MASTER SW pb-sw set to ON."],
-        ["LP valve · transit amber", "The valve is in transit."],
-      ],
-    },
+    leftTitle: "INDICATIONS ON SD (DSC-31-20)",
+    rightTitle: "SYSTEM PAGE AND PERMANENT DATA",
+    image: fig("sd_page"),
+    imageAlt: "ELEC system page with a pulsing parameter and the permanent data line",
+    sourceRef: src("DSC-31-20 System Pages / Permanent Data / Amber Crosses and Dashes"),
+    cards: [
+      {
+        heading: "System pages",
+        bullets: [
+          "12 system pages: ENGINE, BLEED, CAB PRESS, ELEC, HYD, FUEL, APU, COND, DOOR/OXY, WHEEL, F/CTL, CRUISE.",
+          "Manually: any system page, except the CRUISE page; a failure-related or advisory display automatically replaces a page the flight crew has manually called up.",
+          "Automatically, related to an advisory: the value (shown in green) pulses, as long as it is outside its limits.",
+        ],
+      },
+      {
+        heading: "Permanent data",
+        bullets: [
+          "TAT and SAT in green.",
+          "G LOAD in amber, when the value is above 1.4 g or below 0.7 g for more than 2 s.",
+          "UTC, and GW in green as soon as the first engine is started (last two digits dashed, if accuracy is degraded).",
+        ],
+      },
+      {
+        heading: "Amber crosses and dashes",
+        paragraph:
+          "If a parameter value is not available for display, amber crosses \"XX\" appear instead of the value. If its accuracy is degraded, amber dashes are displayed over the last digits.",
+      },
+    ],
   },
 ];
 
 export const MCC_SIS_02: MccLesson = {
-  id: "a3200000-0000-0000-0000-000000000202",
+  id: "a3200000-0000-0000-0000-000000000207",
   course_id: MCC_COURSE_ID,
-  title: "SIS-02. Eléctrico, hidráulico y combustible",
-  slug: "sis-02-electrico-hidraulico-combustible",
+  title: "SIS-02. Pantallas: EIS, EFIS y ECAM",
+  slug: "sis-02-eis-ecam",
   sequence_order: 19,
   lesson_order: 19,
   min_seconds: mccLessonMinSeconds(SIS_02_SLIDES),

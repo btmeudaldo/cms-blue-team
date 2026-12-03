@@ -1,13 +1,19 @@
 /**
- * SIS-06 — Uso del FMS: FMGS y MCDU (70 min · 1,17 h).
+ * SIS-06 — Neumático, aire acondicionado y presurización.
+ *
+ * Reparto del 3-dic-2026: una lección por sistema (antiguas 3.1–3.8 de SIS-03). Ampliación del
+ * 3-dic-2026 (docs/mcc/17_PLAN_AMPLIACION_CONTENIDO.md, etapa 3): 8 → 16 diapositivas con la detección
+ * de fugas y el fallo de BMC, el panel AIR COND, los modos de presurización, el modo manual, la página
+ * CAB PRESS y la ventilación. Sin RPCU, FSC ni ventilación/aislamiento de bodegas (opcionales).
+ * Fuente: FCOM 23MAR26 DSC-36 (Pneumatic) y DSC-21 (Air Cond/Press/Vent).
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
- * Fuente: FCOM 23MAR26 DSC-22_20-20-10-25 (Controls and Indicators - MCDU - Page Description), solo bloques del
- * grupo de la variante de referencia. La variante de cada figura se ha comprobado con `scratch/fcom_fig_applic.py`; en RADIO NAV se han
- * tapado las líneas de ADF, en PERF APPR se han recortado las casillas BARO/RADIO y en ARRIVAL se han eliminado
- * GLS07 y LPV-LP/(SLS) (equipos opcionales).
- * Sin repetir: la secuencia de preparación del FMGS (orden de entrada de datos y comprobaciones) está en SOP-03; el
- * briefing de salida, en SOP-06. Aquí se explica qué muestra cada página del MCDU y para qué sirve.
+ * Sustituye a CTA-3. Fuentes: FCOM 23MAR26 DSC-36 (Pneumatic), DSC-21 (Air Cond/Press), DSC-49 (APU),
+ * DSC-26 (Fire Protection) y DSC-30 (Ice and Rain Protection), solo bloques aplicables a la variante de
+ * referencia (su grupo de aplicabilidad) o ALL. La variante de cada figura se ha comprobado con `scratch/fcom_fig_applic.py`.
+ * Sin equipos opcionales en el texto (calefacción de bodegas, FTIS, ACSC, RPCU, rain repellent, barrido
+ * intermitente, aislamiento de ventilación de bodega).
+ * Sin repetir: el arranque del APU en las SOP y los procedimientos de fuego/humo de SOP-12/13.
  */
 import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
@@ -16,803 +22,489 @@ const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
 const EYEBROW = "APS MCC · A320 · SIS-06";
 
 /** Versión común de caché de las figuras FCOM de esta lección. */
-const IMG_VERSION = 1795638001;
-const fig = (name: string) => `${IMG_BASE}/fcom_a320_sis6_${name}.webp?v=${IMG_VERSION}`;
-const src = (sections: string) => `Source: FCOM A320 DSC-22_20-20-10-25 ${sections}`;
+const IMG_VERSION = 1795635001;
+const fig = (name: string) => `${IMG_BASE}/fcom_a320_sis3_${name}.webp?v=${IMG_VERSION}`;
+const src = (sections: string) => `Source: FCOM A320 ${sections}`;
 
 const SIS_06_SLIDES: MccSlideSpec[] = [
-  // ── A. MCDU y páginas de inicialización ─────────────────────────────────
+  // ── A. Neumático (ATA 36) ────────────────────────────────────────────────
   {
-    comment: "SLIDE SIS-06.1: MCDU page types",
+    comment: "SLIDE SIS-06.1: Pneumatic system general",
     eyebrow: EYEBROW,
-    title: "6.1 El MCDU: tipos de páginas",
-    subtitle: "ATA 22 · MCDU Page Description",
+    title: "6.1 Sistema neumático: fuentes y usuarios",
+    subtitle: "ATA 36 · Pneumatic",
     leftPct: 50,
-    leftTitle: "MCDU - PAGE DESCRIPTION",
-    rightTitle: "SCROLLING AND SUCCESSIVE PAGES",
-    image: fig("mcdu"),
-    imageAlt: "Two types of MCDU pages: pages scrolled with the slew keys and successive pages called with NEXT PAGE",
-    sourceRef: src("General"),
+    leftTitle: "GENERAL (DSC-36-10-10)",
+    rightTitle: "ENGINE BLEED SYSTEM ARCHITECTURE",
+    image: fig("bleed_general"),
+    imageAlt: "Engine bleed system: IP and HP ports, bleed valve, precooler, crossbleed valve, APU bleed valve and users",
+    sourceRef: src("DSC-36-10-10 General / DSC-36-10-20 Engine Bleed System"),
     cards: [
       {
-        heading: "General",
-        paragraph:
-          "The Flight Management and Guidance System (FMGS) displays information on various “pages”. When a page cannot display all of the assigned information, it cues the pilot to call up additional information.",
+        heading: "The pneumatic system supplies high-pressure air for",
+        paragraph: "Air conditioning · Engine starting · Wing anti-icing · Water pressurization · Hydraulic reservoir pressurization.",
       },
       {
-        heading: "Three types of pages",
+        heading: "High-pressure air has three sources",
         bullets: [
-          "When this page cannot simultaneously display all the information on the screen, the pilot can scroll the page up or down. The screen displays a ↑↓ symbol in the bottom righthand corner (F-PLN pages, secondary F-PLN page, departure/arrival pages,...).",
-          "When the information is on successive pages, the pilot presses the “NEXT PAGE” key to sequentially call up these pages. An arrow is displayed in the top righthand corner of the screen (INIT pages).",
-          "When different types of information are on successive pages, the pilot calls up these pages by pressing the key adjacent to the prompts >, < or *.",
+          "Engine bleed systems · APU load compressor · HP ground connection",
+          "A crossbleed duct interconnects the engine bleed systems and receives air from the APU and ground sources when appropriate.",
+          "Two Bleed Monitoring Computers (BMC1 and BMC2), the overhead control panel, and the ECAM control and monitor the operation of the pneumatic system.",
+          "If one BMC fails, the other one takes over most of the monitoring functions.",
         ],
       },
     ],
   },
   {
-    comment: "SLIDE SIS-06.2: MCDU MENU page",
+    comment: "SLIDE SIS-06.2: Engine bleed — air selection, pressure and temperature",
     eyebrow: EYEBROW,
-    title: "6.2 Página MCDU MENU",
-    subtitle: "ATA 22 · MCDU MENU Page",
-    leftPct: 50,
-    leftTitle: "MCDU MENU PAGE",
-    rightTitle: "MCDU MENU",
-    image: fig("menu"),
-    imageAlt: "MCDU MENU page listing FMGC, DATA LINK, AIDS and CFDS",
-    sourceRef: src("MCDU MENU Page"),
-    cards: [
-      {
-        heading: "Key fields",
-        bullets: [
-          "This page lists the various systems which the pilot can access via the MCDU.",
-          "The pilot selects a system by pressing the key adjacent to the name of that system. The name of the selected system is displayed in green, all others in white.",
-          "If the MCDU cannot establish communication with the selected system, it displays “OUT”.",
-          "When a system calls for the pilot's attention, the MCDU displays “REQ” next to the system's name, and the “MCDU MENU” annunciator lights up.",
-          "When the pilot presses the key next to the name of the system requiring attention, the “MCDU MENU” annunciator light goes out.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.3: INIT A page (left fields)",
-    eyebrow: EYEBROW,
-    title: "6.3 Página INIT A: ruta, vuelo y crucero",
-    subtitle: "ATA 22 · INIT A Page",
-    leftPct: 55,
-    leftTitle: "INIT A PAGE",
-    rightTitle: "INIT A",
-    image: fig("init_a"),
-    imageAlt: "INIT A page before and after initialization: CO RTE, FROM/TO, FLT NBR, COST INDEX, CRZ FL/TEMP",
-    sourceRef: src("INIT A Page"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "The flight crew uses the INIT A page to initialize the flight plan and align the inertial reference system. The flight crew accesses to this page by pressing the INIT key on the MCDU.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "[1L] CO RTE: if the flight crew enters a company route number, the screen displays all data associated with that route.",
-          "[2L] ALTN/CO RTE: if a preferred alternate is associated with the primary destination, it is displayed in this field with the company route identification.",
-          "[5L] COST INDEX: usually stored in the database along with the company route. The flight crew may modify it, or enter a new value here.",
-          "[6L] CRZ FL/TEMP: if no cruise flight level is entered, the system will not furnish predictions, while the aircraft is on the ground. Without the temperature, predictions are computed for ISA conditions.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.4: INIT A page (right fields)",
-    eyebrow: EYEBROW,
-    title: "6.4 Página INIT A: FROM/TO, IRS INIT, WIND y TROPO",
-    subtitle: "ATA 22 · INIT A Page",
-    leftPct: 55,
-    leftTitle: "INIT A PAGE",
-    rightTitle: "INIT A",
-    image: fig("init_a"),
-    imageAlt: "INIT A page: right-hand fields FROM/TO, INIT REQUEST, IRS INIT, WIND and TROPO",
-    sourceRef: src("INIT A Page"),
-    cards: [
-      {
-        heading: "Key fields",
-        bullets: [
-          "[1R] FROM/TO: allows the pilot to enter a city pair (ICAO codes). This entry automatically deletes any previously entered company route and calls up the route selection page.",
-          "[2R] INIT REQUEST: selecting this prompt sends the ground a request for active flight plan initialization (downlink message). After engine start, the uplink flight plan is sent to the secondary flight plan and manually inserted or rejected.",
-          "[3R] IRS INIT: the flight crew presses this key to access the IRS INIT page.",
-          "[5R] WIND: the pilot presses this key in order to gain access to the climb wind page, unless a temporary flight plan exists.",
-          "[6R] TROPO: the default tropopause altitude is 36 090 ft.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.5: IRS INIT page",
-    eyebrow: EYEBROW,
-    title: "6.5 Página IRS INIT: alineación de los IRS",
-    subtitle: "ATA 22 · IRS INIT Page",
+    title: "6.2 Sangrado de motor: IP/HP, presión y temperatura",
+    subtitle: "ATA 36 · Engine Bleed System",
     leftPct: 52,
-    leftTitle: "IRS INIT PAGE",
-    rightTitle: "IRS INIT",
-    image: fig("irs_init"),
-    imageAlt: "IRS INIT page: FM reference position, GPS position, IRS 1-2-3 aligning on GPS and ALIGN ON REF prompt",
-    sourceRef: src("IRS INIT Page"),
+    leftTitle: "ENGINE BLEED SYSTEM (DSC-36-10-20)",
+    rightTitle: "ECAM BLEED PAGE",
+    image: fig("ecam_bleed"),
+    imageAlt: "ECAM BLEED page: engine bleed indications, HP and bleed valves, crossbleed, APU bleed and GND HP",
+    sourceRef: src("DSC-36-10-20 Air Bleed Selection / Pressure and Temperature Regulation / DSC-36-20 ECAM Bleed Page"),
     cards: [
       {
-        heading: "General",
+        heading: "Air bleed selection",
         paragraph:
-          "The flight crew uses the IRS INIT page to align the inertial reference system. The crew accesses this page, by pressing the IRS INIT key on the INIT A page.",
+          "Air is normally bled from the intermediate pressure stage (IP) of engine's high-pressure (HP) compressor to minimize fuel penalty. At low engine speed, when the pressure and temperature of the IP air are too low, the system bleeds air from the HP stage and maintains it at 36 ± 4 PSI.",
       },
       {
-        heading: "Key fields",
+        heading: "Pressure and temperature regulation",
         bullets: [
-          "Line 1 LAT-REFERENCE-LONG: latitude and longitude of the FM reference position, extracted from the navigation database. Only when it matches the origin airport position, the airport identifier is displayed in green.",
-          "Line 2 LAT-GPS POSITION-LONG: displays the GPS position latitude and longitude.",
-          "Line 3 to 5: IRS 1-2-3 alignment state, source and latitude/longitude. The alignment status can be ALIGNING ON XXX, or ALIGNED ON XXX or IN ATT. XXX can be GPS or CDU or REF.",
-          "[6R] ALIGN ON REF → is replaced by CONFIRM ALIGN* in amber when pressed. Pressing again enables the transmission of the FM reference position displayed in line 1.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.6: Wind pages",
-    eyebrow: EYEBROW,
-    title: "6.6 Páginas de viento",
-    subtitle: "ATA 22 · WIND Pages",
-    leftPct: 55,
-    leftTitle: "WIND PAGES",
-    rightTitle: "HISTORY WIND",
-    image: fig("wind"),
-    imageAlt: "HISTORY WIND page with wind vectors at five flight levels and CLIMB WIND / INSERT prompts",
-    sourceRef: src("WIND Pages"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "Winds in climb, cruise, descent and approach are necessary to provide the pilot with reliable predictions and performance. Wind pages enable the pilot to enter and/or review the winds propagated by the FMGS or sent by ACARS for the various flight phases.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "CLIMB WIND: up to 5 different levels. Upon sequencing the top of climb, the climb winds are deleted.",
-          "HISTORY WIND: displayed in preflight phase only. Not modifiable, but can be inserted into the CLIMB WIND page by using the 6R key.",
-          "CRZ WIND: the entered winds are propagated at the same altitude to the downpath cruise waypoints, if no other winds are entered.",
-          "DESCENT WIND: enables the pilot to define and display the winds used for computing the descent profile.",
-        ],
-      },
-    ],
-    alert: { level: "NOTE", text: "On WIND pages, wind direction is always true-referenced." },
-  },
-  {
-    comment: "SLIDE SIS-06.7: INIT B page",
-    eyebrow: EYEBROW,
-    title: "6.7 Página INIT B: pesos y combustible",
-    subtitle: "ATA 22 · INIT B Page",
-    leftPct: 55,
-    leftTitle: "INIT B PAGE",
-    rightTitle: "INIT B · INIT FUEL PLANNING",
-    image: fig("init_b"),
-    imageAlt: "INIT B page and INIT FUEL PLANNING page: TAXI, TRIP, RTE RSV, ALTN, FINAL, MIN DEST FOB, ZFW/ZFWCG, BLOCK",
-    sourceRef: src("INIT B Page"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "The pilot uses this page to initialize the gross weight and center of gravity, before starting the engines. This page automatically reverts to the FUEL PRED page after the first engine is started.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "[1R] ZFW/ZFWCG: the flight crew must enter the ZFW/ZFWCG values (as appropriate) to obtain a speed profile and predictions.",
-          "[2R] BLOCK: the block fuel in this field is a mandatory entry.",
-          "[3R] FUEL PLANNING: initiates an FMGC block fuel computation using current hypothesis and extra = 0. BLOCK CONFIRM* replaces the prompt when the block fuel is computed by the FMGC.",
-          "[3L] RTE RSV/%: contingency fuel for the route and the corresponding percentage of trip fuel.",
-          "[6L] MIN DEST FOB: expected minimum fuel at destination. It is equal by default to the ALTN + FINAL fuel.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.8: FUEL PRED page",
-    eyebrow: EYEBROW,
-    title: "6.8 Página FUEL PRED",
-    subtitle: "ATA 22 · FUEL PREDICTION Page",
-    leftPct: 52,
-    leftTitle: "FUEL PREDICTION PAGE",
-    rightTitle: "FUEL PRED",
-    image: fig("fuel_pred"),
-    imageAlt: "FUEL PRED page: destination and alternate predictions, RTE RSV, ALTN, FINAL, MIN DEST FOB, ZFW/ZFWCG, FOB, GW/CG, EXTRA",
-    sourceRef: src("FUEL PREDICTION Page"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "The pilot presses the FUEL PRED key on the MCDU console to display fuel prediction information at destination and alternate, as well as fuel management data after the engines are started.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "[1L]-[1R]: time and fuel predictions to the primary destination. The EFOB at destination will turn to amber, if it becomes less than the MIN DEST FOB value.",
-          "[4R] FOB: calculated by the FMGS and the fuel sensors (/FF+FQ, /FF or /FQ). The flight crew can modify the FOB value in flight, or modify the sensors used.",
-          "[5R] GW/CG: the FMS continuously updates the Gross Weight and Center of Gravity during the flight.",
-          "[6R] EXTRA/TIME: EXTRA FUEL = FOB – (TAXI + TRIP + RSV + MIN DEST FOB).",
-        ],
-      },
-    ],
-    alert: { level: "NOTE", text: "All fields are dashed before engines are started." },
-  },
-
-  // ── B. Plan de vuelo y revisiones ───────────────────────────────────────
-  {
-    comment: "SLIDE SIS-06.9: F-PLN A page",
-    eyebrow: EYEBROW,
-    title: "6.9 Plan de vuelo: página F-PLN A",
-    subtitle: "ATA 22 · FLIGHT PLAN Pages",
-    leftPct: 52,
-    leftTitle: "FLIGHT PLAN A PAGE",
-    rightTitle: "F-PLN A AND CORRESPONDING ND",
-    image: fig("fpln_a"),
-    imageAlt: "F-PLN A page with FROM, TO and next waypoints and the corresponding ND display",
-    sourceRef: src("FLIGHT PLAN Pages"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "These pages display all waypoints of the active and alternate flight plans, along with associated predictions. The flight crew presses the left key to revise the lateral flight plan, and the right key to revise the vertical flight plan.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "Line 1 to Line 5: consecutive waypoints along with associated predictions of time, speed or Mach and altitude for each.",
-          "Line 6: DIST is the distance to destination along the displayed flight plan. EFOB is the estimated fuel on board at destination.",
-          "The FROM waypoint (last waypoint to be overflown) is on the first line, and the TO waypoint (in white) on the second line. The FROM/TO flight plan leg is called the active leg.",
-          "The AIRPORT key serves as a fast slew key. To return to the beginning of the flight plan page, the flight crew presses the F-PLN key.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.10: F-PLN B page and missed approach",
-    eyebrow: EYEBROW,
-    title: "6.10 Página F-PLN B y lectura del plan de vuelo",
-    subtitle: "ATA 22 · FLIGHT PLAN Pages",
-    leftPct: 55,
-    leftTitle: "FLIGHT PLAN PAGES",
-    rightTitle: "F-PLN B",
-    image: fig("fpln_b"),
-    imageAlt: "F-PLN B page reached with NEXT PAGE from F-PLN A: EFOB and T.WIND at each waypoint",
-    sourceRef: src("FLIGHT PLAN Pages"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "The F-PLN B page displays fuel predictions (EFOB) and forecast true winds (T.WIND) at each waypoint. The flight crew calls it up by pressing the NEXT PAGE key when the F-PLN A page is displayed.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "The display shows the name of the leg between two waypoints, and the distance between them on a line between the lines that identify them.",
-          "During an approach, this in-between line also defines the angle of the final descent path. For example, “2-3 °” indicates that the leg is two nautical miles long, and the flight path angle is -3 °.",
-          "It shows track (TRK) between the waypoints shown in lines 2 and 3. This is the outbound track of the next leg.",
-          "If the database contains a published missed approach procedure, the display shows it in blue after the destination runway identification. It turns green when the go-around phase becomes active.",
+          "The bleed valve acts as a shut-off and pressure regulating valve. It maintains delivery pressure at 45 ± 5 PSI. If pressure regulation fails, the overpressure valve closes when the pressure goes over 75 PSI.",
+          "A precooler (air-to-air heat exchanger using fan air) regulates the temperature to approximately 200 °C.",
+          "The bleed valve closes electrically: BLEED pb sw OFF, ENG FIRE pb pushed, or by the BMC (overtemperature, overpressure, leak, open starter valve, APU bleed ON).",
         ],
       },
     ],
     alert: {
       level: "NOTE",
-      text: "The predicted altitude at a waypoint is related to the QNH below the transition altitude, and is given as a flight level above the transition altitude.",
+      text: "If APU Bleed is ON and the crossbleed valve is SHUT, the Engine bleed valve 2, remains open.",
     },
   },
   {
-    comment: "SLIDE SIS-06.11: Lateral revision pages",
+    comment: "SLIDE SIS-06.3: APU bleed, crossbleed and leak detection",
     eyebrow: EYEBROW,
-    title: "6.11 Revisión lateral (LAT REV)",
-    subtitle: "ATA 22 · LATERAL REVISION Pages",
+    title: "6.3 Sangrado del APU, crossbleed y detección de fugas",
+    subtitle: "ATA 36 · APU Bleed / Crossbleed / Leak Detection",
     leftPct: 55,
-    leftTitle: "LATERAL REVISION PAGES",
-    rightTitle: "LAT REV AT ORIGIN · AT DESTINATION",
-    image: fig("lat_rev"),
-    imageAlt: "LAT REV page at the origin and at the destination",
-    sourceRef: src("LATERAL REVISION Pages"),
+    leftTitle: "APU BLEED · CROSSBLEED · LEAK (DSC-36-10)",
+    rightTitle: "AIR COND PANEL — BLEED CONTROLS",
+    image: fig("bleed_overhead"),
+    imageAlt: "AIR COND overhead panel: ENG 1 and ENG 2 BLEED, APU BLEED and X BLEED selector",
+    sourceRef: src("DSC-36-10-30 APU Bleed Air Supply / DSC-36-10-40 Crossbleed / DSC-36-10-50 Leak Detection / DSC-36-20 Overhead Panel"),
     cards: [
       {
-        heading: "General",
+        heading: "(2) APU bleed",
         paragraph:
-          "The flight crew calls up these pages from the flight plan pages (A or B) by pressing the left key adjacent to the selected waypoint. Different lateral flight plan revisions are available for different waypoints.",
+          "When the flight crew selects ON the APU BLEED pb-sw, APU bleed air supplies the pneumatic system, if the APU speed is above 95 %. This opens the crossbleed valve and closes the engine bleed automatically.",
       },
       {
-        heading: "Key fields",
+        heading: "(3) Crossbleed",
+        paragraph:
+          "The X-BLEED rotary selector controls the crossbleed valve. In AUTO, the valve opens when the system uses APU bleed air and closes if the system detects an air leak (except during engine start). OPEN / SHUT select the valve manually.",
+      },
+      {
+        heading: "Leak detection · (1) ENG 1(2) BLEED",
         bullets: [
-          "[1L] DEPARTURE · [1R] ARRIVAL: access to the departure and arrival pages.",
-          "[2L] OFFSET · [3L] HOLD · [5R] AIRWAYS: access to the OFFSET, hold and AIRWAYS pages.",
-          "[4L] ENABLE ALTN: switch to the alternate flight plan at the selected revision waypoint, and use it as a new active flight plan.",
-          "[3R] NEXT WPT · [4R] NEW DEST: enter the next waypoint or a new destination.",
+          "Leak detection loops detect any overheating near the hot air ducts in the fuselage, pylons, and wings (single loop for pylon and APU, double loop for the wing).",
+          "A wing or pylon leak closes the bleed valve on the related side and the x-bleed valve (except during an engine start), and the associated FAULT light comes on.",
         ],
       },
     ],
-    alert: {
-      level: "NOTE",
-      text: "When the flight crew selects a lateral revision, the system creates a “Temporary F-PLN” and displays it in yellow on the MCDU, and as a dashed yellow line on the ND. As long as it is not inserted, the previous flight plan remains active.",
-    },
   },
   {
-    comment: "SLIDE SIS-06.12: Departure pages",
+    comment: "SLIDE SIS-06.4: Leak detection logic and BMC failure",
     eyebrow: EYEBROW,
-    title: "6.12 Páginas DEPARTURE: pista, SID y transición",
-    subtitle: "ATA 22 · DEPARTURE Pages",
+    title: "6.4 Detección de fugas y fallo de un BMC",
+    subtitle: "ATA 36 · Leak Detection / Operation Following Failures",
     leftPct: 58,
-    leftTitle: "DEPARTURE PAGES",
-    rightTitle: "RUNWAY AND SID SELECTION",
-    image: fig("departure"),
-    imageAlt: "From LAT REV at origin to the DEPARTURES pages: runway selection, SID selection and typical page after insertion",
-    sourceRef: src("DEPARTURE Pages"),
+    leftTitle: "LEAK DETECTION / BMC FAILURE (DSC-36-10)",
+    rightTitle: "LEAK DETECTION LOOPS",
+    image: fig("bleed_leak_detection"),
+    imageAlt: "Leak detection loops of the pylons, wings and APU connected to BMC 1 and BMC 2",
+    sourceRef: src("DSC-36-10-50 Leak Detection / DSC-36-10-60 BMC Failure"),
     cards: [
       {
-        heading: "General",
+        heading: "Leak signals",
         paragraph:
-          "These pages allow the pilot to review departure procedures (RWY, SID, TRANS) and enter them into the active flight plan. Three pages are available: RWY, and SIDS and TRANS (if any).",
-      },
-      {
-        heading: "Key fields",
+          "When the two wing loops detect a leak, or when one loop detects the leak and the other one is inoperative, they activate a wing leak signal. BMC1 and BMC2 each contain identical control logic for the system.",
         bullets: [
-          "Line 1: the RWY, SID, and TRANS in green after they have been inserted into the active flight plan, or in yellow if selected but not yet inserted.",
-          "[2L] to [5L]: selectable RWYs and SIDs are displayed in blue with an arrow. The display shows the length, heading, and, if available, the ILS ident and frequency for each runway.",
-          "[6R] INSERT: inserts the temporary procedure into the flight plan.",
-          "[6M] EOSID: once a runway is inserted, this field displays any ENG OUT SID for that runway. If there is none, it displays NONE.",
+          "A wing or pylon leak signal also causes the APU bleed valve to close automatically if the APU bleed valve is open and if the leak concerns the left wing or the pylon 1 (except during engine start).",
+          "An APU leak signal causes the APU bleed valve to close automatically (except during engine start), the FAULT light of the APU BLEED pushbutton switch to come on, and the x-bleed valve to close automatically (except during an engine start).",
         ],
       },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.13: Arrival pages",
-    eyebrow: EYEBROW,
-    title: "6.13 Páginas ARRIVAL: aproximación, STAR y VIA",
-    subtitle: "ATA 22 · ARRIVAL Pages",
-    leftPct: 58,
-    leftTitle: "ARRIVAL PAGES",
-    rightTitle: "APPROACH AND STAR SELECTION",
-    image: fig("arrival"),
-    imageAlt: "From LAT REV at destination to the ARRIVAL pages: approach selection and STAR selection",
-    sourceRef: src("ARRIVAL Pages"),
-    cards: [
       {
-        heading: "General",
+        heading: "BMC failure",
         paragraph:
-          "These pages enable the flight crew to review arrival procedures (approaches, VIAs, STARs, TRANS) and enter them into the active flight plan. The flight crew presses the [1R] key from the LAT REV page for the destination.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "Line 1: the APPR, VIA, STAR, and TRANS in green, if they are inserted in the flight plan, and in yellow, as a temporary flight plan, if they are selected but not yet inserted.",
-          "[2L] APPR VIAS: transitions from the last point of the STAR to the first point of the approach.",
-          "[3L] to [5L]: the FMS displays the APPRs, STARs, and VIAs that are available for selection in blue with an arrow.",
-          "For each approach, the display shows runway length, heading, and the frequency and identifier of the ILS.",
-        ],
+          "If one BMC fails, the adjacent BMC takes over the monitoring of the bleed system to issue the following ECAM warnings if necessary : overpressure, overtemperature, wing leak. Nevertheless, the associated FAULT light on the AIR COND panel is lost, and the associated bleed valve does not close automatically. ENG BLEED LEAK warning is lost for the associated engine, as is also the APU BLEED LEAK warning if BMC1 has failed.",
       },
     ],
   },
+  // ── B. Aire acondicionado y presurización (ATA 21) ───────────────────────
   {
-    comment: "SLIDE SIS-06.14: Hold pages",
+    comment: "SLIDE SIS-06.5: Air conditioning general",
     eyebrow: EYEBROW,
-    title: "6.14 Páginas HOLD: esperas",
-    subtitle: "ATA 22 · HOLD Pages",
-    leftPct: 52,
-    leftTitle: "HOLD PAGES",
-    rightTitle: "COMPUTED HOLD · HOLD MODIFIED",
-    image: fig("hold3"),
-    imageAlt: "COMPUTED HOLD page and HOLD page modified by the flight crew with REVERT TO COMPUTED prompt",
-    sourceRef: src("HOLD Pages"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "The flight crew calls up these pages by pressing the HOLD key on the LAT REV page for the waypoint. The flight crew can insert database hold, holds computed by the FMS or holds that they manually define.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "A computed hold has the following default parameters: inbound track of the F-PLN leg leading to the revised waypoint; turn direction right (R); outbound leg 1.5 min above 14 000 ft, 1 min below 14 000 ft.",
-          "[3L] TIME/DIST: time and distance cannot be entered simultaneously.",
-          "[2R] REVERT TO...: deletes manual modifications and reverts to the database (or computed) holding data.",
-          "LAST EXIT UTC FUEL: the time at which the aircraft must leave the holding pattern in order to meet fuel policy criteria (extra fuel = 0).",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.15: Direct to page",
-    eyebrow: EYEBROW,
-    title: "6.15 Página DIR TO",
-    subtitle: "ATA 22 · DIRECT TO Page",
-    leftPct: 52,
-    leftTitle: "DIRECT TO PAGE",
-    rightTitle: "DIR TO · ABEAM · RADIAL IN",
-    image: fig("dir_to"),
-    imageAlt: "DIR TO page initial selection and with intercept radial in, and the resulting F-PLN A pages",
-    sourceRef: src("DIRECT TO Page"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "Pressing the “DIR” key under the MCDU screen brings up the DIR TO page. The pilot presses [1L] to modify the flight plan by creating a direct leg from the aircraft's present position to any selected waypoint. When in NAV mode, the pilot must use this key to modify the active leg or the TO waypoint.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "[2L] ABEAM PTS: projects the flight plan waypoints perpendicularly on the DIR TO leg.",
-          "[1R] RADIAL IN and [2R] RADIAL OUT: activate the DIR TO/INTERCEPT TO and DIR TO/INTERCEPT FROM functions.",
-        ],
-      },
-    ],
-    alert: {
-      level: "CAUTION",
-      text: "It is not recommended to use the DIR TO function when the aircraft is on the ground. It may result in the loss of all departure data: the takeoff speeds and the derated level, or the flexible temperature.",
-    },
-  },
-  {
-    comment: "SLIDE SIS-06.16: Vertical revision pages",
-    eyebrow: EYEBROW,
-    title: "6.16 Revisión vertical (VERT REV)",
-    subtitle: "ATA 22 · VERTICAL REVISION Pages",
-    leftPct: 58,
-    leftTitle: "VERTICAL REVISION PAGES",
-    rightTitle: "VERT REV",
-    image: fig("vert_rev"),
-    imageAlt: "VERT REV page at origin, at a cruise waypoint and at a climb waypoint with altitude constraint and ALT ERROR",
-    sourceRef: src("VERTICAL REVISION Pages"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "The pilot calls up these pages from the flight plan A or B pages by pressing the right hand key next to the selected revised waypoint: speed limit, speed constraint, altitude constraint, time constraint, wind page and STEP ALTS page.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "[2L] CLB/DES SPD: speed limit applicable to the climb or descent phase.",
-          "[3L] SPD CSTR · [3R] ALT CSTR: large font when inserted manually, small font when from the database. A CLR action reverts it to brackets.",
-          "ALT CSTR may be “At” (FL 180), “At or above” (+ XXXXX) or “At or below” (– XXXXX). The crew cannot manually enter a “window” constraint.",
-          "[4R] ALT ERROR: when the aircraft misses a predicted altitude constraint, the difference between the altitude constraint and the predicted altitude.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.17: Secondary flight plan",
-    eyebrow: EYEBROW,
-    title: "6.17 Plan de vuelo secundario (SEC F-PLN)",
-    subtitle: "ATA 22 · SECONDARY Pages",
-    leftPct: 55,
-    leftTitle: "SECONDARY PAGES",
-    rightTitle: "SEC INDEX",
-    image: fig("sec_index"),
-    imageAlt: "SEC INDEX page: COPY ACTIVE, SEC F-PLN, DELETE SEC, ACTIVATE SEC, INIT and PERF",
-    sourceRef: src("SECONDARY Pages"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "The SEC F-PLN key on the MCDU console allows the flight crew to call up the secondary index page and the secondary flight plan page. The secondary flight plan is generally for a diversion, for predictable runway changes for takeoff or landing, or for training.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "[1L] COPY ACTIVE: copies the active flight plan into the secondary flight plan and deletes the previous secondary plan.",
-          "[4L] ACTIVATE SEC: activates the secondary flight plan as the active flight plan. If the NAV mode is active, it appears only if the active and secondary flight plans have a common active leg.",
-          "A lateral or vertical revision of the secondary flight plan does not create a temporary flight plan.",
-          "SEC INIT pages use blue brackets, instead of amber boxes.",
-        ],
-      },
-    ],
-  },
-
-  // ── C. Performance por fase ─────────────────────────────────────────────
-  {
-    comment: "SLIDE SIS-06.18: PERF pages and flight phases",
-    eyebrow: EYEBROW,
-    title: "6.18 Páginas PERF y fases de vuelo del FMGS",
-    subtitle: "ATA 22 · PERF Page",
-    leftPct: 52,
-    leftTitle: "PERF PAGE",
-    rightTitle: "PERF PAGES BY PHASE",
-    image: fig("perf_idx"),
-    imageAlt: "Sequence of PERF pages TAKE OFF, CLB, CRZ, DES, APPR and GO AROUND linked by PREV PHASE and NEXT PHASE",
-    sourceRef: src("PERF Page"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "The flight plan is divided into the following phases: PREFLIGHT, TAKEOFF, CLIMB, CRUISE, DESCENT, APPROACH, GO-AROUND, DONE. Each phase, except for the preflight and done phases, has a performance (PERF) page.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "Pressing the PERF key on the MCDU console calls up the performance page for the current active phase. Performance pages, relating to phases already flown, are not available.",
-          "In the preflight and done phases, pressing the PERF key brings up the takeoff performance page.",
-          "[6L] ACTIVATE APPR: to activate, then confirm, the APPR phase. Available only on the page corresponding to the active phase.",
-          "The FMGS flight phases are not related to the FWC flight phases.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.19: PERF TAKEOFF page",
-    eyebrow: EYEBROW,
-    title: "6.19 Página PERF TAKE OFF",
-    subtitle: "ATA 22 · PERF TAKEOFF Page",
-    leftPct: 55,
-    leftTitle: "PERF TAKEOFF PAGE",
-    rightTitle: "TAKE OFF",
-    image: fig("perf_to"),
-    imageAlt: "PERF TAKE OFF page before and after entry of V1, VR, V2, FLAPS/THS and FLX TO TEMP",
-    sourceRef: src("PERF TAKEOFF Page"),
-    cards: [
-      {
-        heading: "Key fields",
-        bullets: [
-          "[1L] V1 [2L] VR [3L] V2: the boxes remain amber, as long as the pilot does not make entries in them. If the flight crew does not enter V2, the SRS mode will be unavailable at takeoff.",
-          "[5L] THR RED: altitude at which the pilot should reduce the thrust from TOGA/FLX to MAX CLIMB. ACC: altitude at which the climb phase is triggered. Both default to 1 500 ft above runway elevation; minimum 400 ft.",
-          "[2R] TO SHIFT: when taking off from an intersection, the flight crew should insert this value to ensure a correct update of the FM position.",
-          "[3R] FLAPS/THS: flight crew entry for the positions of the flaps and the THS at takeoff.",
-          "[4R] FLX TO TEMP: the system sends it to the FADEC and displays the entered data on the upper ECAM display.",
-        ],
-      },
-    ],
-    alert: {
-      level: "NOTE",
-      text: "If the takeoff shift, or the flaps/THS, or the runway is changed after V1, VR or V2 insertion, the MCDU “CHECK TAKE OFF DATA” message appears.",
-    },
-  },
-  {
-    comment: "SLIDE SIS-06.20: PERF CLIMB page",
-    eyebrow: EYEBROW,
-    title: "6.20 Página PERF CLB",
-    subtitle: "ATA 22 · PERF CLIMB Page",
-    leftPct: 52,
-    leftTitle: "PERF CLIMB PAGE",
-    rightTitle: "CLB",
-    image: fig("perf_clb"),
-    imageAlt: "PERF CLB page with climb phase not active (managed) and active (speed manually selected)",
-    sourceRef: src("PERF CLIMB Page"),
-    cards: [
-      {
-        heading: "Key fields",
-        bullets: [
-          "[1L] ACT MODE: the preselected or active speed mode: SELECTED or MANAGED.",
-          "[2L] CI: the cost index, as initialized on the INIT A or defaulted from the database, or inserted in this field by the pilot.",
-          "[3L] MANAGED: the FMGS computed ECON speed/Mach.",
-          "[4L] PRESEL: as long as the climb phase is not active, the pilot can enter a preselected speed only.",
-          "[5L] EXPEDITE: time and distance required to reach the altitude displayed in the 2R field, in case of climb at green dot.",
-          "[2R] PRED TO...: target altitude for the predictions. It defaults to FCU altitude.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.21: PERF CRUISE page",
-    eyebrow: EYEBROW,
-    title: "6.21 Página PERF CRZ",
-    subtitle: "ATA 22 · PERF CRUISE Page",
-    leftPct: 52,
-    leftTitle: "PERF CRUISE PAGE",
-    rightTitle: "CRZ",
-    image: fig("perf_crz"),
-    imageAlt: "PERF CRZ page with cruise phase not active and active: DES CABIN RATE and STEP ALTS",
-    sourceRef: src("PERF CRUISE Page"),
-    cards: [
-      {
-        heading: "Key fields",
-        bullets: [
-          "[1R] TIME/UTC DES: after takeoff, the predicted arrival time at destination (UTC) and the remaining fuel on board (DEST EFOB).",
-          "[2R] STEP TO FL XX, DRIFT DOWN TO FL XX, or TO T/D: with 3R, predictions for the step point and the step altitude, the drift down altitude, or the Top of Descent.",
-          "[4R] DES CABIN RATE: the pilot may modify the value: the FM recomputes then the top of descent in order to match this value. A clear action reverts to the default value (-350 ft/min).",
-          "[5R] STEP ALTS: calls up the STEP ALTS page.",
-        ],
-      },
-    ],
-    alert: {
-      level: "NOTE",
-      text: "If the pilot activates the approach phase inadvertently, it can reselect the cruise flight level into the progress page to reactivate the cruise phase.",
-    },
-  },
-  {
-    comment: "SLIDE SIS-06.22: PERF DESCENT page",
-    eyebrow: EYEBROW,
-    title: "6.22 Página PERF DES",
-    subtitle: "ATA 22 · PERF DESCENT Page",
-    leftPct: 52,
-    leftTitle: "PERF DESCENT PAGE",
-    rightTitle: "DES",
-    image: fig("perf_des"),
-    imageAlt: "PERF DES page with descent phase not active (managed speed) and active (selected speed)",
-    sourceRef: src("PERF DESCENT Page"),
-    cards: [
-      {
-        heading: "Key fields",
-        bullets: [
-          "[3L] MANAGED: if the descent phase is not active, the crew may overwrite the ECON descent Mach or speed. The system uses the pilot entry to compute the descent profile.",
-          "[3L] MANAGED: if the descent phase is active, the flight crew cannot make an entry in this field.",
-          "[4L]: if the descent phase is active and the active speed mode is SELECTED, the field displays the speed or Mach target manually selected by the pilot.",
-          "[5L] EXPEDITE: time and distance required to reach the altitude displayed in the 2R field at MMO/VMO speed.",
-          "[2R] PRED TO...: defaults to the altitude selected on the FCU.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.23: PERF APPR page",
-    eyebrow: EYEBROW,
-    title: "6.23 Página PERF APPR",
-    subtitle: "ATA 22 · PERF APPR Page",
-    leftPct: 55,
-    leftTitle: "PERF APPR PAGE",
-    rightTitle: "APPR",
-    image: fig("perf_appr"),
-    imageAlt: "PERF APPR page for an ILS and a VOR approach: QNH, TEMP, MAG WIND, TRANS ALT, VAPP, F, S, green dot, VLS, MDA, DH and LDG CONF",
-    sourceRef: src("PERF APPR Page"),
-    cards: [
-      {
-        heading: "Key fields",
-        bullets: [
-          "[1L] QNH: brackets when the aircraft is more than 180 NM from the destination. Inside 180 NM, mandatory amber boxes appear.",
-          "[3L] MAG WIND: the magnetic wind in knots at the destination.",
-          "[5L] VAPP = VLS + 5 + 1/3 of the headwind components (1/3 of the headwind component is limited to 15 kt).",
-          "[2R] MDA · [3R] DH: for a CAT II or CAT III approach, the flight crew inserts the decision height. The system will accept an entry of NO, NODH or NO DH.",
-          "[4R] CONF 3 · [5R] FULL: CONF FULL is the default landing configuration.",
-        ],
-      },
-    ],
-    alert: {
-      level: "NOTE",
-      text: "An erroneous entry of an OAT or BARO minimum in QNH field is accepted by the system. The CPC then computes an erroneous cabin pressurization segment during descent.",
-    },
-  },
-  {
-    comment: "SLIDE SIS-06.24: PERF GO AROUND page",
-    eyebrow: EYEBROW,
-    title: "6.24 Página PERF GO AROUND",
-    subtitle: "ATA 22 · PERF GO AROUND Page",
-    leftPct: 52,
-    leftTitle: "PERF GO AROUND PAGE",
-    rightTitle: "GO AROUND",
-    image: fig("perf_ga"),
-    imageAlt: "PERF GO AROUND page with go-around phase not active and active: THR RED/ACC and ENG OUT ACC",
-    sourceRef: src("PERF GO AROUND Page"),
-    cards: [
-      {
-        heading: "Key fields",
-        bullets: [
-          "[5L] THR RED: altitude at which thrust must be reduced from takeoff/go-around thrust to maximum climb thrust. Defaults to 1 500 ft above destination runway elevation, or to the altitude set by the airline.",
-          "[5L] ACC: altitude at which target speed jumps to green-dot speed. Always equal to (or higher than) the thrust reduction altitude.",
-          "[6L] ACTIVATE APPR: displayed if the go-around phase is active. Pressing it once makes “CONFIRM APPR” appear; a second press activates the approach phase.",
-        ],
-      },
-    ],
-    alert: {
-      level: "NOTE",
-      text: "When the go-around phase is active, if the pilot enables ALTN or inserts a new destination and a new cruise flight level on the progress page, the go-around phase shifts automatically into the climb phase.",
-    },
-  },
-
-  // ── D. Navegación y datos ───────────────────────────────────────────────
-  {
-    comment: "SLIDE SIS-06.25: PROG page",
-    eyebrow: EYEBROW,
-    title: "6.25 Página PROG",
-    subtitle: "ATA 22 · PROG Pages",
-    leftPct: 55,
-    leftTitle: "PROG PAGES",
-    rightTitle: "PROG",
-    image: fig("prog"),
-    imageAlt: "PROG page in takeoff and climb phases: CRZ, OPT, REC MAX, position update, BRG/DIST and GPS PRIMARY",
-    sourceRef: src("PROG Pages"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "The progress page is a multifunction page that enables the pilot to select a new cruise flight level, crosscheck the navigation accuracy of the FM system and validate it, update the FM position and monitor the descent.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "Line 1: CRZ (blue), the optimum flight level (OPT, green) and the recommended maximum altitude (REC MAX, magenta), with a 0.3 g buffet margin.",
-          "[2R] VDEV: during descent and approach, the vertical deviation between the aircraft's current altitude and the FMS-computed vertical profile.",
-          "Line 3 UPDATE AT: the flight crew confirms the update when the aircraft overflies the inserted position.",
-          "Line 4 BRG/DIST: FMGC-computed bearing and distance to the site from the aircraft's present position.",
-          "Line 5–6 GPS PRIMARY · REQUIRED / ACCUR / ESTIMATED: displays GPS PRIMARY when active and compares required vs estimated navigation accuracy (HIGH or LOW).",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.26: RADIO NAV page",
-    eyebrow: EYEBROW,
-    title: "6.26 Página RADIO NAV",
-    subtitle: "ATA 22 · RADIO NAV Page",
-    leftPct: 52,
-    leftTitle: "RADIO NAV PAGE",
-    rightTitle: "RADIO NAV",
-    image: fig("rad_nav"),
-    imageAlt: "RADIO NAV page: VOR1 and VOR2 identifiers, frequencies and courses, LS ident and frequency, CRS and SLOPE",
-    sourceRef: src("RADIO NAV Page"),
-    cards: [
-      {
-        heading: "General",
-        paragraph: "This page enables the flight crew to select or verify the radio NAVAIDs, tuned for display purposes only.",
-      },
-      {
-        heading: "Key fields",
-        bullets: [
-          "Line 1 VOR1/FREQ - FREQ/VOR2: to manually tune a VOR, the flight crew inserts the ident or frequency. A “clear” action reverts the selection to the autotuned NAVAID.",
-          "[3L] LS/FREQ: autotuned, if the ILS is associated with the departure runway, or if the flight plan contains an ILS approach. When the manually entered ILS differs, RWY/LS MISMATCH appears.",
-          "[4L] CRS SLOPE: if the flight crew manually tunes an ILS by its frequency and does not enter the course, the flight crew will not be able to arm approach modes.",
-          "When tuning manually, the operator should use the ident, rather than the frequency, unless the NAVAID is not in the database.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-06.27: DATA INDEX pages",
-    eyebrow: EYEBROW,
-    title: "6.27 Páginas DATA INDEX",
-    subtitle: "ATA 22 · DATA INDEX Pages",
+    title: "6.5 Aire acondicionado: tres zonas, dos packs",
+    subtitle: "ATA 21 · Air Conditioning",
     leftPct: 50,
-    leftTitle: "DATA INDEX PAGES",
-    rightTitle: "DATA INDEX 1/2 · 2/2",
-    image: fig("data_index"),
-    imageAlt: "DATA INDEX 1/2 and 2/2 pages accessed with the DATA key",
-    sourceRef: src("DATA INDEX Pages"),
+    leftTitle: "AIR CONDITIONING - GENERAL (DSC-21-10-10)",
+    rightTitle: "AIR CONDITIONING ARCHITECTURE",
+    image: fig("aircond_general"),
+    imageAlt: "Air conditioning architecture: pack flow control valves, packs, mixer unit, trim air valves and zones",
+    sourceRef: src("DSC-21-10-10 General"),
     cards: [
       {
-        heading: "Key fields",
+        heading: "General",
+        paragraph:
+          "The air conditioning system is fully automatic. It provides continuous air renewal and maintains a constant, selected temperature in three zones: COCKPIT, FWD CABIN, AFT CABIN. These three zones are independently controlled.",
+      },
+      {
+        heading: "Air is supplied by the pneumatic system, via",
         bullets: [
-          "The DATA INDEX 1/2 page gives access to various pages devoted to navigation.",
-          "The DATA INDEX 2/2 page lists the navigation data, entered in the FMGS. The pilot enters those items labeled “stored” and can modify them. The pilot can call up the others, but cannot modify them.",
-          "[1L] POSITION MONITOR - [2L] IRS MONITOR: the display shows all essential navigation data.",
-          "[3L] GPS MONITOR · [4L] A/C STATUS · [5L] CLOSEST AIRPORTS · [6L] EQUITIME POINT.",
-          "[6R] ACARS/PRINT: calls up the PRINT function pages and the ACARS function pages.",
+          "Two pack flow control valves",
+          "Two packs",
+          "The mixing unit, which mixes the air that comes from the cabin and the packs.",
+          "In an emergency, a ram air inlet can provide ambient air to the mixing unit.",
+        ],
+      },
+      {
+        heading: "Temperature",
+        paragraph:
+          "Temperature regulation is ensured by a zone controller and two pack controllers, and optimized via the hot air pressure regulating valve and the trim air valves that add hot air, tapped upstream of the packs, to the air coming from the mixing unit.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-06.6: Pack and main components",
+    eyebrow: EYEBROW,
+    title: "6.6 El pack y los componentes principales",
+    subtitle: "ATA 21 · Main Components",
+    leftPct: 55,
+    leftTitle: "MAIN COMPONENTS (DSC-21-10-20 · 30)",
+    rightTitle: "PACK SCHEMATIC (SIMPLIFIED)",
+    image: fig("aircond_components"),
+    imageAlt: "Simplified pack schematic: pack flow control valve, heat exchangers, air cycle machine and controllers",
+    sourceRef: src("DSC-21-10-20 Main Components / DSC-21-10-30 Pack Controller"),
+    cards: [
+      {
+        heading: "Air conditioning pack",
+        paragraph:
+          "The two packs operate automatically and independently of each other. Bleed air goes through the primary heat exchanger, the compressor of the air-cycle machine, the main heat exchanger and the turbine, where it expands; this results in very low air temperature at turbine discharge.",
+      },
+      {
+        heading: "Valves and emergency ram air",
+        bullets: [
+          "Pack flow control valve: closes automatically in case of pack overheat (on ground only), engine start, or operation of the fire or ditching pushbutton.",
+          "Emergency ram air: ventilates the cockpit and cabin to remove smoke, or if both packs fail (RAM AIR pushbutton). If ΔP is greater than 1 PSI, no airflow will be supplied.",
+          "Hot-air pressure-regulating valve: closes automatically if the duct overheats, the cockpit trim air valve fails, or the zone controller fails.",
+        ],
+      },
+      {
+        heading: "Pack controller",
+        paragraph:
+          "Each pack controller regulates the temperature of its pack by modulating the bypass valve and the ram air inlet flaps (closed during takeoff and landing to avoid ingestion of foreign matter), and regulates flow via the pack flow control valve.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-06.7: Zone controller and ECAM COND page",
+    eyebrow: EYEBROW,
+    title: "6.7 Controlador de zona y página ECAM COND",
+    subtitle: "ATA 21 · Temperature and Flow Regulation",
+    leftPct: 52,
+    leftTitle: "ZONE CONTROLLER (DSC-21-10-30)",
+    rightTitle: "ECAM COND PAGE",
+    image: fig("ecam_cond_b"),
+    imageAlt: "ECAM COND page: zone temperatures, duct temperatures, trim air valves and hot air valve",
+    sourceRef: src("DSC-21-10-30 Zone Controller / DSC-21-10-50 ECAM COND Page"),
+    cards: [
+      {
+        heading: "Pack flow control",
+        paragraph:
+          "The crew can use the PACK FLOW selector to adjust the pack flow for the number of passengers and for external conditions. Whatever the crew selects, the system delivers higher flow in single-pack operation and when the APU is supplying bleed air.",
+      },
+      {
+        heading: "Engine pressure demand · APU flow demand",
+        bullets: [
+          "When the cooling demand in one zone cannot be satisfied and the bleed pressure is too low, the zone controller sends a pressure demand signal to both EIUs to increase the minimum idle.",
+          "When the APU bleed valve is open, the zone controller signals the APU's Electronic Control Box (ECB) to increase the APU flow output when any zone temperature demand cannot be satisfied.",
         ],
       },
     ],
   },
-  // ── Práctica voluntaria (recurso externo) ───────────────────────────────
   {
-    comment: "SLIDE SIS-06.28: Optional practice - external MCDU trainer",
+    comment: "SLIDE SIS-06.8: Zone temperature selectors and HOT AIR pushbutton",
     eyebrow: EYEBROW,
-    title: "6.28 Práctica voluntaria: entrenador de MCDU en el navegador",
-    subtitle: "Recurso externo · Práctica de la MCDU",
-    leftPct: 50,
-    leftTitle: "PRÁCTICA VOLUNTARIA",
-    rightTitle: "MCDU",
-    image: fig("mcdu"),
-    imageAlt: "MCDU with its display and keyboard",
-    sourceRef:
-      "Source: FCOM A320 DSC-22_20-20-10-25 General (figure) · External practice link: SimTuts A320 MCDU Trainer (https://simtuts.com/mcdu-tutor), free, not company material",
+    title: "6.8 Temperatura de las zonas y pulsador HOT AIR",
+    subtitle: "ATA 21 · Temperature Regulation / Controls",
+    leftPct: 52,
+    leftTitle: "TEMPERATURE / HOT AIR (DSC-21-10)",
+    rightTitle: "AIR COND PANEL (30VU)",
+    image: fig("aircond_overhead_temp"),
+    imageAlt: "Upper part of the AIR COND overhead panel: (1) COCKPIT, FWD CABIN and AFT CABIN temperature selectors, (2) HOT AIR and (4) PACK FLOW",
+    sourceRef: src("DSC-21-10-30 Temperature Regulation / DSC-21-10-40 Failure Conditions / DSC-21-10-50 Controls on Overhead Panel"),
     cards: [
       {
-        heading: "Entrenador de MCDU (externo)",
+        heading: "(1) Zone temperature selector",
         paragraph:
-          '<a href="https://simtuts.com/mcdu-tutor" target="_blank" rel="noopener noreferrer" data-glossary-skip="true" class="font-bold text-[#1a80ff] underline">Abrir el entrenador de MCDU de SimTuts</a> (se abre en otra pestaña). Es gratuito, funciona en el navegador y no necesita registro ni instalación.',
+          "12 o'clock position: 24 °C (76 °F) · COLD position: 18 °C (64 °F) · HOT position: 30 °C (86 °F). A signal corresponding to the lowest demanded zone temperature goes to the pack controller, which then make both packs supply the required outlet temperature.",
       },
       {
-        heading: "Cómo usarlo",
+        heading: "(2) HOT AIR pb",
         bullets: [
-          "Practica la navegación por las páginas vistas en esta lección: INIT A/B, F-PLN, revisiones laterales y verticales, PERF y PROG.",
-          "Repite la secuencia de preparación del FMGS de SOP-03 antes de la sesión de simulador.",
+          "ON: The valve regulates hot air pressure. OFF: The valve closes, and the trim air valves close. The FAULT circuit is reset.",
+          "FAULT: The FAULT light comes on amber, along with an associated ECAM caution, when duct overheat is detected (duct temperature reaches 88 °C (190 °F) once). The valve and trim air valves close automatically. The FAULT light goes off when the temperature drops below 70 °C (158 °F), and the flight crew selects OFF.",
+        ],
+      },
+      {
+        heading: "Valve failures",
+        paragraph:
+          "Hot air pressure regulating valve failed closed: optimized regulation is lost. Trim air valves are driven to the fully closed position. Pack 1 controls the cockpit temperature to the selected value and pack 2 controls the cabin temperature (FWD and AFT) to the mean value of the selected temperatures. Trim air valve failure: optimized temperature regulation of the corresponding zone is lost.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-06.9: PACK, PACK FLOW and RAM AIR controls",
+    eyebrow: EYEBROW,
+    title: "6.9 Pulsadores PACK, selector PACK FLOW y RAM AIR",
+    subtitle: "ATA 21 · Controls on Overhead Panel",
+    leftPct: 58,
+    leftTitle: "PACK / PACK FLOW / RAM AIR (DSC-21-10-50)",
+    rightTitle: "AIR COND PANEL (30VU)",
+    image: fig("aircond_overhead"),
+    imageAlt: "AIR COND overhead panel: (3) PACK 1 and 2, (4) PACK FLOW and (5) RAM AIR",
+    sourceRef: src("DSC-21-10-50 Controls on Overhead Panel"),
+    cards: [
+      {
+        heading: "(3) PACK pb-sw",
+        bullets: [
+          "ON: The pack flow control valve is automatically-controlled. It opens, except in the following cases: upstream pressure below minimum, compressor outlet overheat, engine start sequence, FIRE pb of the engine on the related side is pressed, ditching is selected.",
+          "Engine start: if the crossbleed valve is closed, the valve located on the starting engine side immediately closes, when the ENG MODE selector is set to IGN (or CRK). If the crossbleed valve is open at engine start, both pack flow control valves close. On ground, reopening of the valves is delayed for 30 s.",
+          "FAULT: if the pack flow control valve position disagrees with the selected position, or in the case of compressor outlet overheat or pack outlet overheat.",
+        ],
+      },
+      {
+        heading: "(4) PACK FLOW selector",
+        paragraph:
+          "LO (80 %) – NORM (100 %) – HI (120 %). Manual selection is irrelevant in single pack operation, or with APU bleed supply. In these cases, HI is automatically selected. If LO is selected, the pack flow can be automatically selected up to 100 % when the cooling demand cannot be satisfied.",
+      },
+      {
+        heading: "(5) RAM AIR pb (guarded)",
+        paragraph:
+          "ON: If Δp < 1 PSI: The outflow valve opens to about 50 % when under automatic control. It does not automatically open when it is under manual control. Emergency ram airflow is directly supplied to the mixer unit.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-06.10: Pressurization general and main components",
+    eyebrow: EYEBROW,
+    title: "6.10 Presurización: funciones y componentes",
+    subtitle: "ATA 21 · Pressurization",
+    leftPct: 55,
+    leftTitle: "PRESSURIZATION (DSC-21-20-10 · 20)",
+    rightTitle: "PRESSURIZATION SCHEMATIC",
+    image: fig("press_general"),
+    imageAlt: "Pressurization schematic: CPC 1 and CPC 2, outflow valve motors and safety valves",
+    sourceRef: src("DSC-21-20-10 General / DSC-21-20-20 Main Components"),
+    cards: [
+      {
+        heading: "Four general functions",
+        bullets: [
+          "Ground function: fully opens the outflow valve on ground",
+          "Prepressurization: during takeoff, increases cabin pressure to avoid a surge in cabin pressure during rotation",
+          "Pressurization in flight: adjusts cabin altitude, and rate of change to provide passengers with a comfortable flight",
+          "Depressurization: after touchdown, gradually releases residual cabin overpressure.",
+        ],
+      },
+      {
+        heading: "Components",
+        bullets: [
+          "Two Cabin Pressure Controllers (CPC): when the system is in automatic mode, one controller is active, the other is on standby.",
+          "One outflow valve with three motors (two for automatic operation, one for manual operation).",
+          "Two safety valves prevent cabin pressure from going too high (8.6 PSI above ambient) or too low (1 PSI below ambient).",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-06.11: Automatic pressure control mode",
+    eyebrow: EYEBROW,
+    title: "6.11 Presurización automática",
+    subtitle: "ATA 21 · System Operation",
+    leftPct: 55,
+    leftTitle: "AUTOMATIC PRESSURE CONTROL MODE (DSC-21-20-30)",
+    rightTitle: "CABIN PRESS PANEL (25VU)",
+    image: fig("press_overhead"),
+    imageAlt: "CABIN PRESS overhead panel (25VU): (1) LDG ELEV, (2) MODE SEL, (3) MAN V/S CTL and (4) DITCHING",
+    sourceRef: src("DSC-21-20-10 Automatic Operation / DSC-21-20-30 Automatic Pressure Control Mode / DSC-21-20-40 Overhead Panel"),
+    cards: [
+      {
+        heading: "Automatic operation",
+        paragraph:
+          "The flight crew monitors the operation of the system, but does nothing to control it. Air pressure in the cabin follows external schedules that the system receives from the FMGS. When FMGS data is not available, the crew only needs to select the landing field elevation using (1) LDG ELEV.",
+      },
+      {
+        heading: "Automatic pressure control mode",
+        bullets: [
+          "Only one controller operates at a time. An automatic transfer occurs 70 s after each landing, or if the operating system fails.",
+          "The controller limits the cabin pressure to approximately 8 000 ft maximum during CRUISE mode.",
+          "GROUND: before takeoff, and 55 s after landing, the outflow valve fully opens. TAKEOFF: the controller pre-pressurizes the aircraft at a rate of 400 ft/min, until the ΔP reaches 0.1 PSI.",
         ],
       },
     ],
     alert: {
-      level: "CAUTION",
-      text: "Recurso externo de práctica, no material de la compañía. Si algo difiere del FCOM o del SOP, prevalecen el FCOM y el SOP.",
+      level: "NOTE",
+      text: "In manual mode ((2) MODE SEL MAN), the flight crew controls cabin altitude via the outflow valve manual motor using (3) MAN V/S CTL; (4) DITCHING closes valves below waterline.",
     },
+  },
+  {
+    comment: "SLIDE SIS-06.12: Pressurization modes in climb, cruise, descent and abort",
+    eyebrow: EYEBROW,
+    title: "6.12 Modos de presurización: subida, crucero, descenso y abort",
+    subtitle: "ATA 21 · System Operation",
+    leftPct: 52,
+    leftTitle: "AUTOMATIC PRESSURE CONTROL MODE (DSC-21-20-30)",
+    rightTitle: "PRESSURIZATION FLIGHT PROFILE",
+    image: fig("press_profile"),
+    imageAlt: "Pressurization flight profile: aircraft and cabin altitude with the ground, pre-press, pressurization, depress and ground phases",
+    sourceRef: src("DSC-21-20-30 Automatic Pressure Control Mode / Pressurization Flight Profile"),
+    cards: [
+      {
+        heading: "Data used by the controller",
+        paragraph:
+          "The controller normally uses the landing elevation and the QNH from the FMGC, and the pressure altitude from ADIRS. If FMGC data are not available, the controller uses the captain BARO Reference from the ADIRS and the LDG ELEV selection.",
+      },
+      {
+        heading: "Modes",
+        bullets: [
+          "GROUND (GN): At touchdown, any remaining cabin pressure is released at a cabin vertical speed of 500 ft/min.",
+          "CLIMB (CL): During climb, the cabin altitude varies according to a fixed pre-programmed law that takes into account the aircraft’s actual rate of climb.",
+          "CRUISE (CR): During cruise, the controller maintains cabin altitude at the level-off value, or at the landing field elevation, whichever is higher.",
+          "DESCENT (DE): During descent, the controller maintains a cabin rate of descent, such that the cabin pressure is equal to the landing field pressure +0.1 PSI, shortly before landing. The maximum descent rate is 750 ft/min.",
+          "ABORT (AB): The ABORT mode controls the cabin altitude back to the altitude pressure of the takeoff airport +0.1 PSI. It activates if the aircraft descends and does not climb more than 5 000 ft AAL, or does not reach an altitude of 8 000 ft MSL.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-06.13: Manual pressure control mode",
+    eyebrow: EYEBROW,
+    title: "6.13 Presurización manual: MODE SEL y MAN V/S CTL",
+    subtitle: "ATA 21 · Manual Pressure Control Mode",
+    leftPct: 52,
+    leftTitle: "MANUAL PRESSURE CONTROL MODE (DSC-21-20)",
+    rightTitle: "CABIN PRESS PANEL · MANUAL CONTROLS",
+    image: fig("press_overhead_man"),
+    imageAlt: "Left part of the CABIN PRESS panel: (3) MAN V/S CTL switch and (2) MODE SEL pushbutton with FAULT and MAN",
+    sourceRef: src("DSC-21-20-30 Manual Pressure Control Mode / DSC-21-20-40 Overhead Panel"),
+    cards: [
+      {
+        heading: "Manual pressure control mode",
+        paragraph:
+          "If both automatic systems fail, the flight crew may use the CABIN PRESS control panel to take over manual control of cabin pressurization: release the MODE SEL pushbutton to select MAN, and push the MAN V/S CTL switch UP or DN to increase or decrease cabin altitude. The first of these actions cuts off power to the AUTO motors, and enables the MAN motor to control the outflow valve.",
+      },
+      {
+        heading: "Controls",
+        bullets: [
+          "MODE SEL FAULT: This legend appears in amber and the ECAM caution light comes on only when both automatic systems are faulty. Switching the MODE SEL pb to MAN, for at least 10 s, then returning it to AUTO will select the other system.",
+          "MAN V/S CTL: UP: The valve moves towards the open position. DN: The valve moves towards the closed position. To target precise cabin vertical speed rate, only short inputs should be applied on the selector.",
+          "As the pressurization system is manually-controlled, the outflow valve does not open automatically at touchdown.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-06.14: ECAM CAB PRESS page",
+    eyebrow: EYEBROW,
+    title: "6.14 Página ECAM CAB PRESS",
+    subtitle: "ATA 21 · ECAM CAB PRESS Page",
+    leftPct: 52,
+    leftTitle: "ECAM CAB PRESS PAGE (DSC-21-20-40)",
+    rightTitle: "ECAM CAB PRESS PAGE",
+    image: fig("ecam_cab_press"),
+    imageAlt: "ECAM CAB PRESS page with (1) LDG ELEV AUTO/MAN, (2) landing elevation, (3) V/S, (4) ΔP, (5) CAB ALT, (6) SYS 1, SYS 2 or MAN, (7) safety valve and (8) outflow valve",
+    sourceRef: src("DSC-21-20-40 ECAM CAB PRESS Page"),
+    cards: [],
+    table: {
+      headers: ["Callout · Indication", "Meaning"],
+      rows: [
+        ["(1) LDG ELEV AUTO / MAN", "Green: selector in AUTO / not in AUTO. Neither appears when the MODE SEL pb-sw is in MAN."],
+        ["(3) V/S FT/MIN", "Amber when V/S ≥ 2 000 ft/min. Pulses when V/S > 1 800 ft/min (resets at 1 600 ft/min)."],
+        ["(4) ΔP PSI", "Amber when ΔP ≤ –0.4 PSI or ≥ 8.5 PSI. Pulses if Δp > 1.5 PSI (resets at 1 PSI) during flight phase 7."],
+        ["(5) CAB ALT FT", "Red if the cabin altitude goes above 9 550 ft. Pulses at or above 8 800 ft (resets at 8 600 ft)."],
+        ["(6) SYS 1 / SYS 2 / MAN", "SYS green when active, amber when faulty. MAN green when the MODE SEL switch is in MAN."],
+        ["(7) Safety valve", "Amber when either valve is not closed. It opens when ΔP is between 8.2 and 8.9 PSI."],
+        ["(8) Outflow valve", "Amber when the valve opens more than 95 % during flight."],
+      ],
+    },
+  },
+  // ── C. Ventilación (ATA 21) ─────────────────────────────────────────────
+  {
+    comment: "SLIDE SIS-06.15: Avionics ventilation",
+    eyebrow: EYEBROW,
+    title: "6.15 Ventilación de aviónica: componentes y configuraciones",
+    subtitle: "ATA 21 · Avionics Ventilation",
+    leftPct: 52,
+    leftTitle: "AVIONICS VENTILATION (DSC-21-30-20)",
+    rightTitle: "CLOSED-CIRCUIT CONFIGURATION",
+    image: fig("vent_avionics"),
+    imageAlt: "Avionics ventilation in closed-circuit configuration: blower and extract fans, skin air inlet and outlet valves, skin heat exchanger and controller logic",
+    sourceRef: src("DSC-21-30-20 Avionics Ventilation"),
+    cards: [
+      {
+        heading: "General",
+        paragraph:
+          "The avionics ventilation system is fully automatic. It cools the electrical and electronic components in the avionics compartment and on the flight deck, including the instrument and circuit breaker panels. Two electric fans continuously circulate air around the avionics equipment, when the aircraft is electrically supplied. The Avionics Equipment Ventilation Computer (AEVC) controls the operation of all fans and valves.",
+      },
+      {
+        heading: "Configurations",
+        bullets: [
+          "Open-circuit (ground): skin temperature above the on-ground threshold (+12 °C (53 °F), temperature increasing, or +9 °C (48 °F), temperature decreasing).",
+          "Close-circuit: in flight, skin temperature beneath the in-flight threshold (+35 °C (95 °F), temperature increasing, or +32 °C (90 °F), temperature decreasing); on ground, beneath the on-ground threshold.",
+          "Intermediate (flight): skin temperature above the in-flight threshold.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-06.16: VENTILATION panel, battery, lavatory and galley ventilation",
+    eyebrow: EYEBROW,
+    title: "6.16 Panel VENTILATION, baterías, lavabos y galleys",
+    subtitle: "ATA 21 · Ventilation Controls",
+    leftPct: 55,
+    leftTitle: "VENTILATION (DSC-21-30)",
+    rightTitle: "VENTILATION PANEL",
+    image: fig("vent_overhead"),
+    imageAlt: "VENTILATION overhead panel: (1) BLOWER and EXTRACT pushbutton switches and (2) CAB FANS",
+    sourceRef: src("DSC-21-30-40 Battery Ventilation / DSC-21-30-50 Lavatory and Galley / DSC-21-30-60 Overhead Panel"),
+    cards: [
+      {
+        heading: "(1) BLOWER and EXTRACT pb-sw",
+        bullets: [
+          "AUTO: On the ground before the application of TO power, the ventilation system is in open circuit configuration (closed configuration when the skin temperature is below the ground threshold). On the ground after the application of TO power, and in flight, the ventilation system is in closed circuit configuration.",
+          "OVRD (either): The system goes to closed circuit configuration. Air from the air conditioning system is added to ventilation air. (The blower fan stops if the BLOWER pushbutton switch is in the OVRD position).",
+          "FAULT (blower): blowing pressure is low, duct overheats, computer power supply fails. FAULT (extract): extract pressure is low, computer power supply fails. If the warning occurs on the ground when the engines are stopped, the external horn sounds.",
+        ],
+      },
+      {
+        heading: "Batteries, lavatories and galleys",
+        paragraph:
+          "A venturi in the skin of the aircraft draws air from the space around the batteries and vents it overboard. An extraction fan draws ambient cabin air through the lavatories and galleys and exhausts it near the outflow valve. The extraction fan runs continually when electric power is available.",
+      },
+    ],
   },
 ];
 
 export const MCC_SIS_06: MccLesson = {
-  id: "a3200000-0000-0000-0000-000000000206",
+  id: "a3200000-0000-0000-0000-000000000203",
   course_id: MCC_COURSE_ID,
-  title: "SIS-06. Uso del FMS: FMGS y MCDU",
-  slug: "sis-06-fms-fmgs-mcdu",
+  title: "SIS-06. Neumático, aire acondicionado y presurización",
+  slug: "sis-06-neumatico-aire-presurizacion",
   sequence_order: 23,
   lesson_order: 23,
   min_seconds: mccLessonMinSeconds(SIS_06_SLIDES),
