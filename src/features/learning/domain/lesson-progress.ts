@@ -4,6 +4,8 @@ export type LessonProgress = {
   active_seconds: number;
   is_completed: boolean;
   is_active: boolean;
+  /** Diapositivas completadas en orden; null/ausente = sin dato (progreso anterior al 3-dic-2026). */
+  completed_slides?: number | null;
 };
 export type ProgressResult =
   { success: true; progress: LessonProgress } | { error: string };
@@ -124,9 +126,16 @@ export type RestoredSlideProgress = {
   resumePageIndex: number;
 };
 
+/**
+ * Reconstruye el avance al volver a entrar en una lección.
+ * El tiempo activo del servidor marca el máximo posible; `completedSlides` (diapositivas completadas
+ * en orden, guardadas en el servidor) lo limita, porque el tiempo de más en una diapositiva no
+ * significa haber leído las siguientes. Sin `completedSlides` (dato antiguo) solo cuenta el tiempo.
+ */
 export function restoreSlideProgressFromActiveSeconds(
   activeSeconds: number,
   slideTargets: number[],
+  completedSlides?: number | null,
 ): RestoredSlideProgress {
   if (slideTargets.length === 0) {
     return { completedPages: {}, pageSecondsElapsed: {}, resumePageIndex: 0 };
@@ -135,9 +144,18 @@ export function restoreSlideProgressFromActiveSeconds(
   const completedPages: Record<number, boolean> = {};
   const pageSecondsElapsed: Record<number, number> = {};
   let resumePageIndex = slideTargets.length - 1;
+  const limit =
+    typeof completedSlides === "number" && Number.isFinite(completedSlides)
+      ? Math.max(0, Math.floor(completedSlides))
+      : Number.POSITIVE_INFINITY;
 
   for (let i = 0; i < slideTargets.length; i++) {
     const target = Math.max(1, Math.floor(slideTargets[i]));
+    if (i >= limit) {
+      // Diapositiva aún no completada: se empieza de cero aunque sobre tiempo.
+      resumePageIndex = i;
+      break;
+    }
     if (remaining >= target) {
       completedPages[i] = true;
       pageSecondsElapsed[i] = target;

@@ -103,6 +103,26 @@ export async function heartbeatLessonAction(lessonId: string) {
   return callProgressRpc("heartbeat_lesson", lessonId);
 }
 
+/** Guarda cuántas diapositivas lleva completadas en orden (el servidor solo lo deja avanzar). */
+export async function saveSlideProgressAction(
+  lessonId: string,
+  completedSlides: number,
+): Promise<{ success: true; completedSlides: number } | { error: string }> {
+  try {
+    const { client, user } = await requireVerifiedSession();
+    const { data, error } = await client.rpc("save_slide_progress", {
+      p_lesson_id: lessonId,
+      p_completed_slides: Math.max(0, Math.floor(completedSlides)),
+    });
+    if (error || !data || data.user_id !== user.id || data.lesson_id !== lessonId) {
+      return { error: "No se pudo guardar la diapositiva alcanzada." };
+    }
+    return { success: true, completedSlides: Number(data.completed_slides) || 0 };
+  } catch {
+    return { error: "No se pudo guardar la diapositiva alcanzada." };
+  }
+}
+
 /** Visionado guardado de los vídeos de una lección: id de YouTube → bits de segundos vistos. */
 export async function getVideoProgressAction(
   lessonId: string,
