@@ -3,6 +3,9 @@
  *
  * Reparto del 3-dic-2026: una lección por sistema. Diapositivas 6.1–6.28 de la antigua SIS-06,
  * sin cambios de texto. Fuente: FCOM 23MAR26 DSC-22_20 (MCDU - Page Description).
+ * Etapa 7 (3-dic-2026): 11 páginas nuevas (FIX INFO, AIRWAYS, ALTERNATE/ROUTE SELECTION, STEP ALTS, RTA,
+ * elementos guardados, A/C STATUS, POSITION MONITOR/SELECTED NAVAIDS, IRS/GPS MONITOR, CLOSEST AIRPORTS,
+ * EQUI-TIME POINT); todas del grupo de referencia. Renumeradas 13.1–13.39. OFFSET sigue en SOP-06.
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Fuente: FCOM 23MAR26 DSC-22_20-20-10-25 (Controls and Indicators - MCDU - Page Description), solo bloques del
@@ -336,10 +339,94 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
       text: "When the flight crew selects a lateral revision, the system creates a “Temporary F-PLN” and displays it in yellow on the MCDU, and as a dashed yellow line on the ND. As long as it is not inserted, the previous flight plan remains active.",
     },
   },
+  // Etapa 7 (3-dic-2026): páginas que faltaban, desde LAT REV.
   {
-    comment: "SLIDE SIS-13.12: Departure pages",
+    comment: "SLIDE SIS-13.12: FIX INFO page",
     eyebrow: EYEBROW,
-    title: "13.12 Páginas DEPARTURE: pista, SID y transición",
+    title: "13.12 Página FIX INFO: radial, círculo y través",
+    subtitle: "ATA 22 · FIX INFO Page",
+    leftPct: 55,
+    leftTitle: "FIX INFO PAGE",
+    rightTitle: "LAT REV → FIX INFO",
+    image: fig("fix_info"),
+    imageAlt: "FIX INFO page called from LAT REV: REF FIX entry, then radial, radius and abeam intercept points with time, distance and altitude",
+    sourceRef: src("FIX INFO Page"),
+    cards: [
+      {
+        heading: "General",
+        paragraph:
+          "This page provides access to the RADIAL, CIRCLE, and ABEAM intercept functions. The reference may be a given database fix or a pilot-defined element. If the radial, circle or abeam intercepts the active flight plan, the intersection point can be converted to a waypoint and inserted into the flight plan. The FIX INFO page may be accessed from the LAT REV page at the origin airport, or at FROM.",
+      },
+      {
+        heading: "Key fields",
+        bullets: [
+          "[1L] REF FIX: any database element (navaid, waypoint, NDB, airport, runway) or a pilot-defined element. Prior to entry, amber boxes are displayed.",
+          "[2L]-[3L] RADIAL: if the radial line intersects the active flight plan, the FMGS computes the time, the along path DTG and the altitude at the intersection point. A large blue star is then displayed to insert the intersection waypoint into the flight plan.",
+          "[4L] RADIUS: a circle around the REF FIX; the waypoint is labelled “DNNNXXX”. [5L] ABEAM: waypoints abeam a reference fix, identified by AB + the REF FIX ident.",
+          "Four FIX INFO pages, providing the capability to define four different REF FIX elements, are available.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-13.13: AIRWAYS page",
+    eyebrow: EYEBROW,
+    title: "13.13 Página AIRWAYS",
+    subtitle: "ATA 22 · AIRWAYS Page",
+    leftPct: 50,
+    leftTitle: "AIRWAYS PAGE",
+    rightTitle: "LAT REV → AIRWAYS",
+    image: fig("airways"),
+    imageAlt: "AIRWAYS page called from LAT REV [5R], with VIA airways and TO waypoints and the INSERT prompt",
+    sourceRef: src("AIRWAYS Page"),
+    cards: [
+      {
+        heading: "General",
+        paragraph:
+          "This page allows the pilot to select up to five airways for stringing into the flight plan, after the revise waypoint. The pilot calls up this page by pressing the lateral revision page [ 5R ] key.",
+      },
+      {
+        heading: "Key fields",
+        bullets: [
+          "[1L] to [5L] VIA: the airways entered by the pilot.",
+          "[1R] to [5R] TO: the end points of the corresponding airways. The ending point is displayed in large blue font, if manually-entered, in blue small font if FMGC-computed.",
+          "[6L] ERASE: displayed when a temporary flight plan is created; it enables the temporary flight plan to be erased.",
+          "[6R] INSERT (amber): allows the entered VIA/TO segments to be inserted into the flight plan. The display reverts to the F-PLN page.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-13.14: ALTERNATE page and ROUTE SELECTION page",
+    eyebrow: EYEBROW,
+    title: "13.14 Páginas ALTERNATE y ROUTE SELECTION",
+    subtitle: "ATA 22 · ALTERNATE Page · ROUTE SELECTION Page",
+    leftPct: 55,
+    leftTitle: "ALTERNATE · ROUTE SELECTION PAGES",
+    rightTitle: "ALTERNATES (TOP) · ROUTE SELECTION (BOTTOM)",
+    image: fig("alternate_route"),
+    imageAlt: "ALTERNATE page called from the LAT REV page for destination, and ROUTE SELECTION page with a company route",
+    sourceRef: src("ALTERNATE Page / ROUTE SELECTION Page / ROUTE SELECTION Page for Alternate"),
+    cards: [
+      {
+        heading: "ALTERNATE page",
+        bullets: [
+          "Enables the flight crew to review, in the NAV database, the alternate airports that are paired with the destination, and define additional alternates, if needed. Called up with the ALTN prompt, from the lateral revision page for the destination.",
+          "[1L] ALTN: the selected alternate, in green if active, in yellow if temporary. Lines 2 to 5: up to 6 alternates, the extra fuel remaining after landing at the alternates, and the track and distances to them from the destination.",
+          "[4L] OTHER ALTN: if the airport is not stored in the database, the NEW RUNWAY page appears; if it is, the ROUTE SELECTION page appears. [5L] NO ALTN option · [1R] CO RTE · [6R] INSERT.",
+        ],
+      },
+      {
+        heading: "ROUTE SELECTION page",
+        paragraph:
+          "Displays all the company routes, stored in the database, that are associated with the inserted city pair. Manually: the pilot presses the FROM/TO or ALTN key on the INIT A page. Automatically: when the pilot enters a city pair, or defines an alternate on the INIT A page.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-13.15: Departure pages",
+    eyebrow: EYEBROW,
+    title: "13.15 Páginas DEPARTURE: pista, SID y transición",
     subtitle: "ATA 22 · DEPARTURE Pages",
     leftPct: 58,
     leftTitle: "DEPARTURE PAGES",
@@ -365,9 +452,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SIS-13.13: Arrival pages",
+    comment: "SLIDE SIS-13.16: Arrival pages",
     eyebrow: EYEBROW,
-    title: "13.13 Páginas ARRIVAL: aproximación, STAR y VIA",
+    title: "13.16 Páginas ARRIVAL: aproximación, STAR y VIA",
     subtitle: "ATA 22 · ARRIVAL Pages",
     leftPct: 58,
     leftTitle: "ARRIVAL PAGES",
@@ -393,9 +480,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SIS-13.14: Hold pages",
+    comment: "SLIDE SIS-13.17: Hold pages",
     eyebrow: EYEBROW,
-    title: "13.14 Páginas HOLD: esperas",
+    title: "13.17 Páginas HOLD: esperas",
     subtitle: "ATA 22 · HOLD Pages",
     leftPct: 52,
     leftTitle: "HOLD PAGES",
@@ -421,9 +508,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SIS-13.15: Direct to page",
+    comment: "SLIDE SIS-13.18: Direct to page",
     eyebrow: EYEBROW,
-    title: "13.15 Página DIR TO",
+    title: "13.18 Página DIR TO",
     subtitle: "ATA 22 · DIRECT TO Page",
     leftPct: 52,
     leftTitle: "DIRECT TO PAGE",
@@ -451,9 +538,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE SIS-13.16: Vertical revision pages",
+    comment: "SLIDE SIS-13.19: Vertical revision pages",
     eyebrow: EYEBROW,
-    title: "13.16 Revisión vertical (VERT REV)",
+    title: "13.19 Revisión vertical (VERT REV)",
     subtitle: "ATA 22 · VERTICAL REVISION Pages",
     leftPct: 58,
     leftTitle: "VERTICAL REVISION PAGES",
@@ -479,9 +566,65 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SIS-13.17: Secondary flight plan",
+    comment: "SLIDE SIS-13.20: STEP ALTS page",
     eyebrow: EYEBROW,
-    title: "13.17 Plan de vuelo secundario (SEC F-PLN)",
+    title: "13.20 Página STEP ALTS: escalones de crucero",
+    subtitle: "ATA 22 · STEP ALTS Page",
+    leftPct: 55,
+    leftTitle: "STEP ALTS PAGE",
+    rightTitle: "STEP ALTS",
+    image: fig("step_alts"),
+    imageAlt: "STEP ALTS page empty and with one step filled in but not inserted, with optimum step savings and INSERT prompt",
+    sourceRef: src("STEP ALTS Page"),
+    cards: [
+      {
+        heading: "General",
+        paragraph:
+          "This page allows the pilot to insert up to four geographic step points and one optimal step point into the flight plan. This page also displays the fuel/time savings associated with the optional step. The flight crew calls it up from the vertical revision page.",
+      },
+      {
+        heading: "Key fields",
+        bullets: [
+          "ALT/WPT (blue): the waypoint identifier and the altitude to step. When an entry is made, a temporary F-PLN is created. DIST/TIME: distance to go, and time to the step point.",
+          "Messages: ABOVE MAX, if the step altitude exceeds the MAX altitude · “IGNORED”, if the step point is less than 50 NM from the top of descent, prior to the top of climb or after the top of descent · “STEP AHEAD”, within 20 NM of the start step point.",
+          "[5L] OPT STEP · [5R] SAVINGS: fuel and time savings prior to the insertion of the optimal step point (“–” saving, “+” additional cost).",
+          "[6R] INSERT*: inserts the optimal step point; OPT is displayed in line 1L, and the UPDATE* prompt enables the computation of another optimal step point.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-13.21: RTA page",
+    eyebrow: EYEBROW,
+    title: "13.21 Página RTA: hora requerida de llegada",
+    subtitle: "ATA 22 · RTA Page",
+    leftPct: 55,
+    leftTitle: "RTA PAGE",
+    rightTitle: "RTA",
+    image: fig("rta"),
+    imageAlt: "RTA page with time constraint at a waypoint, managed speed, active speed mode, ETA and RTA error",
+    sourceRef: src("RTA Page"),
+    cards: [
+      {
+        heading: "General",
+        paragraph:
+          "The Required Time of Arrival (RTA) page allows the entry and display of a waypoint identifier, with associated time constraints, and the Estimated Takeoff Time (ETT); predicted ETA, performance adjusted SPD target, time error, distance and active speed mode. The flight crew calls up this page with the RTA prompt from the vertical revision page.",
+      },
+      {
+        heading: "Key fields",
+        bullets: [
+          "Line 1 AT WPT / RTA: the time constraint is entered as “HHMMSS”, preceded by “-” for at or before, “+” for at or after, no sign for at.",
+          "[2L] MANAGED: the FMGS-computed ECON speed/Mach. [3L] ACT MODE: MANAGED or SELECTED/NNN; the pilot cannot modify it through this field.",
+          "[2R] ETA · [3R] RTA ERROR: blank when the RTA is predicted as made; if predicted as missed, the time error between ETA and RTA in small amber font.",
+          "[6R] ETT: available in the preflight phase; once available, the ETT is displayed in magenta.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-13.22: Secondary flight plan",
+    eyebrow: EYEBROW,
+    title: "13.22 Plan de vuelo secundario (SEC F-PLN)",
     subtitle: "ATA 22 · SECONDARY Pages",
     leftPct: 55,
     leftTitle: "SECONDARY PAGES",
@@ -508,9 +651,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
   },
   // ── C. Performance por fase ─────────────────────────────────────────────
   {
-    comment: "SLIDE SIS-13.18: PERF pages and flight phases",
+    comment: "SLIDE SIS-13.23: PERF pages and flight phases",
     eyebrow: EYEBROW,
-    title: "13.18 Páginas PERF y fases de vuelo del FMGS",
+    title: "13.23 Páginas PERF y fases de vuelo del FMGS",
     subtitle: "ATA 22 · PERF Page",
     leftPct: 52,
     leftTitle: "PERF PAGE",
@@ -536,9 +679,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SIS-13.19: PERF TAKEOFF page",
+    comment: "SLIDE SIS-13.24: PERF TAKEOFF page",
     eyebrow: EYEBROW,
-    title: "13.19 Página PERF TAKE OFF",
+    title: "13.24 Página PERF TAKE OFF",
     subtitle: "ATA 22 · PERF TAKEOFF Page",
     leftPct: 55,
     leftTitle: "PERF TAKEOFF PAGE",
@@ -564,9 +707,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE SIS-13.20: PERF CLIMB page",
+    comment: "SLIDE SIS-13.25: PERF CLIMB page",
     eyebrow: EYEBROW,
-    title: "13.20 Página PERF CLB",
+    title: "13.25 Página PERF CLB",
     subtitle: "ATA 22 · PERF CLIMB Page",
     leftPct: 52,
     leftTitle: "PERF CLIMB PAGE",
@@ -589,9 +732,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SIS-13.21: PERF CRUISE page",
+    comment: "SLIDE SIS-13.26: PERF CRUISE page",
     eyebrow: EYEBROW,
-    title: "13.21 Página PERF CRZ",
+    title: "13.26 Página PERF CRZ",
     subtitle: "ATA 22 · PERF CRUISE Page",
     leftPct: 52,
     leftTitle: "PERF CRUISE PAGE",
@@ -616,9 +759,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE SIS-13.22: PERF DESCENT page",
+    comment: "SLIDE SIS-13.27: PERF DESCENT page",
     eyebrow: EYEBROW,
-    title: "13.22 Página PERF DES",
+    title: "13.27 Página PERF DES",
     subtitle: "ATA 22 · PERF DESCENT Page",
     leftPct: 52,
     leftTitle: "PERF DESCENT PAGE",
@@ -640,9 +783,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SIS-13.23: PERF APPR page",
+    comment: "SLIDE SIS-13.28: PERF APPR page",
     eyebrow: EYEBROW,
-    title: "13.23 Página PERF APPR",
+    title: "13.28 Página PERF APPR",
     subtitle: "ATA 22 · PERF APPR Page",
     leftPct: 55,
     leftTitle: "PERF APPR PAGE",
@@ -668,9 +811,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE SIS-13.24: PERF GO AROUND page",
+    comment: "SLIDE SIS-13.29: PERF GO AROUND page",
     eyebrow: EYEBROW,
-    title: "13.24 Página PERF GO AROUND",
+    title: "13.29 Página PERF GO AROUND",
     subtitle: "ATA 22 · PERF GO AROUND Page",
     leftPct: 52,
     leftTitle: "PERF GO AROUND PAGE",
@@ -695,9 +838,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
   },
   // ── D. Navegación y datos ───────────────────────────────────────────────
   {
-    comment: "SLIDE SIS-13.25: PROG page",
+    comment: "SLIDE SIS-13.30: PROG page",
     eyebrow: EYEBROW,
-    title: "13.25 Página PROG",
+    title: "13.30 Página PROG",
     subtitle: "ATA 22 · PROG Pages",
     leftPct: 55,
     leftTitle: "PROG PAGES",
@@ -724,9 +867,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SIS-13.26: RADIO NAV page",
+    comment: "SLIDE SIS-13.31: RADIO NAV page",
     eyebrow: EYEBROW,
-    title: "13.26 Página RADIO NAV",
+    title: "13.31 Página RADIO NAV",
     subtitle: "ATA 22 · RADIO NAV Page",
     leftPct: 52,
     leftTitle: "RADIO NAV PAGE",
@@ -751,9 +894,9 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SIS-13.27: DATA INDEX pages",
+    comment: "SLIDE SIS-13.32: DATA INDEX pages",
     eyebrow: EYEBROW,
-    title: "13.27 Páginas DATA INDEX",
+    title: "13.32 Páginas DATA INDEX",
     subtitle: "ATA 22 · DATA INDEX Pages",
     leftPct: 50,
     leftTitle: "DATA INDEX PAGES",
@@ -774,11 +917,188 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
       },
     ],
   },
+  {
+    comment: "SLIDE SIS-13.33: Pilot-stored waypoints, navaids, runways and routes",
+    eyebrow: EYEBROW,
+    title: "13.33 Elementos guardados por el piloto: waypoints, ayudas, pistas y rutas",
+    subtitle: "ATA 22 · WAYPOINT / NAVAID / RUNWAY / ROUTE Pages",
+    leftPct: 55,
+    leftTitle: "STORED / NEW ELEMENT PAGES",
+    rightTitle: "DATA INDEX 2/2 → WAYPOINT · STORED · NEW WAYPOINT",
+    image: fig("stored_wpt"),
+    imageAlt: "DATA INDEX 2/2 page leading to the WAYPOINT, STORED WAYPOINT and NEW WAYPOINT pages, with a new waypoint stored by latitude/longitude",
+    sourceRef: src("WAYPOINT/STORED WAYPOINT/NEW WAYPOINT Pages / NAVAID / RUNWAY / ROUTE Pages"),
+    cards: [
+      {
+        heading: "Waypoints",
+        bullets: [
+          "WAYPOINT page: waypoint information associated with the identifier inserted in [1L], including any waypoint of the active, temporary, or secondary flight plan.",
+          "STORED WAYPOINT page: waypoints defined and stored by the pilot, with the relative order of insertion (“1/20” = the first of 20 stored). Latitude/Longitude crossing points and Abeam/Radial Intercept points are never included.",
+          "NEW WAYPOINT page: the flight crew enters the ident, then the position in the amber boxes (LAT/LONG, PLACE/BRG/DIST or PLACE-BRG/PLACE-BRG); the STORE prompt appears next to 6R. If an additional waypoint is entered beyond the maximum, the first one is deleted.",
+        ],
+      },
+      {
+        heading: "Navaids, runways and routes",
+        bullets: [
+          "STORED NAVAID / STORED RUNWAY pages: display or delete defined and stored NAVAIDs and runways. NEW RUNWAY: up to 10 runways. STORED ROUTE: up to 5 routes stored by the pilot.",
+          "DELETE ALL and CONFIRM: erases all the stored elements, except those currently used in the active or secondary flight plan (“F-PLN ELEMENT RETAINED”).",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-13.34: AIRCRAFT STATUS page",
+    eyebrow: EYEBROW,
+    title: "13.34 Página A/C STATUS: base de datos y factores IDLE/PERF",
+    subtitle: "ATA 22 · AIRCRAFT STATUS Page",
+    leftPct: 55,
+    leftTitle: "AIRCRAFT STATUS PAGE",
+    rightTitle: "A/C STATUS (EXAMPLE)",
+    image: fig("ac_status"),
+    imageAlt: "Example A/C STATUS page with engine type, active and second navigation database, stored elements, change code and IDLE/PERF factors",
+    sourceRef: src("AIRCRAFT STATUS Page"),
+    cards: [
+      {
+        heading: "General",
+        paragraph:
+          "The system automatically displays this page at power up, but the pilot may also call it up by pressing the DATA key on the MCDU console.",
+      },
+      {
+        heading: "Key fields",
+        bullets: [
+          "[1L] ENGINE TYPE: the system uses this to calculate predictions.",
+          "[2L] ACTIVE: the validity period and part number of the active database, in large font. [3L] SECOND: the pilot can press the 3L key to switch to the second database as the active database.",
+          "[5L] CHG CODE · [6L] IDLE/PERF: it is only possible to modify these factors when the aircraft is on ground, after entering a valid change code.",
+          "[4R] STORED: pilot-stored data. [5R] DELETE ALL: deletes all pilot-stored data, except data that is part of the active and secondary flight plans. [6R] STATUS/XLOAD: P/N STATUS and P/N XLOAD pages.",
+        ],
+      },
+    ],
+    alert: {
+      level: "CAUTION",
+      text: "Cycling the database erases the primary and secondary flight plans, as well as the stored data. The flight crew must never do this in flight.",
+    },
+  },
+  {
+    comment: "SLIDE SIS-13.35: POSITION MONITOR and SELECTED NAVAIDS pages",
+    eyebrow: EYEBROW,
+    title: "13.35 Páginas POSITION MONITOR y SELECTED NAVAIDS",
+    subtitle: "ATA 22 · POSITION MONITOR Page · SELECTED NAVAIDS Page",
+    leftPct: 50,
+    leftTitle: "POSITION MONITOR · SELECTED NAVAIDS",
+    rightTitle: "DATA INDEX → POSITION MONITOR → SELECTED NAVAIDS",
+    image: fig("pos_monitor"),
+    imageAlt: "DATA INDEX page leading to the POSITION MONITOR, POSITION FROZEN, SELECTED NAVAIDS and GPS MONITOR pages",
+    sourceRef: src("POSITION MONITOR Page / POSITION MONITOR and POSITION FROZEN Page / SELECTED NAVAIDS Page"),
+    cards: [
+      {
+        heading: "POSITION MONITOR",
+        bullets: [
+          "Displays all the different positions that the FMGC has computed with the various available methods of navigation (the positions should be almost identical). Called up with the 1L key on the data index page.",
+          "Lines 1–2 FMGC 1/FMGC 2: latitude and longitude, and the navigation method used (e.g. “3 IRS/DME/DME”). Line 3: position from selected NAVAIDs, GPS or GPIRS. Line 4 MIX IRS: weighted mean IRS position.",
+          "Line 5 IRS 1,2,3: deviation in nautical miles of each IRS position from the onside FMGC position, and the IRS mode (INVAL, ALIGN, NAV or ATT). [6L] FREEZE/UNFREEZE · [6R] SEL NAVAIDS.",
+        ],
+      },
+      {
+        heading: "SELECTED NAVAIDS",
+        bullets: [
+          "Line 1: the NAVAID tuned for display purposes, and the tuning mode (AUTO, MAN, or RMP). Lines 2–3: the NAVAIDs tuned for the calculation of the FMGC position.",
+          "[1R] to [4R] DESELECT: once deselected, the NAVAID can no longer be tuned manually, nor autotuned for the rest of the flight; cleared by CLR or upon transition to the done or preflight phase. [6L]: select or deselect the GPS for position computation.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-13.36: IRS MONITOR and GPS MONITOR pages",
+    eyebrow: EYEBROW,
+    title: "13.36 Páginas IRS MONITOR y GPS MONITOR",
+    subtitle: "ATA 22 · IRS MONITOR Page · GPS MONITOR Page",
+    leftPct: 50,
+    leftTitle: "IRS MONITOR · GPS MONITOR",
+    rightTitle: "IRS MONITOR (NAV · ALIGN/ATT) · GPS MONITOR",
+    image: fig("irs_gps_monitor"),
+    imageAlt: "IRS MONITOR page with IRS in NAV and drift at destination, IRS in ALIGN or ATT with SET HDG, and GPS MONITOR page with GPS 1 and 2 data",
+    sourceRef: src("IRS MONITOR Page / IRS 1 (2)(3) Page / GPS MONITOR Page"),
+    cards: [
+      {
+        heading: "IRS MONITOR",
+        bullets: [
+          "[1L] to [3L] IRS 1(2)(3): the mode (NAV, ALIGN, ATT or INVAL), the average drift (upon transition to DONE phase), and the Time To NAV (if IRS in align). They give access to the IRS pages (position, true track and heading, wind, GPIRS position and accuracy, GS, magnetic heading).",
+          "[1R] to [3R]: status message: CHECK C/B, DELAYED MAINT, ENTER HEADING, EXCESS MOTION, SYS BELOW -15 °.",
+          "[5R] SET HDG: displayed if at least one IRS is in ATT mode; allows initialization of a heading.",
+        ],
+      },
+      {
+        heading: "GPS MONITOR",
+        bullets: [
+          "GPS 1 and 2 positions, true tracks, UTC, ground speeds, figures of merit and number of satellites tracked. GPS ALT is displayed for information purposes. It is not used by the FMGS.",
+          "The absence of GPS data (dashes) indicates that the GPS source is not valid or that the GPS data is rejected by the ADIRS.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-13.37: CLOSEST AIRPORTS pages",
+    eyebrow: EYEBROW,
+    title: "13.37 Páginas CLOSEST AIRPORTS",
+    subtitle: "ATA 22 · CLOSEST AIRPORTS Pages",
+    leftPct: 50,
+    leftTitle: "CLOSEST AIRPORTS PAGES",
+    rightTitle: "CLOSEST AIRPORTS 1 · 2",
+    image: fig("closest"),
+    imageAlt: "CLOSEST AIRPORTS page 1 with bearing, distance and time, and page 2 with EFOB and effective wind, list frozen",
+    sourceRef: src("CLOSEST AIRPORTS Pages"),
+    cards: [
+      {
+        heading: "General",
+        paragraph:
+          "The system automatically selects the closest 4 airports from the current aircraft position. A fifth one can be selected by the pilot. Page 1 displays the bearing, distance, and time to go to each airport; page 2 displays the EFOB and allows the crew to enter an effective wind to be flown to each airport. Page 1 is accessed with the 5L key from the DATA INDEX A page.",
+      },
+      {
+        heading: "Key fields",
+        bullets: [
+          "TIME or UTC: computed using the current wind or a wind vector entered on page 2, and the speed according to the current mode (managed or selected). The time and the EFOB are only computed in cruise phase.",
+          "EFF WIND: an anticipated headwind (-, H, HD) or tailwind (+, T, TL) along the bearing to the airport.",
+          "[6L] FREEZE/UNFREEZE the list of four airports. [6R] EFOB/WIND gives access to page 2 and automatically freezes the list.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-13.38: EQUI-TIME POINT page",
+    eyebrow: EYEBROW,
+    title: "13.38 Página EQUI-TIME POINT",
+    subtitle: "ATA 22 · EQUI-TIME POINT Page",
+    leftPct: 50,
+    leftTitle: "EQUI-TIME POINT PAGE",
+    rightTitle: "EQUI-TIME POINT (NO REF · COMPUTED)",
+    image: fig("etp"),
+    imageAlt: "EQUI-TIME POINT page with no defaulted reference and with a computed equi-time point between two airports",
+    sourceRef: src("EQUI-TIME POINT Page"),
+    cards: [
+      {
+        heading: "General",
+        paragraph:
+          "The pilot uses this page to require an equitime point computation between two different points (airport, NAVAID, runway, NDB or waypoint). This pseudo-waypoint (ETP) is displayed on the navigation display along the F-PLN. The page is accessed by pressing the 6L key from the DATA INDEX page.",
+      },
+      {
+        heading: "Key fields",
+        bullets: [
+          "[1L] and [3L] A/C TO: reference waypoints 1 and 2 (origin and destination by default). [1R] and [3R]: bearing, distance and time from the aircraft's current position.",
+          "[2L] and [4L] TRU WIND: the wind at the reference waypoint and the CRZ FL, used to locate the equitime point. If no entry is made, it reads zero.",
+          "[2R]/[4R] ETP TO XXX · [5R] ETP LOCATION: next waypoint following the ETP · [6L]-[6R] A/C TO (ETP): distance and time to the equitime point.",
+        ],
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "The assumptions for the equitime point computation include the cost index, speed managed (with SPD LIM), and winds. In case of engine-out, the EO LRC speed is considered.",
+    },
+  },
   // ── Práctica voluntaria (recurso externo) ───────────────────────────────
   {
-    comment: "SLIDE SIS-13.28: Optional practice - external MCDU trainer",
+    comment: "SLIDE SIS-13.39: Optional practice - external MCDU trainer",
     eyebrow: EYEBROW,
-    title: "13.28 Práctica voluntaria: entrenador de MCDU en el navegador",
+    title: "13.39 Práctica voluntaria: entrenador de MCDU en el navegador",
     subtitle: "Recurso externo · Práctica de la MCDU",
     leftPct: 50,
     leftTitle: "PRÁCTICA VOLUNTARIA",

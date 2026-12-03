@@ -7,6 +7,10 @@
  * PFD con la respuesta; se usan las de respuesta (no las de "2 segundos"). Las láminas de solo texto se ilustran con
  * figuras ya publicadas (INT-01, SIS-05).
  * Sin repetir: AoA, régimen de vuelo y VA están en VAAF-T3.
+ *
+ * Etapa 8 (3-dic-2026): +3 diapositivas del FCTM 23MAR26 (bloques ALL) — prevención del upset y comunicación/análisis
+ * de la situación (PR-AEP-MISC Upset Prevention and Recovery) y turbulencia de estela (PR-NP-SP-10-10-4). Las acciones
+ * Nose High/Nose Low del FCTM no se repiten: coinciden con las del PDP ya incluidas.
  */
 import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
@@ -18,9 +22,11 @@ const upset = (page: number) => `${IMG_BASE}/p${page}_airplane_upset_recovery_te
 const extreme = (page: number) => `${IMG_BASE}/p${page}_extreme_attitude_training.webp`;
 /** Figuras FCOM ya publicadas (misma URL y versión que en su lección). */
 const sisFig = (name: string, version: number) => `${IMG_BASE}/fcom_a320_${name}.webp?v=${version}`;
+const SIS1 = 1795630001;
 const SIS5 = 1795637001;
 const INT1 = 1795633000;
 const src = (sections: string) => `Source: PDP Jan 2024 UPRT ${sections}`;
+const fctm = (sections: string) => `Source: FCTM ${sections}`;
 
 const NOSE_HIGH_ACTIONS = [
   "Recognize and confirm the situation",
@@ -96,9 +102,71 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     alert: { level: "CAUTION", text: "Exaggerated control inputs through reflex responses must be avoided." },
   },
   {
-    comment: "SLIDE VAAF-T4.3: Nose high - recognize and take over",
+    comment: "SLIDE VAAF-T4.3: Upset prevention",
     eyebrow: EYEBROW,
-    title: "4.3 Morro alto: reconocer y tomar el control",
+    title: "4.3 Prevención del upset: qué hace cada tripulante",
+    subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Upset Prevention and Recovery",
+    leftPct: 55,
+    leftTitle: "UPSET PREVENTION",
+    rightTitle: "PFD · SPEED SCALE",
+    image: sisFig("sis_pfd_airspeed", SIS1),
+    imageAlt: "PFD speed scale with the speed trend arrow and the characteristic speeds",
+    sourceRef: fctm("PR-AEP-MISC Upset Prevention and Recovery - Upset Prevention (p. 492–493)"),
+    cards: [
+      {
+        heading: "Effective monitoring of",
+        bullets: [
+          "The environment (turbulences, icing conditions, weather) and the aircraft energy state.",
+          "The aircraft flight path and the aircraft technical state (flight controls laws, systems failure).",
+        ],
+      },
+      {
+        heading: "Each flight crew member should",
+        bullets: [
+          "Know and understand the expected aircraft state for the situation, and communicate expectations.",
+          "Keep track of current aircraft state. Detect and communicate deviations from the intended situation.",
+          "Assess risk and decide on a response. Update and communicate understanding.",
+        ],
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "An efficient monitoring and effective coordination and communication are keys to prevent upset situations: the flight crew should be able to assess the energy, to stop any flight path divergence, and to recover a stabilized flight path before the upset situation.",
+    },
+  },
+  {
+    comment: "SLIDE VAAF-T4.4: Communication, situation analysis and references for recovery",
+    eyebrow: EYEBROW,
+    title: "4.4 Comunicación, análisis de la situación y referencias",
+    subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Upset Prevention and Recovery",
+    leftPct: 56,
+    leftTitle: "COMMUNICATION · SITUATION ANALYSIS · REFERENCES",
+    rightTitle: "STANDBY INSTRUMENTS",
+    image: sisFig("sis5_stby_instruments", SIS5),
+    imageAlt: "Standby horizon, standby airspeed indicator and standby altimeter",
+    sourceRef: fctm("PR-AEP-MISC Upset Prevention and Recovery - Recovery Techniques (p. 493–494)"),
+    cards: [
+      {
+        heading: "Communication",
+        bullets: [
+          "At the first indication of a flight path divergence, the first pilot who observes the divergence must announce it with the callout “NOSE HIGH” or “NOSE LOW”.",
+          "To avoid dual inputs, the flight crew must know at all times who has control. If the PM requires to take control, the PM must apply the takeover technique.",
+        ],
+      },
+      {
+        heading: "Confirm attitude by reference to other indicators",
+        bullets: [
+          "Nose low upset: normally, the airspeed is increasing, altitude is decreasing and the VSI indicates a descent. Nose high upset: the airspeed is decreasing, altitude is increasing and the VSI indicates a climb.",
+          "The PFD is a primary reference for recovery. Other attitude sources should be checked: Standby Attitude Indications, the PM instruments, or references outside the cockpit when possible.",
+          "During the maneuver, the PM must monitor the airspeed and the attitude, and announce the flight path divergence if the recovery maneuver is not efficient.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE VAAF-T4.5: Nose high - recognize and take over",
+    eyebrow: EYEBROW,
+    title: "4.5 Morro alto: reconocer y tomar el control",
     subtitle: "UPRT · Upset Recovery Techniques – Nose High",
     leftPct: 55,
     leftTitle: "NOSE HIGH ACTIONS",
@@ -119,9 +187,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T4.4: Nose high - nose down pitch order",
+    comment: "SLIDE VAAF-T4.6: Nose high - nose down pitch order",
     eyebrow: EYEBROW,
-    title: "4.4 Morro alto: orden de picado",
+    title: "4.6 Morro alto: orden de picado",
     subtitle: "UPRT · Upset Recovery Techniques – Nose High",
     leftPct: 52,
     leftTitle: "APPLY NOSE DOWN PITCH ORDER",
@@ -141,9 +209,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: "Excessive use of pitch trim may make the upset situation worse or may result in high structural loads." },
   },
   {
-    comment: "SLIDE VAAF-T4.5: Nose high - adjust the thrust",
+    comment: "SLIDE VAAF-T4.7: Nose high - adjust the thrust",
     eyebrow: EYEBROW,
-    title: "4.5 Morro alto: ajustar el empuje",
+    title: "4.7 Morro alto: ajustar el empuje",
     subtitle: "UPRT · Upset Recovery Techniques – Nose High",
     leftPct: 52,
     leftTitle: "ADJUST THE THRUST",
@@ -163,9 +231,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T4.6: Nose high - roll and level flight",
+    comment: "SLIDE VAAF-T4.8: Nose high - roll and level flight",
     eyebrow: EYEBROW,
-    title: "4.6 Morro alto: alabeo máximo 60° y vuelo nivelado",
+    title: "4.8 Morro alto: alabeo máximo 60° y vuelo nivelado",
     subtitle: "UPRT · Upset Recovery Techniques – Nose High",
     leftPct: 45,
     leftTitle: "ADJUST THE ROLL · RECOVER THE LEVEL FLIGHT",
@@ -188,9 +256,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T4.7: Nose low - recognize and recover from stall",
+    comment: "SLIDE VAAF-T4.9: Nose low - recognize and recover from stall",
     eyebrow: EYEBROW,
-    title: "4.7 Morro bajo: reconocer y salir primero de la pérdida",
+    title: "4.9 Morro bajo: reconocer y salir primero de la pérdida",
     subtitle: "UPRT · Upset Recovery Techniques – Nose Low",
     leftPct: 55,
     leftTitle: "NOSE LOW ACTIONS",
@@ -210,9 +278,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T4.8: Nose low - roll, thrust and drag",
+    comment: "SLIDE VAAF-T4.10: Nose low - roll, thrust and drag",
     eyebrow: EYEBROW,
-    title: "4.8 Morro bajo: alas a nivel, empuje y resistencia",
+    title: "4.10 Morro bajo: alas a nivel, empuje y resistencia",
     subtitle: "UPRT · Upset Recovery Techniques – Nose Low",
     leftPct: 45,
     leftTitle: "ADJUST THE ROLL · THRUST AND DRAG",
@@ -237,12 +305,42 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
       },
     ],
   },
+  {
+    comment: "SLIDE VAAF-T4.11: Wake turbulence",
+    eyebrow: EYEBROW,
+    title: "4.11 Turbulencia de estela: prevención y recuperación",
+    subtitle: "FCTM · Supplementary Procedures - Adverse Weather · Wake Turbulence",
+    leftPct: 56,
+    leftTitle: "WAKE TURBULENCE",
+    rightTitle: "PFD · ROLL",
+    image: sisFig("sis_pfd_attitude", SIS1),
+    imageAlt: "PFD attitude indication with the bank angle scale",
+    sourceRef: fctm("PR-NP-SP-10-10-4 Wake Turbulence (p. 379–380)"),
+    cards: [
+      {
+        heading: "General and prevention",
+        bullets: [
+          "Wake turbulence rolls-up into a pair of coherent, counter-rotating vortices that can persist for some minutes behind the aircraft's flight path. It usually moves downward and laterally with the wind. Calm weather creates the most critical situation.",
+          "The flight crew must comply with the aircraft separation minima. An upwind lateral offset can be used, but it does not guarantee that the vortex will be avoided. During final approach, remain on the standard approach slope.",
+        ],
+      },
+      {
+        heading: "Wake turbulence recovery",
+        bullets: [
+          "Do not use the rudder: use of the rudder does not reduce the severity of the encounter, nor does it enhance the ease of recovery.",
+          "Keep the AP ON: the AP is able to correctly manage roll and pitch movements that are generated by wake turbulence. If the aircraft encounters severe wake turbulence, the AP may disconnect.",
+          "If the AP was set to OFF or automatically disconnected, release the controls and wait for a reasonable stabilization of the aircraft. Then roll wings level and establish again the trajectory.",
+        ],
+      },
+    ],
+    alert: { level: "CAUTION", text: "If the aircraft encounters wake turbulence, pilot input can amplify the effect of the vortices." },
+  },
 
   // ── B. Extreme Attitude Training ───────────────────────────────────────
   {
-    comment: "SLIDE VAAF-T4.9: Extreme attitude training aim and objectives",
+    comment: "SLIDE VAAF-T4.12: Extreme attitude training aim and objectives",
     eyebrow: EYEBROW,
-    title: "4.9 Entrenamiento en actitudes extremas",
+    title: "4.12 Entrenamiento en actitudes extremas",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 52,
     leftTitle: "AIM · OBJECTIVES",
@@ -267,9 +365,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: QUESTIONS },
   },
   {
-    comment: "SLIDE VAAF-T4.10: Extreme attitude 1",
+    comment: "SLIDE VAAF-T4.13: Extreme attitude 1",
     eyebrow: EYEBROW,
-    title: "4.10 Actitud extrema 1: morro bajo",
+    title: "4.13 Actitud extrema 1: morro bajo",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 45,
     leftTitle: "NOSE LOW ACTIONS",
@@ -284,9 +382,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: QUESTIONS },
   },
   {
-    comment: "SLIDE VAAF-T4.11: Extreme attitude 2",
+    comment: "SLIDE VAAF-T4.14: Extreme attitude 2",
     eyebrow: EYEBROW,
-    title: "4.11 Actitud extrema 2: morro alto",
+    title: "4.14 Actitud extrema 2: morro alto",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 38,
     leftTitle: "NOSE HIGH ACTIONS",
@@ -308,9 +406,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: QUESTIONS },
   },
   {
-    comment: "SLIDE VAAF-T4.12: Extreme attitude 3",
+    comment: "SLIDE VAAF-T4.15: Extreme attitude 3",
     eyebrow: EYEBROW,
-    title: "4.12 Actitud extrema 3: morro bajo con V/S negativa",
+    title: "4.15 Actitud extrema 3: morro bajo con V/S negativa",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 38,
     leftTitle: "NOSE LOW ACTIONS (V/S IS NEGATIVE)",
@@ -327,9 +425,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: QUESTIONS },
   },
   {
-    comment: "SLIDE VAAF-T4.13: Extreme attitude 4",
+    comment: "SLIDE VAAF-T4.16: Extreme attitude 4",
     eyebrow: EYEBROW,
-    title: "4.13 Actitud extrema 4: morro bajo, alabeo a la derecha",
+    title: "4.16 Actitud extrema 4: morro bajo, alabeo a la derecha",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 38,
     leftTitle: "NOSE LOW ACTIONS",
@@ -351,9 +449,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: QUESTIONS },
   },
   {
-    comment: "SLIDE VAAF-T4.14: Extreme attitude 5",
+    comment: "SLIDE VAAF-T4.17: Extreme attitude 5",
     eyebrow: EYEBROW,
-    title: "4.14 Actitud extrema 5: morro alto con alabeo",
+    title: "4.17 Actitud extrema 5: morro alto con alabeo",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 45,
     leftTitle: "NOSE HIGH ACTIONS",
@@ -371,9 +469,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: QUESTIONS },
   },
   {
-    comment: "SLIDE VAAF-T4.15: Extreme attitude 6",
+    comment: "SLIDE VAAF-T4.18: Extreme attitude 6",
     eyebrow: EYEBROW,
-    title: "4.15 Actitud extrema 6: morro bajo, alabeo a la izquierda",
+    title: "4.18 Actitud extrema 6: morro bajo, alabeo a la izquierda",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 38,
     leftTitle: "NOSE LOW ACTIONS",
@@ -392,9 +490,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: QUESTIONS },
   },
   {
-    comment: "SLIDE VAAF-T4.16: Extreme attitude 7 - stall",
+    comment: "SLIDE VAAF-T4.19: Extreme attitude 7 - stall",
     eyebrow: EYEBROW,
-    title: "4.16 Actitud extrema 7: pérdida con alabeo",
+    title: "4.19 Actitud extrema 7: pérdida con alabeo",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 40,
     leftTitle: "STALL RECOVERY",
@@ -415,9 +513,9 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: QUESTIONS },
   },
   {
-    comment: "SLIDE VAAF-T4.17: Extreme attitude 8 - stall",
+    comment: "SLIDE VAAF-T4.20: Extreme attitude 8 - stall",
     eyebrow: EYEBROW,
-    title: "4.17 Actitud extrema 8: pérdida a baja velocidad",
+    title: "4.20 Actitud extrema 8: pérdida a baja velocidad",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 40,
     leftTitle: "STALL RECOVERY",

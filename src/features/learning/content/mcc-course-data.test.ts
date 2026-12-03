@@ -904,7 +904,7 @@ describe("VAAF-T2", () => {
     expect(images).toHaveLength(VAAF_T2_SLIDE_COUNT);
     for (const url of images) {
       expect(url).toMatch(
-        /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(vaaf2|sis[46])_[a-z0-9_]+\.webp\?v=\d+|p\d{3}_(ifr_charts|computerized_flight_plan)\.webp\?v=\d+)$/,
+        /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(vaaf2|sis[456])_[a-z0-9_]+\.webp\?v=\d+|p\d{3}_(ifr_charts|computerized_flight_plan)\.webp\?v=\d+)$/,
       );
     }
     for (const slide of slides) {
@@ -940,7 +940,7 @@ describe("VAAF-T3", () => {
       );
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE VAAF-T3\.\d+: [^>]*\| Source: PDP Jan 2024 UPRT [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T3\.\d+: [^>]*\| Source: (PDP Jan 2024 UPRT|FCTM) [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -968,11 +968,11 @@ describe("VAAF-T4", () => {
     expect(images).toHaveLength(VAAF_T4_SLIDE_COUNT);
     for (const url of images) {
       expect(url).toMatch(
-        /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(sis5|int)_[a-z0-9_]+\.webp\?v=\d+|p6\d{2}_(airplane_upset_recovery_techniques|extreme_attitude_training)\.webp)$/,
+        /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(sis|sis5|int)_[a-z0-9_]+\.webp\?v=\d+|p6\d{2}_(airplane_upset_recovery_techniques|extreme_attitude_training)\.webp)$/,
       );
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE VAAF-T4\.\d+: [^>]*\| Source: PDP Jan 2024 UPRT [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T4\.\d+: [^>]*\| Source: (PDP Jan 2024 UPRT|FCTM) [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }

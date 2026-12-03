@@ -9,6 +9,12 @@
  * Sin repetir VAAF-T3 (AoA, la pérdida como problema de AoA, REC MAX, curva potencia-resistencia, uso del timón).
  * Figuras: tres nuevas del FCTM (CL–AOA, efecto de speed brakes y hielo, estrategias de step climb) y figuras
  * FCOM ya publicadas.
+ *
+ * Etapa 8 (3-dic-2026): +6 diapositivas del FCTM (bloques ALL) — temperatura del combustible en crucero (SOP-150),
+ * aceleración de los motores en el motor y al aire (SOP-260, figura nueva de pérdida de altitud), ceniza volcánica,
+ * técnica de recuperación de sobrevelocidad y acciones posteriores (PR-AEP-MISC Overspeed) y retracción de slats/flaps a
+ * peso elevado (ARS, alpha lock; SOP-120). No se repite: VMO/MMO y aviso de SOP-13, protección de alta velocidad en
+ * detalle (SOP-09), prevención de sobrevelocidad (6.4 y 6.9), límites de temperatura del combustible (VAAF-T1, SIS-05).
  */
 import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
@@ -22,6 +28,8 @@ const fig = (name: string) => `${IMG_BASE}/fcom_a320_vaaf6_${name}.webp?v=${IMG_
 /** Figuras FCOM ya publicadas (misma URL y versión que en su lección). */
 const sisFig = (name: string, version: number) => `${IMG_BASE}/fcom_a320_${name}.webp?v=${version}`;
 const SIS1 = 1795630001;
+/** Versión de las figuras de combustible de SIS-05 (fcom_a320_sis_*, 1795631001). */
+const SIS5F = 1795631001;
 const SIS4 = 1795636001;
 const SIS5 = 1795637001;
 const SIS6 = 1795638001;
@@ -176,11 +184,43 @@ const VAAF_T6_SLIDES: MccSlideSpec[] = [
       text: "Unless there are overriding operational considerations, REC MAX should be considered as the upper cruise limit. Strategy 1 provides the best trip cost.",
     },
   },
+  {
+    comment: "SLIDE VAAF-T6.6: Fuel temperature in cruise",
+    eyebrow: EYEBROW,
+    title: "6.6 Temperatura del combustible en crucero",
+    subtitle: "FCTM · Standard Operating Procedures - Cruise · Fuel Temperature",
+    leftPct: 52,
+    leftTitle: "FUEL TEMPERATURE",
+    rightTitle: "ECAM FUEL PAGE · TANKS",
+    image: sisFig("sis_ecam_fuel_quantities", SIS5F),
+    imageAlt: "Lower part of the ECAM FUEL page with the fuel quantity and fuel temperature of each tank",
+    sourceRef: src("PR-NP-SOP-150 Fuel Temperature (p. 247–248)"),
+    cards: [
+      {
+        heading: "Fuel freeze",
+        bullets: [
+          "Fuel freeze refers to the formation of wax crystals suspended in the fuel, which can accumulate when fuel temperature is below the freeze point (-47 °C for jet A1) and can prevent proper fuel feed to the engines.",
+          "Extended cruise operations increase the potential for fuel temperatures to reach the freeze point. Fuel temperature will slowly reduce towards TAT: in the order of 3 °C per hour, with a maximum of 12 °C per hour in the most extreme conditions.",
+        ],
+      },
+      {
+        heading: "If fuel temperature approaches the minimum allowed (ECAM caution)",
+        bullets: [
+          "Descending or diverting to a warmer air mass may be considered. Below the tropopause, a 4 000 ft descent gives a 7 °C increase in TAT. In severe cases, a descent to as low as 25 000 ft may be required.",
+          "Increasing Mach number will also increase TAT. An increase of M 0.01 produces approximately 0.7 °C increase in TAT.",
+        ],
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "In either case, up to 1 h may be required for fuel temperature to stabilise. The crew should consider the fuel penalty associated with either of these actions.",
+    },
+  },
   // ── B. El motor a gran altitud ──────────────────────────────────────────
   {
-    comment: "SLIDE VAAF-T6.6: Engine response at high altitude",
+    comment: "SLIDE VAAF-T6.7: Engine response at high altitude",
     eyebrow: EYEBROW,
-    title: "6.6 El motor a gran altitud: stall y respuesta lenta",
+    title: "6.7 El motor a gran altitud: stall y respuesta lenta",
     subtitle: "FCTM · Abnormal and Emergency Procedures · ENG · Engine Stall",
     leftPct: 56,
     leftTitle: "ENGINE STALL",
@@ -205,11 +245,66 @@ const VAAF_T6_SLIDES: MccSlideSpec[] = [
       },
     ],
   },
+  {
+    comment: "SLIDE VAAF-T6.8: Engines acceleration at go-around",
+    eyebrow: EYEBROW,
+    title: "6.8 Aceleración de los motores: pérdida de altitud en el motor y al aire",
+    subtitle: "FCTM · Standard Operating Procedures - Go-Around · Engines Acceleration",
+    leftPct: 50,
+    leftTitle: "ENGINES ACCELERATION",
+    rightTitle: "ALTITUDE LOSS FOLLOWING A GO-AROUND",
+    image: fig("ga_altloss"),
+    imageAlt: "Altitude loss versus time after go-around at VAPP: with stabilized thrust about 10 ft recovered after 2.5 s; from idle thrust about 35 ft recovered after 6 s",
+    sourceRef: src("PR-NP-SOP-260 Engines Acceleration (p. 338)"),
+    cards: [
+      {
+        heading: "High by-pass ratio engines",
+        bullets: [
+          "When the pilot sets TOGA thrust for go-around, it takes some time for the engines to spool up due to the acceleration capability of the high by pass ratio engines.",
+          "Therefore, the pilot must be aware that the aircraft will initially lose some altitude.",
+          "This altitude loss will be greater if initial thrust is close to idle and/or the aircraft speed is lower than VAPP.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE VAAF-T6.9: Volcanic ash encounter",
+    eyebrow: EYEBROW,
+    title: "6.9 Ceniza volcánica: avisos en el motor y en cabina",
+    subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Volcanic Ash Encounter",
+    leftPct: 56,
+    leftTitle: "VOLCANIC ASH ENCOUNTER",
+    rightTitle: "ENGINE INDICATIONS",
+    image: sisFig("ewd_cfm", SIS1),
+    imageAlt: "Engine primary parameters on the E/WD: N1, EGT, N2 and fuel flow",
+    sourceRef: src("PR-AEP-MISC Volcanic Ash Encounter (p. 491–492)"),
+    cards: [
+      {
+        heading: "Avoidance",
+        bullets: [
+          "Avoid flight into areas of known volcanic activity. If a volcanic eruption is reported while the aircraft is in flight, reroute the flight to remain well clear of the affected area (volcanic dust may spread over several hundred miles).",
+          "If possible, stay on the upwind side of the volcano (at least 20 NM upwind of it if it is erupting).",
+        ],
+      },
+      {
+        heading: "Phenomena that indicate that the aircraft may be flying into ash cloud",
+        bullets: [
+          "Smoke or dust in the cockpit; acrid odor similar to electrical smoke.",
+          "At night, the appearance of St. Elmo's fire and static discharges around the windshield; bright white or orange glow appearing in the engine inlets; sharp, distinct beams from the landing lights.",
+          "Multiple engine malfunctions, such as rising EGT, decreasing power, stall, or flame out.",
+        ],
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "If the aircraft encounters a volcanic ash cloud, the flight crew should report the location, altitude, and direction of drift for the ash cloud to ATC, flight conditions and crew duties permitting.",
+    },
+  },
   // ── C. Turbulencia ──────────────────────────────────────────────────────
   {
-    comment: "SLIDE VAAF-T6.7: Weather turbulence in flight",
+    comment: "SLIDE VAAF-T6.10: Weather turbulence in flight",
     eyebrow: EYEBROW,
-    title: "6.7 Turbulencia: no luchar contra ella",
+    title: "6.10 Turbulencia: no luchar contra ella",
     subtitle: "FCTM · Supplementary Procedures - Adverse Weather · Weather Turbulence",
     leftPct: 56,
     leftTitle: "WEATHER TURBULENCE · IN FLIGHT",
@@ -240,9 +335,9 @@ const VAAF_T6_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE VAAF-T6.8: Clear air turbulence",
+    comment: "SLIDE VAAF-T6.11: Clear air turbulence",
     eyebrow: EYEBROW,
-    title: "6.8 Turbulencia severa y turbulencia en aire claro (CAT)",
+    title: "6.11 Turbulencia severa y turbulencia en aire claro (CAT)",
     subtitle: "FCTM · Supplementary Procedures - Adverse Weather · Weather Turbulence",
     leftPct: 56,
     leftTitle: "INTRODUCTION · CLEAR AIR TURBULENCE (CAT)",
@@ -271,9 +366,9 @@ const VAAF_T6_SLIDES: MccSlideSpec[] = [
   },
   // ── D. Descenso y energía ───────────────────────────────────────────────
   {
-    comment: "SLIDE VAAF-T6.9: Descent and energy - speed brakes at high altitude",
+    comment: "SLIDE VAAF-T6.12: Descent and energy - speed brakes at high altitude",
     eyebrow: EYEBROW,
-    title: "6.9 Descenso y energía: speed brakes a gran altitud",
+    title: "6.12 Descenso y energía: speed brakes a gran altitud",
     subtitle: "FCTM · Standard Operating Procedures - Descent · Overspeed Prevention",
     leftPct: 52,
     leftTitle: "DESCENT · USE OF SPEED BRAKES",
@@ -300,11 +395,99 @@ const VAAF_T6_SLIDES: MccSlideSpec[] = [
       },
     ],
   },
+  {
+    comment: "SLIDE VAAF-T6.13: Overspeed recovery technique",
+    eyebrow: EYEBROW,
+    title: "6.13 Sobrevelocidad: técnica de recuperación",
+    subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Overspeed",
+    leftPct: 56,
+    leftTitle: "OVERSPEED · OVERSPEED RECOVERY",
+    rightTitle: "PFD · SPEED SCALE",
+    image: sisFig("sis_pfd_airspeed", SIS1),
+    imageAlt: "PFD speed scale with the VMAX red and black strip and the speed trend arrow",
+    sourceRef: src("PR-AEP-MISC Overspeed - General, Overspeed Recovery (p. 475–478)"),
+    cards: [
+      {
+        heading: "General",
+        paragraph:
+          "The flight crew must not intentionally exceed VMO/MMO (350 kt/M 0.82). However, the aircraft may temporarily exceed VMO/MMO due to wind gradients. In the case of overspeed, the aircraft may encounter vertical load factors that may exceed the aircraft limits: exceeding VMO/MMO requires maintenance inspection.",
+      },
+      {
+        heading: "Overspeed recovery technique",
+        bullets: [
+          "Keep the AP engaged. Extend the speed brakes to the most appropriate lever position, depending on the overspeed situation.",
+          "If the A/THR is ON, keep it engaged and check that the thrust is reducing to idle. If the A/THR is OFF, set all thrust levers to idle.",
+          "In the case of severe overspeed, the AP automatically disengages and the high speed protection activates in normal law: the aircraft encounters an automatic pitch up. Smoothly adjust the pitch attitude to avoid excessive load factors, and keep the speed brakes.",
+        ],
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "The flight crew must disregard the FD orders while the high speed protection is active. The FD orders do not take into account the high speed protection.",
+    },
+  },
+  {
+    comment: "SLIDE VAAF-T6.14: After the overspeed",
+    eyebrow: EYEBROW,
+    title: "6.14 Tras la sobrevelocidad: speed brakes, informe y turbulencia",
+    subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Overspeed",
+    leftPct: 55,
+    leftTitle: "WHEN THE SPEED IS BELOW VMO/MMO",
+    rightTitle: "SPEED BRAKE LEVER",
+    image: sisFig("sis4_speedbrake_lever", SIS4),
+    imageAlt: "Speed brake control lever",
+    sourceRef: src("PR-AEP-MISC Overspeed - When the Speed is below VMO/MMO, Reporting, Link between VMO/MMO and Turbulence (p. 478)"),
+    cards: [
+      {
+        heading: "When the speed is below VMO/MMO",
+        bullets: [
+          "With a sufficient speed margin, the flight crew should retract the speed brakes and should select a new speed target. If the speed brakes are retracted when the speed is close to VMO/MMO, the speed may exceed VMO/MMO again.",
+          "If the A/THR is OFF, the flight crew should manually adjust the thrust levers.",
+          "After severe overspeed, the flight crew should recover the flight path smoothly, and then should engage the AP in accordance with the recommended procedure for AP engagement.",
+        ],
+      },
+      {
+        heading: "Reporting and turbulence",
+        bullets: [
+          "The flight crew must report any type of overspeed event (i.e. if the OVERSPEED warning is triggered) to the maintenance.",
+          "The significant speed variations near VMO/MMO and above VMO/MMO may be one of the first indications of possible severe turbulence.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE VAAF-T6.15: Slats/flaps retraction at heavy weight",
+    eyebrow: EYEBROW,
+    title: "6.15 Slats y flaps a peso elevado: ARS y alpha lock",
+    subtitle: "FCTM · Standard Operating Procedures - Takeoff · Slats/Flaps Retraction at Heavy Weight",
+    leftPct: 56,
+    leftTitle: "SLATS/FLAPS RETRACTION AT HEAVY WEIGHT",
+    rightTitle: "SLATS/FLAPS ON THE E/WD",
+    image: sisFig("sis4_ewd_flaps", SIS4),
+    imageAlt: "Slats and flaps indication on the E/WD",
+    sourceRef: src("PR-NP-SOP-120 Slats/Flaps Retraction at Heavy Weight, Overspeed Warning during Slats/Flaps Transition (p. 228–229)"),
+    cards: [
+      {
+        heading: "The Automatic Retraction System (ARS)",
+        paragraph:
+          "While in CONF 1+F and IAS reaches 210 kt (VFE CONF 1+F is 215 kt), the ARS automatically retracts flaps to 0 °. The VFE displayed on the PFD changes from VFE CONF 1+F to VFE CONF 1. As the aircraft accelerates above S speed, the flap lever can be selected to 0. If IAS decreases below VFE CONF 1+F, the flaps will not extend back to 1+F.",
+      },
+      {
+        heading: "The Alpha Lock function",
+        paragraph:
+          "The slats alpha/speed lock function will prevent slat retraction at high AOA or low speed at the moment the flap lever is moved from Flaps 1 to Flaps 0. A LOCK pulses above the E/WD Slat indication. This is a normal situation for take-off at heavy weight: the crew will continue the scheduled acceleration, allowing further slats retraction.",
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "The VMAX on the PFD is based on the Slats/Flaps lever position, the OVERSPEED WARNING on the actual surface position: during the transition a temporary OVERSPEED WARNING may occur without operational consequences. Report any overspeed event.",
+    },
+  },
   // ── E. Ala en flecha ────────────────────────────────────────────────────
   {
-    comment: "SLIDE VAAF-T6.10: Stall characteristics of a swept wing",
+    comment: "SLIDE VAAF-T6.16: Stall characteristics of a swept wing",
     eyebrow: EYEBROW,
-    title: "6.10 La pérdida en un ala en flecha",
+    title: "6.16 La pérdida en un ala en flecha",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Stall Recovery",
     leftPct: 52,
     leftTitle: "DEFINITION OF THE STALL",
@@ -328,9 +511,9 @@ const VAAF_T6_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T6.11: Mach number, buffet and stall warning",
+    comment: "SLIDE VAAF-T6.17: Mach number, buffet and stall warning",
     eyebrow: EYEBROW,
-    title: "6.11 El Mach, el buffet y el aviso de pérdida",
+    title: "6.17 El Mach, el buffet y el aviso de pérdida",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Stall Recognition · Stall Recovery",
     leftPct: 56,
     leftTitle: "STALL RECOGNITION · STALL RECOVERY",
@@ -357,9 +540,9 @@ const VAAF_T6_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T6.12: Rudder at high speed and Dutch roll",
+    comment: "SLIDE VAAF-T6.18: Rudder at high speed and Dutch roll",
     eyebrow: EYEBROW,
-    title: "6.12 El timón a alta velocidad y el Dutch roll",
+    title: "6.18 El timón a alta velocidad y el Dutch roll",
     subtitle: "FCTM · Aircraft Systems · Rudder · Operational Recommendations",
     leftPct: 56,
     leftTitle: "RUDDER · OPERATIONAL RECOMMENDATIONS",

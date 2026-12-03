@@ -7,6 +7,9 @@
  * de VA del A320 (p. 600); las de otros tipos no se usan. Las láminas de monitorización y de leyes de mandos son solo
  * texto, así que esas diapositivas reutilizan figuras FCOM ya publicadas en SIS-01, SIS-04, SIS-06 e INT-01.
  * Sin repetir: las leyes y protecciones en detalle están en INT-01 y SIS-04; la recuperación, en VAAF-T4.
+ *
+ * Etapa 8 (3-dic-2026): +2 diapositivas del FCTM 23MAR26 — daños graves (PR-AEP-MISC, ALL) y aviso de pérdida en la
+ * rotación (bloque del grupo de la variante de referencia, PR-AEP-MISC-D-00019237.0001001).
  */
 import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
@@ -23,6 +26,7 @@ const SIS4 = 1795636001;
 const SIS6 = 1795638001;
 const INT1 = 1795633000;
 const src = (sections: string) => `Source: PDP Jan 2024 UPRT ${sections}`;
+const fctm = (sections: string) => `Source: FCTM ${sections}`;
 
 const VAAF_T3_SLIDES: MccSlideSpec[] = [
   // ── A. Monitorización activa ────────────────────────────────────────────
@@ -224,12 +228,42 @@ const VAAF_T3_SLIDES: MccSlideSpec[] = [
       ],
     },
   },
+  {
+    comment: "SLIDE VAAF-T3.9: Handling the aircraft in the case of severe damage",
+    eyebrow: EYEBROW,
+    title: "3.9 Daños graves: volar el avión y evaluar su manejo",
+    subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Handling the Aircraft in the Case of Severe Damage",
+    leftPct: 56,
+    leftTitle: "HANDLING THE AIRCRAFT IN THE CASE OF SEVERE DAMAGE",
+    rightTitle: "FLIGHT CONTROLS",
+    image: sisFig("sis4_fctl_general", SIS4),
+    imageAlt: "Flight control surfaces: elevators, THS, ailerons, spoilers and rudder",
+    sourceRef: fctm("PR-AEP-MISC Handling the Aircraft in the Case of Severe Damage (p. 473–474)"),
+    cards: [
+      {
+        heading: "Fly the aircraft",
+        bullets: [
+          "The flight crew's immediate action should be to “fly the aircraft”. It might be necessary to revert to “back to basics” flying techniques, where bank, pitch, and thrust are the primary parameters to manually control.",
+          "Assess the aircraft handling qualities as soon as possible, in order to identify how pitch, roll, and yaw are controllable. Apply smooth sidestick input, limit the bank angle to 15°, and avoid use of the speedbrakes before the end of the flight, unless necessary.",
+        ],
+      },
+      {
+        heading: "Basic principles",
+        bullets: [
+          "Elevators, ailerons, and rudder are the primary flight controls. The THS (via longitudinal trim control) may also be necessary in order to control pitch.",
+          "Engines are mounted under the wing: a thrust increase results in a pitch-up effect, and a thrust decrease results in a pitch-down effect.",
+          "Each flight control can be used to compensate for an inoperative or damaged surface (e.g. rudder input for a lack of roll efficiency, or asymmetrical thrust to indirectly control roll).",
+          "Prior to landing, assess the handling qualities in landing configuration at different speeds down to VAPP.",
+        ],
+      },
+    ],
+  },
 
   // ── C. Aerodinámica ─────────────────────────────────────────────────────
   {
-    comment: "SLIDE VAAF-T3.9: Angle of attack - stall awareness",
+    comment: "SLIDE VAAF-T3.10: Angle of attack - stall awareness",
     eyebrow: EYEBROW,
-    title: "3.9 Ángulo de ataque: pitch, FPA y AoA",
+    title: "3.10 Ángulo de ataque: pitch, FPA y AoA",
     subtitle: "UPRT · Elements of Aerodynamics · The Angle of Attack",
     leftPct: 42,
     leftTitle: "THE ANGLE OF ATTACK",
@@ -249,9 +283,9 @@ const VAAF_T3_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T3.10: Stall is only an AOA problem - critical angle of attack and recovery",
+    comment: "SLIDE VAAF-T3.11: Stall is only an AOA problem - critical angle of attack and recovery",
     eyebrow: EYEBROW,
-    title: "3.10 La pérdida es un problema de AoA: ángulo crítico y recuperación",
+    title: "3.11 La pérdida es un problema de AoA: ángulo crítico y recuperación",
     subtitle: "UPRT · Elements of Aerodynamics · The Angle of Attack",
     leftPct: 42,
     leftTitle: "STALL · STALL RECOVERY > THE ANGLE OF ATTACK",
@@ -278,9 +312,35 @@ const VAAF_T3_SLIDES: MccSlideSpec[] = [
     alert: { level: "CAUTION", text: "Altitude loss must be accepted." },
   },
   {
-    comment: "SLIDE VAAF-T3.11: Recommended maximum altitude",
+    comment: "SLIDE VAAF-T3.12: Stall warning at liftoff",
     eyebrow: EYEBROW,
-    title: "3.11 Altitud máxima recomendada",
+    title: "3.12 Aviso de pérdida en la rotación",
+    subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Stall Warning at Liftoff",
+    leftPct: 52,
+    leftTitle: "STALL WARNING AT LIFTOFF",
+    rightTitle: "PFD · PITCH ATTITUDE",
+    image: sisFig("sis_pfd_attitude", SIS1),
+    imageAlt: "PFD attitude indication with the pitch scale",
+    sourceRef: fctm("PR-AEP-MISC Stall Warning at Liftoff (p. 491)"),
+    cards: [
+      {
+        heading: "If the aural stall warning sounds at liftoff",
+        bullets: [
+          "The flight crew must fly the appropriate thrust and pitch for takeoff in order to ensure a safe flight path and attempt to stop the stall warning.",
+          "The flight crew applies TOGA thrust in order to get the maximum available thrust. Simultaneously, the flight crew must target a pitch angle of 15 ° and maintain wings level in order to ensure safe climb.",
+          "Then, when a safe flight path and speed are achieved, if the aural stall warning is still activated the flight crew must consider that it is a spurious warning.",
+        ],
+      },
+      {
+        heading: "Spurious stall warnings at liftoff may be triggered in the case of",
+        bullets: ["Damage to the AOA probes.", "Ice Ridges degrading pitot and AOA.", "Wake Vortex."],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE VAAF-T3.13: Recommended maximum altitude",
+    eyebrow: EYEBROW,
+    title: "3.13 Altitud máxima recomendada",
     subtitle: "UPRT · Elements of Aerodynamics · The Recommended Maximum Altitude",
     leftPct: 55,
     leftTitle: "THE RECOMMENDED MAXIMUM ALTITUDE",
@@ -311,9 +371,9 @@ const VAAF_T3_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE VAAF-T3.12: Power-drag curve - front side",
+    comment: "SLIDE VAAF-T3.14: Power-drag curve - front side",
     eyebrow: EYEBROW,
-    title: "3.12 Curva potencia-resistencia: primer régimen",
+    title: "3.14 Curva potencia-resistencia: primer régimen",
     subtitle: "UPRT · Elements of Aerodynamics · Power-Drag Curve and Airspeed Stability",
     leftPct: 38,
     leftTitle: "NORMAL FLIGHT · FIRST REGIME",
@@ -333,9 +393,9 @@ const VAAF_T3_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T3.13: Power-drag curve - back side",
+    comment: "SLIDE VAAF-T3.15: Power-drag curve - back side",
     eyebrow: EYEBROW,
-    title: "3.13 Curva potencia-resistencia: segundo régimen",
+    title: "3.15 Curva potencia-resistencia: segundo régimen",
     subtitle: "UPRT · Elements of Aerodynamics · Power-Drag Curve and Airspeed Stability",
     leftPct: 38,
     leftTitle: "SLOW FLIGHT · SECOND REGIME",
@@ -355,9 +415,9 @@ const VAAF_T3_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T3.14: Maximum design maneuvering speed VA",
+    comment: "SLIDE VAAF-T3.16: Maximum design maneuvering speed VA",
     eyebrow: EYEBROW,
-    title: "3.14 Velocidad máxima de maniobra de diseño (VA)",
+    title: "3.16 Velocidad máxima de maniobra de diseño (VA)",
     subtitle: "UPRT · Elements of Aerodynamics · Maximum Design Maneuvering Speed",
     leftPct: 45,
     leftTitle: "MAXIMUM DESIGN MANEUVERING SPEED - VA",
