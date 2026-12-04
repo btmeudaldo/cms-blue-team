@@ -17,7 +17,7 @@
  * situación anormal, en SOP-13; las máscaras de oxígeno de cabina, en SOP-13. Aquí, la arquitectura y los
  * paneles/páginas ECAM. Sin equipos opcionales (puerta de carga trasera tapada en la figura, cuarta máscara).
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -28,7 +28,7 @@ const IMG_VERSION = 1795636001;
 const fig = (name: string) => `${IMG_BASE}/fcom_a320_sis4_${name}.webp?v=${IMG_VERSION}`;
 const src = (sections: string) => `Source: FCOM A320 ${sections}`;
 
-const SIS_09_SLIDES: MccSlideSpec[] = [
+const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   // ── B. Tren de aterrizaje (ATA 32) ───────────────────────────────────────
   {
     comment: "SLIDE SIS-09.1: Landing gear general and operation",
@@ -510,6 +510,12 @@ const SIS_09_SLIDES: MccSlideSpec[] = [
     ],
   },
 ];
+
+// Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
+const SIS_09_SLIDES = insertVideoSlides(SIS_09_BASE_SLIDES, [
+  { after: "9.5", suffix: "b", title: "Vídeo: el tren de aterrizaje", video: { youtubeId: "g33BzOeUcns", title: "A320 Landing Gear Systems MADE EASY", channel: "Captain SQ", durationSeconds: 744 } },
+  { after: "9.7", suffix: "b", title: "Vídeo: dirección de la rueda de morro", video: { youtubeId: "uaFIWayORO8", title: "A320 Nose Wheel Steering Explained", channel: "A320 Knowledge", durationSeconds: 248 } },
+]);
 
 export const MCC_SIS_09: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000211",

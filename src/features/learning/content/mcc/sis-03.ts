@@ -17,7 +17,7 @@
  * en SOP-13; aquí solo la arquitectura y las reconfiguraciones que esas lecciones no tratan.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -28,7 +28,7 @@ const IMG_VERSION = 1795631001;
 const fig = (name: string) => `${IMG_BASE}/fcom_a320_sis_${name}.webp?v=${IMG_VERSION}`;
 const src = (sections: string) => `Source: FCOM A320 ${sections}`;
 
-const SIS_03_SLIDES: MccSlideSpec[] = [
+const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. Eléctrico (ATA 24) ────────────────────────────────────────────────
   {
     comment: "SLIDE SIS-03.1: Electrical system general and generation",
@@ -452,6 +452,11 @@ const SIS_03_SLIDES: MccSlideSpec[] = [
     },
   },
 ];
+
+// Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
+const SIS_03_SLIDES = insertVideoSlides(SIS_03_BASE_SLIDES, [
+  { after: "3.2", suffix: "b", title: "Vídeo: el sistema eléctrico", video: { youtubeId: "951U1CnyXpo", title: "A320 - Electrical", channel: "Planes Over Head (POH)", durationSeconds: 801 } },
+]);
 
 export const MCC_SIS_03: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000202",

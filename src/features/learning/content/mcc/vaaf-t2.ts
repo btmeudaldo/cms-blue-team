@@ -14,7 +14,7 @@
  * del Performance Manual sin capturas de la EFB y NADP 1/2 del FCTM (PR-NP-SOP-120, ALL). No se repite de VAAF-T1
  * el límite de TFLEX (TMAXFLEX/TREF/OAT) ni de SOP-13 la técnica del descenso de emergencia.
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -33,7 +33,7 @@ const cfp = (page: number) => `${IMG_BASE}/p${String(page).padStart(3, "0")}_com
 const pm = (sections: string) => `Source: Performance Manual ${sections}`;
 const pdp = (sections: string) => `Source: PDP Jan 2024 ${sections}`;
 
-const VAAF_T2_SLIDES: MccSlideSpec[] = [
+const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. Performance ──────────────────────────────────────────────────────
   {
     comment: "SLIDE VAAF-T2.1: Declared distances and RTOW",
@@ -927,6 +927,12 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
 ];
+
+// Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
+const VAAF_T2_SLIDES = insertVideoSlides(VAAF_T2_BASE_SLIDES, [
+  { after: "2.4", suffix: "b", title: "Vídeo: velocidades límite del despegue", video: { youtubeId: "i-zX1QnT6yM", title: "A320 Takeoff Performance - Limiting Speeds (Part 2)", channel: "MindSpaceX Aviation", durationSeconds: 389 } },
+  { after: "2.5", suffix: "b", title: "Vídeo: despegue con temperatura flexible", video: { youtubeId: "cxXVjOF9dRM", title: "A320 Takeoff Performance - FLEX Temperature Takeoff", channel: "MindSpaceX Aviation", durationSeconds: 581 } },
+]);
 
 export const MCC_VAAF_T2: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000402",

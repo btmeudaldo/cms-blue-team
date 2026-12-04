@@ -15,7 +15,7 @@
  * Sin repetir: arranque, ignición y FADEC en el arranque están en SOP-04; EGPWS y TCAS, en SOP-14; las palancas
  * de empuje desde la filosofía, en INT-01. Sin equipos opcionales (tercera MCDU, ADF, GLS/MLS, RMP3).
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -27,7 +27,7 @@ const fig = (name: string) => `${IMG_BASE}/fcom_a320_sis5_${name}.webp?v=${IMG_V
 const pubFig = (name: string) => `${IMG_BASE}/fcom_a320_${name}.webp`;
 const src = (sections: string) => `Source: FCOM A320 ${sections}`;
 
-const SIS_10_SLIDES: MccSlideSpec[] = [
+const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. Motores (ATA 70) ──────────────────────────────────────────────────
   {
     comment: "SLIDE SIS-10.1: Engines overview",
@@ -420,6 +420,12 @@ const SIS_10_SLIDES: MccSlideSpec[] = [
     },
   },
 ];
+
+// Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
+const SIS_10_SLIDES = insertVideoSlides(SIS_10_BASE_SLIDES, [
+  { after: "10.3", suffix: "b", title: "Vídeo: control del motor por el FADEC", video: { youtubeId: "U5eJ7gSmwno", title: "A320, CFM56-5B, Session 3, Engine control", channel: "Aviation Nuggets", durationSeconds: 304 } },
+  { after: "10.9", suffix: "b", title: "Vídeo: las reversas", video: { youtubeId: "c6TyW240O8s", title: "A320 Engines - Thrust Reversers", channel: "MindSpaceX Aviation", durationSeconds: 286 } },
+]);
 
 export const MCC_SIS_10: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000205",

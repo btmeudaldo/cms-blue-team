@@ -16,7 +16,7 @@
  * peso elevado (ARS, alpha lock; SOP-120). No se repite: VMO/MMO y aviso de SOP-13, protección de alta velocidad en
  * detalle (SOP-09), prevención de sobrevelocidad (6.4 y 6.9), límites de temperatura del combustible (VAAF-T1, SIS-05).
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -36,7 +36,7 @@ const SIS6 = 1795638001;
 const INT1 = 1795633000;
 const src = (sections: string) => `Source: FCTM ${sections}`;
 
-const VAAF_T6_SLIDES: MccSlideSpec[] = [
+const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. Crucero a gran altitud ───────────────────────────────────────────
   {
     comment: "SLIDE VAAF-T6.1: Thrust margin at high altitude",
@@ -569,6 +569,12 @@ const VAAF_T6_SLIDES: MccSlideSpec[] = [
     alert: { level: "CAUTION", text: "Avoid large and rapid rudder inputs." },
   },
 ];
+
+// Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
+const VAAF_T6_SLIDES = insertVideoSlides(VAAF_T6_BASE_SLIDES, [
+  { after: "6.13", suffix: "b", title: "Vídeo: protección de alta velocidad, prevención y recuperación", video: { youtubeId: "HuD7r3T7Eac", title: "Heads Up! High Speed Protection, Prevention, Recovery", channel: "Airbus 'Whats it doing now?'", durationSeconds: 430 } },
+  { after: "6.17", suffix: "b", title: "Vídeo: pérdida a gran altitud", video: { youtubeId: "Tyg_qFbnnUU", title: "A320 High Altitude Stall", channel: "Olivier Rouchard", durationSeconds: 224 } },
+]);
 
 export const MCC_VAAF_T6: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000406",

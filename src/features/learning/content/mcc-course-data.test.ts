@@ -901,14 +901,14 @@ describe("VAAF-T2", () => {
 
   it("uses only figures hosted on Hostalia and keeps the source in the comment", () => {
     const images = [...MCC_VAAF_T2.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(VAAF_T2_SLIDE_COUNT);
+    expect(images).toHaveLength(VAAF_T2_SLIDE_COUNT - lessonVideoCount(MCC_VAAF_T2.content_html));
     for (const url of images) {
       expect(url).toMatch(
         /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(vaaf2|sis[456])_[a-z0-9_]+\.webp\?v=\d+|p\d{3}_(ifr_charts|computerized_flight_plan)\.webp\?v=\d+)$/,
       );
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE VAAF-T2\.\d+: [^>]*\| Source: (Performance Manual|PDP Jan 2024) [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T2\.\d+[bc]?: [^>]*\| Source: (Performance Manual|PDP Jan 2024) [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -933,14 +933,14 @@ describe("VAAF-T3", () => {
 
   it("uses only figures hosted on Hostalia and keeps the source in the comment", () => {
     const images = [...MCC_VAAF_T3.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(VAAF_T3_SLIDE_COUNT);
+    expect(images).toHaveLength(VAAF_T3_SLIDE_COUNT - lessonVideoCount(MCC_VAAF_T3.content_html));
     for (const url of images) {
       expect(url).toMatch(
         /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(sis|sis4|sis6|int)_[a-z0-9_]+\.webp\?v=\d+|p5\d{2}_elements_of_aerodynamics\.webp|p600_elements_of_aerodynamics\.webp)$/,
       );
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE VAAF-T3\.\d+: [^>]*\| Source: (PDP Jan 2024 UPRT|FCTM) [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T3\.\d+[bc]?: [^>]*\| Source: (PDP Jan 2024 UPRT|FCTM) [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -965,14 +965,14 @@ describe("VAAF-T4", () => {
 
   it("uses only figures hosted on Hostalia and keeps the source in the comment", () => {
     const images = [...MCC_VAAF_T4.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(VAAF_T4_SLIDE_COUNT);
+    expect(images).toHaveLength(VAAF_T4_SLIDE_COUNT - lessonVideoCount(MCC_VAAF_T4.content_html));
     for (const url of images) {
       expect(url).toMatch(
         /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(sis|sis5|int)_[a-z0-9_]+\.webp\?v=\d+|p6\d{2}_(airplane_upset_recovery_techniques|extreme_attitude_training)\.webp)$/,
       );
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE VAAF-T4\.\d+: [^>]*\| Source: (PDP Jan 2024 UPRT|FCTM) [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T4\.\d+[bc]?: [^>]*\| Source: (PDP Jan 2024 UPRT|FCTM) [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -1033,14 +1033,14 @@ describe("VAAF-T6", () => {
 
   it("uses only figures hosted on Hostalia and keeps the FCTM source in the comment", () => {
     const images = [...MCC_VAAF_T6.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(VAAF_T6_SLIDE_COUNT);
+    expect(images).toHaveLength(VAAF_T6_SLIDE_COUNT - lessonVideoCount(MCC_VAAF_T6.content_html));
     for (const url of images) {
       expect(url).toMatch(
         /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_((vaaf6|sis|sis4|sis5|sis6|int)_[a-z0-9_]+|ewd_cfm)\.webp\?v=\d+$/,
       );
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE VAAF-T6\.\d+: [^>]*\| Source: FCTM [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T6\.\d+[bc]?: [^>]*\| Source: FCTM [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }

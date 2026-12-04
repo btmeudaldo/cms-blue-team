@@ -11,7 +11,7 @@
  * Etapa 8 (3-dic-2026): +2 diapositivas del FCTM 23MAR26 — daños graves (PR-AEP-MISC, ALL) y aviso de pérdida en la
  * rotación (bloque del grupo de la variante de referencia, PR-AEP-MISC-D-00019237.0001001).
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -28,7 +28,7 @@ const INT1 = 1795633000;
 const src = (sections: string) => `Source: PDP Jan 2024 UPRT ${sections}`;
 const fctm = (sections: string) => `Source: FCTM ${sections}`;
 
-const VAAF_T3_SLIDES: MccSlideSpec[] = [
+const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. Monitorización activa ────────────────────────────────────────────
   {
     comment: "SLIDE VAAF-T3.1: Active monitoring",
@@ -440,6 +440,11 @@ const VAAF_T3_SLIDES: MccSlideSpec[] = [
     },
   },
 ];
+
+// Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
+const VAAF_T3_SLIDES = insertVideoSlides(VAAF_T3_BASE_SLIDES, [
+  { after: "3.11", suffix: "b", title: "Vídeo: recuperación de la pérdida", video: { youtubeId: "OiI8fFbcfuY", title: "A320 Stall Recovery - The Exact Inputs (What to Do, What NOT to Do)", channel: "Airbus Cockpit Coach", durationSeconds: 375 } },
+]);
 
 export const MCC_VAAF_T3: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000403",

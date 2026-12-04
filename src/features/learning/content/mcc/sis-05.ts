@@ -17,7 +17,7 @@
  * combustible mínimo y el desequilibrio (VAAF-T1).
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -28,7 +28,7 @@ const IMG_VERSION = 1795631001;
 const fig = (name: string) => `${IMG_BASE}/fcom_a320_sis_${name}.webp?v=${IMG_VERSION}`;
 const src = (sections: string) => `Source: FCOM A320 ${sections}`;
 
-const SIS_05_SLIDES: MccSlideSpec[] = [
+const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   // ── C. Combustible (ATA 28) ──────────────────────────────────────────────
   {
     comment: "SLIDE SIS-05.1: Fuel system general and tanks",
@@ -354,6 +354,11 @@ const SIS_05_SLIDES: MccSlideSpec[] = [
     ],
   },
 ];
+
+// Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
+const SIS_05_SLIDES = insertVideoSlides(SIS_05_BASE_SLIDES, [
+  { after: "5.3", suffix: "b", title: "Vídeo: secuencia de alimentación de combustible", video: { youtubeId: "DFNzGxa3lAA", title: "A320 Fuel Feeding Sequence", channel: "MindSpaceX Aviation", durationSeconds: 398 } },
+]);
 
 export const MCC_SIS_05: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000209",

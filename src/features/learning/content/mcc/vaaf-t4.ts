@@ -12,7 +12,7 @@
  * de la situación (PR-AEP-MISC Upset Prevention and Recovery) y turbulencia de estela (PR-NP-SP-10-10-4). Las acciones
  * Nose High/Nose Low del FCTM no se repiten: coinciden con las del PDP ya incluidas.
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -46,7 +46,7 @@ const NOSE_LOW_ACTIONS = [
 ];
 const QUESTIONS = "Any stall? Energy state and rate of change? Airplane attitude: pitch and bank? Which actions for Nose High or Nose Low?";
 
-const VAAF_T4_SLIDES: MccSlideSpec[] = [
+const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. Técnicas de recuperación ─────────────────────────────────────────
   {
     comment: "SLIDE VAAF-T4.1: Upset recovery techniques reminder (1)",
@@ -540,6 +540,11 @@ const VAAF_T4_SLIDES: MccSlideSpec[] = [
     ],
   },
 ];
+
+// Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
+const VAAF_T4_SLIDES = insertVideoSlides(VAAF_T4_BASE_SLIDES, [
+  { after: "4.2", suffix: "b", title: "Vídeo: UPRT y pilotaje manual", video: { youtubeId: "WzPwSfXEe08", title: "Upset Recovery Training and Manual Flight", channel: "a321training team", durationSeconds: 1059 } },
+]);
 
 export const MCC_VAAF_T4: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000404",
