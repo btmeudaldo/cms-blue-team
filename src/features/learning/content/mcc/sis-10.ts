@@ -3,7 +3,7 @@
  *
  * Reparto del 3-dic-2026: una lección por sistema (antiguas 5.1–5.7 de SIS-05). Ampliación del 3-dic-2026
  * (docs/mcc/17_PLAN_AMPLIACION_CONTENIDO.md, etapa 5): 7 → 14 diapositivas con componentes del motor, FADEC,
- * reversas, modo de empuje/FLEX e indicaciones IDLE-AVAIL-REV, indicadores de N1, EGT y N2, y página ENG.
+ * reversas, modo de empuje/FLEX e indicaciones IDLE-REV, indicadores de N1, EGT y N2, y página ENG.
  * Los valores límite de EGT, N1 y N2 no se repiten (SOP-12, VAAF-T1); en la figura de N1 se ha tapado el
  * thrust bump (opcional). Fuente: FCOM 23MAR26 DSC-70 (Engines, bloques CFM56-5B o ALL).
  *
@@ -318,14 +318,15 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.11: Thrust rating mode, FLEX temperature and E/WD memos",
     eyebrow: EYEBROW,
-    title: "10.11 Modo de empuje, temperatura FLEX e indicaciones IDLE, AVAIL y REV",
+    // Auditoría 4-dic: sin AVAIL (GEN-IFIT-00018780: «No» en el grupo de referencia).
+    title: "10.11 Modo de empuje, temperatura FLEX e indicaciones IDLE y REV",
     subtitle: "ATA 70 · Engine/Warning Display",
     leftPct: 58,
     leftTitle: "THRUST RATING MODE · INDICATIONS (DSC-70-90-40)",
     rightTitle: "THRUST RATING ON THE E/WD",
     image: fig("ewd_rating"),
     imageAlt: "Upper right corner of the E/WD: thrust rating mode FLX, thrust limit value 87.9 % and FLEX temperature 58 °C",
-    sourceRef: src("DSC-70-90-40 Engine Display - Thrust Rating Mode / FLEX Temperature / IDLE / AVAIL / REV"),
+    sourceRef: src("DSC-70-90-40 Engine Display - Thrust Rating Mode / FLEX Temperature / IDLE / REV"),
     cards: [
       {
         heading: "Thrust rating mode and thrust limit value",
@@ -336,7 +337,6 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
         heading: "Indications",
         bullets: [
           "IDLE: both engines are at idle speed, and the aircraft is in flight. Pulses during 10 s, and then remains steady.",
-          "AVAIL: the engine is started, and at or above idle. On ground, appears steady during 10 s after a successful start; in flight, pulses during 1 min after a successful relight.",
           "REV green: on ground, the thrust reverser system is fully deployed. REV amber: the thrust reverser system is unlocked.",
           "A FLOOR: the alpha floor protection is active.",
         ],

@@ -559,8 +559,25 @@ export function LessonPlayer({
     if (isAlreadyCompleted || isCompletedSuccess) return;
     if (!hasHydratedServerProgressRef.current) return;
     if (completedSlidesInOrder <= savedSlidesRef.current) return;
-    savedSlidesRef.current = completedSlidesInOrder;
-    void saveSlideProgressAction(lessonId, completedSlidesInOrder).catch(() => {});
+    const previous = savedSlidesRef.current;
+    const target = completedSlidesInOrder;
+    savedSlidesRef.current = target;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    const save = (attempt: number) => {
+      void saveSlideProgressAction(lessonId, target)
+        .then((result) => ("error" in result ? Promise.reject(result.error) : undefined))
+        .catch(() => {
+          // Si falla (red, servidor), un reintento a los 5 s; si vuelve a fallar, se libera el valor
+          // para que el siguiente cambio de diapositiva lo vuelva a enviar.
+          if (savedSlidesRef.current !== target) return;
+          if (attempt === 0) retryTimer = setTimeout(() => save(1), 5000);
+          else savedSlidesRef.current = previous;
+        });
+    };
+    save(0);
+    return () => {
+      if (retryTimer) clearTimeout(retryTimer);
+    };
   }, [
     completedSlidesInOrder,
     totalLessonPages,

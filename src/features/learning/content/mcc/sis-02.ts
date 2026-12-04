@@ -280,10 +280,12 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
+    // Criterio 4-dic: curso general. El Tailstrike Pitch Limit Indicator es opcional (en el grupo de referencia
+    // GEN-IFIT-00016588 dice «No»), pero es relevante para el aterrizaje: se mantiene marcado como opcional.
     comment: "SLIDE SIS-02.10: Altitude alert and tailstrike pitch limit",
     eyebrow: EYEBROW,
     title: "2.10 PFD: alerta de altitud y límite de cabeceo por tailstrike",
-    subtitle: "ATA 31 · Altitude Alert · Tailstrike Pitch Limit",
+    subtitle: "ATA 31 · Altitude Alert · Tailstrike Pitch Limit (opcional, si está instalado)",
     leftPct: 45,
     leftTitle: "ALTITUDE ALERT · TAILSTRIKE PITCH LIMIT (DSC-31-40)",
     rightTitle: "ALTITUDE ALERT · TAILSTRIKE PITCH LIMIT",
@@ -300,7 +302,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
         ],
       },
       {
-        heading: "Tailstrike pitch limit",
+        heading: "Tailstrike pitch limit (opcional, si está instalado)",
         paragraph:
           "The pitch limit indicates the maximum pitch attitude to avoid the tailstrike risk at landing. The indication is a fixed value corresponding to the main landing gear compressed. It appears at 400 ft radio height and disappears, when there is no longer a risk of tailstrike.",
       },

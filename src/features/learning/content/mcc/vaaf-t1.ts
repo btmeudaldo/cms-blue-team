@@ -561,7 +561,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
       {
         heading: "Brakes",
         bullets: [
-          "Maximum brake temperature for takeoff: 300 °C.",
+          "Maximum brake temperature for takeoff (brake fans off): 300 °C.",
           "The braking system is not designed to hold the aircraft in a stationary position when a high thrust level is applied on at least one engine.",
         ],
       },

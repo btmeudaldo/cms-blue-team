@@ -153,8 +153,9 @@ const SIS_11_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 52,
     leftTitle: "FCU — VERTICAL CONTROL AREA (DSC-22_10-40-20)",
     rightTitle: "FCU — VERTICAL CONTROL AREA",
-    image: fig("fcu_vertical"),
-    imageAlt: "FCU vertical control area: altitude window, altitude selector knob, METRIC ALT pb, EXPED and APPR pushbuttons, V/S or FPA window and knob",
+    // Auditoría 4-dic: METRIC ALT no instalado (GEN-IFIT «No»): rótulo y flecha quitados, pulsador atenuado.
+    image: `${IMG_BASE}/fcom_a320_sis5_fcu_vertical.webp?v=1795800001`,
+    imageAlt: "FCU vertical control area: altitude window, altitude selector knob, EXPED and APPR pushbuttons, V/S or FPA window and knob",
     sourceRef: src("DSC-22_10-40-20 FCU"),
     cards: [
       {

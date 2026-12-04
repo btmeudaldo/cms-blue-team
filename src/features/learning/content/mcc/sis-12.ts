@@ -4,7 +4,9 @@
  * Reparto del 3-dic-2026: una lección por sistema. Diapositivas 5.12–5.15 de la antigua SIS-05,
  * sin cambios de texto. Fuente: FCOM 23MAR26 DSC-34-NAV.
  * Etapa 5 (3-dic-2026): 4 → 7 diapositivas (luces IR, IR MODE y ADR; RMP en modo NAV de reserva; instrumentos de
- * reserva convencionales del grupo de referencia). En el RMP se han atenuado GLS, MLS, ADF, BFO y LOAD (opcionales).
+ * reserva convencionales del grupo de referencia). En el RMP se han atenuado GLS, MLS y LOAD (opcionales).
+ * Criterio 4-dic (curso general, no de flota): los opcionales relevantes para el MCC se incluyen marcados
+ * «opcional, si está instalado». Añadidos ADF/BFO en el RMP (12.6) e ISIS (12.8), que lleva el simulador Entrol A32.
  * No se repite: alineación del IRS (SOP-03, SIS-13), conmutación ATT HDG/AIR DATA (SIS-02), panel ATC/TCAS (SOP-14),
  * RETARD (SOP-08). Excluido por opcional: DDRMI.
  *
@@ -173,8 +175,8 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 52,
     leftTitle: "RADIO MANAGEMENT PANEL (DSC-34-NAV-30-30)",
     rightTitle: "RMP — NAV BACK-UP",
-    image: fig("rmp"),
-    imageAlt: "Radio management panel: ACTIVE and STBY/CRS windows, transfer key, frequency selector knobs, NAV back-up key, VOR and ILS STBY NAV keys and ON/OFF switch",
+    image: `${IMG_BASE}/fcom_a320_sis5_rmp.webp?v=1795800002`,
+    imageAlt: "Radio management panel: ACTIVE and STBY/CRS windows, transfer key, frequency selector knobs, NAV back-up key, VOR, ILS, ADF and BFO STBY NAV keys and ON/OFF switch",
     sourceRef: src("DSC-34-NAV-30-30 Radio Management Panel"),
     cards: [
       {
@@ -189,6 +191,7 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
         heading: "Keys, knobs and windows",
         bullets: [
           "VOR or ILS STBY NAV key (back-up mode on): the ACTIVE window displays the frequency to which that receiver is tuned.",
+          "ADF key · BFO key (opcional, si está instalado; lo tiene el simulador del curso): the ADF STBY NAV key works in the same way. If the ADF is selected, pressing BFO activates the BFO.",
           "Two concentric knobs set the STBY/CRS window: outer knob for units, inner knob for decimals; only the outer knob can set a course. The transfer key interchanges ACTIVE and STBY frequencies.",
         ],
       },
@@ -197,8 +200,8 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-12.7: Standby instruments",
     eyebrow: EYEBROW,
-    title: "12.7 Instrumentos de reserva",
-    subtitle: "ATA 34 · Standby Instruments",
+    title: "12.7 Instrumentos de reserva convencionales (según el avión)",
+    subtitle: "ATA 34 · Standby Instruments · el simulador del curso lleva ISIS (12.8)",
     leftPct: 50,
     leftTitle: "STANDBY INSTRUMENTS (DSC-34-NAV-20)",
     rightTitle: "STANDBY HORIZON · AIRSPEED · ALTIMETER",
@@ -226,6 +229,39 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
           "A compass is located on top of the windshield center post, with the deviation card above it. The APU start sequence may disturb the compass reading.",
       },
     ],
+  },
+  {
+    // Criterio 4-dic: equipo opcional relevante para el MCC. El simulador Entrol A32 lleva ISIS (folleto de Entrol,
+    // panel central), así que se explica junto a los instrumentos convencionales. Fuente: bloques ISIS del FCOM.
+    comment: "SLIDE SIS-12.8: ISIS",
+    eyebrow: EYEBROW,
+    title: "12.8 ISIS: instrumento integrado de reserva",
+    subtitle: "ATA 34 · Standby Instruments · opcional, si está instalado (lo lleva el simulador del curso)",
+    leftPct: 52,
+    leftTitle: "INTEGRATED STANDBY INSTRUMENT SYSTEM (DSC-34-NAV-20)",
+    rightTitle: "ISIS",
+    image: `${IMG_BASE}/fcom_a320_sis5_isis.webp?v=1795800002`,
+    imageAlt: "ISIS display: aircraft attitude, airspeed and altitude scales, ILS, Mach, reference barometric pressure, BUGS, LS and ATT RST pushbuttons, BARO knob and + / – pushbuttons",
+    sourceRef: src("DSC-34-NAV-20 Description of the ISIS / Attitude"),
+    cards: [
+      {
+        heading: "General",
+        paragraph:
+          "The ISIS system displays the following information: attitude, airspeed and mach, altitude, barometric pressure, LS function, bugs.",
+      },
+      {
+        heading: "Pushbuttons",
+        bullets: [
+          "(1) “+” / “–”: adjust the level of brightness. The brightness of the screen automatically adjusts after power-up tests.",
+          "ATT RST: the attitude indication can be reset by pressing this pushbutton for at least 2 s. The aircraft must be level during this procedure. During the reset time (approximately 10 s), the “ATT 10 s” message is displayed on the screen.",
+          "When leveling the wings after performing a small turn of a small bank angle, the displayed roll attitude may temporarily be incorrect by a few degrees.",
+        ],
+      },
+    ],
+    alert: {
+      level: "CAUTION",
+      text: "Do not use the ISIS LS for takeoff using the localizer of the opposite runway, or for a back-course localizer approach. The LOC deviations are given in the wrong sense.",
+    },
   },
 ];
 
