@@ -1,5 +1,10 @@
 /**
- * SIS-01 — Generalidades, cabina, EIS y ECAM (0,67 h · 40 min).
+ * SIS-01 — Generalidades del avión.
+ *
+ * Reparto del 3-dic-2026: una lección por sistema. Diapositivas 1.1–1.4 de la antigua SIS-01,
+ * sin cambios de texto. Fuente: FCOM 23MAR26 DSC-20 (Aircraft General).
+ * Etapa 6 (3-dic-2026): 1.5–1.10 nuevas (DSC-20-40/50, DSC-25-10-30, DSC-33). Figuras con lo opcional
+ * tapado: GLS/MLS en la geometría de aproximación; marca y posiciones 1/2 de NAV & LOGO en EXT LT.
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Sustituye a CTA-1. Fuentes: FCOM A320 DSC-20 (Aircraft General) y DSC-31 (Indicating/Recording
@@ -143,314 +148,199 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
       ],
     },
   },
-  // ── B. EIS (ATA 31-05) ───────────────────────────────────────────────────
+  // ── Etapa 6 (3-dic-2026): geometría, equipo de cabina y luces (ATA 20/25/33) ──
   {
-    comment: "SLIDE SIS-01.5: EIS introduction and cockpit arrangement",
+    comment: "SLIDE SIS-01.5: Ground clearance diagram",
     eyebrow: EYEBROW,
-    title: "1.5 EIS: introducción y disposición en cabina",
-    subtitle: "ATA 31 · EIS General",
-    leftPct: 45,
-    leftTitle: "INTRODUCTION (DSC-31-05-10)",
-    rightTitle: "COCKPIT ARRANGEMENT",
-    image: fig("cockpit_arrangement"),
-    imageAlt: "Cockpit arrangement of PFDs, NDs, E/WD, SD, ECAM control panel and switching panel",
-    sourceRef: src("DSC-31-05-10 Introduction / DSC-31-05-20 Cockpit Arrangement"),
+    title: "1.5 Distancia al suelo: alabeo y cabeceo de contacto",
+    subtitle: "ATA 20 · Ground Clearance",
+    leftPct: 42,
+    leftTitle: "GROUND CLEARANCE DIAGRAM (DSC-20-40)",
+    rightTitle: "GROUND CLEARANCE DIAGRAM",
+    image: fig("ground_clearance"),
+    imageAlt: "Body pitch up angle versus body roll angle at which the aircraft contacts the ground, with shock absorbers fully extended and fully compressed",
+    sourceRef: src("DSC-20-40 Ground Clearance Diagram"),
     cards: [
       {
-        heading: "The Electronic Instrument System (EIS) presents data on six identical Display Units (DUs):",
+        heading: "Contact points (figure)",
         bullets: [
-          "The Electronic Flight Instrument System (EFIS) displays mostly flight parameters and navigation data on the Primary Flight Displays (PFDs) and Navigation Displays (NDs).",
-          "The Electronic Centralized Aircraft Monitor (ECAM) presents data on the Engine/Warning Display (E/WD) and System Display (SD): primary engine indications, fuel quantity, flap and slat position; warning and caution alerts, or memos; synoptic diagrams of aircraft systems, and status messages; permanent flight data.",
+          "A — Landing gear and rear fuselage",
+          "B — Landing gear and stabilizer",
+          "C — Landing gear and wing tip",
+          "D — Landing gear and nacelle",
         ],
       },
     ],
-  },
-  {
-    comment: "SLIDE SIS-01.6: EIS architecture",
-    eyebrow: EYEBROW,
-    title: "1.6 Arquitectura del EIS",
-    subtitle: "ATA 31 · EIS Architecture",
-    leftPct: 50,
-    leftTitle: "ARCHITECTURE (DSC-31-05-30)",
-    rightTitle: "EIS BLOCK DIAGRAM",
-    image: fig("eis_block_diagram"),
-    imageAlt: "EIS block diagram with three DMCs, two FWCs, two SDACs and the six display units",
-    sourceRef: src("DSC-31-05-30 Architecture"),
-    cards: [
-      {
-        heading: "Display Unit (DU)",
-        paragraph: "The instrument panels have six identical units. These DUs are full-color cathode ray tubes.",
-      },
-      {
-        heading: "Display Management Computer (DMC)",
-        paragraph:
-          "Three identical Display Management Computers acquire and process all the signals received from sensors and other computers to generate the images to be displayed. Each DMC has two independent channels: an EFIS channel and an ECAM channel. Each DMC is able to simultaneously drive one PFD, one ND, and either one of the ECAMs.",
-      },
-      {
-        heading: "System Data Acquisition Concentrator (SDAC)",
-        paragraph:
-          "The two identical SDACs acquire data, then generate signals. Some of these signals go to the three DMCs, which use them to generate displays of system pages and engines parameters. Others go to the flight warning computers, which use them to generate ECAM messages and aural alerts.",
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-01.7: Switching panel",
-    eyebrow: EYEBROW,
-    title: "1.7 Panel SWITCHING",
-    subtitle: "ATA 31 · Controls and Switching",
-    leftPct: 45,
-    leftTitle: "SWITCHING PANEL (DSC-31-30 · DSC-31-05-40)",
-    rightTitle: "SWITCHING PANEL",
-    image: fig("switching_panel"),
-    imageAlt: "Switching panel with ATT HDG, AIR DATA, EIS DMC and ECAM/ND XFR selectors",
-    sourceRef: src("DSC-31-30 Switching Panel / DSC-31-05-40 Controls and Switching"),
-    cards: [
-      {
-        heading: "EIS DMC rotsel",
-        bullets: [
-          "NORM: DMC 1 drives the CAPT's PFD, the CAPT's ND, and the upper ECAM DU. DMC 2 drives the F/O's PFD and the F/O's ND, and the lower ECAM DU.",
-          "CAPT 3: DMC 3 replaces DMC 1. F/O 3: DMC 3 replaces DMC 2.",
-          "If a DMC fails, each of its associated DUs displays a diagonal line.",
-        ],
-      },
-      {
-        heading: "ECAM/ND XFR rotsel",
-        paragraph:
-          "Transfers the system/status display to either the Captain's or the First Officer's ND. If both ECAM DUs (E/WD and SD) fail, the flight crew can use this switch to transfer the E/WD display to either navigation display.",
-      },
-      {
-        heading: "EFIS switching",
-        paragraph: "A PFD/ND XFR pushbutton on each side console enables the pilot to swap displays to the respective onside DUs.",
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-01.8: DU reconfiguration",
-    eyebrow: EYEBROW,
-    title: "1.8 Reconfiguración de pantallas",
-    subtitle: "ATA 31 · Reconfiguring DUs",
-    leftPct: 50,
-    leftTitle: "RECONFIGURING DUs (DSC-31-05-60)",
-    rightTitle: "DU RECONFIGURATION",
-    image: fig("du_reconfig"),
-    imageAlt: "Automatic and manual transfer of PFD, ND, E/WD and SD images after a display unit failure",
-    sourceRef: src("DSC-31-05-60 Reconfiguring DUs"),
-    cards: [
-      {
-        heading: "Failure of upper ECAM DU",
-        paragraph:
-          "The engine/warning page automatically replaces the system/status page on the lower ECAM DU. The flight crew can display the system/status page by using the \"ECAM/ND XFR\" switch to move it to a Navigation Display Unit (NDU), or pushing and holding (for a maximum of 3 min) the related system page pushbutton on the ECAM control panel.",
-      },
-      {
-        heading: "Failure of lower ECAM DU",
-        paragraph:
-          "The flight crew can display the system/status page by using the \"ECAM/ND XFR\" switch to display it on the NDU, or pushing and holding (for a maximum of 3 min) the related system page pushbutton to temporarily display it on the upper ECAM DU.",
-      },
-      {
-        heading: "PFDU/NDU reconfiguration",
-        paragraph:
-          "If a PFDU fails, the system automatically transfers the PFD image to the NDU. The pilot can also make this transfer manually by turning the PFD ON-OFF/brightness control OFF, or pressing the PFD/ND XFR pushbutton. If an NDU fails, the pilot can use the PFD/ND XFR pushbutton to transfer the ND image to the PFDU.",
-      },
-    ],
-  },
-  // ── C. PFD, ND y panel EFIS ──────────────────────────────────────────────
-  {
-    comment: "SLIDE SIS-01.9: PFD general and attitude data",
-    eyebrow: EYEBROW,
-    title: "1.9 PFD: actitud",
-    subtitle: "ATA 31 · Indications on PFD",
-    leftPct: 50,
-    leftTitle: "PFD GENERAL · ATTITUDE DATA (DSC-31-40)",
-    rightTitle: "ATTITUDE DATA",
-    image: fig("pfd_attitude"),
-    imageAlt: "Attitude data: aircraft symbol, roll scale and index, pitch scale, protection symbols and sideslip index",
-    sourceRef: src("DSC-31-40 General / Attitude Data"),
-    cards: [
-      {
-        heading: "The PFD provides:",
-        paragraph:
-          "Attitude and guidance · airspeed · altitude (BARO and radio) and vertical speed · heading and track · FMGS modes (Flight Mode Annunciator) · vertical and lateral deviations · radio navigation information (ILS, DME).",
-      },
-      {
-        heading: "Attitude data",
-        bullets: [
-          "Roll index: when the bank angle exceeds 45 °, all the PFD symbols, except those for attitude, speed, heading, altitude, and vertical speed, disappear. The display returns to normal when the bank angle decreases below 40 °.",
-          "Pitch scale: beyond 30 °, large red arrowheads indicate that the attitude has become excessive and show the direction to move the nose in order to reduce it.",
-          "Flight control protection symbols (=) in green; an amber x replaces these symbols if the corresponding protection is lost.",
-          "Sideslip index (yellow): in case of engine failure at takeoff or go around, it changes from yellow to blue (β target).",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-01.10: PFD airspeed scale",
-    eyebrow: EYEBROW,
-    title: "1.10 PFD: escala de velocidad",
-    subtitle: "ATA 31 · Airspeed",
-    leftPct: 50,
-    leftTitle: "AIRSPEED (DSC-31-40)",
-    rightTitle: "AIRSPEED",
-    image: fig("pfd_airspeed"),
-    imageAlt: "Airspeed scale in normal law and alternate/direct law: VMAX, VLS, Alpha Prot, Alpha MAX and VSW",
-    sourceRef: src("DSC-31-40 Airspeed"),
-    cards: [
-      {
-        heading: "Speed indications",
-        bullets: [
-          "Speed trend: the tip indicates the speed that the aircraft will reach in 10 s if its acceleration remains constant.",
-          "Target airspeed: managed (magenta triangle) or selected on the FCU (blue triangle).",
-          "VLS: the top of the amber strip; the lowest selectable speed providing an appropriate margin to the stall speed. Inhibited from touchdown until 10 s after liftoff.",
-          "Alpha protection speed (black and amber strip) and alpha max speed (red strip): displayed when in pitch normal law. In alternate and direct law, stall warning speed (VSW, red and black strip) replaces alpha protection.",
-          "VMAX: the lower end of a red and black strip; the lowest of VMO (or the speed corresponding to MMO), VLE and VFE.",
-          "F and S: minimum flap and slat retraction speeds. VFE next: amber = for the next flap lever position.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-01.11: ND general and ROSE modes",
-    eyebrow: EYEBROW,
-    title: "1.11 ND: modos ROSE",
-    subtitle: "ATA 31 · Indications on ND",
-    leftPct: 45,
-    leftTitle: "ND GENERAL · ROSE MODES (DSC-31-45)",
-    rightTitle: "ROSE MODES",
-    image: fig("nd_rose"),
-    imageAlt: "ROSE mode symbols: heading, selected heading, track, GS and TAS, wind, navaids and range marks",
-    sourceRef: src("DSC-31-45 General / ROSE Modes"),
-    cards: [
-      {
-        heading: "General",
-        paragraph:
-          "There are five different displays: ROSE LS, ROSE VOR, ROSE NAV, ARC and PLAN. The ND can provide a weather radar image in all modes, except PLAN.",
-      },
-      {
-        heading: "ROSE modes",
-        bullets: [
-          "Aircraft heading: the fixed yellow lubber line points to the aircraft magnetic heading on the moving white compass rose. \"TRU\" appears when it is displaying true heading.",
-          "Selected heading or track (blue); actual aircraft track (small green diamond).",
-          "Ground speed and true air speed (green), from ADIRS.",
-          "Wind direction and speed: the digital direction reflects the true north reference, the green arrow the magnetic north reference; the arrow only appears if the wind speed is above two knots.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-01.12: ND ROSE NAV and ARC modes",
-    eyebrow: EYEBROW,
-    title: "1.12 ND: ROSE NAV y ARC",
-    subtitle: "ATA 31 · ROSE NAV Mode / ARC Mode",
-    leftPct: 40,
-    leftTitle: "ROSE NAV MODE / ARC MODE (DSC-31-45)",
-    rightTitle: "ARC MODE",
-    image: fig("nd_arc"),
-    imageAlt: "ND in ARC mode with flight plan, waypoints and range arcs",
-    sourceRef: src("DSC-31-45 ROSE NAV Mode/ARC Mode"),
-    cards: [
-      {
-        heading: "ROSE NAV and ARC",
-        paragraph: "ROSE NAV and ARC modes provide the same information to the flight crew, but ARC mode limits it to the forward 90 ° sector.",
-      },
-      {
-        heading: "Range marks and values",
-        bullets: [
-          "ROSE NAV mode: 1/4 of the selected range for the inner circle; 1/2 of the selected range for the heading scale circle.",
-          "ARC mode: 1/4, 1/2 and 3/4 of the selected range for the first, second and third inner arcs.",
-        ],
-      },
-    ],
-  },
-  {
-    comment: "SLIDE SIS-01.13: EFIS control panel",
-    eyebrow: EYEBROW,
-    title: "1.13 Panel de control EFIS",
-    subtitle: "ATA 31 · EFIS Controls",
-    leftPct: 50,
-    leftTitle: "EFIS CONTROL PANEL (DSC-31-50)",
-    rightTitle: "EFIS CONTROL PANEL",
-    image: fig("efis_cp"),
-    imageAlt: "EFIS control panel: barometer reference, FD and LS pushbuttons, mode and range selectors, ADF/VOR switches, option pushbuttons",
-    sourceRef: src("DSC-31-50 EFIS Control Panel / DSC-31-45 PLAN Mode"),
-    cards: [
-      {
-        heading: "Barometer reference",
-        bullets: [
-          "The minimum QNH value that can be selected is 745 hPa (22.00 inHg) and the maximum is 1 100 hPa (32.48 inHg).",
-          "When the flight crew pulls the barometric reference knob, the barometric reference value is set to STD; when it pushes it, the barometric reference is set to QNH.",
-        ],
-      },
-      {
-        heading: "Other controls",
-        bullets: [
-          "FD pb: the PFD displays the FD bars (or the FPD symbol if the TRK FPA reference is selected).",
-          "LS pb: the PFD displays the landing system data: deviation scales, deviation signals, course pointer, information.",
-          "Range selector: if the mode or the range data fails, the default selection is the ROSE NAV mode and 80 NM range.",
-          "Optional data display pushbuttons (CSTR, WPT, VOR.D, NDB, ARPT): only one option can be activated at a time. In PLAN mode the ND does not display terrain, weather, or traffic information.",
-        ],
-      },
-    ],
-  },
-  // ── D. ECAM (ATA 31-10/20) ───────────────────────────────────────────────
-  {
-    comment: "SLIDE SIS-01.14: ECAM DU arrangement, colour code and FWC",
-    eyebrow: EYEBROW,
-    title: "1.14 ECAM: disposición y código de colores",
-    subtitle: "ATA 31 · ECAM Description",
-    leftPct: 50,
-    leftTitle: "COLOR CODE · FWC (DSC-31-10 · DSC-31-05-30)",
-    rightTitle: "ECAM DU ARRANGEMENT",
-    image: fig("ecam_du_arrangement"),
-    imageAlt: "Engine/warning display and system display contents: engine indications, fuel, flaps, memos, warnings, synoptics, status and permanent data",
-    sourceRef: src("DSC-31-10 ECAM DU Arrangement / Color Code / DSC-31-05-30 Flight Warning Computer"),
-    cards: [],
     table: {
-      headers: ["Color", "Meaning"],
+      headers: ["Body roll / pitch (figure)", "Shock absorber fully extended", "Shock absorber fully compressed"],
       rows: [
-        ["RED", "The configuration or failure requires immediate action."],
-        ["AMBER", "The flight crew should be aware of the configuration or failure, but need not take immediate action."],
-        ["GREEN", "The item is operating normally."],
-        ["WHITE", "These titles and remarks guide the flight crew, as they execute various procedures."],
-        ["BLUE", "These are actions to be carried out, or limitations."],
-        ["MAGENTA", "Particular messages that apply to particular pieces of equipment or situations (inhibition messages, for example)."],
+        ["Wings level (roll 0°)", "Pitch 13.5°", "Pitch 11.7°"],
+        ["Rear fuselage / stabilizer", "Roll 6.3° · pitch 16°", "Roll 8.6° · pitch 13.6°"],
+        ["Stabilizer / wing tip", "Roll 14.8° · pitch 14.5°", "Roll 12° · pitch 13.1°"],
+        ["Wing tip / nacelle", "Roll 20° · pitch 0°", "Roll 16° · pitch 2.9° / 0°"],
       ],
     },
     alert: {
       level: "NOTE",
-      text: "The two identical FWCs generate alert messages, memos, aural alerts, and synthetic voice messages: directly from aircraft sensors, or systems, to generate red warnings; through the SDACs to generate amber cautions. They also generate radio height callouts, decision height callouts, and landing distance and landing speed increments.",
+      text: "Con alas niveladas y los amortiguadores comprimidos, la cola toca el suelo a 11,7° de cabeceo. El indicador de límite de cabeceo por tailstrike del PFD (SIS-02) usa un valor fijo correspondiente al tren principal comprimido.",
     },
   },
   {
-    comment: "SLIDE SIS-01.15: SD system pages and permanent data",
+    comment: "SLIDE SIS-01.6: ILS final approach and landing geometry, minimum visual ground segments",
     eyebrow: EYEBROW,
-    title: "1.15 SD: páginas de sistema y datos permanentes",
-    subtitle: "ATA 31 · Indications on SD",
-    leftPct: 50,
-    leftTitle: "INDICATIONS ON SD (DSC-31-20)",
-    rightTitle: "SYSTEM PAGE AND PERMANENT DATA",
-    image: fig("sd_page"),
-    imageAlt: "ELEC system page with a pulsing parameter and the permanent data line",
-    sourceRef: src("DSC-31-20 System Pages / Permanent Data / Amber Crosses and Dashes"),
+    title: "1.6 Geometría de aproximación ILS y segmento visual mínimo",
+    subtitle: "ATA 20 · Landing Geometry",
+    leftPct: 47,
+    leftTitle: "LANDING GEOMETRY (DSC-20-50)",
+    rightTitle: "FINAL APPROACH GEOMETRY · VISUAL GROUND SEGMENTS",
+    image: fig("approach_geometry"),
+    imageAlt: "ILS final approach and landing geometry with main gear heights at threshold, and minimum visual ground segments in the flare for CAT II and CAT III",
+    sourceRef: src("DSC-20-50 ILS Final Approach and Landing Geometry / Minimum Visual Ground Segments (Flare Phase)"),
     cards: [
       {
-        heading: "System pages",
+        heading: "Final approach and landing geometry (figure)",
         bullets: [
-          "12 system pages: ENGINE, BLEED, CAB PRESS, ELEC, HYD, FUEL, APU, COND, DOOR/OXY, WHEEL, F/CTL, CRUISE.",
-          "Manually: any system page, except the CRUISE page; a failure-related or advisory display automatically replaces a page the flight crew has manually called up.",
-          "Automatically, related to an advisory: the value (shown in green) pulses, as long as it is outside its limits.",
+          "Conditions: flaps FULL · ILS antenna at 50 ft at threshold · no flare · pitch angle 4°.",
+          "Pilot 56 ft · main gear when antenna at threshold 37 ft · main gear at threshold 34 ft (RA indication).",
+          "Glide path 2°5: A 348 m (1 145 ft), B 112 m (366 ft), touchdown point C 236 m (779 ft).",
+          "Glide path 3°: A 291 m (954 ft), B 93 m (306 ft), touchdown point C 198 m (648 ft).",
+        ],
+      },
+    ],
+    table: {
+      headers: ["Visual ground segment (figure)", "CAT III · H 15 ft (θ = 5.4°)", "CAT III · H 50 ft (θ = 4.7°)", "CAT II · H 100 ft (θ = 4.7°)"],
+      rows: [
+        ["Visual segment", "60 m (197 ft)", "60 m (197 ft)", "120 m (394 ft)"],
+        ["Obscured (B)", "43 m (140 ft)", "79 m (259 ft)", "134 m (442 ft)"],
+        ["Minimum RVR", "103 m (337 ft)", "139 m (456 ft)", "254 m (836 ft)"],
+      ],
+    },
+    alert: {
+      level: "NOTE",
+      text: "This drawing illustrates that, for a CAT III landing (60 m minimum visual segment), the minimum Runway Visual Range (RVR) is 103 m at 15 ft.",
+    },
+  },
+  {
+    comment: "SLIDE SIS-01.7: Pilot seats and observer seat",
+    eyebrow: EYEBROW,
+    title: "1.7 Asientos de los pilotos y del observador",
+    subtitle: "ATA 25 · Flight Deck Seats",
+    leftPct: 50,
+    leftTitle: "PILOT SEATS · OBSERVER SEAT (DSC-25-10-30)",
+    rightTitle: "PILOT SEAT — CIRCUIT BREAKER",
+    image: fig("pilot_seat"),
+    imageAlt: "Pilot seat with the seat circuit breaker under the seat",
+    sourceRef: src("DSC-25-10-30 Pilot Seat Mechanical/Electrical Adjustment / Head Rest / Observer Seat Adjustment"),
+    cards: [
+      {
+        heading: "Pilot seat adjustment",
+        bullets: [
+          "To electrically adjust a seat, the occupant must press the appropriate control switch in the desired direction. When the seat reaches the desired position, the occupant must release the control switch.",
+          "To mechanically adjust a seat, the occupant must lift the appropriate control handle. On electrically-powered seats, the mechanical adjustment is a backup: Electrically adjust the seat.",
+          "Carefully select the applicable control handle, and place the hand on that handle only. Keep the other hand away from any other areas under the seat.",
+          "A circuit breaker is under the seat. When this circuit breaker is pulled, it stops the electrical power to the seat.",
         ],
       },
       {
-        heading: "Permanent data",
+        heading: "Observer seat — three positions",
         bullets: [
-          "TAT and SAT in green.",
-          "G LOAD in amber, when the value is above 1.4 g or below 0.7 g for more than 2 s.",
-          "UTC, and GW in green as soon as the first engine is started (last two digits dashed, if accuracy is degraded).",
+          "Normal: centered on aircraft axis.",
+          "Intermediate: clear of the cockpit entrance.",
+          "Stowed: seat vertical and headrest folded back. The seat is not usable in this position.",
         ],
       },
+    ],
+  },
+  {
+    comment: "SLIDE SIS-01.8: Cockpit lighting",
+    eyebrow: EYEBROW,
+    title: "1.8 Iluminación de la cabina de vuelo",
+    subtitle: "ATA 33 · Cockpit Lighting",
+    leftPct: 60,
+    leftTitle: "COCKPIT LIGHTING (DSC-33-10)",
+    rightTitle: "COCKPIT LIGHTING — SCHEMATIC",
+    image: fig("cockpit_lighting"),
+    imageAlt: "Cockpit lighting schematic: dome lights, standby compass light, map lights, instrument panel lights, console and briefcase lights, map holder light and pedestal light, with their control knobs",
+    sourceRef: src("DSC-33-10 Cockpit Lighting - General / Description / Controls and Indicators"),
+    cards: [
       {
-        heading: "Amber crosses and dashes",
+        heading: "General",
         paragraph:
-          "If a parameter value is not available for display, amber crosses \"XX\" appear instead of the value. If its accuracy is degraded, amber dashes are displayed over the last digits.",
+          "Two dimmable dome lights provide lighting for the overall cockpit. When the batteries are supplying electrical power, only the right-hand dome light is on line.",
+      },
+    ],
+    table: {
+      headers: ["Control", "Function"],
+      rows: [
+        ["ANN LT sw", "TEST: turns on the lights of all the annunciators pb, pb-sw, and selectors; the number 8 is displayed on all LCD of the FCU · BRT: maximum brightness · DIM"],
+        ["DOME sw", "BRT / DIM / OFF — both dome lights"],
+        ["OVHD INTEG LT knob", "Overhead panel's integral lighting"],
+        ["INTEG LT MAIN PNL &amp; PED knob", "Integral lights of the main instrument panel and the center pedestal"],
+        ["FLOOD LT MAIN PNL / FLOOD LT PED knobs", "Main instrument panel / pedestal lights"],
+        ["CONSOLE/FLOOR sw", "Side console, briefcase and floor lights: bright, dim, or off"],
+      ],
+    },
+    alert: {
+      level: "CAUTION",
+      text: "When the ANN LT sw is set to TEST, do not reconfigure the DU (ECAM/ND transfer) or the DMC (DMC switching).",
+    },
+  },
+  {
+    comment: "SLIDE SIS-01.9: Exterior lighting",
+    eyebrow: EYEBROW,
+    title: "1.9 Luces exteriores",
+    subtitle: "ATA 33 · Exterior Lighting",
+    leftPct: 62,
+    leftTitle: "EXTERIOR LIGHTING (DSC-33-20)",
+    rightTitle: "EXT LT — OVERHEAD PANEL",
+    image: fig("ext_lights"),
+    imageAlt: "EXT LT overhead panel: strobe, beacon, wing, nav, runway turn off, landing and nose switches",
+    sourceRef: src("DSC-33-20 Exterior Lighting - Controls and Indicators / Memo Display"),
+    cards: [],
+    table: {
+      headers: ["Switch (figure)", "Function"],
+      rows: [
+        ["(1) BEACON", "Turns on and off the two flashing red lights, one on top and one on the bottom of the fuselage."],
+        ["(2) WING", "Two beam lights on each side of the fuselage: lighting on the wing leading edge and on the engine air intake to detect ice accretion."],
+        ["(3) NAV", "Navigation lights on each wing and in the APU tail cone."],
+        ["(4) NOSE", "T.O: both taxi and takeoff lights · TAXI: only taxi light · OFF. These two lights, attached to the nose gear strut, go off automatically when landing gear is retracted."],
+        ["(5) LAND", "ON: extends the landing lights, which come on automatically when fully extended · OFF: shuts off the landing lights · RETRACT: shuts off and retracts the landing lights."],
+        ["(6) RWY TURN OFF", "Turns the runway turn-off lights on and off. These lights go off automatically when landing gear is retracted."],
+        ["(7) STROBE", "Three synchronized strobe lights, one on each wing and one below the tail cone. ON: flash white · AUTO: come on automatically when the main landing gear is not compressed · OFF."],
+      ],
+    },
+    alert: {
+      level: "NOTE",
+      text: "Memo display: LDG LT in green, if one landing light is extended · STROBE LT OFF in green, if the STROBE sw is OFF in flight.",
+    },
+  },
+  {
+    comment: "SLIDE SIS-01.10: Emergency lighting and signs",
+    eyebrow: EYEBROW,
+    title: "1.10 Iluminación de emergencia y letreros de cabina",
+    subtitle: "ATA 33 · Emergency Lighting · Signs",
+    leftPct: 52,
+    leftTitle: "EMERGENCY LIGHTING · SIGNS (DSC-33-30 · DSC-33-40)",
+    rightTitle: "SIGNS PANEL — PURSER PANEL",
+    image: fig("emer_lights"),
+    imageAlt: "SIGNS overhead panel with EMER EXIT LT switch and EMER EXIT LT-OFF light, and LIGHT EMER pushbutton on the purser panel",
+    sourceRef: src("DSC-33-30 Emergency Lighting / DSC-33-40 Signs"),
+    cards: [
+      {
+        heading: "EMER EXIT LT sw",
+        bullets: [
+          "ON: overhead emergency lights, EXIT signs and proximity marking system come on. OFF: above lights are off.",
+          "ARM: the proximity emergency escape path marking system comes on when the normal aircraft electrical power or DC SHED ESS BUS is lost. The overhead emergency lights come on if normal aircraft electrical power system fails, or DC SHED ESS BUS fails, or AC BUS 1 fails.",
+          "The amber EMER EXIT LT-OFF lt comes on when the EMER EXIT LT sw is set to OFF. The LIGHT EMER pb on the Purser panel can turn on the emergency lighting regardless of the position of the EMER EXIT LT sw.",
+          "Internal batteries supply electrical power for at least 12 min.",
+        ],
+      },
+      {
+        heading: "SEAT BELTS · NO SMOKING sw (ON / AUTO / OFF)",
+        bullets: [
+          "AUTO: signs are on in the cabin when either landing gear is extended or flaps/slats are extended.",
+          "If the cabin altitude goes above 11 300 ft (± 350 ft), the cabin lights (depending on CIDS/CAM programming) and all the cabin signs … come on regardless of switches position.",
+        ],
       },
     ],
   },
@@ -459,8 +349,8 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
 export const MCC_SIS_01: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000201",
   course_id: MCC_COURSE_ID,
-  title: "SIS-01. Generalidades, cabina, EIS y ECAM",
-  slug: "sis-01-generalidades-cabina-eis-ecam",
+  title: "SIS-01. Generalidades del avión",
+  slug: "sis-01-generalidades-avion",
   sequence_order: 18,
   lesson_order: 18,
   min_seconds: mccLessonMinSeconds(SIS_01_SLIDES),

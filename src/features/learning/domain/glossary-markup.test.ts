@@ -95,11 +95,49 @@ describe("annotateGlossaryHtml", () => {
       expect(entry.definition.trim().length).toBeGreaterThan(0);
       expect(entry.source.trim().length).toBeGreaterThan(0);
 
+      // A second meaning of the same acronym must be context-bound (`when`) and have its own id.
+      if (entry.when) {
+        expect(entry.id, `Context-bound entry needs an id: ${entry.term}`).toBeTruthy();
+        continue;
+      }
       for (const form of [entry.term, ...(entry.aliases ?? [])]) {
         const key = form.toUpperCase();
         expect(seen.has(key), `Duplicate glossary term/alias: ${form}`).toBe(false);
         seen.set(key, entry.term);
       }
+    }
+    const ids = MCC_GLOSSARY.map((e) => e.id ?? e.term);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("tells RA radio altimeter from RA resolution advisory by context", () => {
+    const radio = [
+      "RA alive",
+      "When the aircraft passes 50 ft RA, the THS is frozen",
+      "At 350 ft RA: LAND mode",
+      "Check that the RA antennas are clean.",
+      "At least one RA indicates a height below 200 ft",
+      "The difference between both RA indications is greater than 15 ft RA",
+      "flight crew should now keep RA in scan to landing.",
+      "Before touchdown (RA auto-callouts)",
+    ];
+    for (const text of radio) {
+      const output = annotateGlossaryHtml(`<p>${text}</p>`, MCC_GLOSSARY);
+      expect(output, text).toContain('data-glossary-term="RA (Radio Altimeter)">RA</button>');
+      expect(output, text).not.toContain('data-glossary-term="RA">');
+    }
+
+    const tcas = [
+      "TCAS mode selector ……… TA or TA/RA",
+      "All RA aural messages below 1 100 ft AGL in climb",
+      "The TCAS never triggers any RA.",
+      "Resolution Advisory (RA)",
+      "Following the RA with FDs on in OP CLB",
+    ];
+    for (const text of tcas) {
+      const output = annotateGlossaryHtml(`<p>${text}</p>`, MCC_GLOSSARY);
+      expect(output, text).toContain('data-glossary-term="RA">RA</button>');
+      expect(output, text).not.toContain("Radio Altimeter");
     }
   });
 

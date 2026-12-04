@@ -44,6 +44,7 @@ vi.mock("@/app/actions/progress.actions", () => ({
   completeLessonAction: harness.complete,
   getVideoProgressAction: async () => ({}),
   saveVideoProgressAction: async () => ({ success: true, watchedSeconds: 0 }),
+  saveSlideProgressAction: async () => ({ success: true, completedSlides: 0 }),
   getVideoSaveTokenAction: async () => null,
   saveVideoProgressOnUnload: () => {},
 }));

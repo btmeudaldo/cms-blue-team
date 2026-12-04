@@ -112,9 +112,11 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
     subtitle: "PRO-NOR-SOP-04 · Aircraft Setup",
     leftPct: 48,
     leftTitle: "AIRCRAFT SETUP (CM2)",
-    rightTitle: "ENG MASTER & MODE PANEL",
-    image: pubRaw("eng_master_panel"),
-    imageAlt: "Pedestal ENG panel with MASTER 1 and 2 levers OFF and ENG MODE selector in NORM",
+    rightTitle: "ENG · L/G · WX RADAR · WIPERS",
+    // Compuesta: panel ENG (DSC-70), palanca del tren (DSC-32), WX RADAR (DSC-34-SURV-30-30, sin radar 2 ni WX/TURB)
+    // y selectores WIPER (DSC-30-60-20, sin RAIN RPLNT ni INTNT), que son opcionales.
+    image: pub("sop3_aircraft_setup", SOP3_FIG_VERSION),
+    imageAlt: "Pedestal ENG panel with MASTER levers and ENG MODE selector, landing gear lever, weather radar control panel with radar switch, gain knob, mode selector, windshear switch and tilt knob, and the two WIPER rotary selectors",
     sourceRef: fcom("SOP-04 Aircraft Setup"),
     cards: [],
     table: {

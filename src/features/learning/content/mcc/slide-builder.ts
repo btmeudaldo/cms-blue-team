@@ -18,6 +18,8 @@ export interface MccCard {
 export interface MccTable {
   headers: string[];
   rows: string[][];
+  /** Alinea arriba el contenido de las celdas (columnas de flujo con distinto número de pasos). */
+  alignTop?: boolean;
 }
 
 export interface MccAlert {
@@ -99,7 +101,7 @@ export function renderTable(table?: MccTable): string {
     .map(
       (r) =>
         `<tr class="border-b border-slate-100 dark:border-slate-800 last:border-b-0">${r
-          .map((c) => `<td class="px-2 py-1 text-slate-700 dark:text-slate-200">${c}</td>`)
+          .map((c) => `<td class="px-2 py-1 text-slate-700 dark:text-slate-200${table.alignTop ? " align-top" : ""}">${c}</td>`)
           .join("")}</tr>`,
     )
     .join("");

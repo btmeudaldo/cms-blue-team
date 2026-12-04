@@ -7,8 +7,14 @@
  * p. 42–116; Computerized Flight Plan, p. 117–136). Se omiten nombres del operador, del proveedor de procedimientos
  * y referencias a su manual de operaciones. No se usan las capturas de la EFB del Performance Manual porque muestran
  * matrículas. Los límites del avión están en VAAF-T1; las páginas del MCDU, en SIS-06.
+ *
+ * Etapa 8 (3-dic-2026): +10 diapositivas de performance (franqueamiento de obstáculos, optimización de velocidades y
+ * V2 mínima, método FLEX y prohibiciones, correcciones de la carta, virajes con un motor, nivelación y aceleración,
+ * NADP, EOSID estándar y en línea recta, EOSID especial y EFADP, despresurización). Bloques ALL o A320-214; figuras
+ * del Performance Manual sin capturas de la EFB y NADP 1/2 del FCTM (PR-NP-SOP-120, ALL). No se repite de VAAF-T1
+ * el límite de TFLEX (TMAXFLEX/TREF/OAT) ni de SOP-13 la técnica del descenso de emergencia.
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -20,13 +26,14 @@ const pmFig = (name: string) => `${IMG_BASE}/fcom_a320_vaaf2_${name}.webp?v=${IM
 /** Figuras ya publicadas en SIS-04 y SIS-06 (misma URL y versión que en su lección). */
 const sisFig = (name: string, version: number) => `${IMG_BASE}/fcom_a320_${name}.webp?v=${version}`;
 const SIS4 = 1795636001;
+const SIS5 = 1795637001;
 const SIS6 = 1795638001;
 const chart = (page: number) => `${IMG_BASE}/p${String(page).padStart(3, "0")}_ifr_charts.webp?v=${IMG_VERSION}`;
 const cfp = (page: number) => `${IMG_BASE}/p${String(page).padStart(3, "0")}_computerized_flight_plan.webp?v=${IMG_VERSION}`;
 const pm = (sections: string) => `Source: Performance Manual ${sections}`;
 const pdp = (sections: string) => `Source: PDP Jan 2024 ${sections}`;
 
-const VAAF_T2_SLIDES: MccSlideSpec[] = [
+const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. Performance ──────────────────────────────────────────────────────
   {
     comment: "SLIDE VAAF-T2.1: Declared distances and RTOW",
@@ -90,9 +97,133 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.3: Standard take-off flight path",
+    comment: "SLIDE VAAF-T2.3: Take-off obstacle clearance",
     eyebrow: EYEBROW,
-    title: "2.3 Segmentos de la trayectoria de despegue",
+    title: "2.3 Franqueamiento de obstáculos en el despegue",
+    subtitle: "Performance Manual · Section 2 Take-off · CAT.POL.A.210",
+    leftPct: 52,
+    leftTitle: "OBSTACLE CLEARANCE (CAT.POL.A.210)",
+    rightTitle: "NET TAKEOFF FLIGHT PATH",
+    image: pmFig("obstacle_clearance"),
+    imageAlt: "Actual and calculated net flight path clearing the obstacle by 35 ft after the takeoff distance",
+    sourceRef: pm("Section 2 Take-off - Obstacle Clearance, RTOW"),
+    cards: [
+      {
+        heading: "Net take-off flight path",
+        bullets: [
+          "The net take-off flight path clears all obstacles by a vertical distance of at least 35 ft or by a horizontal distance of at least 90 m, plus 0.125 x D, where D is the horizontal distance the aeroplane has travelled from the end of the TODA or the end of the TOD if a turn is scheduled before the end of the TODA.",
+          "For aeroplanes with a wingspan of less than 60 m, a horizontal obstacle clearance of half the aeroplane wingspan plus 60 m, plus 0.125 × D may be used.",
+        ],
+      },
+      {
+        heading: "Obstacles considered (if the required navigational accuracy cannot be maintained)",
+        bullets: [
+          "Track changes of not more than 15°: obstacles that have a lateral distance shorter than 600 m.",
+          "Track changes of more than 15°: obstacles that have a lateral distance shorter than 900 m.",
+          "When the intended flight path requires track changes, adequate allowance shall be made for the effect of bank angle on operating speeds and flight path.",
+        ],
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "Unless otherwise specified, a straight out flight path along the extended runway centreline is assumed for obstacle clearance.",
+    },
+  },
+  {
+    comment: "SLIDE VAAF-T2.4: Take-off speeds optimization and V2 limited by VMU/VMCA",
+    eyebrow: EYEBROW,
+    title: "2.4 Optimización de velocidades y V2 mínima (VMU/VMCA)",
+    subtitle: "Performance Manual · Section 2 Take-off · Take-off Charts",
+    leftPct: 55,
+    leftTitle: "TAKE-OFF SPEEDS",
+    rightTitle: "MINIMUM V2 LIMITED BY VMU/VMCA · CONF 1+F",
+    image: pmFig("v2_vmu_vmca"),
+    imageAlt: "Table of minimum V2 limited by VMU/VMCA in CONF 1+F as a function of pressure altitude and takeoff weight",
+    sourceRef: pm("Section 2 Take-off - Take-off Charts General, Take-off Calculation Method, V2 limited by VMU/VMCA"),
+    cards: [
+      {
+        heading: "Full take-off speeds optimization",
+        bullets: [
+          "The optimization process calculates the take-off speeds which will produce the maximum take-off weight for given conditions. It takes into account all the different take-off limitations such as TOD, ASD, TOR, obstacle clearance, etc.",
+          "It uses the full range of take-off speeds as per aircraft certification: the V1/VR ratio may vary from 0.84 to 1; the V2/VS1g ratio may vary from 1.13 to 1.4.",
+        ],
+      },
+      {
+        heading: "V2 and weights lower than those on the chart",
+        bullets: [
+          "The tables, one per configuration, provide the V2 limited by minimum unstick speed and minimum control speed in the air.",
+          "In case of V2 < VR the following rule must be applied: V2 = max(VR, V2). As a result, if V2 < VR, set V2 = VR.",
+          "For an ATOW lower than those displayed on the chart, retain the speeds associated with the lowest weight and reduce them by 1 kt per 1000 kg. The resulting values have to be checked against the minimum speeds provided at the bottom of the chart.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE VAAF-T2.5: Flexible temperature determination",
+    eyebrow: EYEBROW,
+    title: "2.5 Temperatura flexible: método y prohibiciones",
+    subtitle: "Performance Manual · Section 2 Take-off · Flexible Temperature Determination",
+    leftPct: 56,
+    leftTitle: "FLEXIBLE TEMPERATURE DETERMINATION",
+    rightTitle: "E/WD · FLX",
+    image: sisFig("sis5_ewd_rating", SIS5),
+    imageAlt: "Upper right corner of the E/WD: thrust rating mode FLX, thrust limit and FLEX temperature",
+    sourceRef: pm("Section 2 Take-off - Flexible Temperature Determination"),
+    cards: [
+      {
+        heading: "Method",
+        bullets: [
+          "Perform a Flex take-off whenever possible. Before determining the TFLEX, calculate the maximum permissible take-off weight and ensure that the actual take-off weight is lower.",
+          "For a given configuration, enter the RTOW chart with the wind condition to interpolate for the actual take-off weight. Read the TFLEX in the temperature column corresponding to the actual weight. Retain the associated speeds.",
+          "If the final TFLEX is lower than OAT or TREF, no flexible take-off is possible. Use of TOGA thrust is mandatory.",
+        ],
+      },
+      {
+        heading: "Flex temperature take-off is prohibited when",
+        bullets: [
+          "The runway is contaminated or slippery (Flex temperature take-off is allowed on a wet runway).",
+          "Dispatch is planned with the landing gear extended, or the take-off chart or MEL/CDL procedure is so annotated.",
+          "Significant windshear.",
+        ],
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "The Flex temperature method contains two additional safety factors: the take-off is conducted in denser, colder air than assumed, and in the event of an engine failure, full thrust is available on the live engine.",
+    },
+  },
+  {
+    comment: "SLIDE VAAF-T2.6: Corrections for different take-off conditions",
+    eyebrow: EYEBROW,
+    title: "2.6 Correcciones: QNH, purgas, CG y peso",
+    subtitle: "Performance Manual · Section 2 Take-off · Corrections for Different T.O Conditions",
+    leftPct: 52,
+    leftTitle: "CORRECTIONS FOR DIFFERENT T.O CONDITIONS",
+    rightTitle: "CONSERVATIVE CORRECTIONS · QNH AND BLEEDS",
+    image: pmFig("tof_corrections"),
+    imageAlt: "Conservative corrections on temperature for flex takeoff and on weight for full thrust takeoff: QNH, engine and total anti-ice, air conditioning",
+    sourceRef: pm("Section 2 Take-off - Corrections for different T.O conditions, QNH Correction, Conservative Corrections"),
+    cards: [
+      {
+        heading: "Two types of corrections",
+        paragraph:
+          "Each take-off chart is computed for a given set of conditions (QNH, air conditioning, anti-icing). If the actual conditions are different, the flight crew shall apply corrections: conservative corrections not provided on the take-off chart, or the less restrictive corrections listed at the bottom of the chart for wet runway and non-standard QNH.",
+      },
+      {
+        heading: "QNH and CG",
+        bullets: [
+          "No correction for QNH above 1013 hPa. The chart correction applies for Δp = –10 hPa and it is allowed to extrapolate linearly for greater QNH deviation (QNH 993 hPa: double the correction).",
+          "If Δp is lower than –10 hPa (e.g. QNH 1008 hPa), do not interpolate and retain the correction for –10 hPa.",
+          "25% CG is the basic certified limit. If the CG is forward 27%, decrease the Flex by 2 ºC, increase the V speeds by 1 kt and decrease MTOW by 1000 kg.",
+        ],
+      },
+    ],
+    alert: { level: "NOTE", text: "Aircraft defects may also require corrections as indicated in the MEL/CDL." },
+  },
+  {
+    comment: "SLIDE VAAF-T2.7: Standard take-off flight path",
+    eyebrow: EYEBROW,
+    title: "2.7 Segmentos de la trayectoria de despegue",
     subtitle: "Performance Manual · Section 3 Engine Failure Procedure",
     leftPct: 50,
     leftTitle: "STANDARD TAKE-OFF FLIGHT PATH",
@@ -117,9 +248,108 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE VAAF-T2.4: Engine failure during take-off and EOSID",
+    comment: "SLIDE VAAF-T2.8: Turns with one engine inoperative",
     eyebrow: EYEBROW,
-    title: "2.4 Fallo de motor en el despegue: EOSID",
+    title: "2.8 Virajes con un motor inoperativo",
+    subtitle: "Performance Manual · Section 3 Engine Failure Procedure · CAT.POL.A.210",
+    leftPct: 52,
+    leftTitle: "BANK ANGLE AND LOSS OF GRADIENT",
+    rightTitle: "TAKEOFF PERFORMANCE DURING A TURN",
+    image: pmFig("turn_gradient"),
+    imageAlt: "Loss of climb gradient versus bank angle during a takeoff turn",
+    sourceRef: pm("Section 3 Engine Failure Procedure - Regulation, Take-off Obstacle Clearance; Section 2 Loss of Gradient vs Bank Angle"),
+    cards: [
+      {
+        heading: "Bank angle (CAT.POL.A.210)",
+        bullets: [
+          "Engine failure procedures do not require track changes before the net take-off flight path has achieved a height equal to one half the wingspan but not less than 50 ft above the elevation of the end of the TORA.",
+          "Thereafter, up to a height of 400 ft, the aeroplane is banked by no more than 15°. Above 400 ft height, bank angles greater than 15°, but not more than 25° may be scheduled.",
+          "If obstacle clearance considerations require a turn before reaching clean manoeuvre speed a bank angle of 15° is assumed. Thereafter a bank angle of 25° is assumed.",
+        ],
+      },
+      {
+        heading: "Loss of gradient",
+        bullets: [
+          "All turns induce a loss of gradient depending on the bank angle. For a 15º turn, the loss of gradient is 0,7%.",
+          "Any part of the net take-off flight path in which the aeroplane is banked by more than 15° shall clear all obstacles by a vertical distance of at least 50 ft.",
+        ],
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "The minimum turn height is 56 ft AGL according to CAT.POL.A.210. It is established as general policy a minimum turn height of 100 ft AGL.",
+    },
+  },
+  {
+    comment: "SLIDE VAAF-T2.9: Level-off, acceleration altitude and MCT",
+    eyebrow: EYEBROW,
+    title: "2.9 Nivelación, altitud de aceleración y MCT",
+    subtitle: "Performance Manual · Section 3 Engine Failure Procedure",
+    leftPct: 54,
+    leftTitle: "ACCELERATION WITH ONE ENGINE INOPERATIVE",
+    rightTitle: "ACCELERATION SEGMENT AT THE MINIMUM LEVEL-OFF HEIGHT",
+    image: pmFig("level_off"),
+    imageAlt: "Gross and net takeoff flight paths with the acceleration segment flown at the minimum level-off height above the obstacles",
+    sourceRef: pm("Section 3 Engine Failure Procedure - Take-off Obstacle Clearance, Flight Path in case of Engine Failure"),
+    cards: [
+      {
+        heading: "Level-off and acceleration",
+        bullets: [
+          "Level-off between 400 ft and maximum level-off height.",
+          "The minimum acceleration altitude for one engine inoperative is given in the main output display of the T.O PERF module and at the bottom of the Take-off charts.",
+          "For standardization of operating procedures, the acceleration height used for one engine inoperative is 1500 ft when this value is higher than the acceleration height obtained for obstacle clearance.",
+        ],
+      },
+      {
+        heading: "Assumptions",
+        bullets: [
+          "Engine failure procedures are based on an engine failure one second before V1.",
+          "The take-off thrust time limit used for obstacle analysis is five or ten minutes as specified in the AFM.",
+        ],
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "MCT must be set 10 minutes after take-off thrust application. However, it may be used earlier but never before flap retraction is completed unless extended second segment procedure is used.",
+    },
+  },
+  {
+    comment: "SLIDE VAAF-T2.10: Noise abatement departure procedure",
+    eyebrow: EYEBROW,
+    title: "2.10 Procedimientos de atenuación de ruido (NADP)",
+    subtitle: "Performance Manual · Section 2 Take-off · FCTM PR-NP-SOP-120 · CAT.OP.MPA.130",
+    leftPct: 50,
+    leftTitle: "NOISE ABATEMENT DEPARTURE PROCEDURE",
+    rightTitle: "NADP 1 · NADP 2",
+    image: pmFig("nadp"),
+    imageAlt: "NADP 1 profile (power reduction at or above 800 ft, acceleration at 3000 ft) and NADP 2 profile (acceleration towards green dot at or above 800 ft)",
+    sourceRef: pm("Section 2 Take-off - Noise Abatement Departure Procedure; FCTM PR-NP-SOP-120 Noise Abatement Departure Procedure"),
+    cards: [
+      {
+        heading: "Two methods",
+        bullets: [
+          "NADP 1 intends to reduce noise levels close to the airport. NADP 2 intends to reduce noise levels in areas distant from the airport.",
+          "For both methods, the flight crew must initiate the thrust reduction after the required minimum altitude. The flight crew should not apply NADP during significant turbulence or windshear.",
+        ],
+      },
+      {
+        heading: "Thrust reduction and acceleration altitudes",
+        bullets: [
+          "Thrust reduction altitude is always higher than the minimum acceleration altitude in case of engine failure.",
+          "If the AIP does not specify NADP type, NADP2 shall be performed and the minimum 1EO acceleration altitude will be the applicable thrust reduction and acceleration altitude.",
+          "If the AIP establishes the NADP without the altitudes: NADP1, thrust reduction at the minimum 1EO acceleration altitude and acceleration at airport elevation plus 3000 ft; NADP2, both equal to the minimum 1EO acceleration altitude.",
+        ],
+      },
+    ],
+    alert: {
+      level: "WARNING",
+      text: "In case of a one engine out event, EOSID procedures and minimum altitudes prevail over any noise abatement procedure.",
+    },
+  },
+  {
+    comment: "SLIDE VAAF-T2.11: Engine failure during take-off and EOSID",
+    eyebrow: EYEBROW,
+    title: "2.11 Fallo de motor en el despegue: EOSID",
     subtitle: "Performance Manual · Section 3 Engine Failure Procedure",
     leftPct: 55,
     leftTitle: "FLIGHT PATH IN CASE OF ENGINE FAILURE DURING T.O",
@@ -144,9 +374,70 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE VAAF-T2.5: En-route one engine inoperative",
+    comment: "SLIDE VAAF-T2.12: Standard and straight out EOSID",
     eyebrow: EYEBROW,
-    title: "2.5 Crucero con un motor inoperativo: drift down",
+    title: "2.12 EOSID estándar y en línea recta",
+    subtitle: "Performance Manual · Section 3 Engine Failure Procedure",
+    leftPct: 55,
+    leftTitle: "STANDARD EOSID · STRAIGHT OUT EOSID",
+    rightTitle: "STANDARD EOSID",
+    image: pmFig("eosid_standard"),
+    imageAlt: "Standard EOSID: straight climb to the acceleration altitude, level-off with a turn to the navaid and climb with MCT in the holding pattern; shaded obstacle clearance area",
+    sourceRef: pm("Section 3 Engine Failure Procedure - Standard EOSID, Straight Out EOSID"),
+    cards: [
+      {
+        heading: "Standard EOSID",
+        bullets: [
+          "Climb straight ahead at V2 until the engine out acceleration altitude (ENG OUT ACC) is reached.",
+          "Level off for flap retraction and, at the same time, start a 15° bank turn to the navigation aid specified on the chart.",
+          "Accelerate in level flight to GD, which may be achieved prior to or after reaching the navigation aid. After flap retraction climb with MCT to the altitude required for further action (approach, diversion or holding).",
+          "A bank angle of 25° is assumed only after reaching clean manoeuvre speed. Obstacle clearance is ensured within the shaded area.",
+        ],
+      },
+      {
+        heading: "Straight out EOSID",
+        paragraph:
+          "Climb straight ahead to a point defined by the pilot via FMS at the given distance (always related to the physical begin of the runway) or to the specified holding fix. At the acceleration altitude level off for flap retraction and accelerate to GD. Then resume climb with MCT at least until completion of one cycle in the holding pattern or reaching the MSA or the minimum Holding Altitude, whichever is achieved earlier.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE VAAF-T2.13: Special EOSID and engine failure after diversion point",
+    eyebrow: EYEBROW,
+    title: "2.13 EOSID especial y fallo tras el punto de desvío (EFADP)",
+    subtitle: "Performance Manual · Section 3 Engine Failure Procedure",
+    leftPct: 55,
+    leftTitle: "SPECIAL EOSID · EFADP",
+    rightTitle: "SPECIAL EOSID",
+    image: pmFig("eosid_special"),
+    imageAlt: "Special EOSID: turn at a DME distance towards a holding, with the low and maximum takeoff weight flight paths",
+    sourceRef: pm("Section 3 Engine Failure Procedure - Special EOSID, FMS Navigation Database, EFADP"),
+    cards: [
+      {
+        heading: "Special EOSID",
+        bullets: [
+          "If in case of an engine failure a straight climb out to the level off altitude does not provide required obstacle clearance a Special EOSID will be specified.",
+          "If obstacle clearance considerations require a turn before reaching GD a bank angle of 15° is assumed. Thereafter, a bank angle of 25° is assumed.",
+          "The minimum levels or altitudes of the standard holding patterns as shown on IAC charts are valid only for all engines operating.",
+        ],
+      },
+      {
+        heading: "Engine failure after diversion point (EFADP)",
+        bullets: [
+          "The last point common to both the SID and EOSID is called the Diversion Point (DP). After the DP, the instructions for each SID shall be followed to guarantee obstacle clearance, either by returning to the EOSID or by following a specific route.",
+          "When ATC provides radar vectors, the flight crew may accept them regardless of the instructions. If no instructions are given, the flight crew shall contact ATC and request radar vectors.",
+        ],
+      },
+    ],
+    alert: {
+      level: "CAUTION",
+      text: "If the procedure published in the T.O PERF application (or take-off chart) differs from the FMS database, the T.O PERF application / take-off chart remains the reference.",
+    },
+  },
+  {
+    comment: "SLIDE VAAF-T2.14: En-route one engine inoperative",
+    eyebrow: EYEBROW,
+    title: "2.14 Crucero con un motor inoperativo: drift down",
     subtitle: "Performance Manual · Section 4 Cruise · CAT.POL.A.215",
     leftPct: 55,
     leftTitle: "ONE ENGINE INOPERATIVE (CAT.POL.A.215)",
@@ -173,9 +464,40 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.6: Landing performance",
+    comment: "SLIDE VAAF-T2.15: Depressurization and emergency profile",
     eyebrow: EYEBROW,
-    title: "2.6 Performance de aterrizaje: RLD y distancia en vuelo",
+    title: "2.15 Despresurización: perfil de emergencia y oxígeno",
+    subtitle: "Performance Manual · Section 4 Cruise · CAT.IDE.A.235",
+    leftPct: 52,
+    leftTitle: "DEPRESSURIZATION (CAT.IDE.A.235)",
+    rightTitle: "EMERGENCY PROFILE",
+    image: pmFig("emer_profile"),
+    imageAlt: "Emergency descent profile: from FL390 to FL180, then FL140, FL100 and FL80 against time of depressurization",
+    sourceRef: pm("Section 4 Cruise - Depressurization, Emergency Profile"),
+    cards: [
+      {
+        heading: "Supplemental oxygen",
+        paragraph:
+          "In case of a depressurization the minimum requirements for supplemental oxygen for pressurised aeroplanes during and following an emergency descent are met for all the routes. The aircraft must descend and remain below the profile to comply with the regulatory requirements.",
+      },
+      {
+        heading: "Assumptions",
+        bullets: [
+          "ISA temperature, no wind. In case of in-flight turn back 2.5 minutes are lost for the turn.",
+          "Maximum descent time is 5 minutes from initial FL to FL180 at MMO/VMO, 0.5 minutes from FL180 to FL140 at VMO and 0.5 minutes from FL140 to FL100 at VMO.",
+          "The critical sector of a route is the sector where MORA is greater than 10000 ft.",
+        ],
+      },
+    ],
+    alert: {
+      level: "NOTE",
+      text: "Minimum off-route altitude (MORA) is the minimum obstacle clearance altitude, as provided in the Enroute map, for each airway including a 10 NM width corridor.",
+    },
+  },
+  {
+    comment: "SLIDE VAAF-T2.16: Landing performance",
+    eyebrow: EYEBROW,
+    title: "2.16 Performance de aterrizaje: RLD y distancia en vuelo",
     subtitle: "Performance Manual · Section 5 Landing",
     leftPct: 55,
     leftTitle: "LANDING (SECTION 5)",
@@ -206,9 +528,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE VAAF-T2.7: Contaminated runway",
+    comment: "SLIDE VAAF-T2.17: Contaminated runway",
     eyebrow: EYEBROW,
-    title: "2.7 Pista contaminada",
+    title: "2.17 Pista contaminada",
     subtitle: "Performance Manual · Section 6 Contaminated Runway",
     leftPct: 58,
     leftTitle: "CONTAMINATED RUNWAY (SECTION 6)",
@@ -236,9 +558,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.8: Low visibility operations",
+    comment: "SLIDE VAAF-T2.18: Low visibility operations",
     eyebrow: EYEBROW,
-    title: "2.8 Operaciones con baja visibilidad (LVO)",
+    title: "2.18 Operaciones con baja visibilidad (LVO)",
     subtitle: "Performance Manual · Section 7 Low Visibility Operations",
     leftPct: 55,
     leftTitle: "LVO APPROVAL · RVR LANDING MINIMA",
@@ -269,9 +591,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
 
   // ── B. Cartas IFR ───────────────────────────────────────────────────────
   {
-    comment: "SLIDE VAAF-T2.9: IFR charts general information",
+    comment: "SLIDE VAAF-T2.19: IFR charts general information",
     eyebrow: EYEBROW,
-    title: "2.9 Cartas IFR: información general",
+    title: "2.19 Cartas IFR: información general",
     subtitle: "PDP · IFR Charts · General Information",
     leftPct: 46,
     leftTitle: "IFR CHARTS SUMMARY",
@@ -295,9 +617,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.10: Radar minimum altitude chart",
+    comment: "SLIDE VAAF-T2.20: Radar minimum altitude chart",
     eyebrow: EYEBROW,
-    title: "2.10 Carta de altitudes mínimas radar",
+    title: "2.20 Carta de altitudes mínimas radar",
     subtitle: "PDP · IFR Charts · Radar Minimum Altitude",
     leftPct: 46,
     leftTitle: "RADAR MINIMUM ALTITUDE · ARRIVAL AND DEPARTURE INFORMATION",
@@ -329,9 +651,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE VAAF-T2.11: RNAV STAR chart",
+    comment: "SLIDE VAAF-T2.21: RNAV STAR chart",
     eyebrow: EYEBROW,
-    title: "2.11 Llegadas: carta STAR RNAV",
+    title: "2.21 Llegadas: carta STAR RNAV",
     subtitle: "PDP · IFR Charts · STAR",
     leftPct: 46,
     leftTitle: "STAR = STANDARD ARRIVAL",
@@ -360,9 +682,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.12: SID chart",
+    comment: "SLIDE VAAF-T2.22: SID chart",
     eyebrow: EYEBROW,
-    title: "2.12 Salidas: carta SID y gradiente mínimo",
+    title: "2.22 Salidas: carta SID y gradiente mínimo",
     subtitle: "PDP · IFR Charts · SID",
     leftPct: 46,
     leftTitle: "SID = STANDARD INSTRUMENT DEPARTURE",
@@ -392,9 +714,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.13: Airport chart",
+    comment: "SLIDE VAAF-T2.23: Airport chart",
     eyebrow: EYEBROW,
-    title: "2.13 Carta de aeropuerto",
+    title: "2.23 Carta de aeropuerto",
     subtitle: "PDP · IFR Charts · Airport Charts",
     leftPct: 46,
     leftTitle: "AIRPORT CHARTS",
@@ -422,9 +744,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.14: ILS final approach chart",
+    comment: "SLIDE VAAF-T2.24: ILS final approach chart",
     eyebrow: EYEBROW,
-    title: "2.14 Aproximación ILS: perfil vertical y mínimos",
+    title: "2.24 Aproximación ILS: perfil vertical y mínimos",
     subtitle: "PDP · IFR Charts · ILS or LOC Final Approach",
     leftPct: 38,
     leftTitle: "ILS OR LOC – FINAL APPROACH",
@@ -447,9 +769,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.15: RNAV (GNSS) approach chart",
+    comment: "SLIDE VAAF-T2.25: RNAV (GNSS) approach chart",
     eyebrow: EYEBROW,
-    title: "2.15 Aproximación RNAV (GNSS)",
+    title: "2.25 Aproximación RNAV (GNSS)",
     subtitle: "PDP · IFR Charts · RNAV (GNSS)",
     leftPct: 46,
     leftTitle: "RNAV (GNSS) – INITIAL AND FINAL APPROACH",
@@ -481,9 +803,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
 
   // ── C. Computerized Flight Plan ────────────────────────────────────────
   {
-    comment: "SLIDE VAAF-T2.16: Computerized flight plan structure",
+    comment: "SLIDE VAAF-T2.26: Computerized flight plan structure",
     eyebrow: EYEBROW,
-    title: "2.16 Plan de vuelo computarizado (CFP)",
+    title: "2.26 Plan de vuelo computarizado (CFP)",
     subtitle: "PDP · Computerized Flight Plan",
     leftPct: 46,
     leftTitle: "COMPUTERIZED FLIGHT PLAN",
@@ -510,9 +832,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.17: Fuel planning",
+    comment: "SLIDE VAAF-T2.27: Fuel planning",
     eyebrow: EYEBROW,
-    title: "2.17 Planificación del combustible",
+    title: "2.27 Planificación del combustible",
     subtitle: "PDP · Computerized Flight Plan · Fuel Planning",
     leftPct: 45,
     leftTitle: "HOW TO CALCULATE TOTAL FUEL (Q) FOR THE FLIGHT?",
@@ -534,9 +856,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: "Compare the CFP fuel figures with the MCDU INIT B / FUEL PRED page." },
   },
   {
-    comment: "SLIDE VAAF-T2.18: Ground miles and air miles",
+    comment: "SLIDE VAAF-T2.28: Ground miles and air miles",
     eyebrow: EYEBROW,
-    title: "2.18 Millas terrestres y millas aire (NAM)",
+    title: "2.28 Millas terrestres y millas aire (NAM)",
     subtitle: "PDP · Computerized Flight Plan · Ground Miles & Air Miles",
     leftPct: 38,
     leftTitle: "GROUND MILES & AIR MILES",
@@ -556,9 +878,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.19: Estimated weights",
+    comment: "SLIDE VAAF-T2.29: Estimated weights",
     eyebrow: EYEBROW,
-    title: "2.19 Pesos estimados",
+    title: "2.29 Pesos estimados",
     subtitle: "PDP · Computerized Flight Plan · A/C Estimated Weights",
     leftPct: 40,
     leftTitle: "A/C ESTIMATED WEIGHTS",
@@ -580,9 +902,9 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: "Compare with the MCDU page (INIT B: ZFW, TOW and LW)." },
   },
   {
-    comment: "SLIDE VAAF-T2.20: Navigation log",
+    comment: "SLIDE VAAF-T2.30: Navigation log",
     eyebrow: EYEBROW,
-    title: "2.20 Navigation log y registro en vuelo",
+    title: "2.30 Navigation log y registro en vuelo",
     subtitle: "PDP · Computerized Flight Plan · Navigation Log",
     leftPct: 38,
     leftTitle: "NAVIGATION LOG",
@@ -606,13 +928,19 @@ const VAAF_T2_SLIDES: MccSlideSpec[] = [
   },
 ];
 
+// Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
+const VAAF_T2_SLIDES = insertVideoSlides(VAAF_T2_BASE_SLIDES, [
+  { after: "2.4", suffix: "b", title: "Vídeo: velocidades límite del despegue", video: { youtubeId: "i-zX1QnT6yM", title: "A320 Takeoff Performance - Limiting Speeds (Part 2)", channel: "MindSpaceX Aviation", durationSeconds: 389 } },
+  { after: "2.5", suffix: "b", title: "Vídeo: despegue con temperatura flexible", video: { youtubeId: "cxXVjOF9dRM", title: "A320 Takeoff Performance - FLEX Temperature Takeoff", channel: "MindSpaceX Aviation", durationSeconds: 581 } },
+]);
+
 export const MCC_VAAF_T2: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000402",
   course_id: MCC_COURSE_ID,
   title: "VAAF-T2. Performance y planificación del vuelo (cartas IFR y CFP)",
   slug: "vaaf-t2-performance-planificacion",
-  sequence_order: 25,
-  lesson_order: 25,
+  sequence_order: 32,
+  lesson_order: 32,
   min_seconds: mccLessonMinSeconds(VAAF_T2_SLIDES),
   module_title: MCC_MODULES.VAAF,
   content_html: joinSlides(VAAF_T2_SLIDES),

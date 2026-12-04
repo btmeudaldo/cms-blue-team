@@ -157,4 +157,25 @@ describe("server acknowledged lesson time", () => {
       resumePageIndex: 3,
     });
   });
+
+  it("never resumes past the slides the learner actually completed", () => {
+    const targets = [90, 270, 200, 150];
+    // Tiempo de sobra para las 4, pero solo completó la primera: retoma en la 2 desde cero.
+    expect(restoreSlideProgressFromActiveSeconds(900, targets, 1)).toEqual({
+      completedPages: { 0: true },
+      pageSecondsElapsed: { 0: 90 },
+      resumePageIndex: 1,
+    });
+    // El tiempo sigue siendo un tope: completed_slides no salta diapositivas sin tiempo.
+    expect(restoreSlideProgressFromActiveSeconds(150, targets, 4)).toEqual({
+      completedPages: { 0: true },
+      pageSecondsElapsed: { 0: 90, 1: 60 },
+      resumePageIndex: 1,
+    });
+    // Sin dato guardado (null): comportamiento anterior, solo por tiempo.
+    expect(restoreSlideProgressFromActiveSeconds(360, targets, null)).toEqual(
+      restoreSlideProgressFromActiveSeconds(360, targets),
+    );
+    expect(restoreSlideProgressFromActiveSeconds(900, targets, 0).resumePageIndex).toBe(0);
+  });
 });

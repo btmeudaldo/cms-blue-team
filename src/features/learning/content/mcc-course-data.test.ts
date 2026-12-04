@@ -34,6 +34,13 @@ import { MCC_SIS_03, SIS_03_SLIDE_COUNT } from "./mcc/sis-03";
 import { MCC_SIS_04, SIS_04_SLIDE_COUNT } from "./mcc/sis-04";
 import { MCC_SIS_05, SIS_05_SLIDE_COUNT } from "./mcc/sis-05";
 import { MCC_SIS_06, SIS_06_SLIDE_COUNT } from "./mcc/sis-06";
+import { MCC_SIS_07, SIS_07_SLIDE_COUNT } from "./mcc/sis-07";
+import { MCC_SIS_08, SIS_08_SLIDE_COUNT } from "./mcc/sis-08";
+import { MCC_SIS_09, SIS_09_SLIDE_COUNT } from "./mcc/sis-09";
+import { MCC_SIS_10, SIS_10_SLIDE_COUNT } from "./mcc/sis-10";
+import { MCC_SIS_11, SIS_11_SLIDE_COUNT } from "./mcc/sis-11";
+import { MCC_SIS_12, SIS_12_SLIDE_COUNT } from "./mcc/sis-12";
+import { MCC_SIS_13, SIS_13_SLIDE_COUNT } from "./mcc/sis-13";
 import { MCC_VAAF_T1, VAAF_T1_SLIDE_COUNT } from "./mcc/vaaf-t1";
 import { MCC_VAAF_T2, VAAF_T2_SLIDE_COUNT } from "./mcc/vaaf-t2";
 import { MCC_VAAF_T3, VAAF_T3_SLIDE_COUNT } from "./mcc/vaaf-t3";
@@ -81,12 +88,12 @@ describe("MCC lessons", () => {
     }
   });
 
-  it("expose the 29 active lessons in continuous module order without legacy archive lessons", () => {
+  it("expose the 36 active lessons in continuous module order without legacy archive lessons", () => {
     expect(MCC_LESSONS).toEqual(MCC_PDP_LESSONS);
-    expect(MCC_LESSONS).toHaveLength(29);
+    expect(MCC_LESSONS).toHaveLength(36);
     const orders = MCC_LESSONS.map((l) => l.sequence_order);
     expect(orders).toEqual(Array.from({ length: MCC_PDP_LESSONS.length }, (_, i) => i + 1));
-    expect(Math.max(...orders)).toBe(29);
+    expect(Math.max(...orders)).toBe(36);
     expect(MCC_SOP_02.sequence_order).toBe(MCC_SOP_01.sequence_order + 1);
     expect(
       [
@@ -177,7 +184,7 @@ describe("MCC video embeds", () => {
       ),
       ...["0LmVp6LCW8o", "vPdY8CMpsNo", "Z-ptBJD326M"].map((id): [string, string] => [MCC_SOP_14.content_html, id]),
       ...["LJMR32VH1Jw", "Fb1jpRvIlIU"].map((id): [string, string] => [MCC_SOP_10.content_html, id]),
-      ...["WfErm0rvCXA", "Q74yiAStZ2o"].map((id): [string, string] => [MCC_SIS_04.content_html, id]),
+      ...["WfErm0rvCXA", "Q74yiAStZ2o"].map((id): [string, string] => [MCC_SIS_08.content_html, id]),
       [MCC_SOP_11.content_html, "1YhNBeTBr5U"],
       [MCC_INT_03.content_html, "fxlJtiAfk0E"],
       [MCC_SOP_11.content_html, "8aFtIpZGKFA"],
@@ -349,16 +356,22 @@ describe("SOP-02", () => {
   it("is a computable lesson (2 min/slide) with one flow image per slide", () => {
     expect(MCC_SOP_02.min_seconds).toBe(mccLessonMinSeconds(MCC_SOP_02.content_html));
     expect(slides).toHaveLength(SOP_02_SLIDE_COUNT);
-    for (const slide of slides) {
+    // 2.1: recorte del índice (p.23) hecho desde el editor web y guardado en Supabase Storage.
+    expect(slides[0]).toMatch(
+      /<img src="https:\/\/wkxylgsauhruoopclfwm\.supabase\.co\/storage\/v1\/object\/public\/course-covers\/[0-9a-f-]+\/lessons\/[0-9a-f-]+\.webp"/,
+    );
+    for (const slide of slides.slice(1)) {
       expect(slide).toMatch(/<img src="https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/p0[2-4]\d_flow_patterns\.webp"/);
+    }
+    for (const slide of slides) {
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
   });
 
-  it("covers every flow pattern page of the PDP (p.23–41)", () => {
+  it("covers every flow pattern page of the PDP (p.24–41; p.23 is the web crop on 2.1)", () => {
     const pages = [...MCC_SOP_02.content_html.matchAll(/p0(\d\d)_flow_patterns/g)].map((m) => Number(m[1]));
-    expect(new Set(pages)).toEqual(new Set([23, ...Array.from({ length: 18 }, (_, i) => 24 + i)]));
+    expect(new Set(pages)).toEqual(new Set(Array.from({ length: 18 }, (_, i) => 24 + i)));
   });
 });
 
@@ -738,195 +751,117 @@ describe("SOP-14", () => {
     expect(htmlNoUrls).not.toMatch(/\b(?:iberia|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
   });
 });
-describe("SIS-01", () => {
-  const slides = MCC_SIS_01.content_html.split("<!-- pagebreak -->");
+/** Bloque de sistemas: una lección por sistema (reparto del 3-dic-2026). */
+const SIS_EXCLUDED = /\b(?:iberia|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i;
+const SIS_CASES: {
+  code: string;
+  lesson: typeof MCC_SIS_01;
+  count: number;
+  img: RegExp;
+  check: (html: string) => void;
+}[] = [
+  { code: "SIS-01", lesson: MCC_SIS_01, count: SIS_01_SLIDE_COUNT, img: /fcom_a320_sis_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/12\.14|LD3|Golden Rule/i) },
+  { code: "SIS-02", lesson: MCC_SIS_02, count: SIS_02_SLIDE_COUNT, img: /fcom_a320_sis_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/12\.14|LD3|Golden Rule/i) },
+  { code: "SIS-03", lesson: MCC_SIS_03, count: SIS_03_SLIDE_COUNT, img: /fcom_a320_sis_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/DC BUS Ent/) },
+  { code: "SIS-04", lesson: MCC_SIS_04, count: SIS_04_SLIDE_COUNT, img: /fcom_a320_sis_[a-z_]+\.webp\?v=\d+$/, check: () => undefined },
+  {
+    code: "SIS-05",
+    lesson: MCC_SIS_05,
+    count: SIS_05_SLIDE_COUNT,
+    img: /fcom_a320_sis_[a-z_]+\.webp\?v=\d+$/,
+    check: (h) => {
+      // Cantidades usables del grupo de la variante de referencia, sin ACT (opcional).
+      expect(h).toContain("18 729");
+      expect(h).toContain("5 435");
+      expect(h).not.toMatch(/\bACT\b|Additional Center Tank/);
+    },
+  },
+  { code: "SIS-06", lesson: MCC_SIS_06, count: SIS_06_SLIDE_COUNT, img: /fcom_a320_sis3_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/\b(?:FTIS|ACSC|RPCU)\b|cargo heating|rain repellent/i) },
+  { code: "SIS-07", lesson: MCC_SIS_07, count: SIS_07_SLIDE_COUNT, img: /fcom_a320_sis3_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/\b(?:FTIS|ACSC|RPCU)\b|cargo heating|rain repellent/i) },
+  { code: "SIS-08", lesson: MCC_SIS_08, count: SIS_08_SLIDE_COUNT, img: /fcom_a320_sis4_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/bulk cargo/i) },
+  { code: "SIS-09", lesson: MCC_SIS_09, count: SIS_09_SLIDE_COUNT, img: /fcom_a320_sis4_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/bulk cargo|four\)? full-face|\(or four/i) },
+  {
+    code: "SIS-10",
+    lesson: MCC_SIS_10,
+    count: SIS_10_SLIDE_COUNT,
+    img: /fcom_a320_(sis5_[a-z_]+\.webp\?v=\d+|ewd_cfm\.webp)$/,
+    check: (h) => {
+      expect(h).toContain("CFM56-5B");
+      expect(h).not.toMatch(/LEAP|PW1100/i);
+    },
+  },
+  { code: "SIS-11", lesson: MCC_SIS_11, count: SIS_11_SLIDE_COUNT, img: /fcom_a320_(sis5_[a-z_]+\.webp\?v=\d+|ewd_cfm\.webp)$/, check: (h) => expect(h).not.toMatch(/third MCDU/i) },
+  { code: "SIS-12", lesson: MCC_SIS_12, count: SIS_12_SLIDE_COUNT, img: /fcom_a320_(sis5_[a-z_]+\.webp\?v=\d+|ewd_cfm\.webp)$/, check: (h) => expect(h).not.toMatch(/\bADF\b|\bGLS\b|\bMLS\b|RMP3/i) },
+  {
+    code: "SIS-13",
+    lesson: MCC_SIS_13,
+    count: SIS_13_SLIDE_COUNT,
+    img: /fcom_a320_sis6_[a-z0-9_]+\.webp\?v=\d+$/,
+    check: (h) => expect(h).not.toMatch(/third MCDU|\bADF\b|\bGLS\b|\bMLS\b|BARO\/RADIO|\bRADIO\b(?! NAV)|\bQFE\b|Honeywell|release/i),
+  },
+];
 
-  it("is a computable lesson (2 min/slide) placed right after SOP-14 (SOP → systems)", () => {
-    expect(MCC_SIS_01.min_seconds).toBe(mccLessonMinSeconds(MCC_SIS_01.content_html));
-    expect(slides).toHaveLength(SIS_01_SLIDE_COUNT);
-    expect(SIS_01_SLIDE_COUNT).toBe(15);
-    expect(MCC_SIS_01.sequence_order).toBe(MCC_SOP_14.sequence_order + 1);
+describe("SIS block (one lesson per system)", () => {
+  it("keeps all 13 lessons in order right after SOP-14 and before VAAF-T1", () => {
+    expect(SIS_CASES.map((c) => c.lesson.title.split(".")[0])).toEqual(SIS_CASES.map((c) => c.code));
+    SIS_CASES.forEach((c, i) => {
+      expect(c.lesson.sequence_order).toBe(MCC_SOP_14.sequence_order + 1 + i);
+      expect(c.lesson.module_title).toBe(MCC_MODULES.SYSTEMS);
+    });
+    expect(MCC_VAAF_T1.sequence_order).toBe(MCC_SIS_13.sequence_order + 1);
   });
 
-  it("uses only FCOM figures hosted on Hostalia and keeps the source in the comment", () => {
-    const images = [...MCC_SIS_01.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(SIS_01_SLIDE_COUNT);
-    for (const url of images) {
-      expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_sis_[a-z_]+\.webp\?v=\d+$/);
-    }
-    for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SIS-01\.\d+: [^>]*\| Source: FCOM A320 [^>]*-->/);
-      expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
-      expect(slide).not.toContain("undefined");
-    }
+  it("keeps the IDs of the six original lessons", () => {
+    expect([MCC_SIS_01, MCC_SIS_03, MCC_SIS_06, MCC_SIS_08, MCC_SIS_10, MCC_SIS_13].map((l) => l.id.slice(-3))).toEqual([
+      "201",
+      "202",
+      "203",
+      "204",
+      "205",
+      "206",
+    ]);
   });
 
-  it("applies the CTA-1 corrections and excludes airlines, other types and registrations", () => {
-    const htmlNoUrls = MCC_SIS_01.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
-    expect(htmlNoUrls).not.toMatch(/12\.14|LD3|Golden Rule/i);
-    expect(htmlNoUrls).not.toMatch(/\b(?:iberia|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
-  });
-});
-describe("SIS-02", () => {
-  const slides = MCC_SIS_02.content_html.split("<!-- pagebreak -->");
+  for (const c of SIS_CASES) {
+    describe(c.code, () => {
+      const slides = c.lesson.content_html.split("<!-- pagebreak -->");
+      const htmlNoUrls = c.lesson.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
 
-  it("is a computable lesson (2 min/slide) placed right after SIS-01", () => {
-    expect(MCC_SIS_02.min_seconds).toBe(mccLessonMinSeconds(MCC_SIS_02.content_html));
-    expect(slides).toHaveLength(SIS_02_SLIDE_COUNT);
-    expect(SIS_02_SLIDE_COUNT).toBe(15);
-    expect(MCC_SIS_02.sequence_order).toBe(MCC_SIS_01.sequence_order + 1);
-  });
+      it("is a computable lesson", () => {
+        expect(c.lesson.min_seconds).toBe(mccLessonMinSeconds(c.lesson.content_html));
+        expect(slides).toHaveLength(c.count);
+      });
 
-  it("uses only FCOM figures hosted on Hostalia and keeps the source in the comment", () => {
-    const images = [...MCC_SIS_02.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(SIS_02_SLIDE_COUNT);
-    for (const url of images) {
-      expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_sis_[a-z_]+\.webp\?v=\d+$/);
-    }
-    for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SIS-02\.\d+: [^>]*\| Source: FCOM A320 [^>]*-->/);
-      expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
-      expect(slide).not.toContain("undefined");
-    }
-  });
+      it("uses only FCOM figures hosted on Hostalia and keeps the source in the comment", () => {
+        const images = [...c.lesson.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
+        expect(images).toHaveLength(c.count - lessonVideoCount(c.lesson.content_html));
+        for (const url of images) {
+          expect(url.startsWith("https://www.blueteam.es/elearning/media/mcc/pdp/")).toBe(true);
+          expect(url).toMatch(c.img);
+        }
+        const commentRe = new RegExp(`<!-- SLIDE ${c.code}\\.\\d+[bc]?: [^>]*\\| Source: FCOM A320 [^>]*-->`);
+        for (const slide of slides) {
+          expect(slide).toMatch(commentRe);
+          expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
+          expect(slide).not.toContain("undefined");
+        }
+      });
 
-  it("uses the EC-ILQ usable fuel figures, no ACT, and excludes airlines, other types and registrations", () => {
-    const htmlNoUrls = MCC_SIS_02.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
-    expect(htmlNoUrls).toContain("18 729");
-    expect(htmlNoUrls).toContain("5 435");
-    expect(htmlNoUrls).not.toMatch(/\bACT\b|Additional Center Tank/);
-    expect(htmlNoUrls).not.toMatch(/\b(?:iberia|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
-  });
-});
-
-describe("SIS-03", () => {
-  const slides = MCC_SIS_03.content_html.split("<!-- pagebreak -->");
-
-  it("is a computable lesson (2 min/slide) placed right after SIS-02", () => {
-    expect(MCC_SIS_03.min_seconds).toBe(mccLessonMinSeconds(MCC_SIS_03.content_html));
-    expect(slides).toHaveLength(SIS_03_SLIDE_COUNT);
-    expect(MCC_SIS_03.sequence_order).toBe(MCC_SIS_02.sequence_order + 1);
-    expect(MCC_SIS_03.module_title).toBe(MCC_MODULES.SYSTEMS);
-  });
-
-  it("uses only FCOM figures hosted on Hostalia and keeps the source in the comment", () => {
-    const images = [...MCC_SIS_03.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(SIS_03_SLIDE_COUNT);
-    for (const url of images) {
-      expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_sis3_[a-z_]+\.webp\?v=\d+$/);
-    }
-    for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SIS-03\.\d+: [^>]*\| Source: FCOM A320 [^>]*-->/);
-      expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
-      expect(slide).not.toContain("undefined");
-    }
-  });
-
-  it("excludes optional equipment, airlines, other types and registrations", () => {
-    const htmlNoUrls = MCC_SIS_03.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
-    expect(htmlNoUrls).not.toMatch(/\b(?:FTIS|ACSC|RPCU)\b|cargo heating|rain repellent/i);
-    expect(htmlNoUrls).not.toMatch(/\b(?:iberia|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
-  });
-});
-
-describe("SIS-04", () => {
-  const slides = MCC_SIS_04.content_html.split("<!-- pagebreak -->");
-
-  it("is a computable lesson (2 min/slide) placed right after SIS-03", () => {
-    expect(MCC_SIS_04.min_seconds).toBe(mccLessonMinSeconds(MCC_SIS_04.content_html));
-    expect(slides).toHaveLength(SIS_04_SLIDE_COUNT);
-    expect(MCC_SIS_04.sequence_order).toBe(MCC_SIS_03.sequence_order + 1);
-    expect(MCC_SIS_04.module_title).toBe(MCC_MODULES.SYSTEMS);
-  });
-
-  it("uses only FCOM figures hosted on Hostalia and keeps the source in the comment", () => {
-    const images = [...MCC_SIS_04.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(SIS_04_SLIDE_COUNT - lessonVideoCount(MCC_SIS_04.content_html));
-    for (const url of images) {
-      expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_sis4_[a-z_]+\.webp\?v=\d+$/);
-    }
-    for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SIS-04\.\d+[bc]?: [^>]*\| Source: FCOM A320 [^>]*-->/);
-      expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
-      expect(slide).not.toContain("undefined");
-    }
-  });
-
-  it("excludes optional equipment, airlines, other types and registrations", () => {
-    const htmlNoUrls = MCC_SIS_04.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
-    expect(htmlNoUrls).not.toMatch(/bulk cargo|four\)? full-face|\(or four/i);
-    expect(htmlNoUrls).not.toMatch(/\b(?:iberia|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
-  });
-});
-
-describe("SIS-05", () => {
-  const slides = MCC_SIS_05.content_html.split("<!-- pagebreak -->");
-
-  it("is a computable lesson (2 min/slide) placed right after SIS-04", () => {
-    expect(MCC_SIS_05.min_seconds).toBe(mccLessonMinSeconds(MCC_SIS_05.content_html));
-    expect(slides).toHaveLength(SIS_05_SLIDE_COUNT);
-    expect(MCC_SIS_05.sequence_order).toBe(MCC_SIS_04.sequence_order + 1);
-    expect(MCC_SIS_05.module_title).toBe(MCC_MODULES.SYSTEMS);
-  });
-
-  it("uses only FCOM figures hosted on Hostalia and keeps the source in the comment", () => {
-    const images = [...MCC_SIS_05.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(SIS_05_SLIDE_COUNT);
-    for (const url of images) {
-      expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_(sis5_[a-z_]+\.webp\?v=\d+|ewd_cfm\.webp)$/);
-    }
-    for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SIS-05\.\d+: [^>]*\| Source: FCOM A320 [^>]*-->/);
-      expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
-      expect(slide).not.toContain("undefined");
-    }
-  });
-
-  it("is CFM56-5B only and excludes optional equipment, airlines, other types and registrations", () => {
-    const htmlNoUrls = MCC_SIS_05.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
-    expect(htmlNoUrls).toContain("CFM56-5B");
-    expect(htmlNoUrls).not.toMatch(/LEAP|PW1100|third MCDU|\bADF\b|\bGLS\b|\bMLS\b|RMP3/i);
-    expect(htmlNoUrls).not.toMatch(/\b(?:iberia|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
-  });
-});
-
-describe("SIS-06", () => {
-  const slides = MCC_SIS_06.content_html.split("<!-- pagebreak -->");
-
-  it("is a computable lesson (2 min/slide) placed right after SIS-05", () => {
-    expect(MCC_SIS_06.min_seconds).toBe(mccLessonMinSeconds(MCC_SIS_06.content_html));
-    expect(slides).toHaveLength(SIS_06_SLIDE_COUNT);
-    expect(MCC_SIS_06.sequence_order).toBe(MCC_SIS_05.sequence_order + 1);
-    expect(MCC_SIS_06.module_title).toBe(MCC_MODULES.SYSTEMS);
-  });
-
-  it("uses only FCOM figures hosted on Hostalia and keeps the source in the comment", () => {
-    const images = [...MCC_SIS_06.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(SIS_06_SLIDE_COUNT);
-    for (const url of images) {
-      expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_sis6_[a-z0-9_]+\.webp\?v=\d+$/);
-    }
-    for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE SIS-06\.\d+: [^>]*\| Source: FCOM A320 [^>]*-->/);
-      expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
-      expect(slide).not.toContain("undefined");
-    }
-  });
-
-  it("excludes optional equipment, airlines, other types and registrations", () => {
-    const htmlNoUrls = MCC_SIS_06.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
-    expect(htmlNoUrls).not.toMatch(/third MCDU|\bADF\b|\bGLS\b|\bMLS\b|BARO\/RADIO|\bRADIO\b(?! NAV)|\bQFE\b|Honeywell|release/i);
-    expect(htmlNoUrls).not.toMatch(/\b(?:iberia|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
-  });
+      it("excludes optional equipment, airlines, other types and registrations", () => {
+        c.check(htmlNoUrls);
+        expect(htmlNoUrls).not.toMatch(SIS_EXCLUDED);
+      });
+    });
+  }
 });
 
 describe("VAAF-T1", () => {
   const slides = MCC_VAAF_T1.content_html.split("<!-- pagebreak -->");
 
-  it("is a computable lesson (2 min/slide) placed right after SIS-06 in the VAAF module", () => {
+  it("is a computable lesson (2 min/slide) placed right after SIS-13 in the VAAF module", () => {
     expect(MCC_VAAF_T1.min_seconds).toBe(mccLessonMinSeconds(MCC_VAAF_T1.content_html));
     expect(slides).toHaveLength(VAAF_T1_SLIDE_COUNT);
-    expect(MCC_VAAF_T1.sequence_order).toBe(MCC_SIS_06.sequence_order + 1);
+    expect(MCC_VAAF_T1.sequence_order).toBe(MCC_SIS_13.sequence_order + 1);
     expect(MCC_VAAF_T1.module_title).toBe(MCC_MODULES.VAAF);
   });
 
@@ -966,14 +901,14 @@ describe("VAAF-T2", () => {
 
   it("uses only figures hosted on Hostalia and keeps the source in the comment", () => {
     const images = [...MCC_VAAF_T2.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(VAAF_T2_SLIDE_COUNT);
+    expect(images).toHaveLength(VAAF_T2_SLIDE_COUNT - lessonVideoCount(MCC_VAAF_T2.content_html));
     for (const url of images) {
       expect(url).toMatch(
-        /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(vaaf2|sis[46])_[a-z0-9_]+\.webp\?v=\d+|p\d{3}_(ifr_charts|computerized_flight_plan)\.webp\?v=\d+)$/,
+        /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(vaaf2|sis[456])_[a-z0-9_]+\.webp\?v=\d+|p\d{3}_(ifr_charts|computerized_flight_plan)\.webp\?v=\d+)$/,
       );
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE VAAF-T2\.\d+: [^>]*\| Source: (Performance Manual|PDP Jan 2024) [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T2\.\d+[bc]?: [^>]*\| Source: (Performance Manual|PDP Jan 2024) [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -998,14 +933,14 @@ describe("VAAF-T3", () => {
 
   it("uses only figures hosted on Hostalia and keeps the source in the comment", () => {
     const images = [...MCC_VAAF_T3.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(VAAF_T3_SLIDE_COUNT);
+    expect(images).toHaveLength(VAAF_T3_SLIDE_COUNT - lessonVideoCount(MCC_VAAF_T3.content_html));
     for (const url of images) {
       expect(url).toMatch(
         /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(sis|sis4|sis6|int)_[a-z0-9_]+\.webp\?v=\d+|p5\d{2}_elements_of_aerodynamics\.webp|p600_elements_of_aerodynamics\.webp)$/,
       );
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE VAAF-T3\.\d+: [^>]*\| Source: PDP Jan 2024 UPRT [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T3\.\d+[bc]?: [^>]*\| Source: (PDP Jan 2024 UPRT|FCTM) [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -1030,14 +965,14 @@ describe("VAAF-T4", () => {
 
   it("uses only figures hosted on Hostalia and keeps the source in the comment", () => {
     const images = [...MCC_VAAF_T4.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(VAAF_T4_SLIDE_COUNT);
+    expect(images).toHaveLength(VAAF_T4_SLIDE_COUNT - lessonVideoCount(MCC_VAAF_T4.content_html));
     for (const url of images) {
       expect(url).toMatch(
-        /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(sis5|int)_[a-z0-9_]+\.webp\?v=\d+|p6\d{2}_(airplane_upset_recovery_techniques|extreme_attitude_training)\.webp)$/,
+        /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/(fcom_a320_(sis|sis5|int)_[a-z0-9_]+\.webp\?v=\d+|p6\d{2}_(airplane_upset_recovery_techniques|extreme_attitude_training)\.webp)$/,
       );
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE VAAF-T4\.\d+: [^>]*\| Source: PDP Jan 2024 UPRT [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T4\.\d+[bc]?: [^>]*\| Source: (PDP Jan 2024 UPRT|FCTM) [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }
@@ -1098,14 +1033,14 @@ describe("VAAF-T6", () => {
 
   it("uses only figures hosted on Hostalia and keeps the FCTM source in the comment", () => {
     const images = [...MCC_VAAF_T6.content_html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]);
-    expect(images).toHaveLength(VAAF_T6_SLIDE_COUNT);
+    expect(images).toHaveLength(VAAF_T6_SLIDE_COUNT - lessonVideoCount(MCC_VAAF_T6.content_html));
     for (const url of images) {
       expect(url).toMatch(
         /^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/fcom_a320_((vaaf6|sis|sis4|sis5|sis6|int)_[a-z0-9_]+|ewd_cfm)\.webp\?v=\d+$/,
       );
     }
     for (const slide of slides) {
-      expect(slide).toMatch(/<!-- SLIDE VAAF-T6\.\d+: [^>]*\| Source: FCTM [^>]*-->/);
+      expect(slide).toMatch(/<!-- SLIDE VAAF-T6\.\d+[bc]?: [^>]*\| Source: FCTM [^>]*-->/);
       expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
       expect(slide).not.toContain("undefined");
     }

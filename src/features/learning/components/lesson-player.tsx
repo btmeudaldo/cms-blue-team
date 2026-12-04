@@ -20,6 +20,7 @@ import {
   getVideoSaveTokenAction,
   heartbeatLessonAction,
   pauseLessonAction,
+  saveSlideProgressAction,
   saveVideoProgressAction,
   saveVideoProgressOnUnload,
   resumeLessonAction,
@@ -149,6 +150,7 @@ export function LessonPlayer({
   const completingRef = useRef(false);
   const hasUserScrolledRef = useRef(true);
   const hasHydratedServerProgressRef = useRef(false);
+  const savedSlidesRef = useRef(0);
   const prevLessonIdRef = useRef(lessonId);
 
   const [serverProgress, setServerProgress] = useState<LessonProgress | null>(
@@ -517,10 +519,12 @@ export function LessonPlayer({
     )
       return;
     hasHydratedServerProgressRef.current = true;
+    savedSlidesRef.current = serverProgress.completed_slides ?? 0;
     if (serverProgress.active_seconds > 0) {
       const restored = restoreSlideProgressFromActiveSeconds(
         serverProgress.active_seconds,
         slideTargets,
+        serverProgress.completed_slides,
       );
       setCompletedPages((prev) => ({ ...restored.completedPages, ...prev }));
       setPageSecondsElapsed((prev) => {
@@ -541,6 +545,29 @@ export function LessonPlayer({
     lessonId,
     totalLessonPages,
     slideTargets,
+  ]);
+
+  // Guarda en el servidor cuántas diapositivas lleva completadas en orden, para retomar ahí
+  // (y no donde diga el tiempo total) al volver a entrar.
+  const completedSlidesInOrder = useMemo(() => {
+    let count = 0;
+    while (count < totalLessonPages && completedPages[count]) count++;
+    return count;
+  }, [completedPages, totalLessonPages]);
+  useEffect(() => {
+    if (totalLessonPages <= 1 || isStaffFastTimer) return;
+    if (isAlreadyCompleted || isCompletedSuccess) return;
+    if (!hasHydratedServerProgressRef.current) return;
+    if (completedSlidesInOrder <= savedSlidesRef.current) return;
+    savedSlidesRef.current = completedSlidesInOrder;
+    void saveSlideProgressAction(lessonId, completedSlidesInOrder).catch(() => {});
+  }, [
+    completedSlidesInOrder,
+    totalLessonPages,
+    isStaffFastTimer,
+    isAlreadyCompleted,
+    isCompletedSuccess,
+    lessonId,
   ]);
 
   // Per-slide countdown timer when lesson has multiple pages
@@ -2110,12 +2137,12 @@ export function LessonPlayer({
                     }
                     const rect = trigger.getBoundingClientRect();
                     const snap = { top: rect.top, bottom: rect.bottom, left: rect.left, width: rect.width };
-                    if (activeGlossary?.pinned && activeGlossary.entry.term !== entry.term) return;
+                    if (activeGlossary?.pinned && activeGlossary.entry !== entry) return;
                     const delay = activeGlossary ? 0 : 120;
                     if (glossaryOpenTimerRef.current) clearTimeout(glossaryOpenTimerRef.current);
                     glossaryOpenTimerRef.current = setTimeout(() => {
                       setActiveGlossary((prev) =>
-                        prev?.pinned && prev.entry.term !== entry.term
+                        prev?.pinned && prev.entry !== entry
                           ? prev
                           : { entry, rect: snap, pinned: prev?.pinned ?? false },
                       );
@@ -2166,7 +2193,7 @@ export function LessonPlayer({
                       clearGlossaryTimers();
                       const rect = trigger.getBoundingClientRect();
                       setActiveGlossary((prev) =>
-                        prev?.pinned && prev.entry.term === entry.term
+                        prev?.pinned && prev.entry === entry
                           ? null
                           : {
                               entry,
