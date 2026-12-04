@@ -13,6 +13,8 @@
  * marcas); a la izquierda, el texto FCOM literal en inglés que la explica.
  * Sin equipos opcionales: DC BUS Ent / TR Entertainment (IFE) tapados en los esquemas (scratch/mk_sis03_mask_ent.py),
  * sin COMMERCIAL pb ni galley pb en los recortes del panel, y sin in-seat power ni IFE en el texto del galley.
+ * Criterio 4-dic: la tabla de 3.10 añade COMMERCIAL pb (opcional, la figura completa ya lo muestra); para que quepa, la
+ * fila IDG se acorta (la protección y el aviso de los 3 s se quitan aquí; «guarded» sigue en 3.12).
  * Sin repetir: la generación de emergencia (RAT, EMER GEN, MAN ON y FAULT) está en SOP-12 y la configuración de humo
  * en SOP-13; aquí solo la arquitectura y las reconfiguraciones que esas lecciones no tratan.
  * Arquitectura: docs/mcc/08_ARQUITECTURA_PDP.md.
@@ -348,13 +350,14 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
       headers: ["Control", "Function"],
       rows: [
         ["BAT 1(2) pb-sw", "Controls the operation of the corresponding battery charge limiter."],
-        ["IDG 1(2) pb-sw (guarded)", "Disconnects the IDG from its driveshaft: only maintenance personnel can reconnect it. Maintaining it during more than 3 s may damage the IDG disconnection mechanism."],
+        ["IDG 1(2) pb-sw", "Disconnects the IDG: only maintenance can reconnect it."],
         ["GEN 1(2) pb-sw", "The generator field is energized and the line contactor closes if electrical parameters are normal."],
         ["APU GEN pb-sw", "The line contactor closes if parameters are normal and the EXT PWR line contactor is open."],
         ["BUS TIE pb", "The bus tie contactors automatically open or close to maintain power supply to both AC BUS 1 and 2."],
         ["AC ESS FEED pb", "Normal: AC ESS BUS supplied by AC BUS 1. ALTN: supplied by AC BUS 2."],
         ["GALLEY / GALY & CAB pb", "FAULT: the load on any generator is more than 100 % of rated output."],
         ["EXT PWR pb", "When pressed, the external power line contactor closes."],
+        ["COMMERCIAL pb", "(Opcional) OFF: switches off all commercial loads."],
       ],
     },
   },

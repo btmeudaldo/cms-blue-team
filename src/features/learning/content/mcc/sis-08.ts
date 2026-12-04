@@ -214,7 +214,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 62,
     leftTitle: "SPEED BRAKE CONTROL (DSC-27-10-20 · 27-20-30)",
     rightTitle: "SPEEDBRAKE LEVER",
-    image: fig("speedbrake_lever"),
+    image: `${IMG_BASE}/fcom_a320_sis4_speedbrake_lever.webp?v=1795800001`,
     imageAlt: "SPEED BRAKE lever on the pedestal with RET, 1/2 and FULL positions and the GND SPLR armed position",
     sourceRef: src("DSC-27-10-20 Speed Brake Control / DSC-27-20-30 Pedestal"),
     cards: [
@@ -398,7 +398,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
         ["(1) FLAP", "Appears when slats or flaps are not fully retracted. White: in the selected position. Cyan: in transit. Amber: both relevant hydraulic systems down, wingtip brakes on, or a slat/flap fault."],
         ["(2) Lever position", "“0”, “1 + F”, “1”, “2”, “3” or “FULL”. Green: in the selected position. Cyan: in transit. “S (F) LOCKED” amber with an ECAM caution when the wingtip brakes are applied. “A-LOCK” pulses cyan when the slat alpha/speed-lock function is active."],
         ["(3) Position indexes", "White points: selectable positions. Not displayed in clean configuration."],
-        ["(4) Actual position", "Green triangles; amber in the same cases as the FLAP legend."],
+        ["(4) Actual position", "Green triangles; amber in the same cases as the FLAP legend. (6) “S” and “F”: same colours."],
         ["(5) Selected position", "Blue triangles: the position the pilot has selected."],
       ],
     },

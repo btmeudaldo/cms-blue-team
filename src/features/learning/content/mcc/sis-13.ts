@@ -9,9 +9,10 @@
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Fuente: FCOM 23MAR26 DSC-22_20-20-10-25 (Controls and Indicators - MCDU - Page Description), solo bloques del
- * grupo de la variante de referencia. La variante de cada figura se ha comprobado con `scratch/fcom_fig_applic.py`; en RADIO NAV se han
- * tapado las líneas de ADF, en PERF APPR se han recortado las casillas BARO/RADIO y en ARRIVAL se han eliminado
- * GLS07 y LPV-LP/(SLS) (equipos opcionales).
+ * grupo de la variante de referencia. La variante de cada figura se ha comprobado con `scratch/fcom_fig_applic.py`; en ARRIVAL
+ * se han eliminado GLS07 y LPV-LP/(SLS) (equipos opcionales no relevantes).
+ * Criterio 4-dic: curso general; los opcionales relevantes para el MCC se incluyen marcados «opcional, si está
+ * instalado». RADIO NAV vuelve a mostrar ADF/BFO (el simulador Entrol A32 lleva ADF) y PERF APPR las casillas BARO/RADIO.
  * Sin repetir: la secuencia de preparación del FMGS (orden de entrada de datos y comprobaciones) está en SOP-03; el
  * briefing de salida, en SOP-06. Aquí se explica qué muestra cada página del MCDU y para qué sirve.
  */
@@ -790,8 +791,8 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 55,
     leftTitle: "PERF APPR PAGE",
     rightTitle: "APPR",
-    image: fig("perf_appr"),
-    imageAlt: "PERF APPR page for an ILS and a VOR approach: QNH, TEMP, MAG WIND, TRANS ALT, VAPP, F, S, green dot, VLS, MDA, DH and LDG CONF",
+    image: `${IMG_BASE}/fcom_a320_sis6_perf_appr.webp?v=1795800002`,
+    imageAlt: "PERF APPR page for an ILS and a VOR approach: QNH, TEMP, MAG WIND, TRANS ALT, VAPP, F, S, green dot, VLS, MDA, DH and LDG CONF, or BARO and RADIO fields (optional, marked by Airbus)",
     sourceRef: src("PERF APPR Page"),
     cards: [
       {
@@ -801,6 +802,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
           "[3L] MAG WIND: the magnetic wind in knots at the destination.",
           "[5L] VAPP = VLS + 5 + 1/3 of the headwind components (1/3 of the headwind component is limited to 15 kt).",
           "[2R] MDA · [3R] DH: for a CAT II or CAT III approach, the flight crew inserts the decision height. The system will accept an entry of NO, NODH or NO DH.",
+          "[2R] MDA/MDH or BARO · [3R] DH or RADIO (BARO/RADIO opcional, si está instalado): the DH or RADIO range is 0 to 700 ft.",
           "[4R] CONF 3 · [5R] FULL: CONF FULL is the default landing configuration.",
         ],
       },
@@ -874,8 +876,8 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 52,
     leftTitle: "RADIO NAV PAGE",
     rightTitle: "RADIO NAV",
-    image: fig("rad_nav"),
-    imageAlt: "RADIO NAV page: VOR1 and VOR2 identifiers, frequencies and courses, LS ident and frequency, CRS and SLOPE",
+    image: `${IMG_BASE}/fcom_a320_sis6_rad_nav.webp?v=1795800002`,
+    imageAlt: "RADIO NAV page: VOR1 and VOR2 identifiers, frequencies and courses, LS ident and frequency, CRS and SLOPE, ADF1 and ADF2 frequencies and ADF1 BFO prompt (optional, marked by Airbus)",
     sourceRef: src("RADIO NAV Page"),
     cards: [
       {
@@ -890,6 +892,11 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
           "[4L] CRS SLOPE: if the flight crew manually tunes an ILS by its frequency and does not enter the course, the flight crew will not be able to arm approach modes.",
           "When tuning manually, the operator should use the ident, rather than the frequency, unless the NAVAID is not in the database.",
         ],
+      },
+      {
+        heading: "ADF (opcional, si está instalado; lo tiene el simulador)",
+        paragraph:
+          "Line 5 ADF1/FREQ - FREQ/ADF2: the flight crew can use the ident or the frequency to manually tune the ADF. Line 6 ADF1 BFO - BFO ADF2: one press puts the ADF in BFO mode.",
       },
     ],
   },
@@ -960,8 +967,10 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
     cards: [
       {
         heading: "General",
-        paragraph:
+        bullets: [
           "The system automatically displays this page at power up, but the pilot may also call it up by pressing the DATA key on the MCDU console.",
+          "Nota: la figura es un ejemplo del FCOM con motor CFM56-5A1; en el avión del curso, [1L] muestra CFM56-5B.",
+        ],
       },
       {
         heading: "Key fields",
@@ -1002,7 +1011,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
         heading: "SELECTED NAVAIDS",
         bullets: [
           "Line 1: the NAVAID tuned for display purposes, and the tuning mode (AUTO, MAN, or RMP). Lines 2–3: the NAVAIDs tuned for the calculation of the FMGC position.",
-          "[1R] to [4R] DESELECT: once deselected, the NAVAID can no longer be tuned manually, nor autotuned for the rest of the flight; cleared by CLR or upon transition to the done or preflight phase. [6L]: select or deselect the GPS for position computation.",
+          "[1R] to [4R] DESELECT: once deselected, the NAVAID can no longer be tuned manually, nor autotuned for the rest of the flight; cleared by CLR or upon transition to the done or preflight phase. [6L]: select or deselect the GPS for position computation. (Nota: en la figura del FCOM, SELECT *GPS aparece en [5L] y RETURN en [6L].)",
         ],
       },
     ],

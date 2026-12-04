@@ -335,15 +335,16 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE SIS-09.11: A/SKID & N/W STRG switch",
+    // Criterio 4-dic: BRK FAN es opcional (GEN-IFIT: Yes en el grupo de referencia) y relevante para el MCC (SOP-02/05/08).
+    comment: "SLIDE SIS-09.11: A/SKID & N/W STRG switch and BRK FAN pb-sw",
     eyebrow: EYEBROW,
-    title: "9.11 Interruptor A/SKID & N/W STRG",
+    title: "9.11 Interruptor A/SKID & N/W STRG y pulsador BRK FAN",
     subtitle: "ATA 32 · Center Instrument Panel",
     leftPct: 60,
-    leftTitle: "A/SKID & N/W STRG SW (DSC-32-30-20)",
-    rightTitle: "A/SKID & N/W STRG",
-    image: fig("askid_sw"),
-    imageAlt: "A/SKID & N/W STRG switch (1) with ON and OFF positions on the center instrument panel",
+    leftTitle: "A/SKID & N/W STRG SW · BRK FAN (DSC-32-30-20)",
+    rightTitle: "A/SKID & N/W STRG · BRK FAN",
+    image: `${IMG_BASE}/fcom_a320_sis4_askid_brkfan.webp?v=1795800003`,
+    imageAlt: "A/SKID & N/W STRG switch (1) with ON and OFF positions, and BRK FAN pushbutton (4) with HOT and ON lights, on the center instrument panel",
     sourceRef: src("DSC-32-30-20 Center Instrument Panel"),
     cards: [
       {
@@ -359,6 +360,13 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
           "The yellow hydraulic system supplies pressure to the brakes.",
           "Antiskid is deactivated. The pilot must refer to the triple indicator to limit brake pressure and avoid locking a wheel.",
           "Nosewheel steering is lost. Differential braking remains available through the pedals.",
+        ],
+      },
+      {
+        heading: "(4) BRK FAN pb-sw (opcional, si está instalado)",
+        bullets: [
+          "ON light: the brake fans run if the lefthand main landing gear is down and locked. Off: the brake fans stop.",
+          "HOT light: this amber light comes on when the brakes get too hot (a caution appears on ECAM, also).",
         ],
       },
     ],

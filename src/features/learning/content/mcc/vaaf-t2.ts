@@ -218,7 +218,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
         ],
       },
     ],
-    alert: { level: "NOTE", text: "Aircraft defects may also require corrections as indicated in the MEL/CDL." },
+    alert: { level: "NOTE", text: "(1) Corrections are valid only for an OAT &lt; 10 °C. Aircraft defects may also require corrections as indicated in the MEL/CDL." },
   },
   {
     comment: "SLIDE VAAF-T2.7: Standard take-off flight path",

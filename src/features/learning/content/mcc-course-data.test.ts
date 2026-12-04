@@ -791,13 +791,23 @@ const SIS_CASES: {
     },
   },
   { code: "SIS-11", lesson: MCC_SIS_11, count: SIS_11_SLIDE_COUNT, img: /fcom_a320_(sis5_[a-z_]+\.webp\?v=\d+|ewd_cfm\.webp)$/, check: (h) => expect(h).not.toMatch(/third MCDU/i) },
-  { code: "SIS-12", lesson: MCC_SIS_12, count: SIS_12_SLIDE_COUNT, img: /fcom_a320_(sis5_[a-z_]+\.webp\?v=\d+|ewd_cfm\.webp)$/, check: (h) => expect(h).not.toMatch(/\bADF\b|\bGLS\b|\bMLS\b|RMP3/i) },
+  { code: "SIS-12", lesson: MCC_SIS_12, count: SIS_12_SLIDE_COUNT, img: /fcom_a320_(sis5_[a-z_]+\.webp\?v=\d+|ewd_cfm\.webp)$/, check: (h) => {
+      // Criterio 4-dic: ADF/BFO e ISIS son opcionales relevantes (los lleva el simulador) y van marcados.
+      expect(h).not.toMatch(/\bGLS\b|\bMLS\b|RMP3/i);
+      expect(h).toMatch(/ADF key · BFO key \(opcional, si está instalado/);
+      expect(h).toMatch(/12\.8 ISIS[\s\S]*opcional, si está instalado/);
+    } },
   {
     code: "SIS-13",
     lesson: MCC_SIS_13,
     count: SIS_13_SLIDE_COUNT,
     img: /fcom_a320_sis6_[a-z0-9_]+\.webp\?v=\d+$/,
-    check: (h) => expect(h).not.toMatch(/third MCDU|\bADF\b|\bGLS\b|\bMLS\b|BARO\/RADIO|\bRADIO\b(?! NAV)|\bQFE\b|Honeywell|release/i),
+    check: (h) => {
+      // Criterio 4-dic: ADF y BARO/RADIO se incluyen marcados como opcionales.
+      expect(h).not.toMatch(/third MCDU|\bGLS\b|\bMLS\b|\bQFE\b|Honeywell|release/i);
+      expect(h).toMatch(/ADF \(opcional, si está instalado/);
+      expect(h).toMatch(/BARO\/RADIO opcional, si está instalado/);
+    },
   },
 ];
 
@@ -884,7 +894,9 @@ describe("VAAF-T1", () => {
     const htmlNoUrls = MCC_VAAF_T1.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
     expect(htmlNoUrls).toContain("73 500 kg");
     expect(htmlNoUrls).toContain("177 kt");
-    expect(htmlNoUrls).not.toMatch(/\bGLS\b|\bMLS\b|\bHUD\b|DERATE|brake fans|rain repellent|\bQFE\b|Thrust Bump|\bSLS\b/i);
+    // Criterio 4-dic: los brake fans (opcional relevante, también en SOP) se permiten en la limitación literal.
+    expect(htmlNoUrls).not.toMatch(/\bGLS\b|\bMLS\b|\bHUD\b|DERATE|rain repellent|\bQFE\b|Thrust Bump|\bSLS\b/i);
+    expect(htmlNoUrls).toContain("Maximum brake temperature for takeoff (brake fans off): 300 °C.");
     expect(htmlNoUrls).not.toMatch(/\b(?:iberia|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
   });
 });

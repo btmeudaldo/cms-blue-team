@@ -4,7 +4,8 @@
  * Reparto del 3-dic-2026: una lección por sistema. Diapositivas 1.1–1.4 de la antigua SIS-01,
  * sin cambios de texto. Fuente: FCOM 23MAR26 DSC-20 (Aircraft General).
  * Etapa 6 (3-dic-2026): 1.5–1.10 nuevas (DSC-20-40/50, DSC-25-10-30, DSC-33). Figuras con lo opcional
- * tapado: GLS/MLS en la geometría de aproximación; marca y posiciones 1/2 de NAV & LOGO en EXT LT.
+ * tapado: GLS/MLS en la geometría de aproximación. Auditoría 4-dic: NAV & LOGO restaurado en EXT LT (luces
+ * de logo y de navegación dobles instaladas según GEN-IFIT; solo se tapa la marca de opcional).
  *
  * Alcance: Curso APS MCC — Airbus A320ceo CFM56-5B (simulador Entrol A32).
  * Sustituye a CTA-1. Fuentes: FCOM A320 DSC-20 (Aircraft General) y DSC-31 (Indicating/Recording
@@ -293,16 +294,16 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
     leftPct: 62,
     leftTitle: "EXTERIOR LIGHTING (DSC-33-20)",
     rightTitle: "EXT LT — OVERHEAD PANEL",
-    image: fig("ext_lights"),
-    imageAlt: "EXT LT overhead panel: strobe, beacon, wing, nav, runway turn off, landing and nose switches",
+    image: `${IMG_BASE}/fcom_a320_sis_ext_lights.webp?v=1795800001`,
+    imageAlt: "EXT LT overhead panel: strobe, beacon, wing, NAV & LOGO (2 / 1 / OFF), runway turn off, landing and nose switches",
     sourceRef: src("DSC-33-20 Exterior Lighting - Controls and Indicators / Memo Display"),
     cards: [],
     table: {
-      headers: ["Switch (figure)", "Function"],
+      headers: ["Switch", "Function"],
       rows: [
         ["(1) BEACON", "Turns on and off the two flashing red lights, one on top and one on the bottom of the fuselage."],
         ["(2) WING", "Two beam lights on each side of the fuselage: lighting on the wing leading edge and on the engine air intake to detect ice accretion."],
-        ["(3) NAV", "Navigation lights on each wing and in the APU tail cone."],
+        ["(3) NAV & LOGO", "Dual navigation lights (wings, APU tail cone) and logo lights. 2: NAV 2 + LOGO · 1: NAV 1 + LOGO · OFF."],
         ["(4) NOSE", "T.O: both taxi and takeoff lights · TAXI: only taxi light · OFF. These two lights, attached to the nose gear strut, go off automatically when landing gear is retracted."],
         ["(5) LAND", "ON: extends the landing lights, which come on automatically when fully extended · OFF: shuts off the landing lights · RETRACT: shuts off and retracts the landing lights."],
         ["(6) RWY TURN OFF", "Turns the runway turn-off lights on and off. These lights go off automatically when landing gear is retracted."],
@@ -336,7 +337,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
         ],
       },
       {
-        heading: "SEAT BELTS · NO SMOKING sw (ON / AUTO / OFF)",
+        heading: "SEAT BELTS sw (ON / OFF) · NO SMOKING sw (ON / AUTO / OFF)",
         bullets: [
           "AUTO: signs are on in the cabin when either landing gear is extended or flaps/slats are extended.",
           "If the cabin altitude goes above 11 300 ft (± 350 ft), the cabin lights (depending on CIDS/CAM programming) and all the cabin signs … come on regardless of switches position.",
