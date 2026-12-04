@@ -15,7 +15,7 @@
  * Sin repetir: la secuencia de preparación del FMGS (orden de entrada de datos y comprobaciones) está en SOP-03; el
  * briefing de salida, en SOP-06. Aquí se explica qué muestra cada página del MCDU y para qué sirve.
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -26,7 +26,7 @@ const IMG_VERSION = 1795638001;
 const fig = (name: string) => `${IMG_BASE}/fcom_a320_sis6_${name}.webp?v=${IMG_VERSION}`;
 const src = (sections: string) => `Source: FCOM A320 DSC-22_20-20-10-25 ${sections}`;
 
-const SIS_13_SLIDES: MccSlideSpec[] = [
+const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   // ── A. MCDU y páginas de inicialización ─────────────────────────────────
   {
     comment: "SLIDE SIS-13.1: MCDU page types",
@@ -1127,6 +1127,12 @@ const SIS_13_SLIDES: MccSlideSpec[] = [
     },
   },
 ];
+
+// Etapa 10 (4-dic-2026): vídeos propuestos en docs/mcc/17_PLAN_AMPLIACION_CONTENIDO.md, privados hasta la aprobación del HT.
+const SIS_13_SLIDES = insertVideoSlides(SIS_13_BASE_SLIDES, [
+  { after: "13.10", suffix: "b", title: "Vídeo: preparación del MCDU", video: { youtubeId: "DP8soiH_4jE", title: "A320 FMS - MCDU Preparation in 5 Minutes", channel: "FlyJV", durationSeconds: 425 } },
+  { after: "13.38", suffix: "b", title: "Vídeo: mensajes del MCDU", video: { youtubeId: "yjj8YJkiLG8", title: "A320 MCDU Messages Explained: What They Mean & What To Do", channel: "Airbus Cockpit Coach", durationSeconds: 1022 } },
+]);
 
 export const MCC_SIS_13: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000206",
