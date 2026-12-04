@@ -245,8 +245,9 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 62,
     leftTitle: "GROUND SPOILER CONTROL (DSC-27-10-20)",
     rightTitle: "WHEEL PAGE · SPOILERS",
-    image: fig("wheel_spoilers"),
-    imageAlt: "Spoiler position indications (1) on the ECAM WHEEL page, five per wing",
+    // 4-dic-2026: la página WHEEL entera (antes solo la tira de los spoilers, muy estrecha).
+    image: `${IMG_BASE}/fcom_a320_sis8_wheel_page_spoilers.webp?v=1795700001`,
+    imageAlt: "ECAM WHEEL page with the spoiler position indications (1), five per wing, below the brake and gear indications",
     sourceRef: src("DSC-27-10-20 Ground Spoiler Control / DSC-27-20-30 ECAM WHEEL Page"),
     cards: [
       {

@@ -133,6 +133,8 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
       text: "With the MODE SEL in the MAN position, the center tank pumps will run. In manual mode, the CTR TK PUMP pb-sw must be selected OFF, when the center tank is empty.",
     },
   },
+  // 4-dic-2026 (pendiente de la etapa 2): la precisión del FQI degradado (DSC-28-20 Total Fuel Indication, grupo de
+  // referencia) se añade en 5.7. La lógica de recirculación con MODE SEL y la alimentación del APU no caben en 5.2/5.3.
   {
     comment: "SLIDE SIS-05.4: FUEL overhead panel",
     eyebrow: EYEBROW,
@@ -226,6 +228,9 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
         heading: "Total fuel indication",
         paragraph:
           "An amber half box appears around FOB, when the displayed quantity is not all usable (intercell transfer valve failure or loss of center tank pumps). If the FOB indication is displayed with two dashes across the two least significant digits, the FQI is in degraded mode. In this case, the ECAM FUEL page can be called on ECAM lower display to determine which tank is affected.",
+        bullets: [
+          "Loss of accuracy in degraded mode — wing outer tank: +20 kg, –200 kg; wing inner tank: ±110 kg; center tank: ±130 kg; all tanks: +390 kg, –750 kg.",
+        ],
       },
       {
         heading: "Memos",
