@@ -527,10 +527,41 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
       text: "The factored in-flight landing distance may in some cases, and in particular on contaminated runway, exceed the RLD considered at dispatch.",
     },
   },
+  // 4-dic-2026: normativa de aterrizaje (quedó fuera en la etapa 8 por falta de figura). Figura del FCTM
+  // PR-NP-SP-10-10-1 «Typical Landing Distance Factors Versus Runway Condition» (Applicable to: ALL).
   {
-    comment: "SLIDE VAAF-T2.17: Contaminated runway",
+    comment: "SLIDE VAAF-T2.17: Landing regulation",
     eyebrow: EYEBROW,
-    title: "2.17 Pista contaminada",
+    title: "2.17 Normativa de aterrizaje: RLD en pista seca, mojada y contaminada",
+    subtitle: "Performance Manual · Section 5 Landing · Regulation",
+    leftPct: 55,
+    leftTitle: "REGULATION (CAT.POL.A.230 / 235)",
+    rightTitle: "LANDING DISTANCE FACTORS",
+    image: `${IMG_BASE}/fcom_a320_vaaf2_landing_factors.webp?v=1795700001`,
+    imageAlt: "Typical landing distance factors versus runway condition: dry 1.0, wet 1.5, compacted snow 1.6, water and slush 2.0, icy 3.5; required landing distance wet 1.92",
+    sourceRef: `${pm("Section 5 Landing - Regulation")} · Source: FCTM PR-NP-SP-10-10-1 Braking Action`,
+    cards: [
+      {
+        heading: "RLD – dry runway (CAT.POL.A.230)",
+        bullets: [
+          "The landing mass of the aeroplane for the estimated time of landing at the destination aerodrome and at any alternate aerodrome shall allow a full stop landing from 50 ft above the threshold within 60% of the LDA.",
+          "When determining the landing mass, the operator shall take into account the altitude at the aerodrome, not more than 50% of the headwind component or not less than 150% of the tailwind component, and the runway slope in the direction of landing if greater than ±2%.",
+          "The RLD for automatic landing is defined as the RLD in manual landing corrected with the increment given in AFM.",
+        ],
+      },
+      {
+        heading: "RLD – wet and contaminated runway (CAT.POL.A.235)",
+        bullets: [
+          "Wet runway: the LDA shall be at least 115% of the RLDDRY.",
+          "Contaminated runway: the LDA shall be the greatest between RLDWET and 115% of the ALD determined in accordance with approved contaminated landing distance data or equivalent.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE VAAF-T2.18: Contaminated runway",
+    eyebrow: EYEBROW,
+    title: "2.18 Pista contaminada",
     subtitle: "Performance Manual · Section 6 Contaminated Runway",
     leftPct: 58,
     leftTitle: "CONTAMINATED RUNWAY (SECTION 6)",
@@ -558,9 +589,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.18: Low visibility operations",
+    comment: "SLIDE VAAF-T2.19: Low visibility operations",
     eyebrow: EYEBROW,
-    title: "2.18 Operaciones con baja visibilidad (LVO)",
+    title: "2.19 Operaciones con baja visibilidad (LVO)",
     subtitle: "Performance Manual · Section 7 Low Visibility Operations",
     leftPct: 55,
     leftTitle: "LVO APPROVAL · RVR LANDING MINIMA",
@@ -591,9 +622,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
 
   // ── B. Cartas IFR ───────────────────────────────────────────────────────
   {
-    comment: "SLIDE VAAF-T2.19: IFR charts general information",
+    comment: "SLIDE VAAF-T2.20: IFR charts general information",
     eyebrow: EYEBROW,
-    title: "2.19 Cartas IFR: información general",
+    title: "2.20 Cartas IFR: información general",
     subtitle: "PDP · IFR Charts · General Information",
     leftPct: 46,
     leftTitle: "IFR CHARTS SUMMARY",
@@ -617,9 +648,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.20: Radar minimum altitude chart",
+    comment: "SLIDE VAAF-T2.21: Radar minimum altitude chart",
     eyebrow: EYEBROW,
-    title: "2.20 Carta de altitudes mínimas radar",
+    title: "2.21 Carta de altitudes mínimas radar",
     subtitle: "PDP · IFR Charts · Radar Minimum Altitude",
     leftPct: 46,
     leftTitle: "RADAR MINIMUM ALTITUDE · ARRIVAL AND DEPARTURE INFORMATION",
@@ -651,9 +682,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE VAAF-T2.21: RNAV STAR chart",
+    comment: "SLIDE VAAF-T2.22: RNAV STAR chart",
     eyebrow: EYEBROW,
-    title: "2.21 Llegadas: carta STAR RNAV",
+    title: "2.22 Llegadas: carta STAR RNAV",
     subtitle: "PDP · IFR Charts · STAR",
     leftPct: 46,
     leftTitle: "STAR = STANDARD ARRIVAL",
@@ -682,9 +713,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.22: SID chart",
+    comment: "SLIDE VAAF-T2.23: SID chart",
     eyebrow: EYEBROW,
-    title: "2.22 Salidas: carta SID y gradiente mínimo",
+    title: "2.23 Salidas: carta SID y gradiente mínimo",
     subtitle: "PDP · IFR Charts · SID",
     leftPct: 46,
     leftTitle: "SID = STANDARD INSTRUMENT DEPARTURE",
@@ -714,9 +745,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.23: Airport chart",
+    comment: "SLIDE VAAF-T2.24: Airport chart",
     eyebrow: EYEBROW,
-    title: "2.23 Carta de aeropuerto",
+    title: "2.24 Carta de aeropuerto",
     subtitle: "PDP · IFR Charts · Airport Charts",
     leftPct: 46,
     leftTitle: "AIRPORT CHARTS",
@@ -744,9 +775,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.24: ILS final approach chart",
+    comment: "SLIDE VAAF-T2.25: ILS final approach chart",
     eyebrow: EYEBROW,
-    title: "2.24 Aproximación ILS: perfil vertical y mínimos",
+    title: "2.25 Aproximación ILS: perfil vertical y mínimos",
     subtitle: "PDP · IFR Charts · ILS or LOC Final Approach",
     leftPct: 38,
     leftTitle: "ILS OR LOC – FINAL APPROACH",
@@ -769,9 +800,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.25: RNAV (GNSS) approach chart",
+    comment: "SLIDE VAAF-T2.26: RNAV (GNSS) approach chart",
     eyebrow: EYEBROW,
-    title: "2.25 Aproximación RNAV (GNSS)",
+    title: "2.26 Aproximación RNAV (GNSS)",
     subtitle: "PDP · IFR Charts · RNAV (GNSS)",
     leftPct: 46,
     leftTitle: "RNAV (GNSS) – INITIAL AND FINAL APPROACH",
@@ -803,9 +834,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
 
   // ── C. Computerized Flight Plan ────────────────────────────────────────
   {
-    comment: "SLIDE VAAF-T2.26: Computerized flight plan structure",
+    comment: "SLIDE VAAF-T2.27: Computerized flight plan structure",
     eyebrow: EYEBROW,
-    title: "2.26 Plan de vuelo computarizado (CFP)",
+    title: "2.27 Plan de vuelo computarizado (CFP)",
     subtitle: "PDP · Computerized Flight Plan",
     leftPct: 46,
     leftTitle: "COMPUTERIZED FLIGHT PLAN",
@@ -832,9 +863,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.27: Fuel planning",
+    comment: "SLIDE VAAF-T2.28: Fuel planning",
     eyebrow: EYEBROW,
-    title: "2.27 Planificación del combustible",
+    title: "2.28 Planificación del combustible",
     subtitle: "PDP · Computerized Flight Plan · Fuel Planning",
     leftPct: 45,
     leftTitle: "HOW TO CALCULATE TOTAL FUEL (Q) FOR THE FLIGHT?",
@@ -856,9 +887,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: "Compare the CFP fuel figures with the MCDU INIT B / FUEL PRED page." },
   },
   {
-    comment: "SLIDE VAAF-T2.28: Ground miles and air miles",
+    comment: "SLIDE VAAF-T2.29: Ground miles and air miles",
     eyebrow: EYEBROW,
-    title: "2.28 Millas terrestres y millas aire (NAM)",
+    title: "2.29 Millas terrestres y millas aire (NAM)",
     subtitle: "PDP · Computerized Flight Plan · Ground Miles & Air Miles",
     leftPct: 38,
     leftTitle: "GROUND MILES & AIR MILES",
@@ -878,9 +909,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE VAAF-T2.29: Estimated weights",
+    comment: "SLIDE VAAF-T2.30: Estimated weights",
     eyebrow: EYEBROW,
-    title: "2.29 Pesos estimados",
+    title: "2.30 Pesos estimados",
     subtitle: "PDP · Computerized Flight Plan · A/C Estimated Weights",
     leftPct: 40,
     leftTitle: "A/C ESTIMATED WEIGHTS",
@@ -902,9 +933,9 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
     alert: { level: "NOTE", text: "Compare with the MCDU page (INIT B: ZFW, TOW and LW)." },
   },
   {
-    comment: "SLIDE VAAF-T2.30: Navigation log",
+    comment: "SLIDE VAAF-T2.31: Navigation log",
     eyebrow: EYEBROW,
-    title: "2.30 Navigation log y registro en vuelo",
+    title: "2.31 Navigation log y registro en vuelo",
     subtitle: "PDP · Computerized Flight Plan · Navigation Log",
     leftPct: 38,
     leftTitle: "NAVIGATION LOG",

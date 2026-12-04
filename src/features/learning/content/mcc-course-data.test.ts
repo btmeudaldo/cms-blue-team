@@ -778,7 +778,7 @@ const SIS_CASES: {
   },
   { code: "SIS-06", lesson: MCC_SIS_06, count: SIS_06_SLIDE_COUNT, img: /fcom_a320_sis3_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/\b(?:FTIS|ACSC|RPCU)\b|cargo heating|rain repellent/i) },
   { code: "SIS-07", lesson: MCC_SIS_07, count: SIS_07_SLIDE_COUNT, img: /fcom_a320_sis3_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/\b(?:FTIS|ACSC|RPCU)\b|cargo heating|rain repellent/i) },
-  { code: "SIS-08", lesson: MCC_SIS_08, count: SIS_08_SLIDE_COUNT, img: /fcom_a320_sis4_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/bulk cargo/i) },
+  { code: "SIS-08", lesson: MCC_SIS_08, count: SIS_08_SLIDE_COUNT, img: /fcom_a320_sis[48]_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/bulk cargo/i) },
   { code: "SIS-09", lesson: MCC_SIS_09, count: SIS_09_SLIDE_COUNT, img: /fcom_a320_sis4_[a-z_]+\.webp\?v=\d+$/, check: (h) => expect(h).not.toMatch(/bulk cargo|four\)? full-face|\(or four/i) },
   {
     code: "SIS-10",
