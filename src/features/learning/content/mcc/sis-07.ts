@@ -14,7 +14,7 @@
  * intermitente, aislamiento de ventilación de bodega).
  * Sin repetir: el arranque del APU en las SOP y los procedimientos de fuego/humo de SOP-12/13.
  */
-import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
+import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const IMG_BASE = "https://www.blueteam.es/elearning/media/mcc/pdp";
@@ -25,7 +25,7 @@ const IMG_VERSION = 1795635001;
 const fig = (name: string) => `${IMG_BASE}/fcom_a320_sis3_${name}.webp?v=${IMG_VERSION}`;
 const src = (sections: string) => `Source: FCOM A320 ${sections}`;
 
-const SIS_07_SLIDES: MccSlideSpec[] = [
+const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   // ── C. APU (ATA 49) ──────────────────────────────────────────────────────
   {
     comment: "SLIDE SIS-07.1: APU general",
@@ -357,6 +357,14 @@ const SIS_07_SLIDES: MccSlideSpec[] = [
     },
   },
 ];
+
+// Etapa 10 (4-dic-2026): vídeos propuestos en docs/mcc/17_PLAN_AMPLIACION_CONTENIDO.md, privados hasta la aprobación del HT.
+const SIS_07_SLIDES = insertVideoSlides(SIS_07_BASE_SLIDES, [
+  { after: "7.2", suffix: "b", title: "Vídeo: arranque y parada del APU", video: { youtubeId: "aKDvslsRcAE", title: "Airbus A320 APU System - How to START & Turn Off APU", channel: "Commercial Aviation Training", durationSeconds: 578 } },
+  { after: "7.7", suffix: "b", title: "Vídeo: protección e indicaciones de fuego del APU", video: { youtubeId: "ouxBfnEdHnI", title: "A320 APU Fire Protection and Indication", channel: "AME Tech Talk", durationSeconds: 595 } },
+  { after: "7.10", suffix: "b", title: "Vídeo: protección contra hielo y lluvia", video: { youtubeId: "kNs9eKRpWOc", title: "Airbus A320 ICE & RAIN Protection System", channel: "Commercial Aviation Training", durationSeconds: 684 } },
+  { after: "7.10", suffix: "c", title: "Vídeo: técnica de ice shedding de los motores", video: { youtubeId: "kI5HRLX6kC0", title: "A320 Ice Shedding Technique (Real Pilot Explanation)", channel: "Airbus Cockpit Coach", durationSeconds: 467 } },
+]);
 
 export const MCC_SIS_07: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000210",
