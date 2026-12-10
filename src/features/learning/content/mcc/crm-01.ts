@@ -82,7 +82,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Portland, 1978",
         paragraph:
-          "The loss of a DC 8 at Portland in 1978 was an important driver for the introduction of CRM training. Analysis of the cockpit voice recordings led the National Transportation Safety Board (1979) to conclude that a contributory factor was the captain’s failure to accept input from other flight crew members, as well as the lack of assertiveness from those crew members themselves. Following this, the operator set up the very first comprehensive CRM course in 1981 (see Helmreich et al. 1999).",
+          "The loss of a [...] DC 8 at Portland in 1978 was an important driver for the introduction of CRM training. Analysis of the cockpit voice recordings led the National Transportation Safety Board (1979) to conclude that a contributory factor was the captain’s failure to accept input from other flight crew members, as well as the lack of assertiveness from those crew members themselves. Following this [the operator] set up the very first comprehensive CRM course in 1981 (see Helmreich et al. 1999).",
       },
     ],
     rightCards: [
@@ -228,7 +228,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "The error troika",
         paragraph:
-          "A central practical mantra of TEM is ‘avoid, trap, mitigate’. Helmreich et al’s (1999b) error troika proposes that most errors are avoided and of those that occur, most are trapped.",
+          "A central practical mantra of TEM is ‘avoid, trap, mitigate’. Helmreich et al’s (1999b) error troika [...] proposes that most errors are avoided and of those that occur, most are trapped.",
       },
       {
         heading: "Situation awareness",

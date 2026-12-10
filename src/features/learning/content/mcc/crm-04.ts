@@ -5,8 +5,8 @@
  * «Knowledge» y «Application». Se omiten «Application to training» y «Competencies» (para el instructor) y el extracto
  * de «High Time» (Lecomber 2013), que el CAP 737 reproduce con permiso del autor.
  * Competencias más relacionadas (CAP 737): C1, C2, C3, C4, C6, C7, C8. Objetivos EASA 100 KSA: 100 02 04 00 (02)(03),
- * 100 02 02 00 (03). Sin nombres de aerolínea (casos de Dallas 1989 y Madrid 2008 por tipo, lugar y año).
- * Figuras: CAP 737 figuras 7 y 8. Vídeos: J. Reason (extracto IFA, 4.8b) y CASA Australia «Airtime» (4.14b).
+ * 100 02 02 00 (03). Sin nombres de aerolínea (casos de Dallas 1988 —el CAP 737 dice 1989; corregido entre corchetes— y Madrid 2008 por tipo, lugar y año).
+ * Figuras: CAP 737 figuras 7 y 8. Vídeos: J. Reason (extracto IFA, 4.7b) y CASA Australia «Airtime» (4.13b).
  */
 import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec, type MccVideoInsert } from "./slide-builder.ts";
 
@@ -224,19 +224,19 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Violations",
         paragraph:
-          "Violations differ from slips, lapses and mistakes because they are deliberate ‘illegal’ actions, i.e. somebody did something knowing it to be against the rules. Firstly, most violations are not deliberate sabotage but are instead ‘well-intentioned’ acts. Secondly, violations are extremely common. Thirdly, most violations lead to positive or neutral results rather than adverse consequences. This is not to suggest that violations are good, but simply to state facts.",
+          "Violations differ from slips, lapses and mistakes because they are deliberate ‘illegal’ actions, i.e. somebody did something knowing it to be against the rules. [...] Firstly, most violations are not deliberate sabotage but are instead ‘well-intentioned’ acts. The person carrying them out believes that they are necessary, or they are the best course of action. Secondly, violations are extremely common, and depending upon how the definition is applied, they are part of almost all tasks. Thirdly, most violations lead to positive or neutral results rather than adverse consequences. This is not to suggest that violations are good, but simply to state facts.",
       },
     ],
     rightCards: [
       {
         heading: "Routine violations",
         paragraph:
-          "Sometimes, procedures do not account for the cumulative time required to follow them and so personnel find ways of doing the tasks more quickly. These routine violations therefore save time and lower temporal workload. The solution is to understand the violations, and attempt to change practices and procedures. Other routine violations occur when personnel do not understand, remember or agree with procedures. These should be easier to resolve, by educating personnel in the reasons behind the procedures.",
+          "Sometimes, procedures do not account for the cumulative time required to follow them and so personnel find ways of doing the tasks more quickly. These routine violations therefore save time and lower temporal workload. [...] Clearly, when violations have evolved within such a system, it can be dangerous simply to remove them all without allowing more time for the same tasks, because the workload will increase markedly and unintended consequences will result. The solution is to understand the violations, and attempt to change practices and procedures [...]. However, other routine violations occur when personnel do not understand, remember or agree with procedures. These should be easier to resolve, by educating personnel in the reasons behind the procedures.",
       },
       {
         heading: "Exceptional violations",
         paragraph:
-          "Some violations are rare and have little precedent. They might be in response to unusual situations (where it is felt that SOPS are insufficient or not working), they might be an attempt to go beyond SOPs for even better performance (e.g. to catch up from a late departure), they might even stem from boredom or rarely they may be deliberately harmful actions (sabotage).",
+          "Some violations are rare and have little precedent. These are known as exceptional violations. [...] They might be in response to unusual situations (where it is felt that SOPS are insufficient or not working), they might be an attempt to go beyond SOPs for even better performance (e.g. to catch up from a late departure), they might even stem from boredom (i.e. trying something different or being inquisitive) or rarely they may be deliberately harmful actions (sabotage).",
       },
     ],
   },
@@ -332,7 +332,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Two similar controls",
         paragraph:
-          "The aircraft parking brake and nose wheel lock are identical ‘T handles’ situated adjacent to each other. As the aircraft came to a stop the pilot monitoring applied what he believed was the parking brake. During the pre-taxi checklist the pilot flying highlighted that the parking brake was already off. The monitoring pilot felt confused, however, as there was another aircraft waiting for them to move he didn’t question the discrepancy. As they taxied they soon realised it was impossible to turn the aircraft: an engaged nose wheel-locking pin.",
+          "The aircraft parking brake and nose wheel lock are identical ‘T handles’ situated adjacent to each other. As the aircraft came to a stop to disembark the passengers the pilot monitoring reached out and applied what he believed was the parking brake. [...] As the checks were carried out the pilot flying highlighted that the parking brake was already off. The monitoring pilot felt confused as he was certain that he had applied the brake, however, as there was another aircraft waiting for them to move he didn’t question the discrepancy. As they taxied they soon realised it was impossible to turn the aircraft. An engaged and now jammed nose wheel-locking pin was diagnosed [...].",
       },
       {
         heading: "Flight management computer",
@@ -349,7 +349,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "LAPSES · ‘EXPECTATION BIAS’",
     rightTitle: "TAKE-OFF WITHOUT FLAPS",
-    sourceRef: src("ch. 5 Application - Lapses (pp. 59–61) | KSA 100 02 05 00 (05)"),
+    sourceRef: src("ch. 5 Application - Lapses (pp. 59–60) | KSA 100 02 05 00 (05)"),
     cards: [
       {
         heading: "Checklists can become skills",
@@ -364,14 +364,14 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
     ],
     rightCards: [
       {
-        heading: "1989 · Boeing 727 · Dallas Fort Worth",
+        heading: "August 1988 · Boeing 727 · Dallas Fort Worth",
         paragraph:
-          "The cockpit voice recorder captured the moment when the first officer replied to the challenge checklist item “flaps?” with “fifteen, fifteen, green light”. This reply would be the correct reply to the appropriate take-off flap setting, but the flaps were not set. One of the stated causes was that the flight deck environment was not sterile; the pilots were distracted by non-operation conversation.",
+          "In 1989 [August 1988] a [...] Boeing 727 attempted to take off from Dallas Fort Worth but crashed with loss of life. The cockpit voice recorder captured the moment when the first officer replied to the challenge checklist item “flaps?” with “fifteen, fifteen, green light”. This reply would be the correct reply to the appropriate take-off flap setting, but the flaps were not set. One of the stated causes was that the flight deck environment was not sterile; the pilots were distracted by non-operation conversation.",
       },
       {
         heading: "August 2008 · MD82 · Madrid",
         paragraph:
-          "During the ‘Final Items’ checklist, the first officer stated “… Eleven, Aligned, Eleven…” which would be the normal response to seeing flaps correctly set at eleven degrees. The flaps were not set.",
+          "[...] During the ‘Final Items’ checklist, the first officer stated “… Eleven, Aligned, Eleven…” which would be the normal response to seeing flaps correctly set at eleven degrees. The flaps were not set.",
       },
       {
         heading: "In most cases the configuration alert did not operate",
@@ -398,19 +398,19 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Pre-take-off checks omitted",
         paragraph:
-          "It was normal practice to start engines, taxi to the gate, then complete the pre-take-off checks as the passengers boarded. On this occasion the task was to carry freight so there was no requirement to taxi to the gate. The commander was aware they were rushing as they started engines, ran through the checks, and requested taxi. Shortly after take-off, ATC requested they re-cycle their Squawk. The pilot monitoring looked at the transponder: it was still set to standby. The pilot monitoring looked at the FMS, it was blank. Then the penny dropped, they had omitted the pre-take off checks in their entirety!",
+          "It was normal practice to start engines, taxi to the gate, then complete the pre-take-off checks as the passengers boarded. On this occasion the task was to carry freight so there was no requirement to taxi to the gate. [...] The commander was aware they were rushing as they started engines, ran through the checks, and requested taxi. [...] Shortly after take-off, ATC requested they re-cycle their Squawk. The pilot monitoring looked at the transponder and thought, “that's funny it's still set to standby”. [...] The pilot monitoring looked at the FMS, it was blank. Then the penny dropped, they had omitted the pre-take off checks in their entirety!",
       },
     ],
     rightCards: [
       {
         heading: "Design",
         paragraph:
-          "The first line of defence against error is the system designer. The classic example is the placement and shapes of the gear and flap levers, intended to defend against the human error slip of selecting the wrong lever. Other methods are control guards, interlocks, different shapes and feel of controls, making controls more difficult to operate and putting controls out of reach where possible. However, designers cannot guard against everything. Therefore crew should never rely on the design to keep them safe.",
+          "The first line of defence against error is the system designer. [...] The classic example of that work is the placement and shapes of the gear and flap levers, intended to defend against the human error slip of selecting the wrong lever. [...] Other methods of preventing skill-based errors are control guards (e.g. over hydraulic cut-off switches), interlocks (gear lever in ground-mode), different shapes and feel of controls [...], making controls more difficult to operate [...] and putting controls out of reach where possible [...]. However, designers cannot guard against everything. Therefore crew should never rely on the design to keep them safe.",
       },
       {
         heading: "Procedures and the crew",
         paragraph:
-          "Effective procedures are the next important stage (after effective design) and after that the crew themselves. One clear defence against the problems of checklist usage (e.g. failing to set take-off flap) is to keep the cockpit and the tasks sterile. A sterile cockpit can exist in which pilots are distracted by each other or otherwise occupied during checklist usage.",
+          "Effective procedures are the next important stage (after effective design) and after that the crew themselves. One clear defence against the problems of checklist usage (e.g. failing to set take-off flap) is to keep the cockpit and the tasks sterile. Compliance with requirements for sterile cockpits is helpful, but usually not sufficient in itself. A sterile cockpit can exist in which pilots are distracted by each other or otherwise occupied during checklist usage.",
       },
     ],
   },
@@ -427,7 +427,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Rule-based mistakes",
         paragraph:
-          "Following procedures alleviates the need for heavy knowledge-based processing (decision making) but the steps may be too complex or insufficiently repeatable to become skills. The result is to support ‘rule-based performance’. An error occurring due to a misapplied rule, omitted a rule or repeating a rule is called a rule-based mistake. Simple processes such as checklists can suffer from rule-based mistakes; for example if a checklist is interrupted and the pilot returns to the wrong place. This has occurred in many accidents.",
+          "Following such procedures alleviates the need for heavy knowledge-based processing (decision making) but on the other hand the steps may be too complex or insufficiently repeatable to become skills. The result is to support ‘rule-based performance’. [...] An error occurring due to a misapplied rule, omitted a rule or repeating a rule is called a rule-based mistake. Simple processes such as checklists can suffer from rule-based mistakes as well as skill-based errors; for example if a checklist is interrupted and the pilot returns to the wrong place. This has occurred in many accidents.",
       },
       {
         heading: "Spotting the potential for error",
@@ -439,12 +439,12 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Two minutes to curfew",
         paragraph:
-          "There was a strict curfew and, after frantic activity, we had made it to the holding point with 2 minutes to spare. We were cleared “Immediate Take-off” and entered the runway. The captain applied the parking brake, started his stop watch and folded his arms. After 1 minute, the captain said “All set?” we said “Yes” and he took off. He thought we were all tense and rushed and about to take off into a rainy night, and the one minute left to curfew was best spent calming down.",
+          "There was a strict curfew [...] and, after frantic activity, we had made it to the holding point with 2 minutes to spare. We were cleared “Immediate Take-off” and entered the runway. The captain applied the parking brake, started his stop watch and folded his arms. The F/E and I started to look at everything we had done thinking we'd missed something. After 1 minute, the captain said “All set?” we said “Yes” and he took off. In the cruise I asked what that was all about and he said that we were all tense and rushed and about to take off [...] into a rainy night and he thought the one minute left to curfew was best spent calming down.",
       },
       {
         heading: "Feeling hurried as a cue",
         paragraph:
-          "Taxiing out after a lot of pressure to get the aircraft away from the stand on time, the captain said ‘OK we had a lot of hassle and interruptions at the gate - the main thing is to make sure we don’t keep on hurrying. Let’s take a minute to do a review and get our heads back in flying mode.’ The captains intuitively recognised the relationship between feeling hurried and the potential for error (particularly lapses), and used that feeling as a cue to stop, slow down and re-check.",
+          "Taxiing out after a lot of pressure to get the aircraft away from the stand on time, the captain said ‘OK we had a lot of hassle and interruptions at the gate - the main thing is to make sure we don’t keep on hurrying. Let’s take a minute to do a review and get our heads back in flying mode. Does that make sense?’ In the two examples, the captains intuitively recognised the relationship between feeling hurried and the potential for error (particularly lapses), and used that feeling as a cue to stop, slow down and re-check.",
       },
     ],
   },
@@ -466,7 +466,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Anecdote",
         paragraph:
-          "The commander was in his first job as a commercial pilot and was tasked to fly a newly married couple from the church to their wedding reception. It became apparent that the load would likely put the aircraft above its restricted take off mass for the confined area departure. Faced with informing the bride versus giving the task a go he conducted the latter. As he neared the obstacles in his take off path, he realised his mistake, avoiding them by only a small margin.",
+          "The commander was in his first job as a commercial pilot and was tasked to a wedding to fly a newly married couple from the church to their wedding reception. As the couple emerged from the church it became apparent that the bride was of a somewhat fuller figure than the commander had anticipated and would likely put the aircraft above its restricted take off mass for the confined area departure. Faced with informing the bride versus giving the task a go he conducted the latter. As he neared the obstacles in his take off path, he realised his mistake, avoiding them by only a small margin.",
       },
     ],
     rightCards: [
@@ -478,7 +478,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Why",
         paragraph:
-          "CRM and human factors professionals are concerned with the drivers behind violations even more than the actions themselves. Routine violations can be an indicator that procedures are not adequately aligned with the human task (often requiring too much time) or the culture is inadequate. Even exceptional violations are usually done for reasons that appear justifiable to the crew at the time.",
+          "CRM and human factors professionals are concerned with the drivers behind violations even more than the actions themselves. Routine violations can be an indicator that procedures are not adequately aligned with the human task (often requiring too much time) or the culture is inadequate. Even exceptional violations (like the anecdote above) are usually done for reasons that appear justifiable to the crew at the time.",
       },
     ],
   },

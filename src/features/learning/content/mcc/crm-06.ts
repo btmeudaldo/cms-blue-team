@@ -3,9 +3,9 @@
  *
  * Fuente: CAA CAP 737 (2.ª ed., feb. 2023), cap. 7 «Surprise and Startle», partes «Knowledge» y «Application of
  * knowledge». Se omiten «Application to Training» y «Competencies» (para el instructor).
- * Competencias más relacionadas (CAP 737): C7, C8. Objetivos EASA 100 KSA: 100 02 05 00 (05), 100 03 00 00 (UPRT).
+ * Competencias más relacionadas (CAP 737): C7, C8. Objetivos EASA 100 KSA: 100 03 02 00 (UPRT: resilience, surprise and startle).
  * Caso real (6.7): NTSB AAR-10-01, Q400 en Buffalo (2009), dominio público; sin nombre del operador.
- * Vídeos: animación de la NTSB del caso (AVweb, 6.7b) y FAA «Startle Response» (6.9b, 6.9c).
+ * Vídeos: animación 3-D de la NTSB del caso (canal oficial NTSBgov, 6.7b) y FAA «Startle Response» (6.8b, 6.8c).
  */
 import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec, type MccVideoInsert } from "./slide-builder.ts";
 
@@ -58,7 +58,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "6.2 Lucha o huida",
     subtitle: "CAP 737 · Chapter 7 - Fight or Flight",
-    leftPct: 50,
+    leftPct: 40,
     leftTitle: "FIGHT OR FLIGHT",
     rightTitle: "ANECDOTE (GENERAL AVIATION PILOT, NON-IMC RATED)",
     sourceRef: src("ch. 7 Knowledge - Fight or Flight (pp. 80–81)"),
@@ -66,7 +66,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "The alarm reaction",
         paragraph:
-          "When we perceive a serious and imminent threat the hypothalamus initiates a cascade of events (nervous and hormonal) such as increased heart rate and breathing, secretion of adrenaline, and increased sweating. This is called the alarm reaction and is part of ‘fight or flight’. No startle is required to activate the fight or flight response, although a startling stimulus may be part of, or coincident with, the same threat.",
+          "When we perceive a serious and imminent threat (whether we are already in a high state of fear or not) the hypothalamus initiates a cascade of events (nervous and hormonal) such as increased heart rate and breathing, secretion of adrenaline, and increased sweating. This is called the alarm reaction and is part of ‘fight or flight’. No startle is required to activate the fight or flight response, although a startling stimulus may be part of, or coincident with, the same threat.",
       },
       {
         heading: "Impact on cognition",
@@ -88,7 +88,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "‘Primacy’",
         paragraph:
-          "There is little evidence that long-term memory or skills are negatively affected. So it is probable that old established learning and innate knowledge trumps new learning during fight or flight. This may be part of the explanation for an effect often called ‘primacy’ whereby individuals report that in difficult situations they reverted to early (or previous) learning, even when it was inappropriate to do so (for example reverting to the handling characteristics of a previous aircraft type).",
+          "[...] There is little evidence that long-term memory or skills are negatively affected, except in terms of manipulation issues (coordinating the skill, e.g. with tremor). So it is probable that old established learning and innate knowledge trumps new learning during fight or flight. This may be part of the explanation for an effect often called ‘primacy’ whereby individuals report that in difficult situations they reverted to early (or previous) learning, even when it was inappropriate to do so (for example reverting to the handling characteristics of a previous aircraft type).",
       },
     ],
   },
@@ -105,7 +105,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Ambiguous situations",
         paragraph:
-          "Hypothetically and anecdotally, during fight or flight pilots can get mentally ‘stuck’ within a situation (unable to interpret or resolve a situation, and unable to move on, even if that situation would present no problems under normal circumstances). This usually happens when the situation is ambiguous or requires problem solving.",
+          "Hypothetically and anecdotally, during fight or flight pilots can get mentally ‘stuck’ within a situation (unable to interpret or resolve a situation, and unable to move on, even if that situation would present no problems under normal circumstances). This usually happens when, unlike the above anecdote, the situation is ambiguous or requires problem solving.",
       },
       {
         heading: "Assessment against response",
@@ -185,7 +185,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "A reaction to perceptions",
         paragraph:
-          "The flight or fight response is an innate reaction (i.e. hard-wired), but there is also generally agreed to be an overall element of learned emotional response. It is the perception or interpretation of the situation (not the situation itself) that the body reacts to. This is one reason why given a common set of circumstances, some people will experience a flight or fight response, whereas others will not.",
+          "The [fight or flight] response is an innate reaction (i.e. hard-wired), but there is also generally agreed to be an overall element of learned emotional response. [...] Recall that it is the perception or interpretation of the situation (not the situation itself) that the body reacts to. This is one reason why given a common set of circumstances, some people will experience a [fight or flight] response, whereas others will not.",
       },
       {
         heading: "Reducing the perception of fear",
@@ -202,12 +202,12 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "ALIGN THE TASK EXPECTATION",
     rightTitle: "ANECDOTE (CABIN CREW)",
-    sourceRef: src("ch. 7 Application of knowledge - Surprise and Startle (pp. 83–84) | KSA 100 02 05 00 (05)"),
+    sourceRef: src("ch. 7 Application of knowledge - Surprise and Startle (pp. 83–84) | KSA 100 03 02 00 (05)"),
     cards: [
       {
         heading: "The simplest solution possible",
         paragraph:
-          "A more practically realistic counter-measure is to align the task expectation in a way that recognizes the cognitive response. This points towards the need for the simplest assessment or solution possible to remain safe. In a fight or flight state the brain likes to respond as quickly as possible and does not like to engage in difficult processing. Well learned, easy, rule-based tasks will be very attractive, and preferred in such situations.",
+          "A more practically realistic counter-measure is to align the task expectation in a way that recognizes the cognitive response. This points towards the need for the simplest assessment or solution possible to remain safe. Recall that in a fight or flight state the brain likes to respond as quickly as possible (or at least get closure of the assessment process) and does not like to engage in difficult processing or thinking about what action might be best. Well learned, easy, rule-based tasks will be very attractive, and preferred in such situations.",
       },
       {
         heading: "QRH drills and checklists",
@@ -224,7 +224,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Breaking the cycle",
         paragraph:
-          "The crew-member defaulted to a clear rule-based task that was within her capability when in a fight or flight state (counting is learned early in life). At that point, she broke the cycle and could function clearly again.",
+          "In the above anecdote, after a probable fight or flight response, the crew-member defaulted to a clear rule-based task that was within her capability when in a fight or flight state (counting is learned early in life). At that point, she broke the cycle and could function clearly again.",
       },
     ],
   },
@@ -236,7 +236,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "Q400 · INSTRUMENT APPROACH TO BUFFALO",
     rightTitle: "FINDINGS",
-    sourceRef: "Source: NTSB AAR-10-01 (2010), Executive Summary and Findings 8, 11, 12, 19 (public domain) | KSA 100 02 05 00 (05)",
+    sourceRef: "Source: NTSB AAR-10-01 (2010), Executive Summary and Findings 8, 11, 12, 19 (public domain) | KSA 100 03 02 00 (05)",
     cards: [
       {
         heading: "Summary",
@@ -246,7 +246,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Probable cause",
         paragraph:
-          "The captain’s inappropriate response to the activation of the stick shaker, which led to an aerodynamic stall from which the airplane did not recover. Contributing to the accident were (1) the flight crew’s failure to monitor airspeed in relation to the rising position of the low-speed cue, (2) the flight crew’s failure to adhere to sterile cockpit procedures, (3) the captain’s failure to effectively manage the flight, and (4) the operator’s inadequate procedures for airspeed selection and management during approaches in icing conditions.",
+          "The captain’s inappropriate response to the activation of the stick shaker, which led to an aerodynamic stall from which the airplane did not recover. Contributing to the accident were (1) the flight crew’s failure to monitor airspeed in relation to the rising position of the low-speed cue, (2) the flight crew’s failure to adhere to sterile cockpit procedures, (3) the captain’s failure to effectively manage the flight, and (4) [the operator’s] inadequate procedures for airspeed selection and management during approaches in icing conditions.",
       },
     ],
     rightCards: [
@@ -309,7 +309,7 @@ const CRM_06_VIDEOS: MccVideoInsert[] = [
     after: "6.7",
     suffix: "b",
     title: "Vídeo: animación de la NTSB (Buffalo, 2009)",
-    video: { youtubeId: "33NUAy3eomg", title: "NTSB animation - Q400 accident near Buffalo, 2009", channel: "AVweb", durationSeconds: 159 },
+    video: { youtubeId: "fj_pfMhCR3U", title: "NTSB 3-D animation - Q400 loss of control on approach near Buffalo, 2009", channel: "NTSBgov", durationSeconds: 175 },
   },
   {
     after: "6.8",

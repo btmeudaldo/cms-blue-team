@@ -8,7 +8,7 @@
  * - FAA-H-8083-25C, Pilot’s Handbook of Aeronautical Knowledge, cap. 2 «Aeronautical Decision-Making»: actitudes
  *   peligrosas y sus antídotos, trampas operacionales e IMSAFE (dominio público). Cubre la autoevaluación (Día 1 d).
  * Competencias más relacionadas (CAP 737): C2, C5. Objetivos EASA 100 KSA: 100 01 00 00 (personality, attitudes,
- * culture), 100 02 07 00 (self-assessment).
+ * culture), 100 02 02 00 (leadership and teamwork).
  * Los ejemplos culturales que el CAP 737 cita con nombre de aerolínea se muestran sin él, entre corchetes.
  * Vídeos: Air Safety Institute «Accident Case Study: Hazardous Attitudes» (10.9b), CAA International e IATA sobre CBTA
  * (10.12b, 10.12c).
@@ -231,7 +231,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Two examples",
         bullets: [
-          "One example is argued by Helmrich (1994) to be [a] Boeing 707 that ran out of fuel approaching John F Kennedy Airport (the criticality of the fuel emergency was not communicated).",
+          "One example is argued by Helmr[e]ich (1994) to be [a] Boeing 707 that ran out of fuel approaching John F Kennedy Airport (the criticality of the fuel emergency was not communicated).",
           "Another, argued by Westrum and Adamski (1999) is [a] runway overrun in which there was disagreement between the [pilots of two different nationalities].",
         ],
       },
@@ -257,7 +257,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "ATTITUDE AFFECTS THE QUALITY OF DECISIONS",
     rightTitle: "FIGURE 2-4. THE FIVE HAZARDOUS ATTITUDES",
-    sourceRef: phak("Hazardous Attitudes and Antidotes, Figure 2-4 (p. 2-5) | KSA 100 02 07 00"),
+    sourceRef: phak("Hazardous Attitudes and Antidotes, Figure 2-4 (p. 2-5) | KSA 100 02 02 00"),
     cards: [
       {
         heading: "Fit to fly",
@@ -372,7 +372,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "THE PILOT AS HIS OR HER OWN QUALITY CONTROL",
     rightTitle: "THE IMSAFE CHECKLIST",
-    sourceRef: phak("Assessing Risk, Mitigating Risk (pp. 2-6, 2-8) | KSA 100 02 07 00"),
+    sourceRef: phak("Assessing Risk, Mitigating Risk (pp. 2-6, 2-8) | NOTE: Regulation (EU) 2018/1042 amending Reg. (EU) 965/2012 - CAT.GEN.MPA.100(c)(1), ARO.RAMP.106"),
     cards: [
       {
         heading: "Denying personal limitations",
@@ -398,6 +398,10 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
         ],
       },
     ],
+    rightAlert: {
+      level: "NOTE",
+      text: "EASA: crew members shall not perform duties on an aircraft “when under the influence of psychoactive substances or when unfit due to injury, fatigue, medication, sickness or other similar causes” (CAT.GEN.MPA.100(c)(1)). The competent authority shall carry out alcohol testing on flight and cabin crew (ARO.RAMP.106). Apply the alcohol limits and times stated in your operator’s OM-A.",
+    },
   },
   {
     comment: "SLIDE CRM-10.11: Competency-based training and assessment",
@@ -407,7 +411,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "BACKGROUND",
     rightTitle: "COMPETENCIES AND OBSERVABLE BEHAVIOURS",
-    sourceRef: src("ch. 17 Competency Based Training and Assessment - Background (p. 190)"),
+    sourceRef: src("ch. 17 Competency Based Training and Assessment - Background; Essential discussion of CBTA usage and limitations (pp. 190–191)"),
     cards: [
       {
         heading: "A single framework",
@@ -417,12 +421,12 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "IATA definition",
         paragraph:
-          "“A dimension of human performance that is used to reliably predict successful performance on the job. A competency is manifested and observed through behaviours that mobilize the relevant knowledge, skills and attitudes to carry out activities or tasks under specified conditions” (IATA 2021)",
+          "IATA defines a competency as: “A dimension of human performance that is used to reliably predict successful performance on the job. A competency is manifested and observed through behaviours that mobilize the relevant knowledge, skills and attitudes to carry out activities or tasks under specified conditions” (IATA 2021)",
       },
       {
         heading: "Integration of human factors",
         paragraph:
-          "The move towards CBTA can be said to be a further step in the integration of human factors into technical training and assessment. The main human factors related competencies are drawn directly from previous non-technical skills assessment frameworks (such as NOTECHS).",
+          "The move towards CBTA can be said to be a further step in the integration of human factors into technical training and assessment. [...] [T]he main human factors related competencies are drawn directly from previous non-technical skills assessment frameworks (such as NOTECHS [...]) [...].",
       },
     ],
     rightCards: [
@@ -456,24 +460,24 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Not a form of expertise in themselves",
         paragraph:
-          "Like all training systems, CBTA needs instructor expertise more than instructors need the CBTA framework. CBTA systems are not a form of expertise in themselves. Indeed, the competencies were imported from previous ideas and concepts (such as ‘situation awareness, workload management and decision making) which evolved alongside instructor expertise, over many decades.",
+          "However, like all training systems, CBTA needs instructor expertise more than instructors need the CBTA framework. CBTA systems are not a form of expertise in themselves. Indeed, the competencies were imported from previous ideas and concepts (such as ‘situation awareness, workload management and decision making) which evolved alongside instructor expertise, over many decades. [...]",
       },
       {
         heading: "Conclusion",
         paragraph:
-          "Whereas CBTA systems can help frame and support training and assessment, they should not be over-relied upon in their detail and should not restrict or supersede instructor expertise. Instructor expertise remains the key to high quality training and assessment and will be the key to successful use of CBTA.",
+          "In conclusion, whereas CBTA systems can help frame and support training and assessment, they should not be over-relied upon in their detail and should not restrict or supersede instructor expertise. Instructor expertise remains the key to high quality training and assessment and will be the key to successful use of CBTA. [...]",
       },
     ],
     rightCards: [
       {
         heading: "Not everything is readily observable",
         paragraph:
-          "The reliance on overtly observable performance for assessment has advantages but can also be a weakness of CBTA (and previous systems). Exhaustive-looking lists of observable indicators imply that all elements of pilot performance are readily observable, and captured within the system. This is clearly not the case, and instructor expertise is still required to draw out less overt problems and training points.",
+          "The reliance on overtly observable performance for assessment has advantages but can also be a weakness of CBTA (and previous systems). Exhaustive-looking lists of observable indicators imply that all elements of pilot performance are readily observable, and captured within the system. This is clearly not the case, and instructor expertise is still required to draw out less overt problems and training points. [...]",
       },
       {
         heading: "Reliability is not validity",
         paragraph:
-          "Much focus is put on inter-rater reliability in CBTA, and it is often erroneously stated that inter-rater reliability is a measure of validity (i.e. the extent to which CBTA output reflects pilot performance and competence on the task being assessed). This is not true. High inter-rater reliability only shows that a system is being used consistently, it does not indicate that that system is valid, or even being used well.",
+          "[...] Much focus is put on inter-rater reliability in CBTA, and it is often erroneously stated that inter-rater reliability is a measure of validity (i.e. the extent to which CBTA output reflects pilot performance and competence on the task being assessed). This is not true. High inter-rater reliability only shows that a system is being used consistently, it does not indicate that that system is valid, or even being used well. Indeed, it can mean the opposite.",
       },
     ],
   },
