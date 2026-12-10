@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { MCC_LESSONS, MCC_PDP_LESSONS, clampLeftPct } from "./mcc-course-data";
+import { MCC_CRM_LESSONS, MCC_LESSONS, MCC_PDP_LESSONS, clampLeftPct } from "./mcc-course-data";
 import {
   MCC_MODULES,
   MCC_SECONDS_PER_SLIDE,
@@ -47,6 +47,21 @@ import { MCC_VAAF_T3, VAAF_T3_SLIDE_COUNT } from "./mcc/vaaf-t3";
 import { MCC_VAAF_T4, VAAF_T4_SLIDE_COUNT } from "./mcc/vaaf-t4";
 import { MCC_VAAF_T5, VAAF_T5_SLIDE_COUNT } from "./mcc/vaaf-t5";
 import { MCC_VAAF_T6, VAAF_T6_SLIDE_COUNT } from "./mcc/vaaf-t6";
+import { CRM_01_SLIDE_COUNT, MCC_CRM_01 } from "./mcc/crm-01";
+import { CRM_02_SLIDE_COUNT, MCC_CRM_02 } from "./mcc/crm-02";
+import { CRM_03_SLIDE_COUNT, MCC_CRM_03 } from "./mcc/crm-03";
+import { CRM_04_SLIDE_COUNT, MCC_CRM_04 } from "./mcc/crm-04";
+import { CRM_05_SLIDE_COUNT, MCC_CRM_05 } from "./mcc/crm-05";
+import { CRM_06_SLIDE_COUNT, MCC_CRM_06 } from "./mcc/crm-06";
+import { CRM_07_SLIDE_COUNT, MCC_CRM_07 } from "./mcc/crm-07";
+import { CRM_08_SLIDE_COUNT, MCC_CRM_08 } from "./mcc/crm-08";
+import { CRM_09_SLIDE_COUNT, MCC_CRM_09 } from "./mcc/crm-09";
+import { CRM_10_SLIDE_COUNT, MCC_CRM_10 } from "./mcc/crm-10";
+import { CRM_11_SLIDE_COUNT, MCC_CRM_11 } from "./mcc/crm-11";
+import { CRM_12_SLIDE_COUNT, MCC_CRM_12 } from "./mcc/crm-12";
+import { CRM_13_SLIDE_COUNT, MCC_CRM_13 } from "./mcc/crm-13";
+import { CRM_14_SLIDE_COUNT, MCC_CRM_14 } from "./mcc/crm-14";
+
 
 describe("clampLeftPct", () => {
   it("defaults to a 50/50 split", () => {
@@ -88,12 +103,12 @@ describe("MCC lessons", () => {
     }
   });
 
-  it("expose the 36 active lessons in continuous module order without legacy archive lessons", () => {
-    expect(MCC_LESSONS).toEqual(MCC_PDP_LESSONS);
-    expect(MCC_LESSONS).toHaveLength(36);
+  it("expose the 36 PDP lessons plus the CRM block in continuous module order without legacy archive lessons", () => {
+    expect(MCC_LESSONS).toEqual([...MCC_PDP_LESSONS, ...MCC_CRM_LESSONS]);
+    expect(MCC_PDP_LESSONS).toHaveLength(36);
     const orders = MCC_LESSONS.map((l) => l.sequence_order);
-    expect(orders).toEqual(Array.from({ length: MCC_PDP_LESSONS.length }, (_, i) => i + 1));
-    expect(Math.max(...orders)).toBe(36);
+    expect(orders).toEqual(Array.from({ length: MCC_LESSONS.length }, (_, i) => i + 1));
+    expect(Math.max(...MCC_PDP_LESSONS.map((l) => l.sequence_order))).toBe(36);
     expect(MCC_SOP_02.sequence_order).toBe(MCC_SOP_01.sequence_order + 1);
     expect(
       [
@@ -1066,5 +1081,107 @@ describe("VAAF-T6", () => {
     expect(htmlNoUrls).toContain("aural stall warning");
     expect(htmlNoUrls).toContain("dutch roll oscillations");
     expect(htmlNoUrls).not.toMatch(/\b(?:iberia|express|vueling|ibs|a330|a340|a350|a380|a321|neo|ec-[a-z]{3})\b/i);
+  });
+});
+
+/** Bloque CRM: texto literal del CAA CAP 737 (2023) + objetivos EASA 100 KSA; figuras CAP 737 o FAA (dominio público). */
+describe("CRM block", () => {
+  const counts: [typeof MCC_CRM_01, number][] = [
+    [MCC_CRM_01, CRM_01_SLIDE_COUNT],
+    [MCC_CRM_02, CRM_02_SLIDE_COUNT],
+    [MCC_CRM_03, CRM_03_SLIDE_COUNT],
+    [MCC_CRM_04, CRM_04_SLIDE_COUNT],
+    [MCC_CRM_05, CRM_05_SLIDE_COUNT],
+    [MCC_CRM_06, CRM_06_SLIDE_COUNT],
+    [MCC_CRM_07, CRM_07_SLIDE_COUNT],
+    [MCC_CRM_08, CRM_08_SLIDE_COUNT],
+    [MCC_CRM_09, CRM_09_SLIDE_COUNT],
+    [MCC_CRM_10, CRM_10_SLIDE_COUNT],
+    [MCC_CRM_11, CRM_11_SLIDE_COUNT],
+    [MCC_CRM_12, CRM_12_SLIDE_COUNT],
+    [MCC_CRM_13, CRM_13_SLIDE_COUNT],
+    [MCC_CRM_14, CRM_14_SLIDE_COUNT],
+  ];
+
+  it("follows VAAF-T6 in module 5 with computed pacing, outside the 30 h PDP budget", () => {
+    expect(MCC_CRM_LESSONS.map((l) => l.slug)).toEqual(counts.map(([l]) => l.slug));
+    MCC_CRM_LESSONS.forEach((lesson, i) => {
+      expect(lesson.sequence_order).toBe(MCC_VAAF_T6.sequence_order + 1 + i);
+      expect(lesson.module_title).toBe(MCC_MODULES.CRM);
+      expect(lesson.slug).toMatch(/^crm-\d\d-[a-z0-9-]+$/);
+      expect(lesson.id).toMatch(/^a3200000-0000-0000-0000-0000000005\d\d$/);
+      expect(lesson.min_seconds).toBe(mccLessonMinSeconds(lesson.content_html));
+      expect(lesson.min_seconds % 60).toBe(0);
+    });
+    expect(MCC_PDP_LESSONS).not.toContain(MCC_CRM_01);
+  });
+
+  it("credits the CAA CAP 737 in every source comment and only uses hosted CAP 737 or FAA figures", () => {
+    for (const [lesson, count] of counts) {
+      const slides = lesson.content_html.split("<!-- pagebreak -->");
+      expect(slides, lesson.slug).toHaveLength(count);
+      for (const slide of slides) {
+        expect(slide).toMatch(/<!-- SLIDE CRM-\d\d\.\d+[bc]?: [^>]*\| Source: (CAA CAP 737 \(2023\)|EASA Easy Access Rules for Aircrew|NTSB AAR-\d\d-\d\d|FAA-H-8083-25C)[^>]*-->/);
+        expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
+        expect(slide).not.toContain("undefined");
+      }
+      for (const [, url] of lesson.content_html.matchAll(/<img src="([^"]+)"/g)) {
+        expect(url).toMatch(/^https:\/\/www\.blueteam\.es\/elearning\/media\/mcc\/pdp\/crm_(cap737|phak)_[a-z0-9_]+\.webp\?v=\d+$/);
+      }
+    }
+  });
+
+  it("adds the approved public videos (privacy-enhanced) and the NTSB Portland case", () => {
+    for (const id of ["Dork7AAHLyU", "bJ1XTsOhXgM"]) expect(MCC_CRM_01.content_html).toContain(`youtube-nocookie.com/embed/${id}?rel=0`);
+    for (const id of ["F84ZyIYGIrY", "R-sl95NDRmk"]) expect(MCC_CRM_02.content_html).toContain(`youtube-nocookie.com/embed/${id}?rel=0`);
+    expect(MCC_CRM_01.content_html).toContain("A-79-47");
+    expect(MCC_CRM_01.content_html).not.toMatch(/Flight 173|\bUAL\b/);
+  });
+
+  it("adds the phase 2 videos and the NTSB cases (Everglades 1972, Buffalo 2009, Lexington 2006, Hudson 2009)", () => {
+    const videos: [typeof MCC_CRM_01, string[]][] = [
+      [MCC_CRM_03, ["vJG698U2Mvo", "Hbhi3sVgNkg"]],
+      [MCC_CRM_04, ["KND5py-z8yI", "XjiwSFD4gBY"]],
+      [MCC_CRM_05, ["AatlDffzvE8"]],
+      [MCC_CRM_06, ["33NUAy3eomg", "Tc-eVxV2-IQ", "LJncO9Jg6y8"]],
+      [MCC_CRM_07, ["pAx1v7nQmss"]],
+      [MCC_CRM_08, ["UhfA1pCImlQ", "z70mT0h8ooA"]],
+    ];
+    for (const [lesson, ids] of videos) {
+      for (const id of ids) expect(lesson.content_html, lesson.slug).toContain(`youtube-nocookie.com/embed/${id}?rel=0`);
+    }
+    expect(MCC_CRM_03.content_html).toContain("Source: NTSB AAR-73-14 (1973)");
+    expect(MCC_CRM_06.content_html).toContain("Source: NTSB AAR-10-01 (2010)");
+    expect(MCC_CRM_07.content_html).toContain("Source: NTSB AAR-07-05 (2007)");
+    expect(MCC_CRM_08.content_html).toContain("Source: NTSB AAR-10-03 (2010)");
+  });
+
+  it("adds the phase 3 videos and the NTSB cases (Guantanamo 1993, San Francisco 2013, Washington 1982, Cove Neck 1990)", () => {
+    const videos: [typeof MCC_CRM_01, string[]][] = [
+      [MCC_CRM_09, ["aeOlBs-XVYU", "UACJlE829Rk"]],
+      [MCC_CRM_10, ["MBL1iy0V9VM", "pKNDwzZS6r8", "ijX0_xdpvLc"]],
+      [MCC_CRM_11, ["1k6YxjOlUEw", "4aOi1lCOHdY"]],
+      [MCC_CRM_12, ["zvfUi4kmYdw", "r4aZLOX9xFE", "2jAj-Z7_K0E"]],
+      [MCC_CRM_13, ["ZEPngQzXWe0", "PqGWzRRYOZc"]],
+      [MCC_CRM_14, ["qAXR4FvpG0Y", "FaRZ36DyQqI", "TfuUQZfkqpA"]],
+    ];
+    for (const [lesson, ids] of videos) {
+      for (const id of ids) expect(lesson.content_html, lesson.slug).toContain(`youtube-nocookie.com/embed/${id}?rel=0`);
+    }
+    expect(MCC_CRM_09.content_html).toContain("Source: NTSB AAR-94-04 (1994)");
+    expect(MCC_CRM_09.content_html).toContain("crm_cap737_hypnogram.webp");
+    expect(MCC_CRM_10.content_html).toContain("Source: FAA-H-8083-25C (PHAK)");
+    expect(MCC_CRM_11.content_html).toContain("Source: NTSB AAR-14-01 (2014)");
+    expect(MCC_CRM_13.content_html).toContain("Source: NTSB AAR-82-08 (1982)");
+    expect(MCC_CRM_13.content_html).toContain("Source: NTSB AAR-91-04 (1991)");
+    expect(MCC_CRM_14.content_html).toContain("AAR-91-04");
+  });
+
+  it("shows no airline names, registrations or trainer-only CAP 737 sections", () => {
+    for (const lesson of MCC_CRM_LESSONS) {
+      const htmlNoUrls = lesson.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
+      expect(htmlNoUrls, lesson.slug).not.toMatch(/\b(?:iberia|vueling|ibs|united airlines|eastern(?! (?:standard|daylight|cultures))|colgan|continental|comair|us airways|delta|spanair|psa|air france|pan am|klm|cathay|asiana|kalitta|avianca|korean air|air florida|american international|hl7742|n814ck|ec-[a-z]{3}|g-[a-z]{4}|n\d{2,3}[a-z0-9]{1,3})\b/i);
+      expect(htmlNoUrls, lesson.slug).not.toMatch(/Application to Training|CRM trainer should/i);
+    }
   });
 });

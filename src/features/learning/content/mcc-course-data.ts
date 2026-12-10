@@ -36,6 +36,20 @@ import { MCC_VAAF_T3 } from "./mcc/vaaf-t3.ts";
 import { MCC_VAAF_T4 } from "./mcc/vaaf-t4.ts";
 import { MCC_VAAF_T5 } from "./mcc/vaaf-t5.ts";
 import { MCC_VAAF_T6 } from "./mcc/vaaf-t6.ts";
+import { MCC_CRM_01 } from "./mcc/crm-01.ts";
+import { MCC_CRM_02 } from "./mcc/crm-02.ts";
+import { MCC_CRM_03 } from "./mcc/crm-03.ts";
+import { MCC_CRM_04 } from "./mcc/crm-04.ts";
+import { MCC_CRM_05 } from "./mcc/crm-05.ts";
+import { MCC_CRM_06 } from "./mcc/crm-06.ts";
+import { MCC_CRM_07 } from "./mcc/crm-07.ts";
+import { MCC_CRM_08 } from "./mcc/crm-08.ts";
+import { MCC_CRM_09 } from "./mcc/crm-09.ts";
+import { MCC_CRM_10 } from "./mcc/crm-10.ts";
+import { MCC_CRM_11 } from "./mcc/crm-11.ts";
+import { MCC_CRM_12 } from "./mcc/crm-12.ts";
+import { MCC_CRM_13 } from "./mcc/crm-13.ts";
+import { MCC_CRM_14 } from "./mcc/crm-14.ts";
 
 export const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 export const MCC_COURSE_SLUG = "aps-mcc-a320";
@@ -120,4 +134,25 @@ export const MCC_PDP_LESSONS: MccLesson[] = [
   ...MCC_VAAF_LESSONS,
 ];
 
-export const MCC_LESSONS: MccLesson[] = [...MCC_PDP_LESSONS];
+/**
+ * Bloque CRM y factores humanos (Anexo 10, 12 h de CRM; ~11 h online). Texto literal del CAA CAP 737 (2023) y
+ * objetivos EASA Part-FCL 100 KSA. Va aparte del presupuesto de 30 h del bloque PDP.
+ */
+export const MCC_CRM_LESSONS: MccLesson[] = [
+  MCC_CRM_01,
+  MCC_CRM_02,
+  MCC_CRM_03,
+  MCC_CRM_04,
+  MCC_CRM_05,
+  MCC_CRM_06,
+  MCC_CRM_07,
+  MCC_CRM_08,
+  MCC_CRM_09,
+  MCC_CRM_10,
+  MCC_CRM_11,
+  MCC_CRM_12,
+  MCC_CRM_13,
+  MCC_CRM_14,
+];
+
+export const MCC_LESSONS: MccLesson[] = [...MCC_PDP_LESSONS, ...MCC_CRM_LESSONS];
