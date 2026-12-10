@@ -5,7 +5,7 @@
  * solo «Knowledge», sin partes para el instructor). La filosofía Airbus de uso de la automatización y las llamadas FMA
  * propias del A320 están en INT-01/SOP y no se repiten aquí.
  * Se omite la lista de accidentes con nombre de aerolínea de la p. 154 (se marca con [...]).
- * Competencias más relacionadas (CAP 737): C3, C4, C8. Objetivos EASA 100 KSA: 100 02 04 00 (automation).
+ * Competencias más relacionadas (CAP 737): C3, C4, C8. Objetivos EASA 100 KSA: 100 02 04 00 (situation awareness, mode awareness), 100 02 05 00 (workload management).
  * Caso real (11.15): NTSB AAR-14-01, B777 en San Francisco (2013), dominio público; sin nombre del operador ni matrícula.
  * Vídeos: CASA Australia «Human factors for pilots - Design and automation» (11.7b) y Boeing «CBTA Overview: Flight Path
  * Management (Automation)» (11.14b).
@@ -91,7 +91,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Two short phases",
         paragraph:
-          "In most modern airline operations there are only two short inflight phases that regularly involve use of any sort of manual flying; take-off/initial climb and final approach/landing. However, some situations and aircraft require more manual flying, including non-normal situations. Additionally, the possibility of autopilot failure can never be discounted.",
+          "[...] [I]n most modern airline operations (and many large helicopter operations) there are only two short inflight phases that regularly involve use of any sort of manual flying; take-off/initial climb and final approach/landing. However, some situations and aircraft require more manual flying, including non-normal situations and go-arounds in some older aircraft types. Additionally, the possibility of autopilot failure can never be discounted.",
       },
     ],
   },
@@ -108,7 +108,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "A skill in its own right",
         paragraph:
-          "In most situations pilots use either tactical or strategic automation. Within these exist many options and permutations and deciding how much automation to use and how to use it is a skill (or competency) in its own right, and is usually called ‘automation management’.",
+          "In most situations however, pilots use either tactical or strategic automation. Within these exist many options and permutations and deciding how much automation to use and how to use it is a skill (or competency) in its own right, and is usually called ‘automation management’.",
       },
       {
         heading: "Automation policies",
@@ -181,7 +181,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "BUSY ARRIVALS",
     rightTitle: "A MODERN CREW COMPETENCY",
-    sourceRef: src("ch. 13 Knowledge - Automation and pilot workload (p. 151)"),
+    sourceRef: src("ch. 13 Knowledge - Automation and pilot workload (pp. 150–151)"),
     cards: [
       {
         heading: "Reprogramming",
@@ -237,7 +237,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Stating the mode",
         paragraph:
-          "It is usually appropriate that pilots include the automation mode when informing an intention, for example: “I’m going to descend to 5000ft in flight level change”. This might be followed by an FMA (flight mode annunciator) call-out to confirm the mode change has been seen. A human factors threat is that this becomes an automatic verbalisation that neither pilot pays attention to. Worse still, research shows that pilots sometimes make such calls without looking at the annunciators.",
+          "It is usually appropriate that pilots include the automation mode when informing an intention, for example: “I’m going to descend to 5000ft in flight level change”. This might be followed by an FMA (flight mode annunciator) call-out such as “Arm… MCP-Speed” to confirm the mode change has been seen. Whereas this has clear benefits, it is not perfect. A human factors threat is that this becomes an automatic verbalisation that neither pilot pays attention to. Worse still, research shows that pilots sometimes make such calls without looking at the annunciators, and so where the mode does not meet the expectation there is the potential for a very confusing situation [...].",
       },
     ],
   },
@@ -283,7 +283,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "FLIGHT PATH AWARENESS",
     rightTitle: "AUTOMATION AND MANUAL FLYING SKILLS",
-    sourceRef: src("ch. 13 Knowledge - Automation and Flight Path Awareness; Automation and manual flying skills (pp. 153–154)"),
+    sourceRef: src("ch. 13 Knowledge - Automation and Flight Path Awareness; Automation and manual flying skills (pp. 153–155)"),
     cards: [
       {
         heading: "Primary flight instruments",
@@ -358,7 +358,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Accidents are not evidence of erosion",
         paragraph:
-          "Current accepted theory is that manual flying skills are eroding over the long-term (the term ‘skill fade’ is often used). An acceptance that many modern accidents are caused by poor manual flying skills (or even that such numbers are increasing) does not necessarily mean that skills are eroding. Accidents where pilot handling can be cited as causal have been occurring in professional aviation for over a century.",
+          "Current accepted theory is that manual flying skills are eroding over the long-term (the term ‘skill fade’ is often used). This cannot be informed in either direction from point-1 above. An acceptance that many modern accidents are caused by poor manual flying skills (or even that such numbers are increasing) does not necessarily mean that skills are eroding. Accidents where pilot handling can be cited as causal have been occurring in professional aviation for over a century.",
       },
       {
         heading: "General and sport aviation",
@@ -438,12 +438,12 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "A340 and A320 pilots",
         paragraph:
-          "Haslbeck and Hoermann (2016) claimed to have found that “…Flight deck automation erodes fine motor flying skills among airline pilots”. The research compared A340 (long haul) pilots and A320 (short haul) pilots on the performance of manually flown ILS approaches. The A340 pilots were found to be worse in terms of manual-flying. These results do suggest that a lack of physical practice impacts accuracy, and that automation is at least one reason for the practice displacement.",
+          "Haslbeck and Hoermann (2016) claimed to have found that “…Flight deck automation erodes fine motor flying skills among airline pilots”. The research compared A340 (long haul) pilots and A320 (short haul) pilots on the performance of manually flown ILS approaches. The A340 pilots were found to be worse in terms of manual-flying, using an ILS task. These results do suggest that a lack of physical practice impacts accuracy (ILS handling task), and that automation is at least one reason for the practice displacement.",
       },
       {
         heading: "A more valid claim",
         paragraph:
-          "However, the precise claim that automation erodes those skills is unsupportable from the data. The A320 group would probably have been recently exposed to more automation than the A340 group, including more automated approaches. A more valid general claim from this research might be “Lack of current physical practice resulting from automation usage, erodes manual flying skills”.",
+          "However, the precise claim that automation erodes those skills is unsupportable from the data. If the claim were correct (automation erodes fine manual flying skills) then one should question why the results were not the reverse of those obtained. The A320 group would probably have been recently exposed to more automation (monitoring, management, usage etc) than the A340 group, including more automated approaches. Hence the results seem more likely to support the opposite claim; that automation does NOT cause erosion (even though lack of practice might). [...] A more valid general claim from this research might be “Lack of current physical practice resulting from automation usage, erodes manual flying skills”.",
       },
     ],
   },
@@ -452,7 +452,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "11.13 Otras investigaciones y balance",
     subtitle: "CAP 737 · Chapter 13 - Increased use of automation causes manual flying skills to erode",
-    leftPct: 50,
+    leftPct: 56,
     leftTitle: "THE RESEARCH",
     rightTitle: "SUMMARISING THE PICTURE",
     sourceRef: src("ch. 13 Knowledge - Automation and manual flying skills, hypothesis 3 (p. 157)"),
@@ -470,7 +470,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Veillette (1995)",
         paragraph:
-          "Veillette compared pilots who flew an automated commercial aircraft with those who flew the older less automated version of the same aircraft. Differences in performance between the two groups suggested poorer manual performance in pilots from the automated type. One limitation is that both groups were tested in the same simulator.",
+          "Veillette compared pilots who flew an automated commercial aircraft with those who flew the older less automated version of the same aircraft. Differences in performance between the two groups suggested poorer manual performance in pilots from the automated type. [...] However, it does contain some limitations. One is that both groups were tested in the same simulator; despite those of automated types having become used to EFIS displays (e.g. tapes) while those on the manual types were familiar with the electro-mechanical displays.",
       },
     ],
     rightCards: [
@@ -504,7 +504,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Safety alerts and initiatives",
         paragraph:
-          "Authorities have asked operators to encourage more practice of manual flying skills in both operations and training (E.g. FAA SAFO 17007, 2017, EASA Safety Information Bulletin SIB No.: 2013-05; 2013, and Transport Canada Advisory Circular AC-600-06, 2015). This includes pilots being allowed to fly entire line sectors manually where this is deemed safe. Additionally, competency-based training regimes include manual flying as a separate competency. In terms of upset prevention and recovery, training regimes are now mandated, for commercial pilot training and type ratings.",
+          "Authorities have asked operators to encourage more practice of manual flying skills in both operations and training (E.g. FAA SAFO 17007, 2017, EASA Safety Information Bulletin SIB No.: 2013-05; 2013, and Transport Canada Advisory Circular AC-600-06, 2015). This includes pilots being allowed to fly entire line sectors manually where this is deemed safe. Additionally, competency-based training regimes designed and implemented in the last decade include manual flying as a separate competency. In terms of upset prevention and recovery, training regimes are now mandated, for commercial pilot training and type ratings.",
       },
     ],
     rightCards: [

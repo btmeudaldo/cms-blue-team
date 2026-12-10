@@ -92,7 +92,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "SA AND INFORMATION PROCESSING",
     rightTitle: "SHARED SA · DISTRIBUTED SA",
-    sourceRef: src("ch. 8 Knowledge (p. 91) | KSA 100 02 04 00 (02)"),
+    sourceRef: src("ch. 8 Knowledge (pp. 90–91) | KSA 100 02 04 00 (02)"),
     cards: [
       {
         heading: "A lot in common",
@@ -130,7 +130,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "A pilot’s awareness of what is going on",
         paragraph:
-          "Situation awareness is said to describe a pilot’s awareness of what is going on around him or her, e.g. where they are geographically, his/her orientation in space, what mode the aircraft is in, etc. Under Mica Endley’s three levels, SA refers to:",
+          "Situation awareness is said to describe a pilot’s awareness of what is going on around him or her, e.g. where they are geographically, his/her orientation in space, what mode the aircraft is in, etc. Under Mica End[s]ley’s three levels, SA refers to:",
       },
       {
         heading: "Example",
@@ -143,9 +143,9 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
     ],
     rightCards: [
       {
-        heading: "It is important go beyond this",
+        heading: "It is important [to] go beyond this",
         paragraph:
-          "When studying an accident it can be tempting to attribute the cause to ‘loss of SA’ or insufficient level of SA but it is important go beyond this. It is easy to identify in hindsight that the crew did not know something important but much more challenging to discover why, and determine whether the circumstances could have been reasonably foreseen and can be generalised to other situations.",
+          "When studying an accident it can be tempting to attribute the cause to ‘loss of SA’ or insufficient level of SA but it is important [to] go beyond this. It is easy to identify in hindsight that the crew did not know something important but much more challenging to discover why, and determine whether the circumstances could have been reasonably foreseen and can be generalised to other situations.",
       },
       {
         heading: "Why they prioritised the way that they did",
@@ -167,12 +167,12 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Summary",
         paragraph:
-          "On August 27, 2006, about 0606:35 eastern daylight time, a Bombardier CL-600-2B19 crashed during takeoff from Blue Grass Airport, Lexington, Kentucky. The flight crew was instructed to take off from runway 22 but instead lined up the airplane on runway 26 and began the takeoff roll. The airplane ran off the end of the runway and impacted the airport perimeter fence, trees, and terrain. The captain, flight attendant, and 47 passengers were killed, and the first officer received serious injuries. Night visual meteorological conditions prevailed at the time of the accident.",
+          "On August 27, 2006, about 0606:35 eastern daylight time, [...] a Bombardier CL-600-2B19 [...] crashed during takeoff from Blue Grass Airport, Lexington, Kentucky. The flight crew was instructed to take off from runway 22 but instead lined up the airplane on runway 26 and began the takeoff roll. The airplane ran off the end of the runway and impacted the airport perimeter fence, trees, and terrain. The captain, flight attendant, and 47 passengers were killed, and the first officer received serious injuries. Night visual meteorological conditions prevailed at the time of the accident.",
       },
       {
         heading: "Probable cause",
         paragraph:
-          "The flight crewmembers’ failure to use available cues and aids to identify the airplane’s location on the airport surface during taxi and their failure to cross-check and verify that the airplane was on the correct runway before takeoff. Contributing to the accident were the flight crew’s nonpertinent conversation during taxi, which resulted in a loss of positional awareness, and the FAA’s failure to require that all runway crossings be authorized only by specific air traffic control (ATC) clearances.",
+          "The flight crewmembers’ failure to use available cues and aids to identify the airplane’s location on the airport surface during taxi and their failure to cross-check and verify that the airplane was on the correct runway before takeoff. Contributing to the accident were the flight crew’s nonpertinent conversation during taxi, which resulted in a loss of positional awareness, and the Federal Aviation Administration’s (FAA) failure to require that all runway crossings be authorized only by specific air traffic control (ATC) clearances.",
       },
     ],
     rightCards: [
@@ -184,7 +184,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Cues and confirmation bias",
         paragraph:
-          "Adequate cues existed on the airport surface and available resources were present in the cockpit to allow the flight crew to successfully navigate to the runway 22 threshold. The flight crewmembers failed to recognize that they were initiating a takeoff on the wrong runway because they did not cross-check and confirm the airplane’s position on the runway before takeoff and they were likely influenced by confirmation bias.",
+          "[The Safety Board concludes that] adequate cues existed on the airport surface and available resources were present in the cockpit to allow the flight crew to successfully navigate from the air carrier ramp to the runway 22 threshold. The flight crewmembers failed to recognize that they were initiating a takeoff on the wrong runway because they did not cross-check and confirm the airplane’s position on the runway before takeoff and they were likely influenced by confirmation bias.",
       },
       {
         heading: "Atmosphere",
@@ -213,12 +213,12 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "The wrong VOR",
         paragraph:
-          "To get back before dark I decided to follow a VOR radial rather than messing about with dead reckoning. But then I accidently selected the frequency for Heathrow’s VOR! My next error was relying totally on the VOR (I had no DME, so was just waiting for the VOR needle to flip). I must have looked at the ground often but somehow didn’t compute a problem; probably I was focussed on doing a good job of tracking the radial. Had I checked on the map I would have noticed something wrong. Many lessons learned and no harm done – thanks to a cloud.",
+          "To get back before dark I decided to follow a VOR radial [...] rather than messing about with dead reckoning. But then I accidently selected the frequency for Heathrow’s VOR! [...] My next error was relying totally on the VOR (I had no DME, so was just waiting for the VOR needle to flip). I must have looked at the ground often but somehow didn’t compute a problem; probably I was focussed on doing a good job of tracking the radial. Had I checked on the map I would have noticed something wrong. Many lessons learned and no harm done – thanks to a cloud.",
       },
       {
         heading: "The vessel",
         paragraph:
-          "We had a good radar contact in the vessel’s reported position and elected to conduct an Airborne Radar Approach. As we broke from cloud close to approach minima we discovered the radar contact was not the vessel that we believed. We went around from the approach and contacted the vessel again. They had omitted to inform us they were making way and were now some 20nm from their last reported position! Fortunately we had added contingency fuel to cope with such a situation.",
+          "[...] We had a good radar contact in the vessels reported position and elected to conduct an Airborne Radar Approach. As we broke from cloud close to approach minima we discovered the radar contact was not the vessel that we believed. We went around from the approach and contacted the vessel again. They had omitted to inform us they were making way and were now some 20nm from their last reported position! Fortunately we had added contingency fuel to cope with such a situation.",
       },
     ],
   },
@@ -230,17 +230,17 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "RECOGNITION OF REDUCED SA",
     rightTitle: "CUES (BOVIER 1997)",
-    sourceRef: src("ch. 8 (pp. 94–95), adapted from Bovier 1997"),
+    sourceRef: src("ch. 8 Application to Training – Situation Awareness (pp. 94–95), cues adapted from Bovier 1997; text addressed to trainers omitted"),
     cards: [
       {
         heading: "Very difficult",
         paragraph:
-          "When operating, recognition of reduced SA is understood to be important, although very difficult. It is unlikely that a pilot who has lost SA will passively recognise it without a clear signal or consequence. It is quite possible that SA will be regained on its own without the pilot ever realising that they had a very inaccurate mental model of the situation.",
+          "When operating, recognition of reduced SA is understood to be important, although very difficult (as explained). It is unlikely that a pilot who has lost SA will passively recognise it without a clear signal or consequence. It is quite possible that SA will be regained on its own without the pilot ever realising that they had a very inaccurate mental model of the situation.",
       },
       {
         heading: "Suggest, not confirm",
         paragraph:
-          "This list can be useful for a crew or trainer / checker. An item might suggest a problem with SA but it cannot confirm reduced SA. Hence pilots may need to assume reduced SA based on a few cues, and attempt to regain it if they have the capacity.",
+          "This list can be useful for a crew [...]. An item might suggest a problem with SA but it cannot confirm reduced SA. Hence pilots may need to assume reduced SA based on a few cues, and attempt to regain it if they have the capacity.",
       },
     ],
     rightCards: [
@@ -249,7 +249,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
         bullets: [
           "Ambiguity – information from two or more sources does not agree",
           "Fixation – focusing on one thing (i.e. attentional focus / tunnelling)",
-          "Confusion – uncertainty or bafflement about a situation",
+          "Confusion – uncertainty or bafflement about a situation (often accompanied by anxiety or psychological discomfort)",
           "Not prioritising the flying task – everyone is focused on non-flying activities",
           "Everyone heads down",
           "Not meeting expected checkpoint on flight plan or profile ETA, fuel burn, etc.",
@@ -269,12 +269,12 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "REGAINING SA · TIPS (BOVIER 1997)",
     rightTitle: "GOOD AND BAD PRACTICES (JARTEL 2002)",
-    sourceRef: src("ch. 8 (pp. 95–96), Bovier 1997 and JARTEL 2002"),
+    sourceRef: src("ch. 8 Application to Training – Situation Awareness (pp. 95–96), Bovier 1997 and JARTEL 2002; text addressed to trainers omitted"),
     cards: [
       {
         heading: "A blind process",
         paragraph:
-          "Regaining SA is effectively a blind process that is much the same as for normal management of the flight. Crews can prioritise their situational updating using the aviate, navigate, communicate model or any other systematic process.",
+          "Regaining SA can be problematic for the reasons previously given (one will not know when it has been regained or what aspects may have reduced and when). Hence, regaining SA is effectively a blind process that is much the same as for normal management of the flight. Crews can prioritise their situational updating using the aviate, navigate, communicate model or any other systematic process.",
       },
       {
         heading: "Tips for Good SA Management",
@@ -302,12 +302,12 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
         ],
         [
           "Their environment (position, weather, air traffic, terrain)",
-          "Does not acknowledge / repeat ATC directions · Does not enquire about environmental changes · Is surprised by relevant environmental factors",
+          "Does not acknowledge / repeat ATC directions · Does not enquire about environmental changes · Does not comment on relevant environmental factors, or is surprised by them",
           "Collects information about the environment · Contacts outside resources when necessary · Shares information about the environment with others",
         ],
         [
           "Future states, in order to anticipate future events",
-          "Does not set priorities with respect to time limits · Is surprised by outcomes of past events",
+          "Does not set priorities with respect to time limits · Does not discuss relationship between past events and present – future · Is surprised by outcomes of past events",
           "Discusses contingency strategies · Identifies possible – future problems",
         ],
       ],

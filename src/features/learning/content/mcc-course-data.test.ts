@@ -1121,7 +1121,7 @@ describe("CRM block", () => {
       const slides = lesson.content_html.split("<!-- pagebreak -->");
       expect(slides, lesson.slug).toHaveLength(count);
       for (const slide of slides) {
-        expect(slide).toMatch(/<!-- SLIDE CRM-\d\d\.\d+[bc]?: [^>]*\| Source: (CAA CAP 737 \(2023\)|EASA Easy Access Rules for Aircrew|NTSB AAR-\d\d-\d\d|FAA-H-8083-25C)[^>]*-->/);
+        expect(slide).toMatch(/<!-- SLIDE CRM-\d\d\.\d+[bc]?: [^>]*\| Source: (CAA CAP 737 \(2023\)|EASA Easy Access Rules for Aircrew|EASA ED Decision 2015\/022\/R|Regulation \(EU\) No (?:965\/2012|376\/2014)|NTSB AAR-\d\d-\d\d|FAA-H-8083-25C)[^>]*-->/);
         expect(slide.replace(/<!--[\s\S]*?-->/g, "")).not.toMatch(/(Source|Fuente): /);
         expect(slide).not.toContain("undefined");
       }
@@ -1143,7 +1143,7 @@ describe("CRM block", () => {
       [MCC_CRM_03, ["vJG698U2Mvo", "Hbhi3sVgNkg"]],
       [MCC_CRM_04, ["KND5py-z8yI", "XjiwSFD4gBY"]],
       [MCC_CRM_05, ["AatlDffzvE8"]],
-      [MCC_CRM_06, ["33NUAy3eomg", "Tc-eVxV2-IQ", "LJncO9Jg6y8"]],
+      [MCC_CRM_06, ["fj_pfMhCR3U", "Tc-eVxV2-IQ", "LJncO9Jg6y8"]],
       [MCC_CRM_07, ["pAx1v7nQmss"]],
       [MCC_CRM_08, ["UhfA1pCImlQ", "z70mT0h8ooA"]],
     ];
@@ -1177,11 +1177,27 @@ describe("CRM block", () => {
     expect(MCC_CRM_14.content_html).toContain("AAR-91-04");
   });
 
+  it("applies the Gemini audit: Day 3 EASA theory, corrected dates and the Portland case in the summary", () => {
+    for (const n of [12, 13, 14, 15, 16, 17, 18, 19]) expect(MCC_CRM_14.content_html).toContain(`SLIDE CRM-14.${n}:`);
+    expect(MCC_CRM_14.content_html).toContain("Source: Regulation (EU) No 376/2014");
+    expect(MCC_CRM_14.content_html).toContain("Source: EASA ED Decision 2015/022/R");
+    expect(MCC_CRM_14.content_html).toContain("Portland, Oregon · 28 Dec 1978");
+    expect(MCC_CRM_14.content_html).toContain("ACCIDENTS REVIEWED IN CRM-01 TO CRM-13");
+    expect(MCC_CRM_04.content_html).toContain("In 1989 [August 1988]");
+    expect(MCC_CRM_13.content_html).toContain("On July 19, 1989 [January 25, 1990]");
+    expect(MCC_CRM_09.content_html).toContain("Sexual problems");
+    expect(MCC_CRM_12.content_html).toContain("[the experiment ran for six days]");
+    expect(MCC_CRM_11.content_html).toContain("that automation does NOT cause erosion");
+    for (const lesson of [MCC_CRM_06, MCC_CRM_08, MCC_CRM_09, MCC_CRM_10, MCC_CRM_11, MCC_CRM_12, MCC_CRM_13, MCC_CRM_14]) {
+      expect(lesson.content_html, lesson.slug).not.toMatch(/KSA 100 0[34] 00 00|KSA 100 02 0[67] 00/);
+    }
+  });
+
   it("shows no airline names, registrations or trainer-only CAP 737 sections", () => {
     for (const lesson of MCC_CRM_LESSONS) {
       const htmlNoUrls = lesson.content_html.replace(/https:\/\/[^\s"'>]+/g, "");
       expect(htmlNoUrls, lesson.slug).not.toMatch(/\b(?:iberia|vueling|ibs|united airlines|eastern(?! (?:standard|daylight|cultures))|colgan|continental|comair|us airways|delta|spanair|psa|air france|pan am|klm|cathay|asiana|kalitta|avianca|korean air|air florida|american international|hl7742|n814ck|ec-[a-z]{3}|g-[a-z]{4}|n\d{2,3}[a-z0-9]{1,3})\b/i);
-      expect(htmlNoUrls, lesson.slug).not.toMatch(/Application to Training|CRM trainer should/i);
+      expect(htmlNoUrls.replace(/<!--[\s\S]*?-->/g, ""), lesson.slug).not.toMatch(/Application to Training|CRM trainer should|trainer \/ checker/i);
     }
   });
 });

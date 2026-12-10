@@ -4,8 +4,13 @@
  *
  * Fuente: CAA CAP 737 (2.ª ed., feb. 2023), cap. 18 «Working with external teams» (sección B1). Las SOP se tratan en el
  * bloque SOP y no se repiten.
- * Competencias más relacionadas (CAP 737): C2, C5. Objetivos EASA 100 KSA: 100 04 00 00 (organisation, safety culture).
- * 14.12: resumen de los casos reales del módulo (informes NTSB, dominio público), sin nombres de operador.
+ * Competencias más relacionadas (CAP 737): C2, C5. Sin objetivo 100 KSA específico (100 04 00 00 es cálculo mental);
+ * se cita AMC1 ORO.FC.115 (Tabla 1, «Relevant to the operator and the organisation»).
+ * 14.18–14.19: resumen de los casos reales del módulo (informes NTSB, dominio público), sin nombres de operador.
+ * 14.12–14.17 (teoría del Día 3, auditoría Gemini): texto literal de Reg. (UE) 965/2012 (ORO.FC.115, ORO.GEN.200, texto
+ * original de 2012), EASA ED Decision 2015/022/R (AMC1, GM1, GM5 y GM6 ORO.FC.115) y Reg. (UE) 376/2014 (cultura justa,
+ * cdo. 36–37, art. 2(12) y 16(9)–(10)), leídos en EUR-Lex y en el PDF de EASA el 10-dic-2026. El CAP 737 no trata la
+ * delegación: se usan la Tabla 1 del AMC1 y NOTECHS (GM6). Se omiten las partes del AMC dirigidas al formador CRM.
  * Vídeos: CASA Australia «What the Experts say: Human Factors within an Organisation» (14.6b), Airways New Zealand «What
  * Just Culture means at Airways» (14.11b) y CASA «Human factors for pilots - Safety culture» (14.11c).
  */
@@ -14,6 +19,9 @@ import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type M
 const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 const EYEBROW = "APS MCC · CRM-14";
 const src = (sections: string) => `Source: CAA CAP 737 (2023) ${sections}`;
+const easaAmc = (sections: string) => `Source: EASA ED Decision 2015/022/R (AMC and GM to Part-ORO) ${sections}`;
+const reg965 = (sections: string) => `Source: Regulation (EU) No 965/2012 ${sections}`;
+const reg376 = (sections: string) => `Source: Regulation (EU) No 376/2014 ${sections}`;
 
 const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
@@ -24,7 +32,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "THOUSANDS OF PEOPLE SUPPORT AIRCRAFT OPERATIONS",
     rightTitle: "POTENTIAL FOR MISUNDERSTANDINGS",
-    sourceRef: src("ch. 18 Working with external teams (p. 192) | C2, C5 | KSA 100 04 00 00"),
+    sourceRef: src("ch. 18 Working with external teams (p. 192) | C2, C5"),
     cards: [
       {
         heading: "Mature, but not everywhere",
@@ -220,7 +228,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Spending time together",
         paragraph:
-          "CRM instructors should consider the best ways to spend some time with these team members to help improve communications and break down barriers. Options include CRM instructors shadowing TCOs on shifts and CRM instructors providing informal sessions in contractor crew rooms.",
+          "[...] [T]he best ways to spend some time with these team members to help improve communications and break down barriers. [...]",
       },
     ],
   },
@@ -320,7 +328,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Ramp reporting culture",
         paragraph:
-          "Ramp reporting culture is very varied, but some organisations are making good progress with introducing SMS and just cultures, whereas others are not. The Ground Occurrence Reports (GOR) system is not as mature as the ASR or MOR system and the majority of reports contain little information beyond a short factual account of the occurrence.",
+          "Ramp reporting culture is very varied, but some organisations are making good progress with introducing SMS and just cultures, whereas others are not. The Ground Occurrence Reports (GOR) system is not as mature as the ASR [Air Safety Report] or MOR [Mandatory Occurrence Report] system and the majority of reports contain little information beyond a short factual account of the occurrence.",
       },
     ],
   },
@@ -366,12 +374,12 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "CARGO AND GROUND HANDLERS",
     rightTitle: "IN SUMMARY",
-    sourceRef: src("ch. 18 Working with external teams - Cargo and Ground Handlers; In summary (pp. 199–200) | KSA 100 04 00 00"),
+    sourceRef: src("ch. 18 Working with external teams - Cargo and Ground Handlers; In summary (pp. 199–200)"),
     cards: [
       {
         heading: "The least opportunity",
         paragraph:
-          "Cargo and ground handlers have the least opportunity or requirement for interaction with pilots and crew. Informal discussion with members of the GHOST group revealed that there is some way to go before “just safety culture” is fully implemented and understood by both management and ground handlers.",
+          "Cargo and ground handlers have the least opportunity or requirement for interaction with pilots and crew. Informal discussion with members of the GHOST [Ground Handling Operations Safety Team] group revealed that there is some way to go before “just safety culture” is fully implemented and understood by both management and ground handlers.",
       },
       {
         heading: "A perceived blame culture",
@@ -393,14 +401,258 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE CRM-14.12: Case studies in this module",
+    comment: "SLIDE CRM-14.12: EASA framework - CRM and the operator",
     eyebrow: EYEBROW,
-    title: "14.12 Estudio de casos del módulo",
+    title: "14.12 Normativa EASA: el CRM y el operador",
+    subtitle: "Regulation (EU) No 965/2012 · ORO.FC.115 and AMC1 ORO.FC.115",
+    leftPct: 50,
+    leftTitle: "ORO.FC.115 CREW RESOURCE MANAGEMENT (CRM) TRAINING",
+    rightTitle: "OPERATOR’S SAFETY CULTURE AND COMPANY CULTURE",
+    sourceRef: easaAmc("AMC1 ORO.FC.115 (a)(9), (f)(6), Table 1; Regulation (EU) No 965/2012 Annex III ORO.FC.115 | Day 3 (a)–(c)"),
+    cards: [
+      {
+        heading: "The rule",
+        bullets: [
+          "(a) Before operating, the flight crew member shall have received CRM training, appropriate to his/her role, as specified in the operations manual.",
+          "(b) Elements of CRM training shall be included in the aircraft type or class training and recurrent training as well as in the command course.",
+        ],
+      },
+      {
+        heading: "Relevant to the operator and the organisation (AMC1 ORO.FC.115, Table 1)",
+        bullets: [
+          "Operator’s safety culture and company culture, standard operating procedures (SOPs), organisational factors, factors linked to the type of operations;",
+          "Effective communication and coordination with other operational personnel and ground services.",
+          "Case studies.",
+        ],
+      },
+    ],
+    rightCards: [
+      {
+        heading: "AMC1 ORO.FC.115 (f)(6)",
+        paragraph:
+          "CRM training should cover the operator’s safety culture, its company culture, the type of operations and the associated procedures of the operator. This should include areas of operations that may lead to particular difficulties or involve unusual hazards.",
+      },
+      {
+        heading: "Contracted CRM training (AMC1 ORO.FC.115 (a)(9))",
+        paragraph:
+          "[...] In case of contracted CRM training, the operator should ensure that the content of the course covers the specific culture, the type of operations and the associated procedures of the operator. When crew members from different operators attend the same course, the CRM training should be specific to the relevant flight operations and to the trainees concerned.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE CRM-14.13: The operator's management system",
+    eyebrow: EYEBROW,
+    title: "14.13 El sistema de gestión del operador",
+    subtitle: "Regulation (EU) No 965/2012 · ORO.GEN.200 Management system",
+    leftPct: 54,
+    leftTitle: "ORO.GEN.200 (a) THE OPERATOR SHALL ESTABLISH, IMPLEMENT AND MAINTAIN A MANAGEMENT SYSTEM THAT INCLUDES:",
+    rightTitle: "CRM AND THE MANAGEMENT SYSTEM (AMC1 ORO.FC.115)",
+    sourceRef: reg965("Annex III ORO.GEN.200 (original 2012 text); EASA ED Decision 2015/022/R AMC1 ORO.FC.115 (a)(7), (d)(2), (f)(7) | Day 3 (b)–(c)"),
+    cards: [
+      {
+        heading: "Organisational factors",
+        bullets: [
+          "(1) clearly defined lines of responsibility and accountability throughout the operator, including a direct safety accountability of the accountable manager;",
+          "(2) a description of the overall philosophies and principles of the operator with regard to safety, referred to as the safety policy;",
+          "(3) the identification of aviation safety hazards entailed by the activities of the operator, their evaluation and the management of associated risks, including taking actions to mitigate the risk and verify their effectiveness;",
+          "(4) maintaining personnel trained and competent to perform their tasks;",
+          "(5) documentation of all management system key processes, including a process for making personnel aware of their responsibilities and the procedure for amending this documentation;",
+          "(6) a function to monitor compliance of the operator with the relevant requirements. [...]",
+        ],
+      },
+      {
+        heading: "ORO.GEN.200 (b)",
+        paragraph:
+          "The management system shall correspond to the size of the operator and the nature and complexity of its activities, taking into account the hazards and associated risks inherent in these activities.",
+      },
+    ],
+    rightCards: [
+      {
+        heading: "Hazards and risks",
+        paragraph: "CRM training should address hazards and risks identified by the operator’s management system described in ORO.GEN.200.",
+      },
+      {
+        heading: "Recurrent programme",
+        paragraph:
+          "Operators should update their CRM recurrent training programme over a period not exceeding 3 years. The revision of the programme should take into account information from the operator’s management system including the results of the CRM assessment.",
+      },
+      {
+        heading: "Case studies",
+        paragraph:
+          "CRM training should cover aircraft type-specific case studies, based on the information available within the operator’s management system, including: (A) accident and serious incident reviews to analyse and identify any associated non-technical causal and contributory factors, and instances or examples of lack of CRM; and (B) analysis of occurrences that were well managed.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE CRM-14.14: Safety culture and just culture",
+    eyebrow: EYEBROW,
+    title: "14.14 Cultura de seguridad y cultura justa",
+    subtitle: "Regulation (EU) No 376/2014 · Occurrence reporting in civil aviation",
+    leftPct: 50,
+    leftTitle: "RECITALS (36) AND (37)",
+    rightTitle: "DEFINITION AND PROTECTION OF THE REPORTER",
+    sourceRef: reg376("recitals (36)–(37), Article 2(12), Article 16(9)–(10) | Day 3 (a)"),
+    cards: [
+      {
+        heading: "Safety culture",
+        paragraph:
+          "In addition, the civil aviation system should promote a ‘safety culture’ facilitating the spontaneous reporting of occurrences and thereby advancing the principle of a ‘just culture’. ‘Just culture’ is an essential element of a broader ‘safety culture’, which forms the basis of a robust safety management system. An environment embracing ‘safety culture’ principles should not prevent action being taken where necessary to maintain or improve the level of aviation safety.",
+      },
+      {
+        heading: "Normal responsibilities",
+        paragraph:
+          "A ‘just culture’ should encourage individuals to report safety-related information. It should not, however, absolve individuals of their normal responsibilities. [...]",
+      },
+    ],
+    rightCards: [
+      {
+        heading: "Article 2(12)",
+        paragraph:
+          "‘just culture’ means a culture in which front-line operators or other persons are not punished for actions, omissions or decisions taken by them that are commensurate with their experience and training, but in which gross negligence, wilful violations and destructive acts are not tolerated;",
+      },
+      {
+        heading: "Article 16(9)",
+        paragraph:
+          "Except where paragraph 10 applies, employees and contracted personnel who report or are mentioned in occurrence reports collected in accordance with Articles 4 and 5 shall not be subject to any prejudice by their employer or by the organisation for which the services are provided on the basis of the information supplied by the reporter.",
+      },
+      {
+        heading: "Article 16(10)",
+        bullets: [
+          "(a) in cases of wilful misconduct;",
+          "(b) where there has been a manifest, severe and serious disregard of an obvious risk and profound failure of professional responsibility to take such care as is evidently required in the circumstances, causing foreseeable damage to a person or property, or which seriously compromises the level of aviation safety.",
+        ],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE CRM-14.15: Coordination with cabin crew",
+    eyebrow: EYEBROW,
+    title: "14.15 Coordinación con la tripulación de cabina",
+    subtitle: "AMC1 ORO.FC.115 · CAP 737 Chapter 14",
+    leftPct: 50,
+    leftTitle: "COMBINED CRM TRAINING (AMC1 ORO.FC.115 (a)(5)–(6))",
+    rightTitle: "ENCOURAGING COMMUNICATION FROM THE OUTSET",
+    sourceRef: easaAmc("AMC1 ORO.FC.115 (a)(5)–(6); CAA CAP 737 (2023) ch. 14 Knowledge - Effects of groups and teams (p. 164) | Day 3 (d)"),
+    cards: [
+      {
+        heading: "Integration into flight crew training",
+        paragraph:
+          "CRM principles should be integrated into relevant parts of flight crew training and operations including checklists, briefings, abnormal and emergency procedures.",
+      },
+      {
+        heading: "Flight crew, cabin crew and technical crew",
+        paragraph: "Operators should provide combined training for flight crew, cabin crew and technical crew during recurrent CRM training. The combined training should address at least:",
+        bullets: [
+          "(A) effective communication, coordination of tasks and functions of flight crew, cabin crew and technical crew; and",
+          "(B) mixed multinational and cross-cultural flight crew, cabin crew and technical crew, and their interaction, if applicable.",
+        ],
+      },
+    ],
+    rightCards: [
+      {
+        heading: "Reluctance to ‘bother’ the flight-crew",
+        paragraph:
+          "Large differences in age and experience between crew-members can cause issues. Younger, less experienced pilots can be reluctant to challenge or query a captain’s actions. Similarly, there may be reluctance on the part of the cabin-crew to ‘bother’ the flight-crew with concerns. It is important to ensure that communication between team members is encouraged from the outset, even if that information turns out to be non-relevant or not important, or a challenge by a co-pilot proves the captain to be correct.",
+      },
+      {
+        heading: "Role modelling",
+        paragraph:
+          "Team members should not be afraid or embarrassed to speak up. Such behaviour should be part of role modelling: showing that the role of a good cabin crew member or first officer includes sharing concerns or information.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE CRM-14.16: Leadership, cooperation and delegation (NOTECHS)",
+    eyebrow: EYEBROW,
+    title: "14.16 Liderazgo, cooperación y delegación",
+    subtitle: "AMC1 ORO.FC.115 Table 1 · GM1 and GM6 ORO.FC.115 (NOTECHS)",
+    leftPct: 40,
+    leftTitle: "CRM TRAINING ELEMENTS",
+    rightTitle: "NOTECHS - COOPERATION, LEADERSHIP AND MANAGERIAL SKILLS",
+    sourceRef: easaAmc("AMC1 ORO.FC.115 Table 1; GM1 ORO.FC.115; GM6 ORO.FC.115 Table 1 | Day 3 (d)"),
+    cards: [
+      {
+        heading: "CRM (GM1 ORO.FC.115)",
+        paragraph:
+          "CRM is the effective utilisation of all available resources (e.g. crew members, aircraft systems, supporting facilities and persons) to achieve safe and efficient operation.",
+      },
+      {
+        heading: "Relevant to the entire aircraft crew (Table 1)",
+        bullets: [
+          "Shared situation awareness, shared information acquisition and processing;",
+          "Workload management;",
+          "Effective communication and coordination inside and outside the flight crew compartment;",
+          "Leadership, cooperation, synergy, delegation, decision-making, actions;",
+          "Resilience development;",
+          "Surprise and startle effect;",
+          "Cultural differences.",
+        ],
+      },
+    ],
+    rightTable: {
+      headers: ["Category", "Element", "Behavioural marker (examples)"],
+      rows: [
+        ["Cooperation", "Team building and maintaining", "Establishes atmosphere for open communication and participation"],
+        ["Cooperation", "Considering others", "Takes condition of other crew members into account"],
+        ["Cooperation", "Supporting others", "Helps other crew members in demanding situations"],
+        ["Cooperation", "Conflict solving", "Concentrates on what is right rather than who is right"],
+        ["Leadership and managerial skills", "Use of authority and assertiveness", "Takes initiative to ensure crew involvement and task completion"],
+        ["Leadership and managerial skills", "Maintaining standards", "Intervenes if task completion deviates from standards"],
+        ["Leadership and managerial skills", "Planning and coordination", "Clearly states intentions and goals"],
+        ["Leadership and managerial skills", "Workload management", "Allocates adequate time to complete tasks"],
+      ],
+    },
+  },
+  {
+    comment: "SLIDE CRM-14.17: Resilience development",
+    eyebrow: EYEBROW,
+    title: "14.17 Desarrollo de la resiliencia",
+    subtitle: "AMC1 ORO.FC.115 (f)(3) · GM5 ORO.FC.115",
+    leftPct: 50,
+    leftTitle: "THE MAIN ASPECTS OF RESILIENCE DEVELOPMENT",
+    rightTitle: "MENTAL FLEXIBILITY AND PERFORMANCE ADAPTATION",
+    sourceRef: easaAmc("AMC1 ORO.FC.115 (f)(3); GM5 ORO.FC.115 | KSA 100 03 02 00"),
+    cards: [
+      {
+        heading: "The ability to:",
+        bullets: [
+          "(1) learn (‘knowing what has happened’);",
+          "(2) monitor (‘knowing what to look for’);",
+          "(3) anticipate (‘finding out and knowing what to expect’); and",
+          "(4) respond (‘knowing what to do and being capable of doing it’).",
+        ],
+      },
+      {
+        heading: "A continuous process",
+        paragraph:
+          "Operational safety is a continuous process of evaluation of and adjustment to existing and future conditions. In this context, and following the description in (a), resilience development involves an ongoing and adaptable process including situation assessment, self-review, decision and action. Training in resilience development enables crew members to draw the right conclusions from both positive and negative experiences. Based on those experiences, crew members are better prepared to maintain or create safety margins by adapting to dynamic complex situations.",
+      },
+    ],
+    rightCards: [
+      {
+        heading: "Mental flexibility",
+        bullets: [
+          "understand that mental flexibility is necessary to recognise critical changes;",
+          "reflect on their judgement and adjust it to the unique situation;",
+          "avoid fixed prejudices and over-reliance on standard solutions; and",
+          "remain open to changing assumptions and perceptions.",
+        ],
+      },
+      {
+        heading: "Performance adaptation",
+        bullets: ["mitigate frozen behaviours, overreactions and inappropriate hesitation; and", "adjust actions to current conditions."],
+      },
+    ],
+  },
+  {
+    comment: "SLIDE CRM-14.18: Case studies in this module (1/2)",
+    eyebrow: EYEBROW,
+    title: "14.18 Estudio de casos del módulo (1/2)",
     subtitle: "NTSB Aircraft Accident Reports (public domain)",
-    leftPct: 26,
+    leftPct: 22,
     leftTitle: "CASE STUDIES",
-    rightTitle: "ACCIDENTS REVIEWED IN CRM-03 TO CRM-13",
-    sourceRef: "Source: NTSB AAR-73-14, AAR-82-08, AAR-91-04, AAR-94-04, AAR-07-05, AAR-10-01, AAR-10-03, AAR-14-01 (public domain) | KSA 100 04 00 00",
+    rightTitle: "ACCIDENTS REVIEWED IN CRM-01 TO CRM-13 (1978–1993)",
+    sourceRef: "Source: NTSB AAR-73-14, AAR-79-07, AAR-82-08, AAR-91-04, AAR-94-04, AAR-07-05, AAR-10-01, AAR-10-03, AAR-14-01 (public domain)",
     cards: [
       {
         heading: "Official reports",
@@ -410,13 +662,35 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
     rightTable: {
       headers: ["Place and date", "Aircraft", "Report", "CRM issue (from the report)"],
       rows: [
+        ["Portland, Oregon · 28 Dec 1978", "DC-8-61", "AAR-79-07", "Failure of the other two flight crewmembers either to fully comprehend the criticality of the fuel state or to successfully communicate their concern to the captain (CRM-01)"],
         ["Everglades, Florida · 29 Dec 1972", "L-1011", "AAR-73-14", "Failure to monitor the flight instruments during the final 4 minutes of flight (CRM-03)"],
         ["Washington, D.C. · 13 Jan 1982", "B737-200", "AAR-82-08", "First officer’s comments “not assertive” during the takeoff roll (CRM-13)"],
         ["Cove Neck, New York · 25 Jan 1990", "B707-321B", "AAR-91-04", "Failure to communicate an emergency fuel situation to air traffic control (CRM-13)"],
         ["Guantanamo Bay, Cuba · 18 Aug 1993", "DC-8-61", "AAR-94-04", "Impaired judgment, decision-making, and flying abilities due to the effects of fatigue (CRM-09)"],
-        ["Lexington, Kentucky · 27 Aug 2006", "CRJ-100", "AAR-07-05", "Failure to use available cues and aids to identify the airplane’s location on the airport surface (CRM-07)"],
+      ],
+    },
+  },
+  {
+    comment: "SLIDE CRM-14.19: Case studies in this module (2/2)",
+    eyebrow: EYEBROW,
+    title: "14.19 Estudio de casos del módulo (2/2)",
+    subtitle: "NTSB Aircraft Accident Reports (public domain)",
+    leftPct: 22,
+    leftTitle: "CASE STUDIES",
+    rightTitle: "ACCIDENTS REVIEWED IN CRM-01 TO CRM-13 (2006–2013)",
+    sourceRef: "Source: NTSB AAR-73-14, AAR-79-07, AAR-82-08, AAR-91-04, AAR-94-04, AAR-07-05, AAR-10-01, AAR-10-03, AAR-14-01 (public domain)",
+    cards: [
+      {
+        heading: "From the module",
+        paragraph: "The lesson in which each case is analysed is shown in brackets.",
+      },
+    ],
+    rightTable: {
+      headers: ["Place and date", "Aircraft", "Report", "CRM issue (from the report)"],
+      rows: [
+        ["Lexington, Kentucky · 27 Aug 2006", "CL-600-2B19 (CRJ-100)", "AAR-07-05", "Failure to use available cues and aids to identify the airplane’s location on the airport surface (CRM-07)"],
         ["Hudson River, New York · 15 Jan 2009", "A320", "AAR-10-03", "Contributing to survivability: “the decision-making of the flight crewmembers and their crew resource management” (CRM-08)"],
-        ["Buffalo, New York · 12 Feb 2009", "DHC-8-400", "AAR-10-01", "Inappropriate response to the stick shaker, consistent with startle and confusion (CRM-06)"],
+        ["Buffalo, New York · 12 Feb 2009", "DHC-8-400 (Q400)", "AAR-10-01", "Inappropriate response to the stick shaker, consistent with startle and confusion (CRM-06)"],
         ["San Francisco, California · 6 Jul 2013", "B777-200ER", "AAR-14-01", "Unintended deactivation of automatic airspeed control; automation reliance (CRM-11)"],
       ],
     },

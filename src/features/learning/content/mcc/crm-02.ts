@@ -54,7 +54,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "2.2 Procesamiento consciente e inconsciente",
     subtitle: "CAP 737 · Chapter 1 - Processing",
-    leftPct: 56,
+    leftPct: 60,
     leftTitle: "2. PROCESSING (PROCESS THE INFORMATION)",
     rightTitle: "3. RESPONSE · 4. FEEDBACK",
     sourceRef: src("ch. 1 Knowledge (pp. 21–22)"),
@@ -62,7 +62,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Dual process theory",
         paragraph:
-          "Processing is the interpretation and consideration of perceptions (and other information including memories). In a nutshell, there is some validity in a simplified hypothesis of two general types of mental processes that roughly align with intuition and reflection. The first type of process is unconscious, fast and involves no perceptible workload. The second type is conscious, slow and generates workload (‘System 1’ and ‘System 2’, Stanovich 1999).",
+          "Processing is the interpretation and consideration of perceptions (and other information including memories). In a nutshell, there is some validity in a simplified hypothesis of two general types of mental processes that roughly align with intuition and reflection. The first type of process is unconscious, fast and involves no perceptible workload. The second type is conscious, slow and generates workload. These themes [...] were given the generic categorical labels ‘System 1’ and ‘System 2’ by Keith Stanovich (1999).",
       },
       {
         heading: "Unconscious processing",
@@ -218,7 +218,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "2.7 Ilusiones en vuelo: senda de planeo",
     subtitle: "CAP 737 · Application of knowledge - Perception",
-    leftPct: 54,
+    leftPct: 58,
     leftTitle: "GLIDESLOPE",
     rightTitle: "RUNWAY SLOPE ILLUSION (FAA PHAK, FIGURE 17-7)",
     image: phak("runway_slope"),
@@ -238,7 +238,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Sloping runways",
         paragraph:
-          "A runway that slopes downhill, away from the pilot is likely to generate a high approach (as the pilot attempts to maintain the normal perception of form-ratio). This could lead to a high-energy approach and the risk of an overrun. Equally, an upward sloping runway may cause a low approach for the same reason. Hence it is important that technical sources of glideslope information are carefully monitored (whether PAPI, ILS glideslope etc.) even on a visual approach.",
+          "A runway that slopes downhill, away from the pilot is likely to generate a high approach (as the pilot attempts to maintain the normal perception of form-ratio). This could lead to a high-energy approach to a downhill sloping runway and the risk of an overrun. Equally, an upward sloping runway (as viewed from the pilot) may cause a low approach for the same reason. Hence it is important that whatever the runway shape seems to suggest about the glideslope, technical sources of glideslope information are carefully monitored (whether PAPI, ILS glideslope etc.) even on a visual approach.",
       },
     ],
   },
@@ -395,8 +395,8 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
     leftTitle: "ATTITUDE AND BANK ANGLE",
     rightTitle: "THE VESTIBULAR SYSTEM (FAA PHAK, FIGURE 17-3)",
     image: phak("semicircular_canals"),
-    imageAlt: "FAA figure: the semicircular canals lie in three planes and sense motions of roll, pitch and yaw; detail of the otolith organ, cupola and hair cells",
-    sourceRef: src("ch. 2 Application of knowledge - Attitude and Bank angle (pp. 32–33) | Figure: FAA-H-8083-25C Figure 17-3 (public domain)"),
+    imageAlt: "FAA figure: the semicircular canals lie in three planes and sense motions of roll, pitch and yaw; detail of the ampulla of a semicircular canal with the cupula, hair cells, endolymph fluid and vestibular nerve",
+    sourceRef: src("ch. 2 Application of knowledge - Attitude and Bank angle (p. 32) | Figure: FAA-H-8083-25C Figure 17-3 (public domain)"),
     cards: [
       {
         heading: "Otoliths and semi-circular canals",

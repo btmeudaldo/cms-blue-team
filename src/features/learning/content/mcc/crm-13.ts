@@ -4,7 +4,7 @@
  *
  * Fuente: CAA CAP 737 (2.ª ed., feb. 2023), cap. 16 «Communication» («Knowledge» y «Application - Communication»). Se
  * omiten «Application to Training» (TRAINER-ONLY) y «Competencies».
- * Competencias más relacionadas (CAP 737): C2, C5. Objetivos EASA 100 KSA: 100 03 00 00 (communication, assertiveness).
+ * Competencias más relacionadas (CAP 737): C2, C5. Objetivos EASA 100 KSA: 100 02 01 00 (communication).
  * Casos reales (dominio público, sin nombre del operador, matrícula ni indicativo):
  * - 13.13: NTSB AAR-82-08, B737 en Washington (13-ene-1982): asertividad del primer oficial.
  * - 13.14: NTSB AAR-91-04, B707 en Cove Neck, Nueva York (25-ene-1990, fecha según la fe de erratas del informe):
@@ -27,7 +27,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "THE EVIDENCE",
     rightTitle: "A FRAGILE SERIAL PROCESS",
-    sourceRef: src("ch. 16 Knowledge - Communication (p. 178) | C2, C5 | KSA 100 03 00 00"),
+    sourceRef: src("ch. 16 Knowledge - Communication (p. 178) | C2, C5 | KSA 100 02 01 00"),
     cards: [
       {
         heading: "Fewer errors",
@@ -228,7 +228,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Anecdote (first line sector, B747-400)",
         paragraph:
-          "Taxying out of Miami, FO's first line sector, very slow and cautious. Eventually we got airborne. In cruise, I asked how he had found his first take off in B747-400. He replied, no problem although I found the taxying a bit difficult as I have never taxied an aircraft before. He had over 2000hours and I had just assumed he had that experience (he had previously flown for an airline who’s aircraft have no steering on right seat).",
+          "Taxying out of Miami, FO's first line sector, very slow and cautious. Eventually we got airborne. In cruise, I asked how he had found his first take off in B747-400. He replied, no problem although I found the taxying a bit difficult as I have never taxied an aircraft before. He had over 2000hours and I had just assumed he had that experience (he had previously flown for an airline who[se] aircraft have no steering on right seat).",
       },
     ],
   },
@@ -290,7 +290,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "‘The unknown glider’",
         paragraph:
-          "I was circling, almost at cloud base about 1000ft above the ATZ [Air Traffic Zone] of a large GA airfield that also had a VOR beacon associated with it. I listened in on the airfield frequency but it was busy so I did not want to bother them and I was drifting fairly fast anyway. Suddenly a twin-prop aeroplane appeared from a cloud and flashed past me. I then heard the pilot communicating a general message to watch out for gliders in the overhead. After a long pause I heard the controller repeat this message and also advise an en-route aircraft. He then tried to call me (‘the unknown glider’) but I felt like a naughty schoolboy and kept quiet. Whereas technically I’d done nothing wrong, I knew that I ought to have made a call to let them know I was there. Now I always make that call around airfields or beacons.",
+          "I was circling, almost at cloud base about 1000ft above the ATZ [Air Traffic Zone] of a large GA airfield that also had a VOR beacon associated with it. I listened in on the airfield frequency but it was busy so I did not want to bother them and I was drifting fairly fast anyway. Suddenly a twin-prop aeroplane appeared from a cloud and flashed past me. I then heard the pilot communicating a general message to watch out for gliders in the overhead. After a long pause I heard the controller repeat this message and also advise an en-route aircraft. He then tried to call me (‘the unknown glider’) but I felt like a naughty schoolboy and kept quiet. I had put the nose down and was speeding away. Whereas technically I’d done nothing wrong, I knew that I ought to have made a call to let them know I was there. Now I always make that call around airfields or beacons.",
       },
     ],
   },
@@ -398,7 +398,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Critical phrases",
         paragraph:
-          "Occasionally, even with direct and assertive comment of this kind, the verbal intervention may fail. The most likely reasons are that the other pilot’s workload is high or situation awareness is poor, or a very poor crew relationship exists. Some airlines have critical phrases (prefixes) to be used in such instances, such as “Captain you must listen…”. These can be very effective, but is important that they are only used in exceptional situations.",
+          "Occasionally, even with direct and assertive comment of this kind, the verbal intervention may fail. The most likely reasons are that the other pilot’s workload is high or situation awareness is poor, or a very poor crew relationship exists (for example where a captain has lost confidence in a first officer). These situations would be particularly difficult if the intervention was from the first officer to the captain. Some airlines have critical phrases (prefixes) to be used in such instances, such as “Captain you must listen…”. These can be very effective, but is important that they are only used in exceptional situations.",
       },
       {
         heading: "Early, low-level intervention",
@@ -449,7 +449,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "B737-200 · TAKEOFF FROM WASHINGTON NATIONAL AIRPORT",
     rightTitle: "ANALYSIS: FLIGHTCREW PERFORMANCE",
-    sourceRef: "Source: NTSB AAR-82-08 (1982), Synopsis and Analysis 2.5–2.6 (pp. 63, 68) (public domain) | KSA 100 03 00 00",
+    sourceRef: "Source: NTSB AAR-82-08 (1982), Synopsis and Analysis 2.5–2.6 (pp. 63, 68) (public domain) | KSA 100 02 01 00",
     cards: [
       {
         heading: "Summary",
@@ -488,12 +488,12 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "B707-321B · FUEL EXHAUSTION APPROACHING JFK",
     rightTitle: "FINDINGS",
-    sourceRef: "Source: NTSB AAR-91-04 (1991), Executive Summary (date as amended by Errata) and Findings 12, 14 (public domain) | KSA 100 03 00 00",
+    sourceRef: "Source: NTSB AAR-91-04 (1991), Executive Summary (date as amended by Errata) and Findings 12, 14 (public domain) | KSA 100 02 01 00",
     cards: [
       {
         heading: "Summary",
         paragraph:
-          "On January 25, 1990, at approximately 2134 eastern standard time, [a] Boeing 707-321B [...] crashed in a wooded residential area in Cove Neck, Long Island, New York. Of the 158 persons aboard, 73 were fatally injured. Because of poor weather conditions in the northeastern part of the United States, the flightcrew was placed in holding three times by air traffic control for a total of about 1 hour and 17 minutes. During the third period of holding, the flightcrew reported that the airplane could not hold longer than 5 minutes, that it was running out of fuel, and that it could not reach its alternate airport, Boston-Logan International.",
+          "On July 19, 1989 [January 25, 1990], at approximately 2134 eastern standard time, [a] Boeing 707-321B [...] crashed in a wooded residential area in Cove Neck, Long Island, New York. Of the 158 persons aboard, 73 were fatally injured. Because of poor weather conditions in the northeastern part of the United States, the flightcrew was placed in holding three times by air traffic control for a total of about 1 hour and 17 minutes. During the third period of holding, the flightcrew reported that the airplane could not hold longer than 5 minutes, that it was running out of fuel, and that it could not reach its alternate airport, Boston-Logan International.",
       },
       {
         heading: "Probable cause",

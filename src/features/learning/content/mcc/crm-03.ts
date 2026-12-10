@@ -151,7 +151,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
     ],
     rightAlert: {
       level: "NOTE",
-      text: "Anecdote: on a perfect morning visual approach to an island, the captain was fascinated by the scenery. Then the FO’s voice came – “What you are aiming at is the taxiway Captain.”",
+      text: "Anecdote: “Flying a visual approach to one of the thousand islands in the Med, I was fascinated by the perfect combination of blue sky, emerald sea and inviting landing strip glittering under the sun. [...] Then the FO’s voice came – “What you are aiming at is the taxiway Captain.” It was only then, I acknowledged the beauty of the runway as well.”",
     },
   },
   {
@@ -180,7 +180,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Mode awareness",
         paragraph:
-          "Perhaps the first ‘modern’ highly automated airliner lost through a problem of automation ‘mode awareness’. The autopilot changed mode; it stopped holding the altitude and allowed the aircraft to descend. The audible chime that signified this change went unnoticed, meaning that it did not ‘breakthrough’ to the pilots’ attention. The visual mode annunciators on the instrument panel did not draw the pilots’ attention. All crew were involved in solving a problem, and so their attentional resources were heavily utilized (a CRM issue).",
+          "[The L-1011 lost in the Everglades was] perhaps the first ‘modern’ highly automated airliner lost through a problem of automation ‘mode awareness’ (1972). The autopilot changed mode; it stopped holding the altitude and allowed the aircraft to descend. The audible chime that signified this change went unnoticed, meaning that it did not ‘breakthrough’ to the pilots’ attention, and they were unaware [of] the descent. There were few outside visual references. The visual mode annunciators on the instrument panel did not draw the pilots’ attention, and if they did their meaning was not perceived. All crew were involved in solving a problem, and so their attentional resources were heavily utilized (a CRM issue).",
       },
       {
         heading: "Attention already elsewhere",
@@ -207,7 +207,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "The vigilance decrement",
         paragraph:
-          "Researchers such as Norman Mackworth helped to firmly establish the concept of ‘performance decrement’ in valid vigilance tasks. It was shown that vigilance performance dipped significantly within half an hour. It is now agreed that most of it occurs within just 15 minutes of starting a vigilance task (Teichner, 1974) and can occur within a few minutes if the vigilance task is especially demanding.",
+          "Researchers such as Norman Mackworth helped to firmly establish the concept of ‘performance decrement’ in valid vigilance tasks (see Mackworth, 1948). It was shown that vigilance performance dipped significantly within half an hour. [...] This drop is still known as the vigilance decrement. It is now agreed that most of it occurs within just 15 minutes of starting a vigilance task (Teichner, 1974) and can occur within a few minutes if the vigilance task is especially demanding.",
       },
     ],
     rightCards: [
@@ -274,7 +274,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "MODERN AUTOMATED AIRCRAFT",
     rightTitle: "WHAT GETS DROPPED",
-    sourceRef: src("ch. 4 Application of knowledge - vigilance & monitoring (p. 43)"),
+    sourceRef: src("ch. 4 Application of knowledge - vigilance & monitoring (pp. 43–44)"),
     cards: [
       {
         heading: "Continually re-visiting parameters",

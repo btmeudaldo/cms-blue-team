@@ -4,9 +4,9 @@
  * Fuente: CAA CAP 737 (2.ª ed., feb. 2023), cap. 9 «Decision Making»: decisiones analíticas, mecanismos rápidos y atajos,
  * y decisiones muy rápidas (RPD), partes «Knowledge» y «Application». Se omiten «Application to Training» y
  * «Competencies» (para el instructor). Sin nombres de aerolínea (casos de San Diego 1978 y Tenerife 1977 por lugar y año).
- * Competencias más relacionadas (CAP 737): C5, C6. Objetivos EASA 100 KSA: 100 02 05 00 (04), 100 02 06 00.
- * Caso real (8.13): NTSB AAR-10-03, A320 en el río Hudson (2009), dominio público; sin nombre del operador.
- * Figuras: CAP 737 figuras 12 y 14. Vídeos: CASA Australia «Decision making» (8.6b) y NTSB (8.13b).
+ * Competencias más relacionadas (CAP 737): C5, C6. Objetivos EASA 100 KSA: 100 02 03 00 (problem solving and decision-making).
+ * Caso real (8.14): NTSB AAR-10-03, A320 en el río Hudson (2009), dominio público; sin nombre del operador.
+ * Figuras: CAP 737 figuras 12 y 14. Vídeos: CASA Australia «Decision making» (8.6b) y NTSB (8.14b).
  */
 import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec, type MccVideoInsert } from "./slide-builder.ts";
 
@@ -72,11 +72,11 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "A non-aviation example",
         paragraph:
-          "After several failed relationships, Jessie has decided to try a ‘rational’ method to choose the next date. There are three options (Alex, Brooks and Casey) and Jessie decides to compare the positive and negative factors of each by entering them in a notebook. Jessie decides to create a score for each option by subtracting the number of negative points from the number of positive points (method 1). In this case Jessie will choose Brooks.",
+          "After several failed relationships, Jessie has decided to try a ‘rational’ method to choose the next date [...]. There are three options for possible dates (Alex, Brooks and Casey) and Jessie decides to compare the positive and negative factors of each by entering them in a notebook. [...] Jessie [...] decides to create a score for each potential date option by subtracting the number of negative points from the number of positive points (call this method 1). In this case Jessie will choose Brooks.",
       },
       {
         heading: "The scale of each element",
-        paragraph: "Although this method appears objective at first, it fails to account for the scale of each element; e.g. is poor dress-sense worse than love of football? If so, by how much?",
+        paragraph: "Although this method appears objective at first, it becomes obvious to Jessie that it fails to account for the scale of each element; e.g. is poor dress-sense worse than love of football? If so, by how much?",
       },
     ],
   },
@@ -85,7 +85,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "8.3 Dimensiones, pesos y revisión",
     subtitle: "CAP 737 · Figure 14. Method 3. Scores on all dimensions weighted and summed",
-    leftPct: 56,
+    leftPct: 54,
     leftTitle: "DECISION DIMENSIONS",
     rightTitle: "FIGURE 14",
     image: cap("decision_method3"),
@@ -95,17 +95,19 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Methods 2 and 3",
         paragraph:
-          "Jessie decides instead to score each option across a set of identical dimensions and compare each total (method 2). Jessie values a sense of humour more than wealth, and yet the method values these equally. To account for this problem, Jessie assigns a general weighting to each dimension, by which to multiply each score (method 3). Casey wins for the first time, mainly by scoring highest on dimensions that Jessie has valued (weighted) as important.",
+          "[...] Jessie decides instead to score each potential date across a set of identical dimensions and compare each total [...]. Jessie values a sense of humour more than wealth, and yet the method values these equally. To account for this problem, Jessie assigns a general weighting to each dimension, by which to multiply each score [...]. Casey wins for the first time, mainly by scoring highest on dimensions that Jessie has valued (weighted) as important.",
       },
       {
         heading: "A missed dimension",
         paragraph:
           "Just before picking up the phone to call Casey, Jessie quickly reviews the decision and realizes an omission. Keen to settle into a permanent long-term relationship and have a family, Jessie does not know which of the dates is similarly matched in that respect. After phoning a friend, Jessie discovers that Casey is not looking for the same thing.",
       },
+    ],
+    rightCards: [
       {
         heading: "Pitfalls",
         paragraph:
-          "Trying to directly compare positive and negative attributes of the alternatives will always be highly subjective. Generating dimensions may be better, but comparisons are usually problematic. Weighting dimensions resolves some of the problem but both scores and weightings usually over-simplify the problem and miss potentially important subtleties. There is also the risk of missing important dimensions. Reviewing a decision of this sort is sensible.",
+          "Trying to directly compare positive and negative attributes of the alternatives will always be highly subjective and prone to difficulty, as shown in method 1. Generating dimensions (method 2) may be better, but comparisons are usually problematic. Weighting dimensions resolves some of the problem (method 3) but both scores and weightings usually over-simplify the problem and miss potentially important subtleties. There is also the risk of missing important dimensions (as in the example). Reviewing a decision of this sort is sensible.",
       },
     ],
   },
@@ -117,7 +119,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "WHEN ANALYTICAL DECISIONS ARE ATTEMPTED",
     rightTitle: "DECISION AIDS (ACRONYMS)",
-    sourceRef: src("ch. 9 Application of knowledge – Analytical Decision Making (pp. 101–102) | KSA 100 02 05 00 (04)"),
+    sourceRef: src("ch. 9 Application of knowledge – Analytical Decision Making (pp. 101–102) | KSA 100 02 03 00 (04)"),
     cards: [
       {
         heading: "Novel and/or complex situations",
@@ -139,7 +141,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Mixed evidence",
         paragraph:
-          "Research evidence around use of such decision aids is mixed. Li and Harris (2006, 2008) found improvement in the quality of pilots’ situational assessment and risk management when using aids, but at the expense of speed. Jarvis (2007) found no strong evidence that using decision aids made a positive impact upon general aviation pilots’ decision outcomes when continuing towards unplanned IMC conditions.",
+          "Research evidence around use of such decision aids is mixed. Li and Harris (2006, 2008) found improvement in the quality of pilots’ situational assessment and risk management when using aids, but at the expense of speed. Jarvis (2007) found no strong evidence that using decision aids (specifically FORDEC and DESIDE) made a positive impact upon general aviation pilots’ decision outcomes when continuing towards unplanned IMC conditions.",
       },
     ],
   },
@@ -178,7 +180,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "A moment well spent",
         paragraph:
-          "In rare time-critical cases, this can usefully support rejection of an aided decision process. At other times it can help to set boundaries on the decision time (e.g. where there is fuel criticality or worsening weather). There are situations in which spending five minutes making a decision is itself the worse possible option. Equally, it is best not to rush things when time is available. Encouraging pilots to briefly consider the time available to them before determining how best to proceed is usually a moment well spent.",
+          "In rare time-critical cases, this can usefully support rejection of an aided decision process (e.g. where it becomes clear that the time spent running the process would be likely to worsen the situation regardless of the outcome). At other times it can help to set boundaries on the decision time (e.g. where there is fuel criticality or worsening weather). There are situations in which spending five minutes making a decision is itself the worse possible option. Equally, it is best not to rush things when time is available. Encouraging pilots to briefly consider the time available to them before determining how best to proceed is usually a moment well spent.",
       },
     ],
   },
@@ -200,7 +202,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "These problems can be generalised as follows:",
         bullets: [
-          "Unsystematic consideration of the options can lead to missing important dimensions that will appear obvious in hindsight.",
+          "Unsystematic consideration of the options (plucking positives and negatives out of the air in response to each option) can lead to missing important dimensions that will appear obvious in hindsight.",
           "Being influenced by the ‘amount’ of good and bad points is misleading, hence the need to ‘score’ the alternatives.",
           "The amount of ‘good or bad’ still fails to account for the importance of each dimension.",
           "Missing an important decision dimension (simply because it did not come to mind).",
@@ -216,7 +218,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "The review",
         paragraph:
-          "There are two main reasons to review decisions after making or executing them. Firstly, when caught up in the decision process, the sheer workload means that there is a chance that even quite obvious issues will be missed. Secondly, if a decision is reviewed after the action has been taken then the immediate effect of the decision can be factored into a review, and other important information may come to light.",
+          "There are two main reasons to review decisions after making or executing them. Firstly, when caught up in the decision process, the sheer workload means that there is a chance that even quite obvious issues (e.g. options or requirements) will be missed and hence not factored in. Secondly, if a decision is reviewed after the action has been taken then the immediate effect of the decision can be factored into a review, and other important information may come to light.",
       },
     ],
   },
@@ -244,7 +246,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "A small number of factors",
         paragraph:
-          "Compensatory processes demand a lot of mental effort and generate mental conflict. It is much quicker and easier to use non-compensatory processes, whereby decision makers only use a small number of factors and simple criteria. For example, when making a diversion decision, rather than weighing up runway length, weather, distance, available approach type, passenger convenience, time, etc, the crew may simply decide to go to the nearest airport with sufficient runway length and weather minima.",
+          "Compensatory processes demand a lot of mental effort and generate mental conflict (i.e. the various elements make the decision difficult to resolve). It is much quicker and easier to use non-compensatory processes. These are not specific techniques, but processes whereby decision makers only use a small number of factors and simple criteria. For example, when making a diversion decision, rather than weighing up runway length, weather, distance, available approach type, passenger convenience, time, etc, the crew may simply decide to go to the nearest airport with sufficient runway length and weather minima.",
       },
       {
         heading: "Under high workload",
@@ -305,7 +307,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Anchoring and adjustment",
         paragraph:
-          "When the human brain has no easy frame of reference to provide an answer or solution it will allow itself to be influenced by anchors that it ‘knows’ consciously to be abstract, independent or have no relationship to the situation under consideration. Participants saw a random number generated by a spinning wheel and were then asked to guess the percentage of African nations in the United Nations. Those who had witnessed a high random number gave significantly higher answers than those who had seen a low number (Kahneman and Tversky).",
+          "When the human brain has no easy frame of reference to provide an answer or solution it will allow itself to be influenced by anchors that it ‘knows’ consciously to be abstract, independent or have no relationship to the situation under consideration. This effect was classically shown by Kahneman and Tversky in the following way: Participants saw a random number generated by a spinning wheel. They were then asked whether they thought the percentage of African nations in the UN was smaller or larger than that number. They were then asked to guess the percentage of African nations in the United Nations. Those who had witnessed a high random number being generated gave significantly higher answers than those who had seen a low number.",
       },
     ],
     rightCards: [
@@ -334,7 +336,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Recency and availability",
         paragraph:
-          "A recent example occurred where crew actions led to a situation that looked like a technical failure, but was solvable if they ran the appropriate QRH checklist. The captain had experienced several failures on other aircraft (increasing availability of that diagnosis) and the current aircraft had suffered a track error earlier in the sector (increasing recency of that diagnosis). This predisposed the crew to conclude that the result of a later error was a technical failure, which lead to incorrect diagnoses and a subsequent incident.",
+          "A recent example occurred where crew actions led to a situation that looked like a technical failure, but unbeknown to the crew was solvable if they ran the appropriate QRH checklist. However recent and available information impacted the assessment of the problem. The captain had experienced several failures on other aircraft (increasing availability of that diagnosis) and the current aircraft had suffered a track error earlier in the sector (increasing recency of that diagnosis). This predisposed the crew to conclude that the result of a later error was a technical failure, which lead to incorrect diagnoses and a subsequent incident.",
       },
       {
         heading: "The decision review",
@@ -346,7 +348,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "“Probably behind us now”",
         paragraph:
-          "A Boeing 727 collided with a Cessna 172 at San Diego in 1978. On the downwind leg in visual conditions, the flight crew was visually searching for a Cessna 172 that they had previously had visual contact with. The captain asked: “are we clear of that Cessna?” The replies implied that no one knew for sure, but everyone considered they should be clear, e.g. “supposed to be”. The captain then said: “I guess… Yeah; before we turned downwind, I saw him about one o’ clock - probably behind us now”.",
+          "[...] [A] Boeing 727 [...] collided with a Cessna 172 at San Diego in 1978. On the downwind leg in visual conditions, the flight crew was visually searching for a Cessna 172 that they had previously had visual contact with. The captain[s] asked: “are we clear of that Cessna?” The replies implied that no one knew for sure, but everyone considered they should be clear, e.g. “supposed to be”. The captain then said the following: “I guess… Yeah; before we turned downwind, I saw him about one o’ clock - probably behind us now”.",
       },
       {
         heading: "Entirely normal and natural",
@@ -373,7 +375,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Naturalistic decision-making",
         paragraph:
-          "Gary Klein termed this process ‘recognition-primed decision making’ (RPD, Klein 1998) after his research in naturalistic decision-making situations. His work is not concerned with clinical laboratory tasks, but with understanding how real people (particularly experts) make critical choices in their real environments (i.e. on the job).",
+          "Gary Klein termed this process ‘recognition-primed decision making’ (RPD, Klein 1998) after his research in naturalistic decision-making situations. His work is well known for being carried out within real-world contexts. This means that it is not concerned with clinical laboratory tasks, but with understanding how real people (particularly experts) make critical choices in their real environments (i.e. ‘on the job’).",
       },
     ],
     rightCards: [
@@ -390,13 +392,13 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE CRM-08.12: Application - RPD and bottom lines",
+    comment: "SLIDE CRM-08.12: Application - RPD and situational typicality",
     eyebrow: EYEBROW,
-    title: "8.12 Aplicación: lo «típico» y los límites fijados",
+    title: "8.12 Aplicación: lo «típico»",
     subtitle: "CAP 737 · Application of Knowledge - Very fast decision-making",
     leftPct: 50,
-    leftTitle: "TENERIFE, 1977",
-    rightTitle: "SET BOTTOM LINES AND STICK TO THEM",
+    leftTitle: "RECOGNITION-PRIMED DECISIONS ON THE FLIGHT DECK",
+    rightTitle: "TENERIFE, 1977",
     sourceRef: src("ch. 9 Application of Knowledge - Very fast decision-making (pp. 118–119)"),
     cards: [
       {
@@ -404,6 +406,8 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
         paragraph:
           "It is arguable that most decisions made on the flight deck could fall into the category of recognition-primed decisions. This is because both crew-members are experienced enough to base choices on past experience. Sometimes crew take RPD decisions that are inappropriate in the circumstances.",
       },
+    ],
+    rightCards: [
       {
         heading: "A probable example",
         paragraph:
@@ -415,33 +419,45 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
           "The situational assessment (that of situational ‘typicality’) was the critical issue in terms of the decision error, not the decision choice itself (the choice was a ‘symptom’ of the situational mis-understanding).",
       },
     ],
-    rightCards: [
+  },
+  {
+    comment: "SLIDE CRM-08.13: Application - bottom lines",
+    eyebrow: EYEBROW,
+    title: "8.13 Aplicación: fijar límites y respetarlos",
+    subtitle: "CAP 737 · Application of Knowledge - Very fast decision-making",
+    leftPct: 46,
+    leftTitle: "‘BEND THE RULES’",
+    rightTitle: "SET BOTTOM LINES AND STICK TO THEM",
+    sourceRef: src("ch. 9 Application of Knowledge - Very fast decision-making (pp. 118–119)"),
+    cards: [
       {
-        heading: "‘Bend the rules’",
+        heading: "Feel acceptable at the time",
         paragraph:
-          "A real-world situation can often generate a feeling (in the moment) that it should be safe enough to ‘bend the rules’ in this case. If there is motive or pressure then a decision to go further than agreed becomes more likely and will appear reckless in hindsight but feel acceptable at the time. It is important that pilots are very cautious about allowing themselves to break planned safety limits when under pressure.",
+          "A real-world situation can often generate a feeling (in the moment) that it should be safe enough to ‘bend the rules’ in this case. This happens when a situation has many typical features and the expert does not have the time or capacity to consider everything at that moment. If there is motive or pressure then a decision to go further than agreed becomes more likely and will appear reckless in hindsight but feel acceptable at the time. Specifically the busting of minima or agreed bottom lines can feel acceptable at the time but may be based on partial information. For this reason it is important that pilots are very cautious about allowing themselves to break planned safety limits when under pressure, or even when in seemingly normal circumstances.",
       },
+    ],
+    rightCards: [
       {
         heading: "Anecdote",
         paragraph:
-          "I taxied out at Rome with a large thunderstorm cell approaching the airfield. Myself and the FO agreed that if the approaching rain shafts were anywhere close to airfield boundary we wouldn’t go. Just as we became number one for departure, the rain appeared at the boundary. We declined the take-off clearance. The traffic behind was offered take off which they accepted. The aircraft rolling on the runway disappeared into heavy rain. It then reappeared at about 50' over the grass! A very shaken crew reported severe wind shear at lift off. They were lucky. Set bottom lines and stick to them.",
+          "As a very new commander, I taxied out at Rome with a large thunderstorm cell approaching the airfield on an otherwise clear evening. The departure queue was long and there were no reports of any wind shear. Myself and the FO agreed that if the approaching rain shafts from the very active CB were anywhere close to airfield boundary we wouldn’t go. Murphy’s law dictated that just as we became number one for departure, the rain appeared at the boundary. We declined the take-off clearance. The traffic behind was offered take off which they accepted and taxied past, along with another aircraft. I was now on PA explaining why I was unwilling to take off despite the obvious departures occurring beside us and in full view of our pax. The aircraft rolling on the runway disappeared into heavy rain. It then reappeared at about 50' over the grass! A very shaken crew reported severe wind shear at lift off and the tower commented that wind was now 50kts across the runway! They were lucky. Set bottom lines and stick to them.",
       },
     ],
   },
   {
-    comment: "SLIDE CRM-08.13: Case study - Hudson River, 15 January 2009 (NTSB AAR-10-03)",
+    comment: "SLIDE CRM-08.14: Case study - Hudson River, 15 January 2009 (NTSB AAR-10-03)",
     eyebrow: EYEBROW,
-    title: "8.13 Caso: río Hudson, 15 de enero de 2009",
+    title: "8.14 Caso: río Hudson, 15 de enero de 2009",
     subtitle: "NTSB · Aircraft Accident Report AAR-10-03",
     leftPct: 50,
     leftTitle: "A320 · DUAL ENGINE FAILURE AFTER BIRD STRIKE",
     rightTitle: "FINDINGS",
-    sourceRef: "Source: NTSB AAR-10-03 (2010), Executive Summary and Findings 12, 14, 15, 17, 19 (public domain) | KSA 100 02 05 00 (04)",
+    sourceRef: "Source: NTSB AAR-10-03 (2010), Executive Summary and Findings 12, 14, 15, 17, 19 (public domain) | KSA 100 02 03 00 (04)",
     cards: [
       {
         heading: "Summary",
         paragraph:
-          "On January 15, 2009, about 1527 eastern standard time, an Airbus Industrie A320-214 experienced an almost complete loss of thrust in both engines after encountering a flock of birds and was subsequently ditched on the Hudson River about 8.5 miles from LaGuardia Airport, New York City. The flight had departed LGA about 2 minutes before the in-flight event occurred. The 150 passengers, including a lap-held child, and 5 crewmembers evacuated the airplane via the forward and overwing exits.",
+          "On January 15, 2009, about 1527 eastern standard time, [...] an Airbus Industrie A320-214 [...] experienced an almost complete loss of thrust in both engines after encountering a flock of birds and was subsequently ditched on the Hudson River about 8.5 miles from LaGuardia Airport (LGA), New York City, New York. [...] The flight had departed LGA about 2 minutes before the in-flight event occurred. The 150 passengers, including a lap-held child, and 5 crewmembers evacuated the airplane via the forward and overwing exits.",
       },
       {
         heading: "Survivability",
@@ -453,8 +469,8 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Decisions",
         bullets: [
-          "Although the Engine Dual Failure checklist did not fully apply to the accident event, it was the most applicable checklist contained in the quick reference handbook, and the flight crew’s decision to use this checklist was in accordance with the operator’s procedures.",
-          "Despite being unable to complete the checklist, the captain started the auxiliary power unit, which ensured that the airplane remained in normal law and maintained the flight envelope protections.",
+          "[...] Although the Engine Dual Failure checklist did not fully apply to the accident event, it was the most applicable checklist contained in the QRH to address the event and [...] the flight crew’s decision to use this checklist was in accordance with [the operator’s] procedures.",
+          "[...] Despite being unable to complete the Engine Dual Failure checklist, the captain started the APU, which improved the outcome of the ditching by ensuring that a primary source of electrical power was available to the airplane and that the airplane remained in normal law and maintained the flight envelope protections.",
           "The captain’s decision to ditch on the Hudson River rather than attempting to land at an airport provided the highest probability that the accident would be survivable.",
         ],
       },
@@ -476,7 +492,7 @@ const CRM_08_VIDEOS: MccVideoInsert[] = [
     video: { youtubeId: "UhfA1pCImlQ", title: "Human factors for pilots - Decision making", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 977 },
   },
   {
-    after: "8.13",
+    after: "8.14",
     suffix: "b",
     title: "Vídeo: animación de la NTSB (río Hudson, 2009)",
     video: { youtubeId: "z70mT0h8ooA", title: "NTSB flight path animation - A320 ditching on the Hudson River, 2009", channel: "NTSBgov", durationSeconds: 274 },

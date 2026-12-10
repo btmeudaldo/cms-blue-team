@@ -3,8 +3,8 @@
  *
  * Fuente: CAA CAP 737 (2.ª ed., feb. 2023), caps. 10 «Stress» y 11 «Sleep and fatigue» (solo «Knowledge»; estos
  * capítulos no tienen partes para el instructor).
- * Competencias más relacionadas (CAP 737): C2, C3, C5, C6, C8. Objetivos EASA 100 KSA: 100 02 05 00 (stress),
- * 100 02 06 00 (fatigue and vigilance).
+ * Competencias más relacionadas (CAP 737): C2, C3, C5, C6, C8. Objetivos EASA 100 KSA: 100 02 05 00 (workload management),
+ * 100 03 02 00 (resilience: stress and fatigue).
  * Figura: CAP 737 figura 15 (hipnograma). Caso real (9.19): NTSB AAR-94-04, DC-8 en Guantánamo (1993), dominio
  * público; sin nombre del operador ni matrícula.
  * Vídeos: FAA «Stress in Aviation» (9.10b) y FAA «Why is Fatigue so Dangerous to Pilots in Alaska?» (9.19b).
@@ -113,7 +113,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "9.3 Estresores ambientales",
     subtitle: "CAP 737 · Chapter 10 - Stressors",
-    leftPct: 38,
+    leftPct: 43,
     leftTitle: "ENVIRONMENTAL (PHYSICAL)",
     rightTitle: "MAIN ENVIRONMENTAL SOURCES OF STRESS ON THE FLIGHT DECK",
     sourceRef: src("ch. 10 Knowledge - Stressors (pp. 124–125)"),
@@ -121,7 +121,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Three sources",
         paragraph:
-          "The total stress which can be imposed on the individual can be considered as from three sources: environmental (physical), life (psychological) and reactive. Environmental stressors are related to normal events which may occur during flight operations.",
+          "The total stress which can be imposed on the individual can be considered as from three sources: [environmental (physical), life (psychological) and reactive]. [Environmental (physical):] These stressors are related to normal events which may occur during flight operations.",
       },
       {
         heading: "Singly or collectively",
@@ -188,6 +188,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
         ["Loss of job", "47"],
         ["Retirement", "45"],
         ["Pregnancy", "40"],
+        ["Sexual problems", "40"],
         ["Son or daughter leaving home", "29"],
         ["Change of residence", "20"],
         ["Bank loan or credit card debt", "17"],
@@ -360,7 +361,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "9.9 Gestión del estrés",
     subtitle: "CAP 737 · Chapter 10 - Stress Management",
-    leftPct: 50,
+    leftPct: 45,
     leftTitle: "RECOGNISE THE LIMIT",
     rightTitle: "ACTIONS TO DEAL WITH STRESS",
     sourceRef: src("ch. 10 Knowledge - Stress Management (pp. 129–130)"),
@@ -385,15 +386,17 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Actions",
         bullets: [
-          "Recognise the factors which are combining to cause the stress;",
-          "Deal with those factors which can be removed;",
-          "If stress is being produced by overload, pause to organise a list of priorities. In flight, follow standard operating procedures and use check lists with which you are familiar;",
-          "Manage your time;",
+          "Recognise the factors which are combining to cause the stress. [...];",
+          "Deal with those factors which can be removed. [...];",
+          "If stress is being produced by overload, pause to organise a list of priorities. [...] In flight, follow standard operating procedures and use check lists with which you are familiar;",
+          "Manage your time. [...];",
           "When appropriate, delegate duties and learn to off-load;",
           "Involve other people in your problems. Communicating and avoiding isolation is an effective way of lowering the level of stressors;",
-          "In situations of acute stress, learn to “let go” and to mentally and physically relax;",
-          "If the situation allows, take a short break. In flight, hand over control to another crew member when this is possible;",
-          "Be positive and tackle responsibilities and problems as they occur;",
+          "In situations of acute stress, learn to recognise what is occurring. Learn to “let go” and to mentally and physically relax. [...];",
+          "If the situation allows, take a short break for refreshment or relaxation. In flight, hand over control to another crew member when this is possible;",
+          "Physical fitness seems to make some people more stress resistant. [...];",
+          "Be positive and tackle responsibilities and problems as they occur. [...];",
+          "Development of an appropriate sense of humour can be excellent way of avoiding emotional stress;",
           "Recognise your own limitations and avoid over commitment.",
         ],
       },
@@ -455,7 +458,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "WHY WE SLEEP",
     rightTitle: "SLEEP LOSS AND SLEEP DEBT",
-    sourceRef: src("ch. 11 Knowledge - Sleep (pp. 132–133) | C3, C5, C6, C8 | KSA 100 02 06 00"),
+    sourceRef: src("ch. 11 Knowledge - Sleep (pp. 132–133) | C3, C5, C6, C8 | KSA 100 03 02 00"),
     cards: [
       {
         heading: "Restoring the balance",
@@ -600,7 +603,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "SHORT-TERM AND CHRONIC FATIGUE",
     rightTitle: "SYMPTOMS AND EFFECTS",
-    sourceRef: src("ch. 11 Knowledge - Management of Fatigue (p. 136)"),
+    sourceRef: src("ch. 11 Knowledge - Management of Fatigue (pp. 135–136)"),
     cards: [
       {
         heading: "Short-term fatigue",
@@ -730,15 +733,15 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "9.18 Luz, fármacos y alcohol",
     subtitle: "CAP 737 · Chapter 11 - Preventative Measures",
-    leftPct: 50,
+    leftPct: 55,
     leftTitle: "RESETTING THE CIRCADIAN CLOCK",
     rightTitle: "ALCOHOL AND FATIGUE RISK MANAGEMENT",
-    sourceRef: src("ch. 11 Knowledge - Preventative Measures (pp. 138–139)"),
+    sourceRef: src("ch. 11 Knowledge - Preventative Measures (pp. 138–139) | NOTE: CDC Yellow Book 2026, Jet Lag Disorder - Timed light exposure (east/west reversed in CAP 737)"),
     cards: [
       {
         heading: "Bright light",
         paragraph:
-          "Bright light (more than 2,500 lux), used at the appropriate time in the circadian cycle, can help to reset the circadian clock. After flying east, the traveller should be exposed to evening light with respect to body time, but morning light avoided. Conversely, when travelling west, morning light should be sought and evening light avoided.",
+          "Bright light (more than 2,500 lux), used at the appropriate time in the circadian cycle, can help to reset the circadian clock. After flying east, the traveller should be exposed to evening [morning] light with respect to body time, but morning [evening] light avoided. Conversely, when travelling west, morning [evening] light should be sought and evening [morning] light avoided. This makes the best use of the natural zeitgebers in resetting the body clock.",
       },
       {
         heading: "Temazepam",
@@ -748,7 +751,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Melatonin",
         paragraph:
-          "The appropriate dose is not standardised, ranging from 1 to 5 milligrams, and research has shown that the melatonin content can vary by more than 10% of the ingredients on the label. Despite being a natural substance, the long-term side effects of melatonin are not fully understood, so it does not have a pharmaceutical licence for general use.",
+          "[...] The appropriate dose is not standardised, ranging from 1 to 5 milligrams, and research has shown that the melatonin content can vary by more than 10% of the ingredients on the label. [...] Despite being a natural substance, the long-term side effects of melatonin are not fully understood, particularly those affecting reproductive function and heart activity, so it does not have a pharmaceutical licence for general use.",
       },
     ],
     rightCards: [
@@ -763,6 +766,10 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
           "Finally, it should be remembered that there is no simple or single solution for combating the effects of sleep loss and jet lag. The individual has to discover what helps him or her to cope, utilising fatigue risk management programmes where available.",
       },
     ],
+    rightAlert: {
+      level: "NOTE",
+      text: "The CAP 737 text reverses east and west (corrected in brackets). Exposure to bright light in the morning following the circadian nadir promotes phase advances (needed after flying east); exposure in the evening generally promotes phase delays (needed after flying west).",
+    },
   },
   {
     comment: "SLIDE CRM-09.19: Case study - Guantanamo Bay, 18 August 1993 (NTSB AAR-94-04)",
@@ -772,7 +779,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "DC-8-61 FREIGHTER · APPROACH TO LEEWARD POINT AIRFIELD",
     rightTitle: "ANALYSIS: FATIGUE",
-    sourceRef: "Source: NTSB AAR-94-04 (1994), Executive Summary and Analysis 2.4.1 (p. 63) (public domain) | KSA 100 02 06 00",
+    sourceRef: "Source: NTSB AAR-94-04 (1994), Executive Summary and Analysis 2.4.1 (p. 63) (public domain) | KSA 100 03 02 00",
     cards: [
       {
         heading: "Summary",

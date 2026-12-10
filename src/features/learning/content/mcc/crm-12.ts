@@ -6,7 +6,7 @@
  * y «Application of knowledge». Se omiten «Application to Training» (TRAINER-ONLY) y «Competencies».
  * Los accidentes que el CAP 737 cita con nombre de aerolínea (Tenerife 1977, Dallas-Fort Worth 1988) se muestran por
  * lugar y año, sin el nombre (entre corchetes).
- * Competencias más relacionadas (CAP 737): C5, C6. Objetivos EASA 100 KSA: 100 03 00 00 (teamwork, leadership).
+ * Competencias más relacionadas (CAP 737): C5, C6. Objetivos EASA 100 KSA: 100 02 02 00 (leadership and teamwork).
  * Vídeos: CASA Australia «Human factors for pilots - Teamwork» (12.12b), CASA «What the Experts say: Leadership» (12.18b)
  * y Boeing «CBTA Overview: Leadership and Teamwork» (12.18c).
  */
@@ -25,7 +25,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "SYNERGY",
     rightTitle: "GROUP DYNAMICS",
-    sourceRef: src("ch. 14 Knowledge - Effects of groups and teams (p. 160) | C5, C6 | KSA 100 03 00 00"),
+    sourceRef: src("ch. 14 Knowledge - Effects of groups and teams (p. 160) | C5, C6 | KSA 100 02 02 00"),
     cards: [
       {
         heading: "More than the sum",
@@ -103,7 +103,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Called off after four days",
         paragraph:
-          "Rather than the student volunteers deciding to walk away from the bizarre experiment, they became immersed in it, taking on their roles. After a minor revolt, prisoners fell into the role of prisoners, being subordinate and accepting all sorts of real punishments and bad treatment. Guards became abusive and devised such unpleasant and unnecessary treatments that Zimbardo had no choice but to call off the experiment after just four days.",
+          "Rather than the student volunteers deciding to walk away from the bizarre experiment, they became immersed in it, taking on their roles. After a minor revolt, prisoners fell into the role of prisoners, being subordinate and accepting all sorts of real punishments and bad treatment. Guards became abusive and devised such unpleasant and unnecessary treatments that Zimbardo had no choice but to call off the experiment after just four days [the experiment ran for six days].",
       },
     ],
     rightCards: [
@@ -173,7 +173,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "A lethal shock",
         paragraph:
-          "The volunteer was instructed by the experimenter (another actor) to administer increasingly large electric shocks to the person in the chair, whenever that person answered a question wrongly. Some verbal pressure was put on the volunteer, but nevertheless almost all volunteers administered a shock and over half of volunteers administered a lethal shock despite clear labelling to that effect and the respondent apparently being in serious distress.",
+          "The volunteer was instructed by the experimenter (another actor) to administer increasingly large electric shocks to the person in the chair, whenever that person answered a question wrongly. Some verbal pressure was put on the volunteer, but nevertheless almost all volunteers administered a shock and over half of volunteers administered a lethal shock despite clear labelling to that effect and the respondent apparently being in serious distress (indeed ultimately pretending to have died).",
       },
       {
         heading: "A subtly subordinate role",
@@ -385,7 +385,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "On two levels",
         paragraph:
-          "Social influence effects (similar to group-think) were setting in on two levels; in the flight deck of the particular aircraft, and across the airport operation. Clearly many aircraft crews were having the same concerns, but did not want to be the only crew to return, and were doubtful because all other aircraft crews seemed to be acting normally. As soon as this captain made the radio call, it demonstrated to all the other crews that someone else had the same concerns, which dispelled the doubt. Simply voicing a concern can sometimes tip the balance.",
+          "[The above anecdote shows that] social influence effects (similar to group-think) were setting in on two levels; in the flight deck of the particular aircraft, and across the airport operation. Clearly many aircraft crews were having the same concerns, but did not want to be the only crew to return, and were doubtful because all other aircraft crews seemed to be acting normally. As soon as this captain made the radio call, it demonstrated to all the other crews that someone else had the same concerns, which dispelled the doubt. Simply voicing a concern can sometimes tip the balance.",
       },
       {
         heading: "Risky-shift",
@@ -434,7 +434,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "FROM PLATO TO THE SOCIAL CLIMATE",
     rightTitle: "SITUATIONAL MODELS",
-    sourceRef: src("ch. 15 Knowledge - Leadership (p. 172) | C5 | KSA 100 03 00 00"),
+    sourceRef: src("ch. 15 Knowledge - Leadership (p. 172) | C5 | KSA 100 02 02 00"),
     cards: [
       {
         heading: "Expert embodied authority",
@@ -517,7 +517,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "A property of the followers",
         paragraph:
-          "The term ‘authority’ is used here in a colloquial sense, as a way of describing the combined facets of the leader that make the group members implicitly consider that leader as being above them in the social hierarchy. In this sense, leader authority is a property of the followers, not the leader themselves. An informal leader who emerges has the advantage of implicit authority almost by definition, whereas a formal leader must ‘create’ that perception of authority.",
+          "The term ‘authority’ is used here in a colloquial sense, as a way of describing the combined facets of the leader that make the group members implicitly consider that leader as being above them in the social hierarchy. In this sense, leader authority is a property of the followers, not the leader themselves. An informal leader who emerges has the advantage of implicit authority almost by definition (that is the reason that they are the leader), whereas a formal leader must ‘create’ that perception of authority.",
       },
     ],
     rightCards: [

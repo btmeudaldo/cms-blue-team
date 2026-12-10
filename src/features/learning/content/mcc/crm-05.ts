@@ -161,7 +161,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "5.5 Estrechamiento de la atención",
     subtitle: "CAP 737 · Effects of high workload",
-    leftPct: 50,
+    leftPct: 55,
     leftTitle: "ATTENTIONAL NARROWING, CONING OR FUNNELLING",
     rightTitle: "WORKLOAD AND SITUATION AWARENESS",
     sourceRef: src("ch. 6 Knowledge - Effects of high workload (pp. 72–73)"),
@@ -169,7 +169,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Focusing of attention",
         paragraph:
-          "A direct effect that occurs with high workload, is focusing of attention (also called attentional narrowing, coning or funnelling). Attentional focusing is a very effective strategy that appears to have evolved in order to maximise concentration on a problem or threat. Additionally, because the attention is narrowly focused, other events and stimuli that would normally draw attention, fail to do so. Hence information outside the task can be missed, even signals that are seemingly highly salient (loud, bright etc.)",
+          "A direct effect that occurs with high workload, is focusing of attention (also called attentional narrowing, coning or funnelling). Attentional focusing is a very effective strategy that appears to have evolved in order to maximise concentration on a problem or threat [...]. Additionally, because the attention is narrowly focused, other events and stimuli that would normally draw attention, fail to do so. Hence information outside the task can be missed. Although often a positive effect (minimizing distraction) this can lead to important signals being missed, even signals that are seemingly highly salient (loud, bright etc.)",
       },
       {
         heading: "Gear up",
@@ -237,7 +237,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Executive control",
         paragraph:
-          "Processes that primarily require executive control will add considerably to workload. These might include concentrating, paying attention, calculating, trying to remember something, being careful, maintaining awareness, doing an unfamiliar or novel task, doing a challenging task, making a decision, assessing evidence, reviewing a situation, looking for something, listening to something or someone, managing a set of tasks, etc.",
+          "Processes that primarily require executive control will add considerably to workload. These might include concentrating, paying attention, calculating, trying to remember something, being careful, maintaining awareness, doing an unfamiliar or novel task, doing a new or unlearned task, doing a challenging task, making a decision, assessing evidence, reviewing a situation, looking for something, listening to something or someone, managing a set of tasks, etc.",
       },
       {
         heading: "When the danger appears",
@@ -254,7 +254,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Parallel and serial tasks",
         paragraph:
-          "Parallel tasks usually require effective CRM practices; relieving a colleague of one task for a short time, or asking a colleague to take over a task can bring back sufficient capacity for normal functioning. With serial tasks, the issue is not the tasks themselves, but the switching. In emergency situations, if time can be created it lowers the workload as well as facilitating better management of tasks between crew-members.",
+          "Parallel tasks usually require effective CRM practices; relieving a colleague of one task for a short time, or asking a colleague to take over a task can bring back sufficient capacity for normal functioning. With serial tasks, the issue is not the tasks themselves, but the switching. [...] Unfortunately, there are situations that occur on the flight deck that have aspects of all the four workload drivers, particularly emergency situations. In such cases, if time can be created it lowers the workload as well as facilitating better management of tasks between crew-members.",
       },
     ],
     rightAlert: {
@@ -275,7 +275,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Why it is not recognized at the time",
         paragraph:
-          "Dealing with high workload is problematic for an individual once they are in a high workload situation. Individuals are good at self-reporting their workload once prompted. Firstly, the perception of time changes so that it feels like less time has passed; hence the higher speed of tasks is less obvious. Secondly, high workload tasks are so absorbing that the individual may not consider the workload that they are under.",
+          "Dealing with high workload is problematic for an individual once they are in a high workload situation. This is not because people do not recognize high workload: individuals are good at self-reporting their workload once prompted. However several other effects mean that high workload may not be recognized for what it is, at the time. Firstly, the perception of time changes so that it feels like less time has passed; hence the higher speed of tasks is less obvious. Secondly, high workload tasks are so absorbing that the individual may not consider the workload that they are under.",
       },
       {
         heading: "More realistic triggers",
