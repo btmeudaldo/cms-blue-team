@@ -42,11 +42,16 @@ export function AdminCourseDetailClientView({
   const [slug, setSlug] = useState(course.slug || "");
   const [description, setDescription] = useState(course.description || "");
 
-  useEffect(() => {
+  // Si el curso cambia (p. ej. tras guardar y recargar), el formulario toma los valores nuevos.
+  // Ajuste durante el render en lugar de un efecto: evita un render intermedio con datos viejos.
+  const courseKey = `${course.title ?? ""}\u0000${course.slug ?? ""}\u0000${course.description ?? ""}`;
+  const [syncedCourseKey, setSyncedCourseKey] = useState(courseKey);
+  if (syncedCourseKey !== courseKey) {
+    setSyncedCourseKey(courseKey);
     setTitle(course.title || "");
     setSlug(course.slug || "");
     setDescription(course.description || "");
-  }, [course.title, course.slug, course.description]);
+  }
 
   async function handleCourseSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

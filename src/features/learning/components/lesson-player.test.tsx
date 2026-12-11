@@ -15,7 +15,8 @@ vi.mock("react", async (original) => ({
   ...(await original<typeof import("react")>()),
   useState: (initial: unknown) => {
     const i = harness.cursor++;
-    if (!(i in harness.values)) harness.values[i] = initial;
+    // Como React: un inicializador en forma de función se ejecuta una sola vez.
+    if (!(i in harness.values)) harness.values[i] = typeof initial === "function" ? initial() : initial;
     return [
       harness.values[i],
       (v: unknown) => {

@@ -47,21 +47,25 @@ export function LessonEditorForm({
 
   const draftIdentifier = defaultSlug || "new";
   const [draftSavedAt, setDraftSavedAt] = useState<string | null>(null);
-  const [recoveredDraft, setRecoveredDraft] = useState<string | null>(null);
-  const [revisions, setRevisions] = useState<LessonDraft[]>([]);
-  const [showRevisions, setShowRevisions] = useState(false);
-
-  // Check for unsaved local draft and revisions on mount
-  useEffect(() => {
-    setRevisions(loadLessonRevisions(courseId, draftIdentifier));
+  // Borrador sin guardar y revisiones locales: se leen al montar y de nuevo si cambia la lección
+  // (ajuste durante el render en lugar de un efecto; el editor solo se pinta en el cliente).
+  const readRecoveredDraft = () => {
     const existing = loadLessonDraft(courseId, draftIdentifier);
-    if (
-      existing &&
-      hasUnsavedDraftDifference(defaultContentHtml, existing.contentHtml)
-    ) {
-      setRecoveredDraft(existing.contentHtml);
-    }
-  }, [courseId, draftIdentifier, defaultContentHtml]);
+    return existing && hasUnsavedDraftDifference(defaultContentHtml, existing.contentHtml)
+      ? existing.contentHtml
+      : null;
+  };
+  const [recoveredDraft, setRecoveredDraft] = useState<string | null>(readRecoveredDraft);
+  const [revisions, setRevisions] = useState<LessonDraft[]>(() => loadLessonRevisions(courseId, draftIdentifier));
+  const [showRevisions, setShowRevisions] = useState(false);
+  const draftSourceKey = `${courseId}\u0000${draftIdentifier}\u0000${defaultContentHtml}`;
+  const [loadedDraftSourceKey, setLoadedDraftSourceKey] = useState(draftSourceKey);
+  if (loadedDraftSourceKey !== draftSourceKey) {
+    setLoadedDraftSourceKey(draftSourceKey);
+    setRevisions(loadLessonRevisions(courseId, draftIdentifier));
+    const next = readRecoveredDraft();
+    if (next !== null) setRecoveredDraft(next);
+  }
 
   // Debounced auto-save to localStorage
   useEffect(() => {

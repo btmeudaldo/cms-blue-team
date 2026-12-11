@@ -1,7 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+
+// En el cliente es true; en el servidor, false (el portal necesita document.body).
+const subscribeNoop = () => () => {};
 
 type Props = {
   isOpen: boolean;
@@ -16,11 +19,7 @@ export function ExerciseInstructionsModal({
   title = "Guía de Procedimiento: Ejercicios Prácticos",
   isPerformance = false,
 }: Props) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
 
   useEffect(() => {
     if (!isOpen) return;

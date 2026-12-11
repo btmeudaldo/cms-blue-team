@@ -23,9 +23,12 @@ export function LessonVisibilityToggle({
     useState<LessonVisibilityState>(initialVisibility);
   const [isUpdating, setIsUpdating] = useState(false);
 
-  useEffect(() => {
+  // Si cambia la visibilidad recibida (p. ej. tras recargar los datos), se adopta durante el render.
+  const [syncedInitial, setSyncedInitial] = useState(initialVisibility);
+  if (syncedInitial !== initialVisibility) {
+    setSyncedInitial(initialVisibility);
     setVisibility(initialVisibility);
-  }, [initialVisibility]);
+  }
 
   const handleChange = async (
     event: MouseEvent<HTMLButtonElement>,

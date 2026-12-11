@@ -175,7 +175,7 @@ export function AdminCoursesClientView({
               No hay cursos creados todavía.
             </p>
             <p className="text-xs text-slate-400">
-              Haz clic en el botón superior "+ Crear Nuevo Curso" para registrar
+              Haz clic en el botón superior «+ Crear Nuevo Curso» para registrar
               tu primer módulo.
             </p>
             <button

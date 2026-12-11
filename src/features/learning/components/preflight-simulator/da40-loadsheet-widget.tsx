@@ -91,15 +91,20 @@ export function DA40LoadsheetWidget({
 }: Props) {
   const clampedLeftPct = Math.max(15, Math.min(85, Math.round(leftPct || 50)));
   const rightPct = 100 - clampedLeftPct;
-  const [showGuideModal, setShowGuideModal] = useState(false);
+  // La guía se abre sola la primera vez de la sesión (se lee al montar; el widget solo se pinta en el cliente).
+  const [showGuideModal, setShowGuideModal] = useState(() => {
+    try {
+      return typeof window !== "undefined" && !window.sessionStorage.getItem("preflight_guide_modal_seen");
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const hasSeen = sessionStorage.getItem("preflight_guide_modal_seen");
-      if (!hasSeen) {
-        setShowGuideModal(true);
-        sessionStorage.setItem("preflight_guide_modal_seen", "true");
-      }
+    try {
+      window.sessionStorage.setItem("preflight_guide_modal_seen", "true");
+    } catch {
+      // Almacenamiento bloqueado: la guía volverá a abrirse en la próxima visita.
     }
   }, []);
 
@@ -610,17 +615,11 @@ export function DA40LoadsheetWidget({
   const isAllPracticeCompleted = solvedPracticeCount === 2 || isAlreadyCompleted;
 
   // SVG coordinates for ZFM, TOW and LW
-  const zfmCoords = useMemo(() => {
-    return mapCgToSvgCoordsDA40(expected.zfmMass, expected.zfmCg);
-  }, [expected]);
+  const zfmCoords = mapCgToSvgCoordsDA40(expected.zfmMass, expected.zfmCg);
 
-  const tomCoords = useMemo(() => {
-    return mapCgToSvgCoordsDA40(expected.tomMass, expected.tomCg);
-  }, [expected]);
+  const tomCoords = mapCgToSvgCoordsDA40(expected.tomMass, expected.tomCg);
 
-  const lmCoords = useMemo(() => {
-    return mapCgToSvgCoordsDA40(expected.lmMass, expected.lmCg);
-  }, [expected]);
+  const lmCoords = mapCgToSvgCoordsDA40(expected.lmMass, expected.lmCg);
 
   const isTomNormal = isCgInsideNormalDA40(expected.tomMass, expected.tomCg);
   const isTomUtility = isCgInsideUtilityDA40(expected.tomMass, expected.tomCg);

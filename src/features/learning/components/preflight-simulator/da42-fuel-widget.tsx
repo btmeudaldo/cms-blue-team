@@ -36,15 +36,20 @@ export function DA42FuelWidget({
 }: Props) {
   const clampedLeftPct = Math.max(15, Math.min(85, Math.round(leftPct || 50)));
   const rightPct = 100 - clampedLeftPct;
-  const [showGuideModal, setShowGuideModal] = useState(false);
+  // La guía se abre sola la primera vez de la sesión (se lee al montar; el widget solo se pinta en el cliente).
+  const [showGuideModal, setShowGuideModal] = useState(() => {
+    try {
+      return typeof window !== "undefined" && !window.sessionStorage.getItem("preflight_guide_modal_seen");
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const hasSeen = sessionStorage.getItem("preflight_guide_modal_seen");
-      if (!hasSeen) {
-        setShowGuideModal(true);
-        sessionStorage.setItem("preflight_guide_modal_seen", "true");
-      }
+    try {
+      window.sessionStorage.setItem("preflight_guide_modal_seen", "true");
+    } catch {
+      // Almacenamiento bloqueado: la guía volverá a abrirse en la próxima visita.
     }
   }, []);
 

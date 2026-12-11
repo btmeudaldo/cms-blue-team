@@ -91,6 +91,15 @@ import {
   useSlideNarration,
 } from "./slide-narration-player";
 
+/** Preferencia del visor en localStorage, o null si no hay almacenamiento (servidor, navegación privada). */
+function readLocalPreference(key: string): string | null {
+  try {
+    return typeof window === "undefined" ? null : window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
 export type LessonSummary = {
   id: string;
   title: string;
@@ -180,7 +189,11 @@ export function LessonPlayer({
   const [isActivityPaused, setIsActivityPaused] = useState(false);
   const [retryVersion, setRetryVersion] = useState(0);
   const [isAdvanceArmed, setIsAdvanceArmed] = useState(isAlreadyCompleted);
-  const [staffTimerMode, setStaffTimerMode] = useState<"fast" | "real">("fast");
+  // Preferencias guardadas: se leen al montar (el visor solo se pinta en el cliente).
+  const [staffTimerMode, setStaffTimerMode] = useState<"fast" | "real">(() => {
+    const saved = readLocalPreference("cms_lesson_staff_timer_mode");
+    return saved === "real" ? "real" : "fast";
+  });
   const [isPreviewFinished, setIsPreviewFinished] = useState(false);
 
   // Focus & Visibility state
@@ -188,8 +201,8 @@ export function LessonPlayer({
 
   // Layout & Index State
   // layoutMode: "top-header" (Standard header on top) vs "vertical-left" (Navbar & panel integrated into left vertical column)
-  const [layoutMode, setLayoutMode] = useState<"top-header" | "vertical-left">(
-    "top-header",
+  const [layoutMode, setLayoutMode] = useState<"top-header" | "vertical-left">(() =>
+    readLocalPreference("cms_lesson_layout_mode") === "vertical-left" ? "vertical-left" : "top-header",
   );
   // isIndexOpen: toggleable index visibility (default false for clean AVSEC slide view)
   const [isIndexOpen, setIsIndexOpen] = useState(false);
@@ -281,9 +294,10 @@ export function LessonPlayer({
     [isMccCourse, sanitizedSlideHtml],
   );
 
+  // Al cambiar de diapositiva se cancelan los temporizadores del glosario; el estado se limpia más abajo,
+  // durante el render (ver pageForResets).
   useEffect(() => {
     clearGlossaryTimers();
-    setActiveGlossary(null);
   }, [effectivePageIndex]);
 
   useEffect(() => {
@@ -509,22 +523,6 @@ export function LessonPlayer({
       );
   }, []);
 
-  // Load preferences from localStorage on mount
-  useEffect(() => {
-    try {
-      const savedLayout = localStorage.getItem("cms_lesson_layout_mode");
-      if (savedLayout === "top-header" || savedLayout === "vertical-left") {
-        setLayoutMode(savedLayout);
-      }
-      if (isStaff) {
-        const savedTimerMode = localStorage.getItem("cms_lesson_staff_timer_mode");
-        if (savedTimerMode === "real" || savedTimerMode === "fast") {
-          setStaffTimerMode(savedTimerMode);
-        }
-      }
-    } catch (e) { }
-  }, [isStaff]);
-
   const toggleLayoutMode = (mode: "top-header" | "vertical-left") => {
     setLayoutMode(mode);
     try {
@@ -584,6 +582,8 @@ export function LessonPlayer({
         slideTargets,
         serverProgress.completed_slides,
       );
+      // Sincroniza con el progreso guardado en el servidor (dato externo que llega tras el montaje).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedPages((prev) => ({ ...restored.completedPages, ...prev }));
       setPageSecondsElapsed((prev) => {
         const next = { ...prev };
@@ -691,6 +691,8 @@ export function LessonPlayer({
       minSecondsPerPage > 0 &&
       (pageSecondsElapsed[effectivePageIndex] ?? 0) >= minSecondsPerPage
     ) {
+      // El tiempo de la diapositiva llega con el contador de actividad: se marca completada en ese momento.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompletedPages((prev) =>
         prev[effectivePageIndex] ? prev : { ...prev, [effectivePageIndex]: true },
       );
@@ -1021,9 +1023,13 @@ export function LessonPlayer({
       ⤢ Ver en grande
     </button>
   );
-  useEffect(() => {
+  // Cambio de diapositiva: se cierra el glosario y el vídeo ampliado (ajuste durante el render, sin efecto).
+  const [pageForResets, setPageForResets] = useState(effectivePageIndex);
+  if (pageForResets !== effectivePageIndex) {
+    setPageForResets(effectivePageIndex);
+    setActiveGlossary(null);
     setIsVideoExpanded(false);
-  }, [effectivePageIndex]);
+  }
   useEffect(() => {
     const box = contentRef.current?.querySelector<HTMLIFrameElement>('iframe[src*="youtube"]')?.parentElement;
     if (!box || !isVideoExpanded) return;

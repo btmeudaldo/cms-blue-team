@@ -39,7 +39,8 @@ export function QuizEditor({
     initialQuiz?.minPassScorePercentage || 75,
   );
 
-  const [questions, setQuestions] = useState<Question[]>(
+  // Inicializador perezoso: Date.now() solo se llama al montar, no en cada render.
+  const [questions, setQuestions] = useState<Question[]>(() =>
     initialQuiz?.questions && initialQuiz.questions.length > 0
       ? initialQuiz.questions
       : [
