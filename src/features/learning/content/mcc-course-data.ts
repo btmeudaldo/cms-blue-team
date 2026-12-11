@@ -1,5 +1,6 @@
 import type { CourseDocumentationItem } from "@/features/learning/content/c172-course-data";
 import type { MccLesson } from "./mcc/slide-builder.ts";
+import { applyBlockPacing, mccBlockTargetSeconds } from "./mcc/slide-builder.ts";
 import { MCC_INT_01 } from "./mcc/int-01.ts";
 import { MCC_INT_02 } from "./mcc/int-02.ts";
 import { MCC_INT_03 } from "./mcc/int-03.ts";
@@ -135,8 +136,8 @@ export const MCC_PDP_LESSONS: MccLesson[] = [
 ];
 
 /**
- * Bloque CRM y factores humanos (Anexo 10, 12 h de CRM; ~11 h online). Texto literal del CAA CAP 737 (2023) y
- * objetivos EASA Part-FCL 100 KSA. Va aparte del presupuesto de 30 h del bloque PDP.
+ * Bloque CRM y factores humanos (Anexo 10, 12 h de CRM; 10 h 17 min online, su parte proporcional de las 30 h).
+ * Texto literal del CAA CAP 737 (2023) y objetivos EASA Part-FCL 100 KSA.
  */
 export const MCC_CRM_LESSONS: MccLesson[] = [
   MCC_CRM_01,
@@ -155,4 +156,16 @@ export const MCC_CRM_LESSONS: MccLesson[] = [
   MCC_CRM_14,
 ];
 
-export const MCC_LESSONS: MccLesson[] = [...MCC_PDP_LESSONS, ...MCC_CRM_LESSONS];
+/**
+ * Lecciones que se siembran. Cada bloque del Anexo 10 se ajusta a su parte online (horas × 30/35):
+ * CTA (INT + SOP + SIS) 15 h 26 min, VAAF 2 h 34 min y CRM 10 h 17 min. EOA (1 h 43 min) está pendiente.
+ * Las constantes de cada lección conservan el tiempo «bruto» calculado por contenido.
+ */
+export const MCC_LESSONS: MccLesson[] = [
+  ...applyBlockPacing(
+    MCC_PDP_LESSONS.filter((l) => !MCC_VAAF_LESSONS.includes(l)),
+    mccBlockTargetSeconds("CTA"),
+  ),
+  ...applyBlockPacing(MCC_VAAF_LESSONS, mccBlockTargetSeconds("VAAF")),
+  ...applyBlockPacing(MCC_CRM_LESSONS, mccBlockTargetSeconds("CRM")),
+];

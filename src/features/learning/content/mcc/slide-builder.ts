@@ -7,7 +7,7 @@
  * Los imports relativos llevan extensión `.ts` para que los scripts de siembra
  * (`node scripts/seed_mcc_course.mjs`) puedan cargar estos módulos sin compilar.
  */
-import { estimateSlideSeconds } from "../../domain/lesson-progress.ts";
+import { estimateSlideSeconds, getSlideVideoSeconds } from "../../domain/lesson-progress.ts";
 import { mccNarrationUrl, mccSlideId } from "./narration.ts";
 import { MCC_NARRATION } from "./narration-manifest.ts";
 
@@ -302,6 +302,42 @@ export function mccLessonMinSeconds(slidesOrHtml: MccSlideSpec[] | string): numb
   if (htmlSlides.length === 0) return 0;
   const total = htmlSlides.reduce((sum, html) => sum + estimateSlideSeconds(html), 0);
   return Math.max(60, Math.round(total / 60) * 60);
+}
+
+/**
+ * Horas de formación teórica del Anexo 10 (§2.1): 35 h. Se imparten 30 h online y 5 h presenciales
+ * (repaso y examen de todo el curso), que se descuentan de forma proporcional a cada bloque.
+ */
+export const MCC_ANNEX_HOURS = { CRM: 12, CTA: 18, VAAF: 3, EOA: 2 } as const;
+export const MCC_ONLINE_RATIO = 30 / 35;
+
+/** Tiempo online objetivo de un bloque del Anexo 10 (s): sus horas × 30/35. */
+export function mccBlockTargetSeconds(block: keyof typeof MCC_ANNEX_HOURS): number {
+  return Math.round(MCC_ANNEX_HOURS[block] * 3600 * MCC_ONLINE_RATIO);
+}
+
+function lessonVideoSeconds(lesson: MccLesson): number {
+  return lesson.content_html
+    .split("<!-- pagebreak -->")
+    .reduce((sum, slide) => sum + getSlideVideoSeconds(slide), 0);
+}
+
+/**
+ * Ajusta el tiempo mínimo de un bloque a su objetivo del Anexo 10 sin quitar contenido.
+ * Los vídeos conservan su duración entera; solo se escala la parte de lectura (texto e imágenes)
+ * con un factor común del bloque (nunca mayor que 1). Devuelve copias con `min_seconds` redondeado al minuto.
+ */
+export function applyBlockPacing<T extends MccLesson>(lessons: T[], targetSeconds: number): T[] {
+  const videos = lessons.map(lessonVideoSeconds);
+  const totalVideo = videos.reduce((s, v) => s + v, 0);
+  const totalReading = lessons.reduce((s, l, i) => s + Math.max(0, l.min_seconds - videos[i]), 0);
+  if (totalReading <= 0) return lessons.map((l) => ({ ...l }));
+  const factor = Math.min(1, Math.max(0, (targetSeconds - totalVideo) / totalReading));
+  return lessons.map((lesson, i) => {
+    const reading = Math.max(0, lesson.min_seconds - videos[i]);
+    const paced = Math.max(60, Math.round((videos[i] + reading * factor) / 60) * 60);
+    return { ...lesson, min_seconds: paced };
+  });
 }
 
 /**

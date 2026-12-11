@@ -16,6 +16,7 @@ import {
   MCC_SECONDS_PER_SLIDE,
   buildMccSlide,
   mccLessonMinSeconds,
+  mccBlockTargetSeconds,
   mccMinSeconds,
   mccVideoSeconds,
   youtubeEmbedUrl,
@@ -114,7 +115,9 @@ describe("MCC lessons", () => {
   });
 
   it("expose the 36 PDP lessons plus the CRM block in continuous module order without legacy archive lessons", () => {
-    expect(MCC_LESSONS).toEqual([...MCC_PDP_LESSONS, ...MCC_CRM_LESSONS]);
+    // Mismas lecciones y orden; solo cambia min_seconds (ritmo proporcional del Anexo 10).
+    const strip = ({ min_seconds: _m, ...rest }: (typeof MCC_LESSONS)[number]) => rest;
+    expect(MCC_LESSONS.map(strip)).toEqual([...MCC_PDP_LESSONS, ...MCC_CRM_LESSONS].map(strip));
     expect(MCC_PDP_LESSONS).toHaveLength(36);
     const orders = MCC_LESSONS.map((l) => l.sequence_order);
     expect(orders).toEqual(Array.from({ length: MCC_LESSONS.length }, (_, i) => i + 1));
@@ -241,9 +244,31 @@ describe("MCC pacing", () => {
     }
   });
 
-  it("keeps the built lessons within the 30 h online budget", () => {
-    const total = MCC_PDP_LESSONS.reduce((sum, l) => sum + l.min_seconds, 0);
-    expect(total).toBeLessThanOrEqual(108_000);
+  it("paces each Annex 10 block to its proportional share of the 30 h online (hours × 30/35)", () => {
+    expect(mccBlockTargetSeconds("CTA")).toBe(55_543);
+    expect(mccBlockTargetSeconds("VAAF")).toBe(9_257);
+    expect(mccBlockTargetSeconds("CRM")).toBe(37_029);
+    expect(mccBlockTargetSeconds("EOA")).toBe(6_171);
+    const sum = (prefix: RegExp) =>
+      MCC_LESSONS.filter((l) => prefix.test(l.slug)).reduce((s, l) => s + l.min_seconds, 0);
+    expect(Math.abs(sum(/^(?:int|sop|sis)-/) - mccBlockTargetSeconds("CTA"))).toBeLessThanOrEqual(300);
+    expect(Math.abs(sum(/^vaaf-/) - mccBlockTargetSeconds("VAAF"))).toBeLessThanOrEqual(300);
+    expect(Math.abs(sum(/^crm-/) - mccBlockTargetSeconds("CRM"))).toBeLessThanOrEqual(300);
+    // Queda hueco para EOA dentro de las 30 h.
+    const total = MCC_LESSONS.reduce((s, l) => s + l.min_seconds, 0);
+    expect(total + mccBlockTargetSeconds("EOA")).toBeLessThanOrEqual(108_000 + 300);
+  });
+
+  it("never paces a lesson below its video time nor above its content time", () => {
+    const raw = new Map([...MCC_PDP_LESSONS, ...MCC_CRM_LESSONS].map((l) => [l.id, l]));
+    for (const lesson of MCC_LESSONS) {
+      const video = lesson.content_html
+        .split("<!-- pagebreak -->")
+        .reduce((s, slide) => s + Number(/data-video-seconds="(\d+)"/.exec(slide)?.[1] ?? 0), 0);
+      expect(lesson.min_seconds, lesson.slug).toBeGreaterThanOrEqual(Math.floor(video / 60) * 60);
+      expect(lesson.min_seconds, lesson.slug).toBeLessThanOrEqual(raw.get(lesson.id)!.min_seconds);
+      expect(lesson.min_seconds % 60).toBe(0);
+    }
   });
 });
 
