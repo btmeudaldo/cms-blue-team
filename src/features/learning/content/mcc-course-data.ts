@@ -51,6 +51,8 @@ import { MCC_CRM_11 } from "./mcc/crm-11.ts";
 import { MCC_CRM_12 } from "./mcc/crm-12.ts";
 import { MCC_CRM_13 } from "./mcc/crm-13.ts";
 import { MCC_CRM_14 } from "./mcc/crm-14.ts";
+import { MCC_EOA_01 } from "./mcc/eoa-01.ts";
+import { MCC_EOA_02 } from "./mcc/eoa-02.ts";
 
 export const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 export const MCC_COURSE_SLUG = "aps-mcc-a320";
@@ -157,8 +159,14 @@ export const MCC_CRM_LESSONS: MccLesson[] = [
 ];
 
 /**
+ * Bloque EOA (Anexo 10 §2.2.4, escenarios de operación de aerolínea): normativa oficial pública (EUR-Lex y EASA Easy
+ * Access Rules), texto literal. Privado hasta la revisión del HT.
+ */
+export const MCC_EOA_LESSONS: MccLesson[] = [MCC_EOA_01, MCC_EOA_02];
+
+/**
  * Lecciones que se siembran. Cada bloque del Anexo 10 se ajusta a su parte online (horas × 30/35):
- * CTA (INT + SOP + SIS) 15 h 26 min, VAAF 2 h 34 min y CRM 10 h 17 min. EOA (1 h 43 min) está pendiente.
+ * CTA (INT + SOP + SIS) 15 h 26 min, VAAF 2 h 34 min, CRM 10 h 17 min y EOA 1 h 43 min (30 h en total).
  * Las constantes de cada lección conservan el tiempo «bruto» calculado por contenido.
  */
 export const MCC_LESSONS: MccLesson[] = [
@@ -168,4 +176,5 @@ export const MCC_LESSONS: MccLesson[] = [
   ),
   ...applyBlockPacing(MCC_VAAF_LESSONS, mccBlockTargetSeconds("VAAF")),
   ...applyBlockPacing(MCC_CRM_LESSONS, mccBlockTargetSeconds("CRM")),
+  ...applyBlockPacing(MCC_EOA_LESSONS, mccBlockTargetSeconds("EOA")),
 ];

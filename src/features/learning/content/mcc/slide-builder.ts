@@ -359,6 +359,7 @@ export const MCC_MODULES = {
   SYSTEMS: "Module 3 · Aircraft Systems and FMS",
   VAAF: "Module 4 · Swept Wing, Performance and UPRT",
   CRM: "Module 5 · CRM and Human Factors",
+  EOA: "Module 6 · Airline Operations Scenarios",
 } as const;
 
 /** Lección del curso MCC tal como la consumen mock-store y el script de siembra. */

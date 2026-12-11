@@ -10,7 +10,7 @@ import {
 } from "./mcc/narration";
 import { MCC_NARRATION } from "./mcc/narration-manifest";
 
-import { MCC_CRM_LESSONS, MCC_LESSONS, MCC_PDP_LESSONS, clampLeftPct } from "./mcc-course-data";
+import { MCC_CRM_LESSONS, MCC_EOA_LESSONS, MCC_LESSONS, MCC_PDP_LESSONS, clampLeftPct } from "./mcc-course-data";
 import {
   MCC_MODULES,
   MCC_SECONDS_PER_SLIDE,
@@ -117,7 +117,7 @@ describe("MCC lessons", () => {
   it("expose the 36 PDP lessons plus the CRM block in continuous module order without legacy archive lessons", () => {
     // Mismas lecciones y orden; solo cambia min_seconds (ritmo proporcional del Anexo 10).
     const strip = ({ min_seconds: _m, ...rest }: (typeof MCC_LESSONS)[number]) => rest;
-    expect(MCC_LESSONS.map(strip)).toEqual([...MCC_PDP_LESSONS, ...MCC_CRM_LESSONS].map(strip));
+    expect(MCC_LESSONS.map(strip)).toEqual([...MCC_PDP_LESSONS, ...MCC_CRM_LESSONS, ...MCC_EOA_LESSONS].map(strip));
     expect(MCC_PDP_LESSONS).toHaveLength(36);
     const orders = MCC_LESSONS.map((l) => l.sequence_order);
     expect(orders).toEqual(Array.from({ length: MCC_LESSONS.length }, (_, i) => i + 1));
@@ -254,13 +254,14 @@ describe("MCC pacing", () => {
     expect(Math.abs(sum(/^(?:int|sop|sis)-/) - mccBlockTargetSeconds("CTA"))).toBeLessThanOrEqual(300);
     expect(Math.abs(sum(/^vaaf-/) - mccBlockTargetSeconds("VAAF"))).toBeLessThanOrEqual(300);
     expect(Math.abs(sum(/^crm-/) - mccBlockTargetSeconds("CRM"))).toBeLessThanOrEqual(300);
-    // Queda hueco para EOA dentro de las 30 h.
+    expect(Math.abs(sum(/^eoa-/) - mccBlockTargetSeconds("EOA"))).toBeLessThanOrEqual(300);
+    // Las cuatro partes suman las 30 h online.
     const total = MCC_LESSONS.reduce((s, l) => s + l.min_seconds, 0);
-    expect(total + mccBlockTargetSeconds("EOA")).toBeLessThanOrEqual(108_000 + 300);
+    expect(Math.abs(total - 108_000)).toBeLessThanOrEqual(600);
   });
 
   it("never paces a lesson below its video time nor above its content time", () => {
-    const raw = new Map([...MCC_PDP_LESSONS, ...MCC_CRM_LESSONS].map((l) => [l.id, l]));
+    const raw = new Map([...MCC_PDP_LESSONS, ...MCC_CRM_LESSONS, ...MCC_EOA_LESSONS].map((l) => [l.id, l]));
     for (const lesson of MCC_LESSONS) {
       const video = lesson.content_html
         .split("<!-- pagebreak -->")
@@ -1243,7 +1244,7 @@ describe("MCC visible text in English (translated blocks)", () => {
   const TRANSLATED = MCC_LESSONS;
 
   it("covers every MCC block", () => {
-    expect(new Set(TRANSLATED.map((l) => l.slug.split("-")[0]))).toEqual(new Set(["int", "sop", "sis", "vaaf", "crm"]));
+    expect(new Set(TRANSLATED.map((l) => l.slug.split("-")[0]))).toEqual(new Set(["int", "sop", "sis", "vaaf", "crm", "eoa"]));
   });
 
   it("keeps the visible slide body in English (outside the glossary)", () => {
@@ -1311,5 +1312,21 @@ describe("MCC narration", () => {
     expect(text).not.toContain("Origen y evolución");
     expect(text).not.toContain("[...]");
     expect(speakableText("Climb to 5000ft at 250 kts, e.g. [the operator]")).toBe("Climb to 5000 feet at 250 knots, for example the operator");
+  });
+});
+
+describe("EOA block (Annex 10 §2.2.4)", () => {
+  it("follows CRM-14 in module 6 with official public sources on every slide", () => {
+    expect(MCC_EOA_LESSONS.map((l) => l.sequence_order)).toEqual([51, 52]);
+    for (const lesson of MCC_EOA_LESSONS) {
+      expect(lesson.module_title).toBe("Module 6 · Airline Operations Scenarios");
+      expect(lesson.slug).toMatch(/^eoa-0\d-[a-z0-9-]+$/);
+      expect(lesson.id).toMatch(/^a3200000-0000-0000-0000-0000000006\d\d$/);
+      const slides = lesson.content_html.split("<!-- pagebreak -->");
+      expect(slides.length, lesson.slug).toBeGreaterThanOrEqual(17);
+      for (const slide of slides) {
+        expect(slide).toMatch(/<!-- SLIDE EOA-0\d\.\d+[bc]?: [^>]*\| Source: (Regulation \(EU\)|EASA Easy Access Rules|Video)/);
+      }
+    }
   });
 });
