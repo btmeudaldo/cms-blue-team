@@ -1211,7 +1211,8 @@ export function LessonPlayer({
   const renderLessonsNav = () => {
     const { hasModules, groups } = groupLessonsByModule(lessonsSummary);
 
-    const renderNavItem = (les: LessonSummary, index: number) => {
+    // displayNumber: posición dentro de su módulo (empieza en 1 en cada módulo).
+    const renderNavItem = (les: LessonSummary, index: number, displayNumber = index + 1) => {
       const isCurrent = les.id === lessonId || les.slug === lessonId;
       const isDone = completedLessonSet.has(les.id);
       return (
@@ -1234,7 +1235,7 @@ export function LessonPlayer({
                   : "bg-slate-100 dark:bg-slate-800 text-slate-400"
               }`}
           >
-            {isDone ? "✓" : index + 1}
+            {isDone ? "✓" : displayNumber}
           </span>
           <span className="line-clamp-2 flex-1">{les.title}</span>
         </Link>
@@ -1282,7 +1283,7 @@ export function LessonPlayer({
                   </svg>
                 </summary>
                 <div className="space-y-1.5 mt-1.5">
-                  {group.items.map(({ lesson: les, index }) => renderNavItem(les, index))}
+                  {group.items.map(({ lesson: les, index }, position) => renderNavItem(les, index, position + 1))}
                 </div>
               </details>
             );
@@ -1314,7 +1315,7 @@ export function LessonPlayer({
                 </svg>
               </summary>
               <div className="space-y-1.5 mt-1.5">
-                {group.items.map(({ lesson: les, index }) => renderNavItem(les, index))}
+                {group.items.map(({ lesson: les, index }, position) => renderNavItem(les, index, position + 1))}
               </div>
             </details>
           );

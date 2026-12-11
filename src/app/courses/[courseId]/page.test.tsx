@@ -195,6 +195,12 @@ describe("StudentCourseDetailPage lesson accessibility", () => {
     // Módulos plegables: solo se abre el del tema actual (primera lección pendiente → módulo 1).
     const detailsTags = html.match(/<details[^>]*>/g) ?? [];
     expect(detailsTags).toEqual(['<details open="" class="group">', '<details class="group">']);
+
+    // Numeración por módulo: cada módulo empieza en 1.
+    const numbers = (block: string) => [...block.matchAll(/rounded-xl font-bold text-lg[^"]*">(\d+)</g)].map((m) => m[1]);
+    const [module1, module2] = html.split("<details").slice(1);
+    expect(numbers(module1)).toEqual(["1", "2"]);
+    expect(numbers(module2)).toEqual(["1"]);
   });
 
   it("opens only the module holding the first pending lesson", async () => {

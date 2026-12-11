@@ -273,7 +273,8 @@ export async function renderStudentCourseDetailPage({
               (index) => Boolean(summary.lessons[index]?.advanced),
             );
 
-            const renderLessonItem = (lesson: any, index: number) => {
+            // displayNumber: posición dentro de su módulo (empieza en 1 en cada módulo); index sigue siendo el global.
+            const renderLessonItem = (lesson: any, index: number, displayNumber = index + 1) => {
               const {
                 quiz,
                 attempt: quizAttempt,
@@ -307,7 +308,7 @@ export async function renderStudentCourseDetailPage({
                               : "bg-blue-50 dark:bg-blue-950/60 text-[#1a80ff] border border-blue-100 dark:border-blue-900 group-hover:bg-[#1a80ff] group-hover:text-white"
                           }`}
                         >
-                          {isCompleted ? "✓" : index + 1}
+                          {isCompleted ? "✓" : displayNumber}
                         </div>
 
                         <div className="min-w-0">
@@ -489,8 +490,8 @@ export async function renderStudentCourseDetailPage({
                         </summary>
 
                         <div className="space-y-4 mt-3">
-                          {group.items.map(({ lesson, index }) =>
-                            renderLessonItem(lesson, index),
+                          {group.items.map(({ lesson, index }, position) =>
+                            renderLessonItem(lesson, index, position + 1),
                           )}
                         </div>
                       </details>
@@ -548,8 +549,8 @@ export async function renderStudentCourseDetailPage({
                       </summary>
 
                       <div className="space-y-4 mt-3">
-                        {group.items.map(({ lesson, index }) =>
-                          renderLessonItem(lesson, index),
+                        {group.items.map(({ lesson, index }, position) =>
+                          renderLessonItem(lesson, index, position + 1),
                         )}
                       </div>
                     </details>
