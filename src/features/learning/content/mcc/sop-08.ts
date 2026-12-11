@@ -42,7 +42,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.1: Go around overview",
     eyebrow: EYEBROW,
-    title: "8.1 Motor y al aire: visión general",
+    title: "8.1 Go-around: overview",
     subtitle: "Go Around · Overview",
     leftPct: 45,
     leftTitle: "GO AROUND WITH FD (PRO-NOR-SOP-20)",
@@ -64,7 +64,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.2: Thrust levers TOGA and FMA",
     eyebrow: EYEBROW,
-    title: "8.2 Palancas a TOGA y FMA del go-around",
+    title: "8.2 Thrust levers to TOGA and go-around FMA",
     subtitle: "Go Around Initiation · Thrust Levers",
     leftPct: 45,
     leftTitle: "THRUST LEVERS · FMA (PF)",
@@ -89,7 +89,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.3: Rotation, flaps and landing gear in go-around",
     eyebrow: EYEBROW,
-    title: "8.3 Rotación, flaps y tren en el go-around",
+    title: "8.3 Rotation, flaps and landing gear in go-around",
     subtitle: "Go Around Initiation · Rotation",
     leftPct: 45,
     leftTitle: "ROTATION · FLAPS · L/G",
@@ -116,7 +116,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.4: Go-around thrust reduction and acceleration altitude",
     eyebrow: EYEBROW,
-    title: "8.4 Reducción de empuje y aceleración en el go-around",
+    title: "8.4 Go-around thrust reduction and acceleration",
     subtitle: "Go Around · Thrust Reduction / Acceleration",
     leftPct: 45,
     leftTitle: "GA THRUST REDUCTION · GA ACCELERATION ALTITUDE",
@@ -141,7 +141,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.5: Go-around acceleration flow and autopilot",
     eyebrow: EYEBROW,
-    title: "8.5 Flujo de aceleración y uso del AP tras el go-around",
+    title: "8.5 Acceleration flow and use of AP after go-around",
     subtitle: "Go Around · Acceleration Flow Pattern",
     leftPct: 50,
     leftTitle: "ACCELERATION FLOW PATTERN (PRO-NOR-SOP-20)",
@@ -170,7 +170,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.6: Diversion — enable ALTN",
     eyebrow: EYEBROW,
-    title: "8.6 Diversión al alternativo",
+    title: "8.6 Diversion to the alternate",
     subtitle: "Go Around · Diversion",
     leftPct: 48,
     leftTitle: "ENABLE ALTN (DSC-22_20)",
@@ -204,7 +204,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.7: Manual landing flare",
     eyebrow: EYEBROW,
-    title: "8.7 Aterrizaje manual: flare",
+    title: "8.7 Manual landing: flare",
     subtitle: "Landing · Flare",
     leftPct: 45,
     leftTitle: "FLARE (PRO-NOR-SOP-19)",
@@ -227,7 +227,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.8: At touchdown — reversers",
     eyebrow: EYEBROW,
-    title: "8.8 En la toma: reversas",
+    title: "8.8 At touchdown: reversers",
     subtitle: "Landing · At Touchdown",
     leftPct: 48,
     leftTitle: "ALL THRUST LEVERS ……… REV MAX or REV IDLE (PF)",
@@ -259,7 +259,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.9: Spoilers, reversers, directional control and braking",
     eyebrow: EYEBROW,
-    title: "8.9 Spoilers, reversas, control direccional y frenada",
+    title: "8.9 Spoilers, reversers, directional control and braking",
     subtitle: "Landing · Rollout Checks",
     leftPct: 50,
     leftTitle: "GND SPLRS · REVERSERS ……… CHECK/ANNOUNCE (PM)",
@@ -336,7 +336,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.11: 70 kt, taxi speed and autobrake disengagement",
     eyebrow: EYEBROW,
-    title: "8.11 70 kt, velocidad de rodaje y desconexión del autobrake",
+    title: "8.11 70 kt, taxi speed and autobrake disengagement",
     subtitle: "Landing · End of Rollout",
     leftPct: 52,
     leftTitle: "AT 70 KT · AT TAXI SPEED · BEFORE 20 KT",
@@ -367,7 +367,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.12: After landing",
     eyebrow: EYEBROW,
-    title: "8.12 Después del aterrizaje",
+    title: "8.12 After landing",
     subtitle: "After Landing",
     leftPct: 62,
     leftTitle: "AFTER LANDING (PRO-NOR-SOP-21)",
@@ -392,13 +392,13 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
     ],
     alert: {
       level: "NOTE",
-      text: "FCOM vigente: APU AS RQRD (la lámina muestra APU START).",
+      text: "Current FCOM: APU AS RQRD (the chart shows APU START).",
     },
   },
   {
     comment: "SLIDE SOP-08.13: Brake temperature after landing",
     eyebrow: EYEBROW,
-    title: "8.13 Temperatura de frenos tras el aterrizaje",
+    title: "8.13 Brake temperature after landing",
     subtitle: "After Landing · Brake Temperature",
     leftPct: 50,
     leftTitle: "BRAKE TEMPERATURE ……… MONITOR (PM)",
@@ -422,7 +422,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.14: Parking — brakes, APU bleed and engine shutdown",
     eyebrow: EYEBROW,
-    title: "8.14 Parking: frenos, APU BLEED y parada de motores",
+    title: "8.14 Parking: brakes, APU BLEED and engine shutdown",
     subtitle: "Parking 1/2",
     leftPct: 60,
     leftTitle: "PARKING (PRO-NOR-SOP-22)",
@@ -455,7 +455,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.15: Parking — slides, ground contact and parking brake release",
     eyebrow: EYEBROW,
-    title: "8.15 Parking: toboganes, contacto con tierra y freno de parking",
+    title: "8.15 Parking: slides, ground contact and parking brake",
     subtitle: "Parking 2/2",
     leftPct: 52,
     leftTitle: "SLIDES · GROUND CONTACT · PARK BRK",
@@ -485,7 +485,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.16: Parking — fuel, logbook and displays",
     eyebrow: EYEBROW,
-    title: "8.16 Parking: combustible, logbook y pantallas",
+    title: "8.16 Parking: fuel, logbook and displays",
     subtitle: "Parking · Fuel / Logbook / IRS",
     leftPct: 45,
     leftTitle: "FUEL · LOGBOOK · DUs",
@@ -516,7 +516,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.17: Securing the aircraft — general",
     eyebrow: EYEBROW,
-    title: "8.17 Asegurar el avión: cuándo y primeros pasos",
+    title: "8.17 Securing the aircraft: when and first steps",
     subtitle: "Securing the Aircraft · General",
     leftPct: 55,
     leftTitle: "SECURING THE AIRCRAFT (PRO-NOR-SOP-23)",
@@ -546,7 +546,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-08.18: Securing the aircraft — APU, batteries and maintenance bus",
     eyebrow: EYEBROW,
-    title: "8.18 Asegurar el avión: APU, baterías y MAINT BUS",
+    title: "8.18 Securing the aircraft: APU, batteries and MAINT BUS",
     subtitle: "Securing the Aircraft · APU / BAT",
     leftPct: 55,
     leftTitle: "CM2 · SECURING THE AIRCRAFT C/L",
@@ -578,7 +578,7 @@ const SOP_08_SLIDES: MccSlideSpec[] = [
 export const MCC_SOP_08: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000108",
   course_id: MCC_COURSE_ID,
-  title: "SOP-08. Motor y al aire, aterrizaje, después del aterrizaje, parking y securing",
+  title: "SOP-08. Go-around, landing, after landing, parking and securing",
   slug: "sop-08-motor-al-aire-aterrizaje-parking",
   sequence_order: 11,
   lesson_order: 11,

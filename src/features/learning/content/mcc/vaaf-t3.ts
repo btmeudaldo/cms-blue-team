@@ -33,7 +33,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.1: Active monitoring",
     eyebrow: EYEBROW,
-    title: "3.1 Monitorización activa",
+    title: "3.1 Active monitoring",
     subtitle: "UPRT · Elements of Active Monitoring",
     leftPct: 55,
     leftTitle: "ACTIVE MONITORING",
@@ -56,7 +56,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.2: What active monitoring means",
     eyebrow: EYEBROW,
-    title: "3.2 Qué vigilar: entorno, energía y trayectoria",
+    title: "3.2 What to monitor: environment, energy and flight path",
     subtitle: "UPRT · Elements of Active Monitoring",
     leftPct: 55,
     leftTitle: "ACTIVE MONITORING",
@@ -85,7 +85,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.3: Observable behaviors - procedures and flight path management",
     eyebrow: EYEBROW,
-    title: "3.3 Conductas observables: procedimientos y gestión de la trayectoria",
+    title: "3.3 Observable behaviours: procedures and flight path management",
     subtitle: "UPRT · Review of observable behaviors for monitoring",
     leftPct: 60,
     leftTitle: "COMPETENCY · OBSERVABLE BEHAVIORS",
@@ -106,7 +106,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.4: Observable behaviors - decision making, situation awareness and workload",
     eyebrow: EYEBROW,
-    title: "3.4 Conductas observables: decisión, conciencia situacional y carga de trabajo",
+    title: "3.4 Observable behaviours: decision making, situation awareness and workload",
     subtitle: "UPRT · Review of observable behaviors for monitoring",
     leftPct: 60,
     leftTitle: "COMPETENCY · OBSERVABLE BEHAVIORS",
@@ -129,7 +129,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.5: Practical advices",
     eyebrow: EYEBROW,
-    title: "3.5 Pilotaje con sidestick: consejos prácticos",
+    title: "3.5 Sidestick handling: practical advice",
     subtitle: "UPRT · A320 Flight Control Laws - Summary",
     leftPct: 55,
     leftTitle: "PRACTICAL ADVICES",
@@ -157,7 +157,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.6: Use of rudder",
     eyebrow: EYEBROW,
-    title: "3.6 Uso del timón de dirección",
+    title: "3.6 Use of rudder",
     subtitle: "UPRT · A320 Flight Control Laws - Summary",
     leftPct: 50,
     leftTitle: "USE OF RUDDER",
@@ -189,7 +189,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.7: Flight control laws summary",
     eyebrow: EYEBROW,
-    title: "3.7 Resumen de leyes de mandos",
+    title: "3.7 Flight control laws summary",
     subtitle: "UPRT · A320 Flight Control Laws - Summary",
     leftPct: 60,
     leftTitle: "FLIGHT CONTROL LAWS - SUMMARY",
@@ -210,7 +210,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.8: Abnormal attitude law",
     eyebrow: EYEBROW,
-    title: "3.8 Ley de actitud anormal",
+    title: "3.8 Abnormal attitude law",
     subtitle: "UPRT · A320 Flight Control Laws - Summary",
     leftPct: 58,
     leftTitle: "ABNORMAL ATTITUDE LAW · DUE TO EXTREME VALUES IN PITCH, BANK, ANGLE OF ATTACK OR SPEED",
@@ -231,7 +231,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.9: Handling the aircraft in the case of severe damage",
     eyebrow: EYEBROW,
-    title: "3.9 Daños graves: volar el avión y evaluar su manejo",
+    title: "3.9 Severe damage: fly the aircraft and assess its handling",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Handling the Aircraft in the Case of Severe Damage",
     leftPct: 56,
     leftTitle: "HANDLING THE AIRCRAFT IN THE CASE OF SEVERE DAMAGE",
@@ -263,7 +263,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.10: Angle of attack - stall awareness",
     eyebrow: EYEBROW,
-    title: "3.10 Ángulo de ataque: pitch, FPA y AoA",
+    title: "3.10 Angle of attack: pitch, FPA and AoA",
     subtitle: "UPRT · Elements of Aerodynamics · The Angle of Attack",
     leftPct: 42,
     leftTitle: "THE ANGLE OF ATTACK",
@@ -285,7 +285,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.11: Stall is only an AOA problem - critical angle of attack and recovery",
     eyebrow: EYEBROW,
-    title: "3.11 La pérdida es un problema de AoA: ángulo crítico y recuperación",
+    title: "3.11 Stall is an AoA problem: critical angle and recovery",
     subtitle: "UPRT · Elements of Aerodynamics · The Angle of Attack",
     leftPct: 42,
     leftTitle: "STALL · STALL RECOVERY > THE ANGLE OF ATTACK",
@@ -314,7 +314,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.12: Stall warning at liftoff",
     eyebrow: EYEBROW,
-    title: "3.12 Aviso de pérdida en la rotación",
+    title: "3.12 Stall warning at liftoff",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Stall Warning at Liftoff",
     leftPct: 52,
     leftTitle: "STALL WARNING AT LIFTOFF",
@@ -340,7 +340,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.13: Recommended maximum altitude",
     eyebrow: EYEBROW,
-    title: "3.13 Altitud máxima recomendada",
+    title: "3.13 Recommended maximum altitude",
     subtitle: "UPRT · Elements of Aerodynamics · The Recommended Maximum Altitude",
     leftPct: 55,
     leftTitle: "THE RECOMMENDED MAXIMUM ALTITUDE",
@@ -373,7 +373,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.14: Power-drag curve - front side",
     eyebrow: EYEBROW,
-    title: "3.14 Curva potencia-resistencia: primer régimen",
+    title: "3.14 Power-drag curve: front side",
     subtitle: "UPRT · Elements of Aerodynamics · Power-Drag Curve and Airspeed Stability",
     leftPct: 38,
     leftTitle: "NORMAL FLIGHT · FIRST REGIME",
@@ -395,7 +395,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.15: Power-drag curve - back side",
     eyebrow: EYEBROW,
-    title: "3.15 Curva potencia-resistencia: segundo régimen",
+    title: "3.15 Power-drag curve: back side",
     subtitle: "UPRT · Elements of Aerodynamics · Power-Drag Curve and Airspeed Stability",
     leftPct: 38,
     leftTitle: "SLOW FLIGHT · SECOND REGIME",
@@ -417,7 +417,7 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T3.16: Maximum design maneuvering speed VA",
     eyebrow: EYEBROW,
-    title: "3.16 Velocidad máxima de maniobra de diseño (VA)",
+    title: "3.16 Maximum design maneuvering speed (VA)",
     subtitle: "UPRT · Elements of Aerodynamics · Maximum Design Maneuvering Speed",
     leftPct: 45,
     leftTitle: "MAXIMUM DESIGN MANEUVERING SPEED - VA",
@@ -443,13 +443,13 @@ const VAAF_T3_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const VAAF_T3_SLIDES = insertVideoSlides(VAAF_T3_BASE_SLIDES, [
-  { after: "3.11", suffix: "b", title: "Vídeo: recuperación de la pérdida", video: { youtubeId: "OiI8fFbcfuY", title: "A320 Stall Recovery - The Exact Inputs (What to Do, What NOT to Do)", channel: "Airbus Cockpit Coach", durationSeconds: 375 } },
+  { after: "3.11", suffix: "b", title: "Video: stall recovery", video: { youtubeId: "OiI8fFbcfuY", title: "A320 Stall Recovery - The Exact Inputs (What to Do, What NOT to Do)", channel: "Airbus Cockpit Coach", durationSeconds: 375 } },
 ]);
 
 export const MCC_VAAF_T3: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000403",
   course_id: MCC_COURSE_ID,
-  title: "VAAF-T3. UPRT I: monitorización activa, leyes de mandos y aerodinámica",
+  title: "VAAF-T3. UPRT I: active monitoring, flight control laws and aerodynamics",
   slug: "vaaf-t3-uprt-monitorizacion-aerodinamica",
   sequence_order: 33,
   lesson_order: 33,

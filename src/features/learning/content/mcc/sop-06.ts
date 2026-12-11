@@ -34,7 +34,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.1: Climb at 10 000 ft AAL",
     eyebrow: EYEBROW,
-    title: "6.1 Subida: pasando 10 000 ft AAL",
+    title: "6.1 Climb: at 10 000 ft AAL",
     subtitle: "Climb · 10 000 FT AAL",
     leftPct: 48,
     leftTitle: "AT 10 000 FT AAL (PRO-NOR-SOP-14)",
@@ -63,7 +63,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.2: Cruise capture and CRZ FL",
     eyebrow: EYEBROW,
-    title: "6.2 Fin de la subida y captura del nivel de crucero",
+    title: "6.2 End of climb and cruise level capture",
     subtitle: "Climb · Cruise Capture",
     leftPct: 50,
     leftTitle: "CRZ FL ……… SET AS RQRD (PF)",
@@ -88,7 +88,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.3: Climb speed modifications and expedite",
     eyebrow: EYEBROW,
-    title: "6.3 Cambios de velocidad en subida y EXPEDITE",
+    title: "6.3 Climb speed modifications and EXPEDITE",
     subtitle: "Climb · Speed Modifications",
     leftPct: 50,
     leftTitle: "CLIMB SPEED · EXPEDITE",
@@ -115,7 +115,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.4: Soft altitude mode, engine anti-ice and radar",
     eyebrow: EYEBROW,
-    title: "6.4 Soft altitude, antihielo y radar",
+    title: "6.4 Soft altitude, anti-ice and radar",
     subtitle: "Climb · Soft Altitude Mode",
     leftPct: 45,
     leftTitle: "ENG ANTI-ICE · RADAR TILT",
@@ -139,7 +139,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.5: Cruise flight progress and fuel",
     eyebrow: EYEBROW,
-    title: "6.5 Crucero: progreso del vuelo y combustible",
+    title: "6.5 Cruise: flight progress and fuel",
     subtitle: "Cruise · Flight Progress / Fuel",
     leftPct: 50,
     leftTitle: "FLIGHT PROGRESS · FUEL (PF-PM)",
@@ -172,7 +172,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.6: Navigation accuracy monitoring",
     eyebrow: EYEBROW,
-    title: "6.6 Vigilancia de la precisión de navegación",
+    title: "6.6 Navigation accuracy monitoring",
     subtitle: "Cruise · NAV Accuracy",
     leftPct: 45,
     leftTitle: "IF GPS PRIMARY LOST",
@@ -199,7 +199,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.7: Position error check result",
     eyebrow: EYEBROW,
-    title: "6.7 Resultado de la comprobación de posición",
+    title: "6.7 Position error check result",
     subtitle: "Cruise · Estimate the Position Error",
     leftPct: 45,
     leftTitle: "METHODS FOR CHECKING ACCURACY",
@@ -220,13 +220,13 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
     ],
     alert: {
       level: "NOTE",
-      text: "La precisión requerida ya no usa un umbral fijo de 3 NM: depende del espacio aéreo volado (PRO SPO 51 PBN).",
+      text: "The required accuracy no longer uses a fixed 3 NM threshold: it depends on the airspace being flown (PRO SPO 51 PBN).",
     },
   },
   {
     comment: "SLIDE SOP-06.8: Cruise system display review",
     eyebrow: EYEBROW,
-    title: "6.8 Revisión periódica de las páginas del ECAM",
+    title: "6.8 Periodic review of the ECAM pages",
     subtitle: "Cruise · SD Pages Review",
     leftPct: 54,
     leftTitle: "SD PAGES ……… REVIEW · OXYGEN MASKS (PF-PM)",
@@ -257,7 +257,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.9: Level change and recommended maximum level",
     eyebrow: EYEBROW,
-    title: "6.9 Cambio de nivel y nivel máximo recomendado",
+    title: "6.9 Level change and recommended maximum level",
     subtitle: "Cruise · Level Change",
     leftPct: 50,
     leftTitle: "STEP FLIGHT LEVEL · OPT FL · REC MAX FL",
@@ -278,7 +278,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.10: Offset",
     eyebrow: EYEBROW,
-    title: "6.10 Offset lateral",
+    title: "6.10 Lateral offset",
     subtitle: "Cruise · Offset",
     leftPct: 52,
     leftTitle: "OFFSET (DSC-22_20)",
@@ -306,7 +306,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.11: Descent overview and landing information",
     eyebrow: EYEBROW,
-    title: "6.11 Descenso: visión general e información de llegada",
+    title: "6.11 Descent: overview and landing information",
     subtitle: "Descent Preparation · Landing Information",
     leftPct: 45,
     leftTitle: "BEFORE TOP OF DESCENT",
@@ -339,7 +339,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.12: ECAM status and landing performance",
     eyebrow: EYEBROW,
-    title: "6.12 Status del ECAM y performance de aterrizaje",
+    title: "6.12 ECAM status and landing performance",
     subtitle: "Descent Preparation · ECAM / Landing Performance",
     leftPct: 45,
     leftTitle: "ECAM STATUS · LANDING PERF",
@@ -365,7 +365,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.13: Landing conditions and reversers",
     eyebrow: EYEBROW,
-    title: "6.13 Condiciones de aterrizaje y uso de reversas",
+    title: "6.13 Landing conditions and use of reversers",
     subtitle: "Descent Preparation · Landing Conditions",
     leftPct: 55,
     leftTitle: "LANDING PERFORMANCE — NOTES",
@@ -391,7 +391,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.14: FMS preparation — arrival, F-PLN and descent pages",
     eyebrow: EYEBROW,
-    title: "6.14 Preparación del FMS: llegada, F-PLN y descenso",
+    title: "6.14 FMS preparation: arrival, F-PLN and descent",
     subtitle: "Descent Preparation · FMS",
     leftPct: 58,
     leftTitle: "ARRIVAL · F-PLN · DES WIND · PERF DES (PF)",
@@ -422,7 +422,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.15: PERF APPR and PERF GO AROUND",
     eyebrow: EYEBROW,
-    title: "6.15 PERF APPR y PERF GO AROUND",
+    title: "6.15 PERF APPR and PERF GO AROUND",
     subtitle: "Descent Preparation · PERF APPR",
     leftPct: 55,
     leftTitle: "PERF APPR page ……… COMPLETE/CHECK (PF)",
@@ -453,7 +453,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.16: RAD NAV, SEC F-PLN, GPWS and landing elevation",
     eyebrow: EYEBROW,
-    title: "6.16 RAD NAV, plan secundario y LDG ELEV",
+    title: "6.16 RAD NAV, secondary flight plan and LDG ELEV",
     subtitle: "Descent Preparation · RAD NAV / SEC F-PLN / LDG ELEV",
     leftPct: 55,
     leftTitle: "RAD NAV · SEC F-PLN · GPWS · LDG ELEV (PF)",
@@ -486,7 +486,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.17: Autobrake for landing",
     eyebrow: EYEBROW,
-    title: "6.17 Autobrake para el aterrizaje",
+    title: "6.17 Autobrake for landing",
     subtitle: "Descent Preparation · Autobrake",
     leftPct: 48,
     leftTitle: "AUTO BRK ……… AS RQRD (PF)",
@@ -514,7 +514,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.18: Descent initiation",
     eyebrow: EYEBROW,
-    title: "6.18 Inicio del descenso",
+    title: "6.18 Descent initiation",
     subtitle: "Descent · Descent Initiation",
     leftPct: 50,
     leftTitle: "DESCENT ……… INITIATE (PF)",
@@ -541,7 +541,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.19: Descent monitoring",
     eyebrow: EYEBROW,
-    title: "6.19 Vigilancia del descenso",
+    title: "6.19 Descent monitoring",
     subtitle: "Descent · Descent Monitoring",
     leftPct: 52,
     leftTitle: "DESCENT MONITORING",
@@ -571,7 +571,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.20: Descent adjustment, speedbrakes and anti-ice",
     eyebrow: EYEBROW,
-    title: "6.20 Ajuste del descenso, speedbrakes y antihielo",
+    title: "6.20 Descent adjustment, speedbrakes and anti-ice",
     subtitle: "Descent · Descent Adjustment",
     leftPct: 55,
     leftTitle: "RATE OF DESCENT ……… ADJUST, AS RQRD (PF)",
@@ -600,7 +600,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.21: Terrain on ND",
     eyebrow: EYEBROW,
-    title: "6.21 Energy circle y terreno en el ND",
+    title: "6.21 Energy circle and terrain on ND",
     subtitle: "Descent · Terrain on ND",
     leftPct: 45,
     leftTitle: "TERR ON ND ……… AS RQRD (PF-PM)",
@@ -622,7 +622,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.22: Barometric reference at transition level",
     eyebrow: EYEBROW,
-    title: "6.22 Referencia barométrica en el nivel de transición",
+    title: "6.22 Barometric reference at transition level",
     subtitle: "Descent · Baro Reference",
     leftPct: 45,
     leftTitle: "BAROMETRIC REFERENCE ……… SET/CROSSCHECK",
@@ -647,7 +647,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-06.23: At 10 000 ft AAL in descent",
     eyebrow: EYEBROW,
-    title: "6.23 Descenso: pasando 10 000 ft AAL",
+    title: "6.23 Descent: at 10 000 ft AAL",
     subtitle: "Descent · At 10 000 FT AAL",
     leftPct: 55,
     leftTitle: "AT 10 000 FT AAL (PRO-NOR-SOP-17)",
@@ -683,7 +683,7 @@ const SOP_06_SLIDES: MccSlideSpec[] = [
 export const MCC_SOP_06: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000106",
   course_id: MCC_COURSE_ID,
-  title: "SOP-06. Subida, crucero, preparación e inicio del descenso",
+  title: "SOP-06. Climb, cruise, descent preparation and initiation",
   slug: "sop-06-subida-crucero-descenso",
   sequence_order: 9,
   lesson_order: 9,

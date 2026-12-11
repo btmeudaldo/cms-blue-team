@@ -30,7 +30,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.1: APU general",
     eyebrow: EYEBROW,
-    title: "7.1 APU: qué aporta y cómo está construido",
+    title: "7.1 APU: what it provides and how it is built",
     subtitle: "ATA 49 · APU",
     leftPct: 50,
     leftTitle: "APU — GENERAL (DSC-49-10)",
@@ -60,7 +60,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.2: APU overhead panel controls",
     eyebrow: EYEBROW,
-    title: "7.2 APU: panel de techo (MASTER SW y START)",
+    title: "7.2 APU: overhead panel (MASTER SW and START)",
     subtitle: "ATA 49 · Controls and Indicators",
     leftPct: 55,
     leftTitle: "APU PANEL (DSC-49-20)",
@@ -87,7 +87,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.3: ECAM APU page",
     eyebrow: EYEBROW,
-    title: "7.3 Página ECAM APU",
+    title: "7.3 ECAM APU page",
     subtitle: "ATA 49 · ECAM APU Page",
     leftPct: 52,
     leftTitle: "ECAM APU PAGE (DSC-49-20)",
@@ -114,7 +114,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.4: APU automatic and emergency shutdown",
     eyebrow: EYEBROW,
-    title: "7.4 Parada automática y de emergencia del APU",
+    title: "7.4 APU automatic and emergency shutdown",
     subtitle: "ATA 49 · Abnormal Operations",
     leftPct: 58,
     leftTitle: "APU SHUTDOWN (DSC-49-30 · DSC-26-20-20)",
@@ -148,7 +148,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.5: Engine and APU fire detection",
     eyebrow: EYEBROW,
-    title: "7.5 Detección de fuego en motores y APU",
+    title: "7.5 Engine and APU fire detection",
     subtitle: "ATA 26 · Fire Protection",
     leftPct: 52,
     leftTitle: "FIRE DETECTION (DSC-26-10 · 26-20-10)",
@@ -175,7 +175,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.6: FIRE panel and extinguishing",
     eyebrow: EYEBROW,
-    title: "7.6 Panel FIRE y extinción",
+    title: "7.6 FIRE panel and extinguishing",
     subtitle: "ATA 26 · Controls and Indicators",
     leftPct: 55,
     leftTitle: "EXTINGUISHING · FIRE PANEL (DSC-26-20)",
@@ -206,7 +206,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.7: APU FIRE pushbutton, agent and test",
     eyebrow: EYEBROW,
-    title: "7.7 Fuego del APU: pulsador APU FIRE, agente y prueba",
+    title: "7.7 APU fire: APU FIRE pushbutton, agent and test",
     subtitle: "ATA 26 · FIRE Panel",
     leftPct: 60,
     leftTitle: "APU FIRE PROTECTION (DSC-26-20-20)",
@@ -235,7 +235,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.8: Cargo smoke detection and extinguishing",
     eyebrow: EYEBROW,
-    title: "7.8 Humo en bodegas: detección y extinción",
+    title: "7.8 Cargo smoke: detection and extinguishing",
     subtitle: "ATA 26 · Cargo Compartments",
     leftPct: 52,
     leftTitle: "CARGO COMPARTMENTS (DSC-26-50)",
@@ -266,7 +266,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.9: Wing and engine anti-ice",
     eyebrow: EYEBROW,
-    title: "7.9 Antihielo de ala y de motor",
+    title: "7.9 Wing and engine anti-ice",
     subtitle: "ATA 30 · Ice and Rain Protection",
     leftPct: 55,
     leftTitle: "WING / ENGINE ANTI-ICE (DSC-30-20 · 30-30)",
@@ -295,7 +295,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.10: WING and ENG ANTI ICE pushbuttons",
     eyebrow: EYEBROW,
-    title: "7.10 Pulsadores ANTI ICE: WING y ENG",
+    title: "7.10 ANTI ICE pushbuttons: WING and ENG",
     subtitle: "ATA 30 · Overhead Panel",
     leftPct: 52,
     leftTitle: "ANTI ICE PANEL (DSC-30-20-20 · 30-30-20)",
@@ -325,7 +325,7 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-07.11: Window heat, probes heat and wipers",
     eyebrow: EYEBROW,
-    title: "7.11 Calefacción de ventanas y sondas, y limpiaparabrisas",
+    title: "7.11 Window heat, probes heat and wipers",
     subtitle: "ATA 30 · Window Heat / Probes Heat / Rain Removal",
     leftPct: 58,
     leftTitle: "WINDOW · PROBES HEAT · WIPERS (DSC-30-40 · 50 · 60)",
@@ -360,16 +360,16 @@ const SIS_07_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 10 (4-dic-2026): vídeos propuestos en docs/mcc/17_PLAN_AMPLIACION_CONTENIDO.md, privados hasta la aprobación del HT.
 const SIS_07_SLIDES = insertVideoSlides(SIS_07_BASE_SLIDES, [
-  { after: "7.2", suffix: "b", title: "Vídeo: arranque y parada del APU", video: { youtubeId: "aKDvslsRcAE", title: "Airbus A320 APU System - How to START & Turn Off APU", channel: "Commercial Aviation Training", durationSeconds: 578 } },
-  { after: "7.7", suffix: "b", title: "Vídeo: protección e indicaciones de fuego del APU", video: { youtubeId: "ouxBfnEdHnI", title: "A320 APU Fire Protection and Indication", channel: "AME Tech Talk", durationSeconds: 595 } },
-  { after: "7.10", suffix: "b", title: "Vídeo: protección contra hielo y lluvia", video: { youtubeId: "kNs9eKRpWOc", title: "Airbus A320 ICE & RAIN Protection System", channel: "Commercial Aviation Training", durationSeconds: 684 } },
-  { after: "7.10", suffix: "c", title: "Vídeo: técnica de ice shedding de los motores", video: { youtubeId: "kI5HRLX6kC0", title: "A320 Ice Shedding Technique (Real Pilot Explanation)", channel: "Airbus Cockpit Coach", durationSeconds: 467 } },
+  { after: "7.2", suffix: "b", title: "Video: APU start and shutdown", video: { youtubeId: "aKDvslsRcAE", title: "Airbus A320 APU System - How to START & Turn Off APU", channel: "Commercial Aviation Training", durationSeconds: 578 } },
+  { after: "7.7", suffix: "b", title: "Video: APU fire protection and indication", video: { youtubeId: "ouxBfnEdHnI", title: "A320 APU Fire Protection and Indication", channel: "AME Tech Talk", durationSeconds: 595 } },
+  { after: "7.10", suffix: "b", title: "Video: ice and rain protection", video: { youtubeId: "kNs9eKRpWOc", title: "Airbus A320 ICE & RAIN Protection System", channel: "Commercial Aviation Training", durationSeconds: 684 } },
+  { after: "7.10", suffix: "c", title: "Video: engine ice shedding technique", video: { youtubeId: "kI5HRLX6kC0", title: "A320 Ice Shedding Technique (Real Pilot Explanation)", channel: "Airbus Cockpit Coach", durationSeconds: 467 } },
 ]);
 
 export const MCC_SIS_07: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000210",
   course_id: MCC_COURSE_ID,
-  title: "SIS-07. APU, protección contra el fuego, hielo y lluvia",
+  title: "SIS-07. APU, fire protection, ice and rain protection",
   slug: "sis-07-apu-fuego-hielo-lluvia",
   sequence_order: 24,
   lesson_order: 24,

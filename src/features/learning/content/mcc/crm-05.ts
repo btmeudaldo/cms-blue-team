@@ -21,7 +21,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-05.1: Workload",
     eyebrow: EYEBROW,
-    title: "5.1 Qué es la carga de trabajo",
+    title: "5.1 What is workload",
     subtitle: "CAP 737 · Chapter 6 - Workload",
     leftPct: 50,
     leftTitle: "WORKLOAD",
@@ -54,7 +54,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-05.2: Task causes of high workload",
     eyebrow: EYEBROW,
-    title: "5.2 Las cuatro causas de la carga de trabajo",
+    title: "5.2 The four task causes of high workload",
     subtitle: "CAP 737 · Task causes of high workload (Jarvis 2010)",
     leftPct: 50,
     leftTitle: "TASK CAUSES OF HIGH WORKLOAD",
@@ -91,7 +91,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-05.3: Multi-tasking theory",
     eyebrow: EYEBROW,
-    title: "5.3 La multitarea",
+    title: "5.3 Multi-tasking",
     subtitle: "CAP 737 · Figure 10 (Jarvis 2014)",
     leftPct: 54,
     leftTitle: "MULTI-TASKING",
@@ -120,7 +120,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-05.4: Tasks in series, time available and effects of high workload",
     eyebrow: EYEBROW,
-    title: "5.4 Cambiar de tarea, falta de tiempo y efectos",
+    title: "5.4 Task switching, time available and effects",
     subtitle: "CAP 737 · Chapter 6 - Workload",
     leftPct: 50,
     leftTitle: "3. TASKS IN SERIES · 4. TIME AVAILABLE",
@@ -159,7 +159,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-05.5: Attentional focusing",
     eyebrow: EYEBROW,
-    title: "5.5 Estrechamiento de la atención",
+    title: "5.5 Attentional focusing",
     subtitle: "CAP 737 · Effects of high workload",
     leftPct: 55,
     leftTitle: "ATTENTIONAL NARROWING, CONING OR FUNNELLING",
@@ -193,7 +193,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-05.6: Task shedding, decisions and error",
     eyebrow: EYEBROW,
-    title: "5.6 Abandono de tareas, decisiones y errores",
+    title: "5.6 Task shedding, decisions and error",
     subtitle: "CAP 737 · Effects of high workload",
     leftPct: 50,
     leftTitle: "TASK SHEDDING",
@@ -227,7 +227,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-05.7: Application - lowering workload",
     eyebrow: EYEBROW,
-    title: "5.7 Aplicación: cómo bajar la carga de trabajo",
+    title: "5.7 Application: lowering workload",
     subtitle: "CAP 737 · Application of knowledge - Workload",
     leftPct: 50,
     leftTitle: "PROCESSES THAT ADD TO WORKLOAD",
@@ -265,7 +265,7 @@ const CRM_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-05.8: Recognising high workload",
     eyebrow: EYEBROW,
-    title: "5.8 Reconocer la sobrecarga",
+    title: "5.8 Recognising high workload",
     subtitle: "CAP 737 · Application of knowledge - Workload",
     leftPct: 50,
     leftTitle: "HIGH WORKLOAD MAY NOT BE RECOGNIZED",
@@ -298,7 +298,7 @@ const CRM_05_VIDEOS: MccVideoInsert[] = [
   {
     after: "5.8",
     suffix: "b",
-    title: "Vídeo: rendimiento humano, carga de trabajo y fatiga",
+    title: "Video: human performance, workload and fatigue",
     video: { youtubeId: "AatlDffzvE8", title: "Human factors for pilots - Human performance", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 998 },
   },
 ];
@@ -308,7 +308,7 @@ const CRM_05_SLIDES = insertVideoSlides(CRM_05_BASE_SLIDES, CRM_05_VIDEOS);
 export const MCC_CRM_05: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000505",
   course_id: MCC_COURSE_ID,
-  title: "CRM-05. Carga de trabajo y su gestión",
+  title: "CRM-05. Workload and its management",
   slug: "crm-05-carga-de-trabajo",
   sequence_order: 41,
   lesson_order: 41,

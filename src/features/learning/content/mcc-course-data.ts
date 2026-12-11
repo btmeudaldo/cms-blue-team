@@ -53,28 +53,28 @@ import { MCC_CRM_14 } from "./mcc/crm-14.ts";
 
 export const MCC_COURSE_ID = "a3200000-0000-0000-0000-000000000320";
 export const MCC_COURSE_SLUG = "aps-mcc-a320";
-export const MCC_COURSE_TITLE = "Curso APS MCC — Airbus A320";
+export const MCC_COURSE_TITLE = "APS MCC Course — Airbus A320";
 export const MCC_COURSE_DESCRIPTION =
-  "Curso teórico APS MCC (30 horas online + 5 horas presenciales) basado estrictamente en el Anexo 10 del Manual de Formación, FCOM A320, Procedures APS MCC, Standard Callouts y Performance Manual.";
+  "APS MCC theoretical course (30 hours online + 5 hours in the classroom) based strictly on Annex 10 of the Training Manual, the A320 FCOM, APS MCC Procedures, Standard Callouts and the Performance Manual.";
 export const MCC_COURSE_IMAGE_URL =
   "https://wkxylgsauhruoopclfwm.supabase.co/storage/v1/object/public/course-covers/fleet/mcc/entrol-a32-cover.webp?v=1795616500";
 export const MCC_COURSE_REQUIRES_EXAM = false;
 
 export const MCC_DOCUMENTATION: CourseDocumentationItem[] = [
   {
-    category: "Manual de Formación",
-    title: "Anexo 10 — Curso APS MCC (Syllabus y Pruebas de Progreso)",
+    category: "Training Manual",
+    title: "Annex 10 — APS MCC Course (Syllabus and Progress Tests)",
     url: "#anexo-10-aps-mcc",
-    badge: "Anexo 10",
+    badge: "Annex 10",
   },
   {
-    category: "Documentación Técnica A320",
+    category: "A320 Technical Documentation",
     title: "FCOM A320 — Systems, Procedures & Limitations",
     url: "#fcom-a320",
     badge: "FCOM",
   },
   {
-    category: "Operación Multi-Crew",
+    category: "Multi-Crew Operations",
     title: "PROCEDURES APS MCC & Standard Callouts",
     url: "#procedures-callouts",
     badge: "SOP",

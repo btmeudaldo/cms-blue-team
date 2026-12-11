@@ -24,7 +24,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.1: Personality and culture",
     eyebrow: EYEBROW,
-    title: "10.1 Personalidad y cultura",
+    title: "10.1 Personality and culture",
     subtitle: "CAP 737 · Chapter 12 - Personality and cultural differences",
     leftPct: 50,
     leftTitle: "EVERYONE IS DIFFERENT",
@@ -63,7 +63,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.2: The big five and personality tests in CRM",
     eyebrow: EYEBROW,
-    title: "10.2 Los «cinco grandes» y los tests de personalidad",
+    title: "10.2 The big five and personality tests",
     subtitle: "CAP 737 · Chapter 12 - Personality",
     leftPct: 50,
     leftTitle: "‘THE BIG FIVE’",
@@ -100,7 +100,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.3: Personality and accidents",
     eyebrow: EYEBROW,
-    title: "10.3 Personalidad y accidentes",
+    title: "10.3 Personality and accidents",
     subtitle: "CAP 737 · Chapter 12 - Application of knowledge",
     leftPct: 50,
     leftTitle: "THE EVIDENCE",
@@ -139,7 +139,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.4: Cultural differences",
     eyebrow: EYEBROW,
-    title: "10.4 Diferencias culturales",
+    title: "10.4 Cultural differences",
     subtitle: "CAP 737 · Chapter 12 - Cultural differences",
     leftPct: 50,
     leftTitle: "NATIONAL AND CULTURAL BACKGROUND",
@@ -173,7 +173,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.5: Hofstede's cultural dimensions",
     eyebrow: EYEBROW,
-    title: "10.5 Las dimensiones culturales de Hofstede",
+    title: "10.5 Hofstede's cultural dimensions",
     subtitle: "CAP 737 · Chapter 12 - Cultural differences (Hofstede 2014)",
     leftPct: 34,
     leftTitle: "THE CLASSIC HOFSTEDE MODEL",
@@ -216,7 +216,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.6: National culture and CRM",
     eyebrow: EYEBROW,
-    title: "10.6 Cultura nacional y CRM",
+    title: "10.6 National culture and CRM",
     subtitle: "CAP 737 · Chapter 12 - Application of knowledge",
     leftPct: 50,
     leftTitle: "CULTURE AND ACCIDENTS",
@@ -252,7 +252,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.7: Hazardous attitudes and antidotes",
     eyebrow: EYEBROW,
-    title: "10.7 Actitudes peligrosas y sus antídotos",
+    title: "10.7 Hazardous attitudes and antidotes",
     subtitle: "FAA PHAK · Chapter 2 - Hazardous Attitudes and Antidotes",
     leftPct: 50,
     leftTitle: "ATTITUDE AFFECTS THE QUALITY OF DECISIONS",
@@ -284,7 +284,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.8: The five hazardous attitudes",
     eyebrow: EYEBROW,
-    title: "10.8 Las cinco actitudes peligrosas",
+    title: "10.8 The five hazardous attitudes",
     subtitle: "FAA PHAK · Figure 2-4",
     leftPct: 50,
     leftTitle: "ANTI-AUTHORITY, IMPULSIVITY, INVULNERABILITY",
@@ -323,7 +323,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.9: Operational pitfalls",
     eyebrow: EYEBROW,
-    title: "10.9 Trampas operacionales",
+    title: "10.9 Operational pitfalls",
     subtitle: "FAA PHAK · Figure 2-15. Typical operational pitfalls requiring pilot awareness",
     leftPct: 50,
     leftTitle: "CLASSIC BEHAVIORAL TRAPS",
@@ -367,7 +367,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.10: Self-assessment - IMSAFE",
     eyebrow: EYEBROW,
-    title: "10.10 Autoevaluación: IMSAFE",
+    title: "10.10 Self-assessment: IMSAFE",
     subtitle: "FAA PHAK · Chapter 2 - Assessing Risk, Mitigating Risk",
     leftPct: 50,
     leftTitle: "THE PILOT AS HIS OR HER OWN QUALITY CONTROL",
@@ -406,7 +406,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.11: Competency-based training and assessment",
     eyebrow: EYEBROW,
-    title: "10.11 Formación y evaluación por competencias (CBTA)",
+    title: "10.11 Competency-based training and assessment (CBTA)",
     subtitle: "CAP 737 · Chapter 17 - Competency Based Training and Assessment",
     leftPct: 50,
     leftTitle: "BACKGROUND",
@@ -450,7 +450,7 @@ const CRM_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-10.12: CBTA usage and limitations",
     eyebrow: EYEBROW,
-    title: "10.12 CBTA: uso y limitaciones",
+    title: "10.12 CBTA: usage and limitations",
     subtitle: "CAP 737 · Chapter 17 - Essential discussion of CBTA usage and limitations",
     leftPct: 50,
     leftTitle: "EXPERTISE BEFORE FRAMEWORK",
@@ -488,19 +488,19 @@ const CRM_10_VIDEOS: MccVideoInsert[] = [
   {
     after: "10.9",
     suffix: "b",
-    title: "Vídeo: caso de estudio sobre actitudes peligrosas",
+    title: "Video: hazardous attitudes case study",
     video: { youtubeId: "MBL1iy0V9VM", title: "Accident Case Study: Hazardous Attitudes", channel: "Air Safety Institute", durationSeconds: 586 },
   },
   {
     after: "10.12",
     suffix: "b",
-    title: "Vídeo: CBTA explicado en 2 minutos (CAA International)",
+    title: "Video: CBTA in 2 minutes (CAA International)",
     video: { youtubeId: "pKNDwzZS6r8", title: "Competency-Based Training and Assessment (CBTA) in Aviation", channel: "CAA International", durationSeconds: 129 },
   },
   {
     after: "10.12",
     suffix: "c",
-    title: "Vídeo: CBTA para tripulaciones de vuelo (IATA)",
+    title: "Video: CBTA for flight crew (IATA)",
     video: { youtubeId: "ijX0_xdpvLc", title: "IATA Competency-Based Training & Assessment – Flight Crew Training", channel: "IATAtv", durationSeconds: 113 },
   },
 ];
@@ -510,7 +510,7 @@ const CRM_10_SLIDES = insertVideoSlides(CRM_10_BASE_SLIDES, CRM_10_VIDEOS);
 export const MCC_CRM_10: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000510",
   course_id: MCC_COURSE_ID,
-  title: "CRM-10. Personalidad, actitudes y cultura",
+  title: "CRM-10. Personality, attitudes and culture",
   slug: "crm-10-personalidad-actitudes-cultura",
   sequence_order: 46,
   lesson_order: 46,

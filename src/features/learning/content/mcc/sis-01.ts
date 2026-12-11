@@ -35,7 +35,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-01.1: Aircraft general and principal dimensions",
     eyebrow: EYEBROW,
-    title: "1.1 Generalidades y dimensiones principales",
+    title: "1.1 Aircraft general and principal dimensions",
     subtitle: "ATA 20 · Aircraft General",
     leftPct: 45,
     leftTitle: "OVERVIEW (DSC-20-10)",
@@ -69,7 +69,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-01.2: Ground service connections and panels",
     eyebrow: EYEBROW,
-    title: "1.2 Conexiones de servicio en tierra",
+    title: "1.2 Ground service connections",
     subtitle: "ATA 20 · Ground Service Connections",
     leftPct: 40,
     leftTitle: "GROUND SERVICE CONNECTIONS AND PANELS (DSC-20-20)",
@@ -99,7 +99,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-01.3: Unpressurized compartments",
     eyebrow: EYEBROW,
-    title: "1.3 Compartimentos no presurizados",
+    title: "1.3 Unpressurized compartments",
     subtitle: "ATA 20 · Unpressurized Compartments",
     leftPct: 40,
     leftTitle: "GENERAL ARRANGEMENT (DSC-20-20)",
@@ -122,7 +122,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-01.4: Taxiing and minimum turning radius",
     eyebrow: EYEBROW,
-    title: "1.4 Rodaje: radio de giro mínimo",
+    title: "1.4 Taxiing: minimum turning radius",
     subtitle: "ATA 20 · Ground Handling",
     leftPct: 40,
     leftTitle: "TAXIING · 180° TURN (DSC-20-30)",
@@ -153,7 +153,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-01.5: Ground clearance diagram",
     eyebrow: EYEBROW,
-    title: "1.5 Distancia al suelo: alabeo y cabeceo de contacto",
+    title: "1.5 Ground clearance: roll and pitch contact angles",
     subtitle: "ATA 20 · Ground Clearance",
     leftPct: 42,
     leftTitle: "GROUND CLEARANCE DIAGRAM (DSC-20-40)",
@@ -183,13 +183,13 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
     },
     alert: {
       level: "NOTE",
-      text: "Con alas niveladas y los amortiguadores comprimidos, la cola toca el suelo a 11,7° de cabeceo. El indicador de límite de cabeceo por tailstrike del PFD (SIS-02) usa un valor fijo correspondiente al tren principal comprimido.",
+      text: "With wings level and the shock absorbers compressed, the tail touches the ground at 11.7° pitch. The PFD tailstrike pitch limit indicator (SIS-02) uses a fixed value that corresponds to the main gear compressed.",
     },
   },
   {
     comment: "SLIDE SIS-01.6: ILS final approach and landing geometry, minimum visual ground segments",
     eyebrow: EYEBROW,
-    title: "1.6 Geometría de aproximación ILS y segmento visual mínimo",
+    title: "1.6 ILS approach geometry and minimum visual ground segment",
     subtitle: "ATA 20 · Landing Geometry",
     leftPct: 47,
     leftTitle: "LANDING GEOMETRY (DSC-20-50)",
@@ -224,7 +224,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-01.7: Pilot seats and observer seat",
     eyebrow: EYEBROW,
-    title: "1.7 Asientos de los pilotos y del observador",
+    title: "1.7 Pilot seats and observer seat",
     subtitle: "ATA 25 · Flight Deck Seats",
     leftPct: 50,
     leftTitle: "PILOT SEATS · OBSERVER SEAT (DSC-25-10-30)",
@@ -255,7 +255,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-01.8: Cockpit lighting",
     eyebrow: EYEBROW,
-    title: "1.8 Iluminación de la cabina de vuelo",
+    title: "1.8 Cockpit lighting",
     subtitle: "ATA 33 · Cockpit Lighting",
     leftPct: 60,
     leftTitle: "COCKPIT LIGHTING (DSC-33-10)",
@@ -289,7 +289,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-01.9: Exterior lighting",
     eyebrow: EYEBROW,
-    title: "1.9 Luces exteriores",
+    title: "1.9 Exterior lighting",
     subtitle: "ATA 33 · Exterior Lighting",
     leftPct: 62,
     leftTitle: "EXTERIOR LIGHTING (DSC-33-20)",
@@ -318,7 +318,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-01.10: Emergency lighting and signs",
     eyebrow: EYEBROW,
-    title: "1.10 Iluminación de emergencia y letreros de cabina",
+    title: "1.10 Emergency lighting and cabin signs",
     subtitle: "ATA 33 · Emergency Lighting · Signs",
     leftPct: 52,
     leftTitle: "EMERGENCY LIGHTING · SIGNS (DSC-33-30 · DSC-33-40)",
@@ -350,7 +350,7 @@ const SIS_01_SLIDES: MccSlideSpec[] = [
 export const MCC_SIS_01: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000201",
   course_id: MCC_COURSE_ID,
-  title: "SIS-01. Generalidades del avión",
+  title: "SIS-01. Aircraft general",
   slug: "sis-01-generalidades-avion",
   sequence_order: 18,
   lesson_order: 18,

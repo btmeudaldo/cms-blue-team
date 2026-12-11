@@ -18,7 +18,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-07.1: Situation awareness",
     eyebrow: EYEBROW,
-    title: "7.1 La conciencia situacional",
+    title: "7.1 Situation awareness",
     subtitle: "CAP 737 · Chapter 8 - Situation Awareness",
     leftPct: 50,
     leftTitle: "SITUATION AWARENESS (SA)",
@@ -51,7 +51,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-07.2: Three levels of SA (Endsley)",
     eyebrow: EYEBROW,
-    title: "7.2 Los tres niveles de la conciencia situacional",
+    title: "7.2 The three levels of situation awareness",
     subtitle: "CAP 737 · Table 2: SA Error Taxonomy (Endsley 1995)",
     leftPct: 44,
     leftTitle: "THREE LEVELS",
@@ -87,7 +87,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-07.3: Shared SA and distributed SA",
     eyebrow: EYEBROW,
-    title: "7.3 Conciencia situacional compartida",
+    title: "7.3 Shared situation awareness",
     subtitle: "CAP 737 · Chapter 8 - Situation Awareness",
     leftPct: 50,
     leftTitle: "SA AND INFORMATION PROCESSING",
@@ -120,7 +120,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-07.4: Application - beyond ‘loss of SA’",
     eyebrow: EYEBROW,
-    title: "7.4 Aplicación: más allá de «perdió la conciencia situacional»",
+    title: "7.4 Application: beyond ‘loss of SA’",
     subtitle: "CAP 737 · Application of knowledge - Situation Awareness",
     leftPct: 50,
     leftTitle: "MICA ENDSLEY’S THREE LEVELS",
@@ -157,7 +157,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-07.5: Case study - Lexington, 27 August 2006 (NTSB AAR-07-05)",
     eyebrow: EYEBROW,
-    title: "7.5 Caso: Lexington, 27 de agosto de 2006",
+    title: "7.5 Case study: Lexington, 27 August 2006",
     subtitle: "NTSB · Aircraft Accident Report AAR-07-05",
     leftPct: 50,
     leftTitle: "CL-600-2B19 · TAKEOFF FROM THE WRONG RUNWAY",
@@ -196,7 +196,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-07.6: Application - multiple sources of information",
     eyebrow: EYEBROW,
-    title: "7.6 Aplicación: varias fuentes de información",
+    title: "7.6 Application: multiple sources of information",
     subtitle: "CAP 737 · Application of knowledge - Situation Awareness",
     leftPct: 50,
     leftTitle: "RELIANCE ON ONE SOURCE",
@@ -225,7 +225,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-07.7: Cues to recognition of ‘loss of SA’ (Bovier 1997)",
     eyebrow: EYEBROW,
-    title: "7.7 Señales de pérdida de conciencia situacional",
+    title: "7.7 Cues to loss of situation awareness",
     subtitle: "CAP 737 · Cues to recognition of ‘loss of SA’ (adapted from Bovier 1997)",
     leftPct: 50,
     leftTitle: "RECOGNITION OF REDUCED SA",
@@ -264,7 +264,7 @@ const CRM_07_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-07.8: Tips for good SA management (Bovier 1997)",
     eyebrow: EYEBROW,
-    title: "7.8 Cómo gestionar la conciencia situacional",
+    title: "7.8 Managing situation awareness",
     subtitle: "CAP 737 · Tips for Good SA Management (Bovier 1997) · JARTEL (2002)",
     leftPct: 50,
     leftTitle: "REGAINING SA · TIPS (BOVIER 1997)",
@@ -320,7 +320,7 @@ const CRM_07_VIDEOS: MccVideoInsert[] = [
   {
     after: "7.8",
     suffix: "b",
-    title: "Vídeo: conciencia situacional",
+    title: "Video: situational awareness",
     video: { youtubeId: "pAx1v7nQmss", title: "Human factors for pilots - Situational awareness", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 812 },
   },
 ];
@@ -330,7 +330,7 @@ const CRM_07_SLIDES = insertVideoSlides(CRM_07_BASE_SLIDES, CRM_07_VIDEOS);
 export const MCC_CRM_07: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000507",
   course_id: MCC_COURSE_ID,
-  title: "CRM-07. Conciencia situacional",
+  title: "CRM-07. Situation awareness",
   slug: "crm-07-conciencia-situacional",
   sequence_order: 43,
   lesson_order: 43,

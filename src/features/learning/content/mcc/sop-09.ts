@@ -58,7 +58,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.1: AP engagement conditions",
     eyebrow: EYEBROW,
-    title: "9.1 Conexión del AP",
+    title: "9.1 AP engagement",
     subtitle: "AP/FD · Engagement",
     leftPct: 45,
     leftTitle: "AP ENGAGEMENT (DSC-22_30-30-20)",
@@ -86,7 +86,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.2: AP disengagement",
     eyebrow: EYEBROW,
-    title: "9.2 Desconexión del AP",
+    title: "9.2 AP disengagement",
     subtitle: "AP/FD · Disengagement",
     leftPct: 50,
     leftTitle: "AP DISENGAGEMENT (DSC-22_30-30-30)",
@@ -118,7 +118,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.3: A/THR arming and activation",
     eyebrow: EYEBROW,
-    title: "9.3 Conexión del A/THR",
+    title: "9.3 A/THR engagement",
     subtitle: "A/THR · Arming and Activation",
     leftPct: 50,
     leftTitle: "A/THR ARMING AND ACTIVATION (DSC-22_30-50-30)",
@@ -152,7 +152,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.4: A/THR disconnection",
     eyebrow: EYEBROW,
-    title: "9.4 Desconexión del A/THR",
+    title: "9.4 A/THR disconnection",
     subtitle: "A/THR · Disconnection",
     leftPct: 50,
     leftTitle: "A/THR DISCONNECTION (DSC-22_30-50-40)",
@@ -182,7 +182,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.5: Thrust lock function",
     eyebrow: EYEBROW,
-    title: "9.5 Igualar el empuje y función THRUST LOCK",
+    title: "9.5 Thrust matching and THRUST LOCK function",
     subtitle: "A/THR · Thrust Lock",
     leftPct: 45,
     leftTitle: "THRUST LOCK FUNCTION (DSC-22_30-50-40)",
@@ -211,7 +211,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.6: Circling approach overview",
     eyebrow: EYEBROW,
-    title: "9.6 Circling: preparación y aproximación",
+    title: "9.6 Circling: preparation and approach",
     subtitle: "Circling · Approach Preparation",
     leftPct: 52,
     leftTitle: "CIRCLING APPROACH (PRO-NOR-SOP-18-C)",
@@ -244,7 +244,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.7: Circling at MDA and downwind",
     eyebrow: EYEBROW,
-    title: "9.7 Circling: MDA y tramo de viento en cola",
+    title: "9.7 Circling: MDA and downwind leg",
     subtitle: "Circling · Level Off / Downwind",
     leftPct: 60,
     leftTitle: "CIRCLING APPROACH (PRO-NOR-SOP-18-C)",
@@ -281,7 +281,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.8: G/S arming and G/S* engagement",
     eyebrow: EYEBROW,
-    title: "9.8 G/S desde arriba: armado y captura",
+    title: "9.8 G/S from above: arming and capture",
     subtitle: "Glide Slope Interception from Above · G/S Mode",
     leftPct: 45,
     leftTitle: "G/S MODE (DSC-22_30-40-80-20)",
@@ -310,7 +310,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.9: ALT* trap and G/S disarming",
     eyebrow: EYEBROW,
-    title: "9.9 G/S desde arriba: altitud del FCU",
+    title: "9.9 G/S from above: FCU altitude",
     subtitle: "Glide Slope Interception from Above · Setting FCU Altitude",
     leftPct: 45,
     leftTitle: "ALT* · G/S DISARMING (DSC-22_30-40)",
@@ -340,7 +340,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.10: Ground speed mini principle",
     eyebrow: EYEBROW,
-    title: "9.10 Ground speed mini: principio",
+    title: "9.10 Ground speed mini: principle",
     subtitle: "Ground Speed Mini Function · Principle",
     leftPct: 45,
     leftTitle: "GROUND SPEED MINI FUNCTION (DSC-22_30-60-20)",
@@ -372,7 +372,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.11: VAPP computation and headwind components",
     eyebrow: EYEBROW,
-    title: "9.11 Ground speed mini: VAPP y componentes de viento",
+    title: "9.11 Ground speed mini: VAPP and wind components",
     subtitle: "Ground Speed Mini Function · Current Headwind 20 kt",
     leftPct: 45,
     leftTitle: "VAPP · HEADWIND COMPONENTS (DSC-22_30-60-20)",
@@ -401,7 +401,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.12: Managed speed target with headwind increase",
     eyebrow: EYEBROW,
-    title: "9.12 Ground speed mini: aumento del viento",
+    title: "9.12 Ground speed mini: headwind increase",
     subtitle: "Ground Speed Mini Function · Headwind Increases to 50 kt",
     leftPct: 40,
     leftTitle: "MANAGED SPEED TARGET (DSC-22_30-60-20)",
@@ -429,7 +429,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.13: Load factor protection",
     eyebrow: EYEBROW,
-    title: "9.13 Protección de factor de carga",
+    title: "9.13 Load factor protection",
     subtitle: "Normal Law Protections · Load Factor",
     leftPct: 45,
     leftTitle: "LOAD FACTOR PROTECTION (DSC-27-20-10-20)",
@@ -458,7 +458,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.14: Pitch attitude protection",
     eyebrow: EYEBROW,
-    title: "9.14 Protección de actitud de cabeceo",
+    title: "9.14 Pitch attitude protection",
     subtitle: "Normal Law Protections · Pitch Attitude",
     leftPct: 45,
     leftTitle: "PITCH ATTITUDE PROTECTION (DSC-27-20-10-20)",
@@ -492,7 +492,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.15: Bank angle protection",
     eyebrow: EYEBROW,
-    title: "9.15 Protección de alabeo",
+    title: "9.15 Bank angle protection",
     subtitle: "Normal Law Protections · Bank Angle",
     leftPct: 45,
     leftTitle: "BANK ANGLE PROTECTION (DSC-27-20-10-30)",
@@ -515,7 +515,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.16: High speed protection",
     eyebrow: EYEBROW,
-    title: "9.16 Protección de alta velocidad",
+    title: "9.16 High speed protection",
     subtitle: "Normal Law Protections · High Speed Protection (HSP)",
     leftPct: 45,
     leftTitle: "HIGH SPEED PROTECTION (DSC-27-20-10-20)",
@@ -544,7 +544,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.17: High angle of attack protection",
     eyebrow: EYEBROW,
-    title: "9.17 Protección a baja velocidad (alto ángulo de ataque)",
+    title: "9.17 High angle of attack protection",
     subtitle: "Normal Law Protections · Low Speed Protection",
     leftPct: 45,
     leftTitle: "HIGH ANGLE-OF-ATTACK PROTECTION (DSC-27-20-10-20)",
@@ -604,7 +604,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.19: FPV vertical functions",
     eyebrow: EYEBROW,
-    title: "9.19 Bird: funciones verticales",
+    title: "9.19 Bird: vertical functions",
     subtitle: "Use of Bird · Vertical Functions",
     leftPct: 40,
     leftTitle: "FLIGHT PATH VECTOR (DSC-31-40)",
@@ -632,7 +632,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.20: FPV lateral functions",
     eyebrow: EYEBROW,
-    title: "9.20 Bird: funciones laterales",
+    title: "9.20 Bird: lateral functions",
     subtitle: "Use of Bird · Lateral Functions",
     leftPct: 40,
     leftTitle: "FLIGHT PATH VECTOR (DSC-31-40)",
@@ -660,7 +660,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.21: Visual circuit",
     eyebrow: EYEBROW,
-    title: "9.21 Circuito visual",
+    title: "9.21 Visual circuit",
     subtitle: "Visual Pattern · Visual Circuit",
     leftPct: 40,
     leftTitle: "VISUAL APPROACH (PRO-NOR-SOP-18-C)",
@@ -692,7 +692,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-09.22: Energy circle and final approach",
     eyebrow: EYEBROW,
-    title: "9.22 Energy circle y aproximación final visual",
+    title: "9.22 Energy circle and visual final approach",
     subtitle: "Visual Pattern · Energy Circle / Final Approach",
     leftPct: 50,
     leftTitle: "ENERGY CIRCLE · FINAL APPROACH",
@@ -722,7 +722,7 @@ const SOP_09_SLIDES: MccSlideSpec[] = [
 export const MCC_SOP_09: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000109",
   course_id: MCC_COURSE_ID,
-  title: "SOP-09. Procedimientos normales I: AP/FD y A/THR, circling, GS mini, protecciones, Bird y circuito visual",
+  title: "SOP-09. Normal procedures I: AP/FD and A/THR, circling, GS mini, protections, Bird and visual circuit",
   slug: "sop-09-normales-i",
   sequence_order: 12,
   lesson_order: 12,

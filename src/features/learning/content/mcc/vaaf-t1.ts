@@ -32,7 +32,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.1: Load factors and environmental envelope",
     eyebrow: EYEBROW,
-    title: "1.1 Factores de carga y envolvente ambiental",
+    title: "1.1 Load factors and environmental envelope",
     subtitle: "LIM-AG · Flight Maneuvering Load Acceleration Limits · Environmental Envelope",
     leftPct: 48,
     leftTitle: "LOAD ACCELERATION · ENVELOPE (LIM-AG)",
@@ -61,7 +61,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.2: Runway width and wind limitations",
     eyebrow: EYEBROW,
-    title: "1.2 Anchura de pista y límites de viento",
+    title: "1.2 Runway width and wind limitations",
     subtitle: "LIM-AG-OPS · Airport Operations and Wind Limitations",
     leftPct: 55,
     leftTitle: "AIRPORT OPERATIONS AND WIND LIMITATIONS",
@@ -95,7 +95,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.3: Maximum recommended crosswind on wet and contaminated runways",
     eyebrow: EYEBROW,
-    title: "1.3 Viento cruzado en pistas mojadas y contaminadas",
+    title: "1.3 Crosswind on wet and contaminated runways",
     subtitle: "LIM-AG-OPS · Maximum Recommended Crosswind",
     leftPct: 60,
     leftTitle: "MAXIMUM RECOMMENDED CROSSWIND (GUST INCLUDED)",
@@ -122,7 +122,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.4: Maximum speeds",
     eyebrow: EYEBROW,
-    title: "1.4 Velocidades máximas",
+    title: "1.4 Maximum speeds",
     subtitle: "LIM-AG-SPD · Speeds",
     leftPct: 58,
     leftTitle: "MAXIMUM SPEEDS (LIM-AG-SPD)",
@@ -156,7 +156,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.5: Minimum control speeds and taxi",
     eyebrow: EYEBROW,
-    title: "1.5 Velocidades mínimas de control y rodaje",
+    title: "1.5 Minimum control speeds and taxi",
     subtitle: "LIM-AG-SPD · LIM-LG",
     leftPct: 55,
     leftTitle: "MINIMUM CONTROL SPEEDS · TAXI",
@@ -184,7 +184,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.6: Weight limitations",
     eyebrow: EYEBROW,
-    title: "1.6 Limitaciones de peso",
+    title: "1.6 Weight limitations",
     subtitle: "LIM-AG-WGHT · Weights",
     leftPct: 52,
     leftTitle: "WEIGHT LIMITATIONS (LIM-AG-WGHT)",
@@ -214,7 +214,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.7: Air bleed, conditioning and pressurization",
     eyebrow: EYEBROW,
-    title: "1.7 Aire, acondicionamiento y presurización",
+    title: "1.7 Air bleed, conditioning and pressurization",
     subtitle: "LIM-AIR · Air Bleed/Cond/Press/Vent",
     leftPct: 52,
     leftTitle: "AIR BLEED/COND/PRESS/VENT (LIM-AIR)",
@@ -243,7 +243,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.8: Autopilot minimum use heights",
     eyebrow: EYEBROW,
-    title: "1.8 Piloto automático: alturas mínimas de uso",
+    title: "1.8 Autopilot: minimum use heights",
     subtitle: "LIM-AFS-10 · Autopilot Function",
     leftPct: 58,
     leftTitle: "THE AUTOPILOT CAN BE USED WITH THE FOLLOWING MINIMUM VALUES",
@@ -272,7 +272,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.9: Flight management function and use of NAV mode",
     eyebrow: EYEBROW,
-    title: "1.9 FMS, precisión de navegación y uso del modo NAV",
+    title: "1.9 FMS, navigation accuracy and use of NAV mode",
     subtitle: "LIM-AFS-10 · Flight Management Function · Use of NAV Mode",
     leftPct: 55,
     leftTitle: "FLIGHT MANAGEMENT FUNCTION · NAV MODE",
@@ -301,7 +301,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.10: Navaid and RNAV approaches",
     eyebrow: EYEBROW,
-    title: "1.10 Aproximaciones radioeléctricas y RNAV",
+    title: "1.10 Navaid and RNAV approaches",
     subtitle: "LIM-AFS-10 · Use of NAV Mode · Navigation Database Validation",
     leftPct: 55,
     leftTitle: "APPROACHES IN NAV, APP NAV OR FINAL APP",
@@ -330,7 +330,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.11: CAT II and CAT III",
     eyebrow: EYEBROW,
-    title: "1.11 Aproximaciones CAT II y CAT III",
+    title: "1.11 CAT II and CAT III approaches",
     subtitle: "LIM-AFS-20 · Automatic Approach, Landing and Rollout",
     leftPct: 58,
     leftTitle: "ILS CAT II · CAT III (LIM-AFS-20)",
@@ -364,7 +364,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.12: Automatic landing",
     eyebrow: EYEBROW,
-    title: "1.12 Aterrizaje automático: viento y condiciones",
+    title: "1.12 Automatic landing: wind and conditions",
     subtitle: "LIM-AFS-20 · Maximum Wind Conditions · Automatic Landing",
     leftPct: 55,
     leftTitle: "AUTOMATIC LANDING (LIM-AFS-20)",
@@ -423,7 +423,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.14: Engine thrust setting, EGT and shaft speeds",
     eyebrow: EYEBROW,
-    title: "1.14 Motores: EGT, N1, N2 y arranque",
+    title: "1.14 Engines: EGT, N1, N2 and start",
     subtitle: "LIM-ENG · Engines",
     leftPct: 55,
     leftTitle: "THRUST SETTING/EGT LIMITS · STARTER (LIM-ENG)",
@@ -455,7 +455,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.15: Engine oil and reverse thrust",
     eyebrow: EYEBROW,
-    title: "1.15 Motores: aceite y reversa",
+    title: "1.15 Engines: oil and reverse thrust",
     subtitle: "LIM-ENG · Oil · Reverse Thrust",
     leftPct: 50,
     leftTitle: "OIL · REVERSE THRUST (LIM-ENG)",
@@ -485,7 +485,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.16: Reduced thrust takeoff (FLEX)",
     eyebrow: EYEBROW,
-    title: "1.16 Despegue con empuje reducido (FLEX)",
+    title: "1.16 Reduced thrust takeoff (FLEX)",
     subtitle: "LIM-ENG-10 · Reduced Thrust Takeoff",
     leftPct: 52,
     leftTitle: "REDUCED THRUST TAKEOFF (LIM-ENG-10)",
@@ -508,7 +508,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.17: Fuel limitations",
     eyebrow: EYEBROW,
-    title: "1.17 Combustible",
+    title: "1.17 Fuel",
     subtitle: "LIM-FUEL · Fuel",
     leftPct: 58,
     leftTitle: "FUEL (LIM-FUEL)",
@@ -541,7 +541,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.18: Ice, landing gear and brakes",
     eyebrow: EYEBROW,
-    title: "1.18 Hielo, tren y frenos",
+    title: "1.18 Ice, landing gear and brakes",
     subtitle: "LIM-ICE_RAIN · LIM-LG",
     leftPct: 55,
     leftTitle: "ICE AND RAIN · LANDING GEAR",
@@ -570,7 +570,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T1.19: Navigation, oxygen and surveillance",
     eyebrow: EYEBROW,
-    title: "1.19 Navegación, oxígeno y vigilancia",
+    title: "1.19 Navigation, oxygen and surveillance",
     subtitle: "LIM-NAV · LIM-OXY · LIM-SURV",
     leftPct: 55,
     leftTitle: "IRS · OXYGEN · TERRAIN DISPLAY",
@@ -600,7 +600,7 @@ const VAAF_T1_SLIDES: MccSlideSpec[] = [
 export const MCC_VAAF_T1: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000401",
   course_id: MCC_COURSE_ID,
-  title: "VAAF-T1. Limitaciones del A320 (FCOM LIM)",
+  title: "VAAF-T1. A320 limitations (FCOM LIM)",
   slug: "vaaf-t1-limitaciones-a320",
   sequence_order: 31,
   lesson_order: 31,

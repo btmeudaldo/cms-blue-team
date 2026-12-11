@@ -84,6 +84,12 @@ import {
   isArchiveModule,
 } from "@/features/learning/domain/lesson-modules";
 import { GlossaryDrawer, GlossaryPopover } from "./glossary-popover";
+import { readSlideNarration } from "@/features/learning/content/mcc/narration";
+import {
+  NarrationFloatingButton,
+  NarrationHeaderPill,
+  useSlideNarration,
+} from "./slide-narration-player";
 
 export type LessonSummary = {
   id: string;
@@ -259,6 +265,12 @@ export function LessonPlayer({
     () => withBasePathHtml(sanitizeLessonHtml(currentSlideHtml)),
     [currentSlideHtml],
   );
+  // Narración en inglés de la diapositiva (MCC): se lee del HTML sin sanear, donde la puso buildMccSlide.
+  const slideNarration = useMemo(
+    () => (isMccCourse ? readSlideNarration(currentSlideHtml) : null),
+    [isMccCourse, currentSlideHtml],
+  );
+  const narration = useSlideNarration(slideNarration?.url ?? null, slideNarration?.seconds ?? 0);
   const safeContentHtml = useMemo(
     () =>
       isMccCourse
@@ -311,6 +323,50 @@ export function LessonPlayer({
       setExerciseContainer(null);
     }
   }, [effectivePageIndex, safeContentHtml]);
+
+  // Reproductor de narración superpuesto en el centro de la cabecera de la diapositiva MCC: no ocupa sitio,
+  // así que la cabecera no crece. Si taparía el título o la fuente (pantalla estrecha, temario abierto),
+  // se oculta y el reproductor pasa a la barra superior del visor.
+  const [narrationSlot, setNarrationSlot] = useState<HTMLElement | null>(null);
+  const [narrationSlotFits, setNarrationSlotFits] = useState(false);
+  useEffect(() => {
+    const header = slideNarration
+      ? contentRef.current?.querySelector<HTMLElement>(".lesson-slide-container > div:first-child")
+      : null;
+    if (!header || header.children.length < 1 || typeof ResizeObserver === "undefined") {
+      setNarrationSlot(null);
+      return;
+    }
+    const slot = document.createElement("div");
+    slot.setAttribute("data-narration-slot", "");
+    slot.className = "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 hidden sm:block";
+    slot.style.visibility = "hidden";
+    if (getComputedStyle(header).position === "static") header.style.position = "relative";
+    header.appendChild(slot);
+    setNarrationSlot(slot);
+
+    const GAP = 12;
+    const check = () => {
+      const pill = slot.firstElementChild as HTMLElement | null;
+      const others = Array.from(header.children).filter((child) => child !== slot) as HTMLElement[];
+      const title = others[0]?.getBoundingClientRect();
+      const source = others.length > 1 ? others[others.length - 1].getBoundingClientRect() : null;
+      const p = pill?.getBoundingClientRect();
+      const fits =
+        Boolean(p && p.width > 0 && title) &&
+        p!.left >= title!.right + GAP &&
+        (!source || source.width === 0 || p!.right <= source.left - GAP);
+      slot.style.visibility = fits ? "visible" : "hidden";
+      setNarrationSlotFits(fits);
+    };
+    const observer = new ResizeObserver(check);
+    observer.observe(header);
+    observer.observe(slot);
+    return () => {
+      observer.disconnect();
+      slot.remove();
+    };
+  }, [effectivePageIndex, safeContentHtml, slideNarration]);
 
   const activeExerciseType = useMemo(() => {
     return (exerciseContainer?.getAttribute("data-interactive-exercise") as ExerciseType) || null;
@@ -1529,6 +1585,12 @@ export function LessonPlayer({
                 </div>
               )}
 
+              {/* Narración (MCC): aquí solo si no cabe superpuesta en la cabecera de la diapositiva; en el móvil va el botón flotante */}
+              <NarrationHeaderPill
+                narration={narration}
+                className={narrationSlot && narrationSlotFits ? "hidden" : "hidden sm:flex"}
+              />
+
               {/* Scroll Badge (Oculto a petición del usuario) */}
               {showScrollIndicator && (
                 <div className="flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-1.5 border border-slate-200 dark:border-slate-700">
@@ -2309,6 +2371,7 @@ export function LessonPlayer({
                     />,
                     document.body,
                   )}
+                {narrationSlot && createPortal(<NarrationHeaderPill narration={narration} className="flex" />, narrationSlot)}
                 {exerciseContainer && activeExerciseType && createPortal(
                   <PreflightInteractiveHub
                     key={`${activeAircraft}_${activeExerciseType}_slide_${effectivePageIndex}`}
@@ -2470,6 +2533,9 @@ export function LessonPlayer({
 
           </main>
         </div>
+
+        {/* Narración (MCC) en el móvil: botón flotante por encima de la cápsula de requisitos y la barra inferior */}
+        {isSlideMode && <NarrationFloatingButton narration={narration} />}
 
         {/* Requirements Checklist Floating Capsule for Mobile Screens */}
         {!canAdvance && !isStaffFastTimer && (

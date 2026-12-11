@@ -56,7 +56,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.1: Emergency descent protect and passenger oxygen",
     eyebrow: EYEBROW,
-    title: "13.1 Descenso de emergencia: protegerse",
+    title: "13.1 Emergency descent: protect",
     subtitle: "Emergency Descent · Protect",
     leftPct: 40,
     leftTitle: "PASSENGER OXYGEN (DSC-35-30-20)",
@@ -83,7 +83,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.2: Emergency descent speed and structural damage",
     eyebrow: EYEBROW,
-    title: "13.2 Velocidad y daño estructural",
+    title: "13.2 Speed and structural damage",
     subtitle: "Emergency Descent · Speed",
     leftPct: 40,
     leftTitle: "VMO / MMO (LIM-AG-SPD · DSC-27)",
@@ -108,7 +108,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.3: Reaching FL100/MEA and mask stowage box",
     eyebrow: EYEBROW,
-    title: "13.3 Alcanzando FL100 / MEA o MORA",
+    title: "13.3 Reaching FL100 / MEA or MORA",
     subtitle: "Emergency Descent · Reaching FL100 / MEA or MORA",
     leftPct: 45,
     leftTitle: "MASK STOWAGE BOX (DSC-35-20-30)",
@@ -134,7 +134,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.4: Smoke without ECAM alert and avionics smoke detection",
     eyebrow: EYEBROW,
-    title: "13.4 Humo sin aviso ECAM",
+    title: "13.4 Smoke without ECAM alert",
     subtitle: "Smoke · Smoke Detected by Flight or Cabin Crew",
     leftPct: 45,
     leftTitle: "AVIONICS SMOKE DETECTION (DSC-26-30-10)",
@@ -185,7 +185,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.6: ELEC EMER CONFIG and smoke configuration",
     eyebrow: EYEBROW,
-    title: "13.6 ELEC EMER CONFIG por humo",
+    title: "13.6 ELEC EMER CONFIG for smoke",
     subtitle: "Smoke · To Set ELEC EMER CONFIG",
     leftPct: 40,
     leftTitle: "SMOKE CONFIGURATION (DSC-24-10-30-30)",
@@ -208,7 +208,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.7: Incapacitation reaction and sidestick priority logic",
     eyebrow: EYEBROW,
-    title: "13.7 Incapacitación: reacción",
+    title: "13.7 Incapacitation: reaction",
     subtitle: "Flight Crew Incapacitation · Reaction",
     leftPct: 40,
     leftTitle: "SIDESTICK PRIORITY LOGIC (DSC-27-20-30)",
@@ -232,7 +232,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.8: Sidestick takeover indications",
     eyebrow: EYEBROW,
-    title: "13.8 Toma de prioridad del sidestick",
+    title: "13.8 Sidestick priority takeover",
     subtitle: "Flight Crew Incapacitation · Sidestick Takeover",
     leftPct: 40,
     leftTitle: "GLARESHIELD (DSC-27-20-30)",
@@ -265,7 +265,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.9: FMGC 1 failure and single mode",
     eyebrow: EYEBROW,
-    title: "13.9 Fallo de un FMGC: modo SINGLE",
+    title: "13.9 Single FMGC failure: SINGLE mode",
     subtitle: "Dual FMGC Failure · FMGC 1 Failure",
     leftPct: 45,
     leftTitle: "SINGLE MODE (DSC-22_10-30)",
@@ -295,7 +295,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.10: Dual FMGC failure and FMGC status during reset",
     eyebrow: EYEBROW,
-    title: "13.10 Fallo doble de FMGC: volar el avión",
+    title: "13.10 Dual FMGC failure: fly the aircraft",
     subtitle: "Dual FMGC Failure · Fly the Aircraft",
     leftPct: 40,
     leftTitle: "FMGC STATUS DURING A RESET (DSC-22_20-90-10)",
@@ -319,7 +319,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.11: Computer reset and FM resynchronization",
     eyebrow: EYEBROW,
-    title: "13.11 Reset del FMGC",
+    title: "13.11 FMGC reset",
     subtitle: "Dual FMGC Failure · Computer Reset",
     leftPct: 45,
     leftTitle: "AUTOMATIC FMGC RESET (DSC-22_20-90-10)",
@@ -350,7 +350,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.12: Alternate law",
     eyebrow: EYEBROW,
-    title: "13.12 Ley alternate",
+    title: "13.12 Alternate law",
     subtitle: "Flight Control Laws · Alternate Law",
     leftPct: 45,
     leftTitle: "ALTERNATE LAW (DSC-27-20-20)",
@@ -384,7 +384,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.13: Direct law and abnormal attitude law",
     eyebrow: EYEBROW,
-    title: "13.13 Ley directa y ley de actitud anormal",
+    title: "13.13 Direct law and abnormal attitude law",
     subtitle: "Flight Control Laws · Direct Law",
     leftPct: 45,
     leftTitle: "DIRECT LAW · ABNORMAL ATTITUDE (DSC-27-20-20)",
@@ -413,7 +413,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.14: Unreliable speed memory items and ADR pb",
     eyebrow: EYEBROW,
-    title: "13.14 Velocidad poco fiable: memory items",
+    title: "13.14 Unreliable speed: memory items",
     subtitle: "Unreliable Speed Indication · Memory Item",
     leftPct: 40,
     leftTitle: "ADIRS PANEL · ADR PB SW (DSC-34-NAV-10-20)",
@@ -439,7 +439,7 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.15: Unreliable speed level off and stall warning",
     eyebrow: EYEBROW,
-    title: "13.15 Velocidad poco fiable: nivelar",
+    title: "13.15 Unreliable speed: level off",
     subtitle: "Unreliable Speed Indication · To Level Off",
     leftPct: 40,
     leftTitle: "STALL WARNING (DSC-27-20-20)",
@@ -461,11 +461,11 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-13.15b: Video - Unreliable airspeed",
     eyebrow: EYEBROW,
-    title: "13.15b Vídeo: velocidad poco fiable",
+    title: "13.15b Video: unreliable airspeed",
     subtitle: "Unreliable Speed Indication · In-Service Experience",
     leftPct: 45,
     leftTitle: "UNRELIABLE SPEED INDICATION (FCTM PR-AEP-NAV)",
-    rightTitle: "VÍDEO · UNRELIABLE AIRSPEED",
+    rightTitle: "VIDEO · UNRELIABLE AIRSPEED",
     video: {
       youtubeId: "jrDFrrhvnKw",
       title: "A320 Unreliable Airspeed Explained",
@@ -491,17 +491,17 @@ const SOP_13_BASE_SLIDES: MccSlideSpec[] = [
 
 /** Vídeos de anormales (30-nov-2026, a petición del HT). Públicos; el HT revisa su contenido. */
 const SOP_13_SLIDES = insertVideoSlides(SOP_13_BASE_SLIDES, [
-  { after: "13.1", suffix: "b", title: "Vídeo: fallo de presurización y descenso de emergencia", video: { youtubeId: "mSoTZo6WgvA", title: "Airbus Type Rating Course - Cabin Pressure Sys 1+2 Fault, Emergency Descent", channel: "TheGlobalflight", durationSeconds: 216 } },
-  { after: "13.3", suffix: "b", title: "Vídeo: el descenso de emergencia explicado", video: { youtubeId: "d1NmOKplQCE", title: "A320 Emergency Descent Explained (Memory Items + Real-World Flow)", channel: "Airbus Cockpit Coach", durationSeconds: 499 } },
-  { after: "13.6", suffix: "b", title: "Vídeo: configuración eléctrica de emergencia", video: { youtubeId: "jgQunsKRLlY", title: "Airbus Type Rating Course - Electrical Emergency Configuration", channel: "TheGlobalflight", durationSeconds: 782 } },
-  { after: "13.10", suffix: "b", title: "Vídeo: fallo doble de FMGC", video: { youtubeId: "oI_LMAAe2yQ", title: "Airbus Type Rating Course - Dual FMGC Failure", channel: "TheGlobalflight", durationSeconds: 126 } },
-  { after: "13.12", suffix: "b", title: "Vídeo: fallo hidráulico G+B", video: { youtubeId: "WzVKjd46U_w", title: "Airbus Type Rating Course - Hyd G+B Failure", channel: "TheGlobalflight", durationSeconds: 721 } },
+  { after: "13.1", suffix: "b", title: "Video: pressurization fault and emergency descent", video: { youtubeId: "mSoTZo6WgvA", title: "Airbus Type Rating Course - Cabin Pressure Sys 1+2 Fault, Emergency Descent", channel: "TheGlobalflight", durationSeconds: 216 } },
+  { after: "13.3", suffix: "b", title: "Video: the emergency descent explained", video: { youtubeId: "d1NmOKplQCE", title: "A320 Emergency Descent Explained (Memory Items + Real-World Flow)", channel: "Airbus Cockpit Coach", durationSeconds: 499 } },
+  { after: "13.6", suffix: "b", title: "Video: electrical emergency configuration", video: { youtubeId: "jgQunsKRLlY", title: "Airbus Type Rating Course - Electrical Emergency Configuration", channel: "TheGlobalflight", durationSeconds: 782 } },
+  { after: "13.10", suffix: "b", title: "Video: dual FMGC failure", video: { youtubeId: "oI_LMAAe2yQ", title: "Airbus Type Rating Course - Dual FMGC Failure", channel: "TheGlobalflight", durationSeconds: 126 } },
+  { after: "13.12", suffix: "b", title: "Video: HYD G+B failure", video: { youtubeId: "WzVKjd46U_w", title: "Airbus Type Rating Course - Hyd G+B Failure", channel: "TheGlobalflight", durationSeconds: 721 } },
 ]);
 
 export const MCC_SOP_13: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000113",
   course_id: MCC_COURSE_ID,
-  title: "SOP-13. Emergencias II: descenso de emergencia, humo, incapacitación, FMGC, leyes de mandos y velocidad poco fiable",
+  title: "SOP-13. Emergencies II: emergency descent, smoke, incapacitation, FMGC, flight control laws and unreliable speed",
   slug: "sop-13-emergencias-ii",
   sequence_order: 16,
   lesson_order: 16,

@@ -55,7 +55,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.1: Rejected takeoff decision management",
     eyebrow: EYEBROW,
-    title: "12.1 Despegue abortado: la decisión",
+    title: "12.1 Rejected takeoff: the decision",
     subtitle: "Rejected Takeoff · Decision Management",
     leftPct: 45,
     leftTitle: "100 KT · FMS AFTER RTO",
@@ -81,7 +81,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.2: RTO below 72 kt and autobrake",
     eyebrow: EYEBROW,
-    title: "12.2 RTO por debajo de 72 kt",
+    title: "12.2 RTO below 72 kt",
     subtitle: "Rejected Takeoff · RTO below 72 kt",
     leftPct: 45,
     leftTitle: "AUTO BRK · SYSTEM ACTIVATION (DSC-32-30-10)",
@@ -107,7 +107,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.3: Captain decision STOP and ground spoilers",
     eyebrow: EYEBROW,
-    title: "12.3 «STOP!»: decisión del comandante",
+    title: "12.3 “STOP!”: the captain’s decision",
     subtitle: "Rejected Takeoff · Captain Decision",
     leftPct: 40,
     leftTitle: "GROUND SPOILERS IN RTO (DSC-27)",
@@ -128,7 +128,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.4: Emergency evacuation procedure access",
     eyebrow: EYEBROW,
-    title: "12.4 Localizar el procedimiento de evacuación",
+    title: "12.4 Locating the evacuation procedure",
     subtitle: "Rejected Takeoff · EMER EVAC PROC",
     leftPct: 45,
     leftTitle: "DOORS · EMERGENCY EXITS (DSC-52)",
@@ -153,7 +153,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.5: Emergency evacuation and EVAC panel",
     eyebrow: EYEBROW,
-    title: "12.5 Evacuación de emergencia",
+    title: "12.5 Emergency evacuation",
     subtitle: "Emergency Evacuation · CAPT / F/O",
     leftPct: 40,
     leftTitle: "EVAC PANEL (DSC-23-40-10)",
@@ -183,7 +183,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.6: Engine failure after V1 detection",
     eyebrow: EYEBROW,
-    title: "12.6 Fallo de motor tras V1: detección",
+    title: "12.6 Engine failure after V1: detection",
     subtitle: "Engine Failure after V1 · Detection",
     leftPct: 45,
     leftTitle: "ROTATION · ENGINE OUT (FMS)",
@@ -210,7 +210,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.7: Consider TOGA and thrust limits",
     eyebrow: EYEBROW,
-    title: "12.7 Considerar TOGA",
+    title: "12.7 Consider TOGA",
     subtitle: "Engine Failure after V1 · Consider TOGA",
     leftPct: 45,
     leftTitle: "THRUST SETTING / EGT LIMITS (LIM-ENG)",
@@ -236,7 +236,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.8: Beta target",
     eyebrow: EYEBROW,
-    title: "12.8 Beta target y trim de dirección",
+    title: "12.8 Beta target and rudder trim",
     subtitle: "Engine Failure after V1 · Beta Target",
     leftPct: 40,
     leftTitle: "SIDESLIP TARGET (DSC-27-20-10-50)",
@@ -259,7 +259,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.9: Damage or no damage and in-flight start",
     eyebrow: EYEBROW,
-    title: "12.9 ¿Daño o no daño?",
+    title: "12.9 Damage or no damage?",
     subtitle: "Engine Failure after V1 · ECAM Actions",
     leftPct: 40,
     leftTitle: "IN-FLIGHT START (DSC-70-80)",
@@ -283,7 +283,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.10: Securing the engine and engine-out acceleration altitude",
     eyebrow: EYEBROW,
-    title: "12.10 Asegurar el motor y altitud de aceleración",
+    title: "12.10 Securing the engine and acceleration altitude",
     subtitle: "Engine Failure after V1 · Acceleration",
     leftPct: 45,
     leftTitle: "PERF TAKE OFF PAGE (DSC-22_20)",
@@ -313,7 +313,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.11: Thrust lever to MCT",
     eyebrow: EYEBROW,
-    title: "12.11 Palanca a MCT",
+    title: "12.11 Thrust lever to MCT",
     subtitle: "Engine Failure after V1 · Thrust Lever MCT",
     leftPct: 40,
     leftTitle: "LVR MCT · A/THR OEI (DSC-22_30)",
@@ -341,7 +341,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.12: Engine failure in cruise initial actions",
     eyebrow: EYEBROW,
-    title: "12.12 Fallo de motor en crucero: primeras acciones",
+    title: "12.12 Engine failure in cruise: initial actions",
     subtitle: "Engine Failure in Cruise · Detection and Initial Actions",
     leftPct: 40,
     leftTitle: "CRZ PAGE (DSC-22_20)",
@@ -364,7 +364,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.13: Strategy determination and EO CLR",
     eyebrow: EYEBROW,
-    title: "12.13 Elegir la estrategia",
+    title: "12.13 Strategy determination",
     subtitle: "Engine Failure in Cruise · Strategy",
     leftPct: 40,
     leftTitle: "ENGINE OUT · EO CLR (DSC-22_20-60-40)",
@@ -387,7 +387,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.14: Standard strategy and REC MAX",
     eyebrow: EYEBROW,
-    title: "12.14 Estrategia estándar",
+    title: "12.14 Standard strategy",
     subtitle: "Engine Failure in Cruise · Standard Strategy",
     leftPct: 40,
     leftTitle: "PROG PAGE · REC MAX (DSC-22_20)",
@@ -408,7 +408,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.15: Obstacle strategy and drift down",
     eyebrow: EYEBROW,
-    title: "12.15 Estrategia por obstáculos",
+    title: "12.15 Obstacle strategy",
     subtitle: "Engine Failure in Cruise · Obstacle Strategy",
     leftPct: 40,
     leftTitle: "PERF CRZ PAGE (DSC-22_20)",
@@ -432,7 +432,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.16: Flight continuation and A/THR",
     eyebrow: EYEBROW,
-    title: "12.16 Continuación del vuelo",
+    title: "12.16 Flight continuation",
     subtitle: "Engine Failure in Cruise · Flight Continuation",
     leftPct: 40,
     leftTitle: "A/THR WITH ONE ENGINE (DSC-22_30-50-30)",
@@ -455,7 +455,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.17: All engine flameout overview and emergency generation",
     eyebrow: EYEBROW,
-    title: "12.17 Todos los motores parados",
+    title: "12.17 All engine flameout",
     subtitle: "All Engine Flameout · Overview",
     leftPct: 45,
     leftTitle: "EMERGENCY GENERATION (DSC-24-10-30-30)",
@@ -481,7 +481,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.18: Fly navigate communicate with emergency generator",
     eyebrow: EYEBROW,
-    title: "12.18 Volar con el EMER GEN",
+    title: "12.18 Flying with the EMER GEN",
     subtitle: "All Engine Flameout · Fly, Navigate, Communicate",
     leftPct: 40,
     leftTitle: "EMER ELEC PWR PANEL (DSC-24-20)",
@@ -508,7 +508,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.19: Engine relight and APU",
     eyebrow: EYEBROW,
-    title: "12.19 Reencendido y APU",
+    title: "12.19 Engine relight and APU",
     subtitle: "All Engine Flameout · Engine Relight",
     leftPct: 40,
     leftTitle: "APU (DSC-49 · LIM-APU)",
@@ -535,7 +535,7 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-12.20: Low energy aural alert",
     eyebrow: EYEBROW,
-    title: "12.20 Aviso de baja energía",
+    title: "12.20 Low energy alert",
     subtitle: "Low Energy Aural Alert · SPEED SPEED SPEED",
     leftPct: 40,
     leftTitle: "LOW-ENERGY AURAL ALERT (DSC-22_40-30)",
@@ -562,23 +562,23 @@ const SOP_12_BASE_SLIDES: MccSlideSpec[] = [
 
 /** Vídeos de anormales (30-nov-2026, a petición del HT). Públicos; el HT revisa su contenido. */
 const SOP_12_SLIDES = insertVideoSlides(SOP_12_BASE_SLIDES, [
-  { after: "12.1", suffix: "b", title: "Vídeo: rejected take-off", video: { youtubeId: "7LItvhSOitU", title: "Airbus Type Rating Course - Rejected Take-Off", channel: "TheGlobalflight", durationSeconds: 147 } },
-  { after: "12.3", suffix: "b", title: "Vídeo: el RTO explicado", video: { youtubeId: "_3s9P7On55Y", title: "A320 Rejected Takeoff Explained", channel: "A320 Knowledge", durationSeconds: 890 } },
+  { after: "12.1", suffix: "b", title: "Video: rejected takeoff", video: { youtubeId: "7LItvhSOitU", title: "Airbus Type Rating Course - Rejected Take-Off", channel: "TheGlobalflight", durationSeconds: 147 } },
+  { after: "12.3", suffix: "b", title: "Video: the RTO explained", video: { youtubeId: "_3s9P7On55Y", title: "A320 Rejected Takeoff Explained", channel: "A320 Knowledge", durationSeconds: 890 } },
   // 1-dic-2026: sustituye a cIXeIzDwNW4 (Airbus Cockpit Coach), que pasó a ser solo para miembros de pago del canal.
-  { after: "12.5", suffix: "b", title: "Vídeo: evacuación de emergencia", video: { youtubeId: "VkWHrJIrC1U", title: "A320 Emergency Evacuation: What Pilots Need to Know", channel: "WingMentor", durationSeconds: 199 } },
-  { after: "12.6", suffix: "b", title: "Vídeo: fallo de motor tras el despegue sin daño", video: { youtubeId: "O8sNLe1yH4c", title: "A320 Engine Failure after Take-Off (no damage, packs off)", channel: "trubufu4420", durationSeconds: 364 } },
-  { after: "12.9", suffix: "b", title: "Vídeo: fallo de motor tras el despegue con daño", video: { youtubeId: "-yDnbXFrEio", title: "Airbus Type Rating Course - Engine Failure After Take Off With Damage, Packs Off", channel: "TheGlobalflight", durationSeconds: 335 } },
-  { after: "12.10", suffix: "b", title: "Vídeo: fallo de motor durante la retracción de flaps", video: { youtubeId: "nKk9lbytQlg", title: "Airbus Type Rating Course - Engine Failure During Flaps Retraction", channel: "TheGlobalflight", durationSeconds: 205 } },
-  { after: "12.11", suffix: "b", title: "Vídeo: del fallo de motor al vuelo estabilizado", video: { youtubeId: "rh68T6Qyuck", title: "Airbus A320: EFATO (Engine Failure After Take-off) to stable flight", channel: "Waypoints Aviation", durationSeconds: 652 } },
-  { after: "12.11", suffix: "c", title: "Vídeo: fuego de motor por debajo de 400 ft", video: { youtubeId: "zMdgieZa-pE", title: "Airbus Type Rating Course - Engine Fire Below 400 ft", channel: "TheGlobalflight", durationSeconds: 487 } },
-  { after: "12.12", suffix: "b", title: "Vídeo: fallo de motor en crucero", video: { youtubeId: "w3fGEWaNzFc", title: "Airbus Type Rating Course - Engine Failure in Cruise, Packs Off", channel: "TheGlobalflight", durationSeconds: 67 } },
-  { after: "12.17", suffix: "b", title: "Vídeo: fallo de ambos motores", video: { youtubeId: "g8eLDJVQkUE", title: "V-Prep: A320 Dual Engine Failure", channel: "V-Prep Visual Training", durationSeconds: 160 } },
+  { after: "12.5", suffix: "b", title: "Video: emergency evacuation", video: { youtubeId: "VkWHrJIrC1U", title: "A320 Emergency Evacuation: What Pilots Need to Know", channel: "WingMentor", durationSeconds: 199 } },
+  { after: "12.6", suffix: "b", title: "Video: engine failure after takeoff, no damage", video: { youtubeId: "O8sNLe1yH4c", title: "A320 Engine Failure after Take-Off (no damage, packs off)", channel: "trubufu4420", durationSeconds: 364 } },
+  { after: "12.9", suffix: "b", title: "Video: engine failure after takeoff with damage", video: { youtubeId: "-yDnbXFrEio", title: "Airbus Type Rating Course - Engine Failure After Take Off With Damage, Packs Off", channel: "TheGlobalflight", durationSeconds: 335 } },
+  { after: "12.10", suffix: "b", title: "Video: engine failure during flaps retraction", video: { youtubeId: "nKk9lbytQlg", title: "Airbus Type Rating Course - Engine Failure During Flaps Retraction", channel: "TheGlobalflight", durationSeconds: 205 } },
+  { after: "12.11", suffix: "b", title: "Video: from engine failure to stable flight", video: { youtubeId: "rh68T6Qyuck", title: "Airbus A320: EFATO (Engine Failure After Take-off) to stable flight", channel: "Waypoints Aviation", durationSeconds: 652 } },
+  { after: "12.11", suffix: "c", title: "Video: engine fire below 400 ft", video: { youtubeId: "zMdgieZa-pE", title: "Airbus Type Rating Course - Engine Fire Below 400 ft", channel: "TheGlobalflight", durationSeconds: 487 } },
+  { after: "12.12", suffix: "b", title: "Video: engine failure in cruise", video: { youtubeId: "w3fGEWaNzFc", title: "Airbus Type Rating Course - Engine Failure in Cruise, Packs Off", channel: "TheGlobalflight", durationSeconds: 67 } },
+  { after: "12.17", suffix: "b", title: "Video: dual engine failure", video: { youtubeId: "g8eLDJVQkUE", title: "V-Prep: A320 Dual Engine Failure", channel: "V-Prep Visual Training", durationSeconds: 160 } },
 ]);
 
 export const MCC_SOP_12: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000112",
   course_id: MCC_COURSE_ID,
-  title: "SOP-12. Emergencias I: RTO, evacuación, fallo de motor, todos los motores parados y baja energía",
+  title: "SOP-12. Emergencies I: RTO, evacuation, engine failure, all engine flameout and low energy",
   slug: "sop-12-emergencias-i",
   sequence_order: 15,
   lesson_order: 15,

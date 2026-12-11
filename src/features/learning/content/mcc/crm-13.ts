@@ -22,7 +22,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.1: Communication and crew performance",
     eyebrow: EYEBROW,
-    title: "13.1 Comunicación y rendimiento de la tripulación",
+    title: "13.1 Communication and crew performance",
     subtitle: "CAP 737 · Chapter 16 - Communication",
     leftPct: 50,
     leftTitle: "THE EVIDENCE",
@@ -61,7 +61,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.2: Why messages fail",
     eyebrow: EYEBROW,
-    title: "13.2 Por qué fallan los mensajes",
+    title: "13.2 Why messages fail",
     subtitle: "CAP 737 · Chapter 16 - Communication",
     leftPct: 50,
     leftTitle: "HEARD BUT NOT PROCESSED",
@@ -90,7 +90,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.3: Language",
     eyebrow: EYEBROW,
-    title: "13.3 El idioma",
+    title: "13.3 Language",
     subtitle: "CAP 737 · Chapter 16 - Language",
     leftPct: 50,
     leftTitle: "ENGLISH AS A SECOND LANGUAGE",
@@ -129,7 +129,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.4: Clear messages and standard phraseology",
     eyebrow: EYEBROW,
-    title: "13.4 Mensajes claros y fraseología estándar",
+    title: "13.4 Clear messages and standard phraseology",
     subtitle: "CAP 737 · Application - Communication",
     leftPct: 50,
     leftTitle: "LIMIT THE INFORMATION",
@@ -163,7 +163,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.5: Communication skills",
     eyebrow: EYEBROW,
-    title: "13.5 Habilidades de comunicación",
+    title: "13.5 Communication skills",
     subtitle: "CAP 737 · Application - Communication",
     leftPct: 50,
     leftTitle: "JENSEN AND BIEGELSKI (1989)",
@@ -197,7 +197,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.6: Sharing intentions",
     eyebrow: EYEBROW,
-    title: "13.6 Compartir las intenciones",
+    title: "13.6 Sharing intentions",
     subtitle: "CAP 737 · Application - Sharing information and mental models",
     leftPct: 50,
     leftTitle: "AN EXAMPLE",
@@ -235,7 +235,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.7: Communicating critical information",
     eyebrow: EYEBROW,
-    title: "13.7 Comunicar la información crítica",
+    title: "13.7 Communicating critical information",
     subtitle: "CAP 737 · Application - Sharing information and mental models",
     leftPct: 50,
     leftTitle: "EVEN IF IT SEEMS OBVIOUS",
@@ -268,7 +268,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.8: Sharing safety information",
     eyebrow: EYEBROW,
-    title: "13.8 Compartir información de seguridad",
+    title: "13.8 Sharing safety information",
     subtitle: "CAP 737 · Application - Sharing information and mental models",
     leftPct: 50,
     leftTitle: "ESTABLISHED GOOD PRACTICE",
@@ -297,7 +297,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.9: Assertiveness and intervention",
     eyebrow: EYEBROW,
-    title: "13.9 Asertividad e intervención",
+    title: "13.9 Assertiveness and intervention",
     subtitle: "CAP 737 · Application - Assertiveness and intervention",
     leftPct: 50,
     leftTitle: "NOT USUALLY A FIRST RESORT",
@@ -326,7 +326,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.10: Hinting and questioning",
     eyebrow: EYEBROW,
-    title: "13.10 Intervenciones tempranas: insinuar y preguntar",
+    title: "13.10 Early interventions: hinting and questioning",
     subtitle: "CAP 737 · Application - Assertiveness and intervention",
     leftPct: 50,
     leftTitle: "MOST INTERVENTIONS ARE NOT URGENT",
@@ -367,7 +367,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.11: Urgent interventions",
     eyebrow: EYEBROW,
-    title: "13.11 Intervenciones urgentes",
+    title: "13.11 Urgent interventions",
     subtitle: "CAP 737 · Application - Assertiveness and intervention",
     leftPct: 50,
     leftTitle: "WHEN AN INTERVENTION IS REALLY URGENT",
@@ -410,7 +410,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.12: Speaking up and receiving an assertion",
     eyebrow: EYEBROW,
-    title: "13.12 Hablar claro y saber recibirlo",
+    title: "13.12 Speaking up and receiving an assertion",
     subtitle: "CAP 737 · Application - Assertiveness and intervention",
     leftPct: 50,
     leftTitle: "THE ASSERTIVENESS OF FIRST OFFICERS",
@@ -444,7 +444,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.13: Case study - Washington, 13 January 1982 (NTSB AAR-82-08)",
     eyebrow: EYEBROW,
-    title: "13.13 Caso: Washington, 13 de enero de 1982",
+    title: "13.13 Case study: Washington, 13 January 1982",
     subtitle: "NTSB · Aircraft Accident Report AAR-82-08",
     leftPct: 50,
     leftTitle: "B737-200 · TAKEOFF FROM WASHINGTON NATIONAL AIRPORT",
@@ -483,7 +483,7 @@ const CRM_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-13.14: Case study - Cove Neck, New York, 25 January 1990 (NTSB AAR-91-04)",
     eyebrow: EYEBROW,
-    title: "13.14 Caso: Cove Neck (Nueva York), 25 de enero de 1990",
+    title: "13.14 Case study: Cove Neck (New York), 25 January 1990",
     subtitle: "NTSB · Aircraft Accident Report AAR-91-04",
     leftPct: 50,
     leftTitle: "B707-321B · FUEL EXHAUSTION APPROACHING JFK",
@@ -526,13 +526,13 @@ const CRM_13_VIDEOS: MccVideoInsert[] = [
   {
     after: "13.8",
     suffix: "b",
-    title: "Vídeo: comunicación (CASA Australia)",
+    title: "Video: communication (CASA Australia)",
     video: { youtubeId: "ZEPngQzXWe0", title: "Human factors for pilots - Communication", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 931 },
   },
   {
     after: "13.12",
     suffix: "b",
-    title: "Vídeo: la competencia de comunicación (CBTA)",
+    title: "Video: the communication competency (CBTA)",
     video: { youtubeId: "PqGWzRRYOZc", title: "CBTA Overview: Communication", channel: "Boeing", durationSeconds: 510 },
   },
 ];
@@ -542,7 +542,7 @@ const CRM_13_SLIDES = insertVideoSlides(CRM_13_BASE_SLIDES, CRM_13_VIDEOS);
 export const MCC_CRM_13: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000513",
   course_id: MCC_COURSE_ID,
-  title: "CRM-13. Comunicación y asertividad",
+  title: "CRM-13. Communication and assertiveness",
   slug: "crm-13-comunicacion-asertividad",
   sequence_order: 49,
   lesson_order: 49,

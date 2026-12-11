@@ -40,7 +40,7 @@ const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-10.1: ILS raw data technique",
     eyebrow: EYEBROW,
-    title: "10.1 Volar un ILS en raw data",
+    title: "10.1 Flying an ILS in raw data",
     subtitle: "ILS Raw Data · Lateral and Vertical",
     leftPct: 45,
     leftTitle: "ILS NOT IN THE F-PLN (PRO-NOR-SRP-01-70)",
@@ -69,7 +69,7 @@ const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-10.2: G/S interception in raw data and ILS warnings",
     eyebrow: EYEBROW,
-    title: "10.2 Captura del G/S y avisos de desviación",
+    title: "10.2 G/S capture and deviation warnings",
     subtitle: "ILS Raw Data · Reaching Final Descent Point",
     leftPct: 45,
     leftTitle: "ILS WARNINGS (PRO-NOR-SRP-01-70)",
@@ -95,7 +95,7 @@ const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-10.3: LOC deviation and transmitter failure",
     eyebrow: EYEBROW,
-    title: "10.3 Desviación del LOC y fallo del transmisor",
+    title: "10.3 LOC deviation and transmitter failure",
     subtitle: "ILS Raw Data · LOC Deviation",
     leftPct: 45,
     leftTitle: "TRANSMITTER FAILURE (PRO-NOR-SRP-01-70)",
@@ -122,7 +122,7 @@ const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-10.4: Low visibility takeoff RVR",
     eyebrow: EYEBROW,
-    title: "10.4 Despegue con baja visibilidad: RVR",
+    title: "10.4 Low visibility takeoff: RVR",
     subtitle: "Low Visibility Operations · Takeoff RVR",
     leftPct: 40,
     leftTitle: "LOW VISIBILITY TAKEOFF · RVR (DSC-20-50)",
@@ -147,7 +147,7 @@ const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-10.5: CAT II and CAT III limitations",
     eyebrow: EYEBROW,
-    title: "10.5 Preparación: limitaciones CAT II y CAT III",
+    title: "10.5 Preparation: CAT II and CAT III limitations",
     subtitle: "Low Visibility Operations · Approach Preparation",
     leftPct: 50,
     leftTitle: "AUTOMATIC APPROACH, LANDING AND ROLLOUT (LIM-AFS-20)",
@@ -172,7 +172,7 @@ const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-10.6: CAT II/III failures in final approach",
     eyebrow: EYEBROW,
-    title: "10.6 Fallos durante la aproximación final",
+    title: "10.6 Failures during final approach",
     subtitle: "Low Visibility Operations · Abnormals during Final Approach",
     leftPct: 45,
     leftTitle: "CAT II, CAT III APPROACHES (PRO-NOR-SOP-18-C)",
@@ -200,7 +200,7 @@ const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-10.7: Approach and landing capability",
     eyebrow: EYEBROW,
-    title: "10.7 Capacidad de aproximación y aterrizaje",
+    title: "10.7 Approach and landing capability",
     subtitle: "Low Visibility Operations · LAND Mode Check",
     leftPct: 45,
     leftTitle: "LANDING CATEGORIES (DSC-22_30-70 · SRP-01-70)",
@@ -229,7 +229,7 @@ const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-10.8: AUTOLAND warning light",
     eyebrow: EYEBROW,
-    title: "10.8 Luz AUTOLAND",
+    title: "10.8 AUTOLAND light",
     subtitle: "Low Visibility Operations · AUTOLAND Warning",
     leftPct: 45,
     leftTitle: "AUTOLAND WARNING LIGHT (DSC-22_30-80-10)",
@@ -289,7 +289,7 @@ const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-10.10: Low go-around",
     eyebrow: EYEBROW,
-    title: "10.10 Motor y al aire a baja altura",
+    title: "10.10 Low go-around",
     subtitle: "Low Visibility Operations · Low Go-Around",
     leftPct: 40,
     leftTitle: "SRS GA · GA TRK (DSC-22_30-40-90)",
@@ -323,14 +323,14 @@ const SOP_10_BASE_SLIDES: MccSlideSpec[] = [
 
 /** Vídeos de baja visibilidad (30-nov-2026, a petición del HT). Públicos; el HT revisa su contenido. */
 const SOP_10_SLIDES = insertVideoSlides(SOP_10_BASE_SLIDES, [
-  { after: "10.5", suffix: "b", title: "Vídeo: procedimientos de aproximación CAT II", video: { youtubeId: "LJMR32VH1Jw", title: "Airbus Type Rating Course - CAT II Approach Procedures", channel: "TheGlobalflight", durationSeconds: 391 } },
-  { after: "10.10", suffix: "b", title: "Vídeo: aproximación CAT IIIB y motor y al aire", video: { youtubeId: "Fb1jpRvIlIU", title: "Airbus Type Rating Course - CAT IIIB Approach and Go Around", channel: "TheGlobalflight", durationSeconds: 381 } },
+  { after: "10.5", suffix: "b", title: "Video: CAT II approach procedures", video: { youtubeId: "LJMR32VH1Jw", title: "Airbus Type Rating Course - CAT II Approach Procedures", channel: "TheGlobalflight", durationSeconds: 391 } },
+  { after: "10.10", suffix: "b", title: "Video: CAT IIIB approach and go-around", video: { youtubeId: "Fb1jpRvIlIU", title: "Airbus Type Rating Course - CAT IIIB Approach and Go Around", channel: "TheGlobalflight", durationSeconds: 381 } },
 ]);
 
 export const MCC_SOP_10: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000110",
   course_id: MCC_COURSE_ID,
-  title: "SOP-10. Procedimientos normales II: ILS raw data y operaciones de baja visibilidad",
+  title: "SOP-10. Normal procedures II: ILS raw data and low visibility operations",
   slug: "sop-10-ils-raw-data-lvo",
   sequence_order: 13,
   lesson_order: 13,

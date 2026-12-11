@@ -32,7 +32,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.1: MCDU page types",
     eyebrow: EYEBROW,
-    title: "13.1 El MCDU: tipos de páginas",
+    title: "13.1 The MCDU: page types",
     subtitle: "ATA 22 · MCDU Page Description",
     leftPct: 50,
     leftTitle: "MCDU - PAGE DESCRIPTION",
@@ -59,7 +59,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.2: MCDU MENU page",
     eyebrow: EYEBROW,
-    title: "13.2 Página MCDU MENU",
+    title: "13.2 MCDU MENU page",
     subtitle: "ATA 22 · MCDU MENU Page",
     leftPct: 50,
     leftTitle: "MCDU MENU PAGE",
@@ -83,7 +83,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.3: INIT A page (left fields)",
     eyebrow: EYEBROW,
-    title: "13.3 Página INIT A: ruta, vuelo y crucero",
+    title: "13.3 INIT A page: route, flight and cruise",
     subtitle: "ATA 22 · INIT A Page",
     leftPct: 55,
     leftTitle: "INIT A PAGE",
@@ -111,7 +111,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.4: INIT A page (right fields)",
     eyebrow: EYEBROW,
-    title: "13.4 Página INIT A: FROM/TO, IRS INIT, WIND y TROPO",
+    title: "13.4 INIT A page: FROM/TO, IRS INIT, WIND and TROPO",
     subtitle: "ATA 22 · INIT A Page",
     leftPct: 55,
     leftTitle: "INIT A PAGE",
@@ -135,7 +135,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.5: IRS INIT page",
     eyebrow: EYEBROW,
-    title: "13.5 Página IRS INIT: alineación de los IRS",
+    title: "13.5 IRS INIT page: IRS alignment",
     subtitle: "ATA 22 · IRS INIT Page",
     leftPct: 52,
     leftTitle: "IRS INIT PAGE",
@@ -163,7 +163,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.6: Wind pages",
     eyebrow: EYEBROW,
-    title: "13.6 Páginas de viento",
+    title: "13.6 Wind pages",
     subtitle: "ATA 22 · WIND Pages",
     leftPct: 55,
     leftTitle: "WIND PAGES",
@@ -192,7 +192,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.7: INIT B page",
     eyebrow: EYEBROW,
-    title: "13.7 Página INIT B: pesos y combustible",
+    title: "13.7 INIT B page: weights and fuel",
     subtitle: "ATA 22 · INIT B Page",
     leftPct: 55,
     leftTitle: "INIT B PAGE",
@@ -221,7 +221,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.8: FUEL PRED page",
     eyebrow: EYEBROW,
-    title: "13.8 Página FUEL PRED",
+    title: "13.8 FUEL PRED page",
     subtitle: "ATA 22 · FUEL PREDICTION Page",
     leftPct: 52,
     leftTitle: "FUEL PREDICTION PAGE",
@@ -251,7 +251,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.9: F-PLN A page",
     eyebrow: EYEBROW,
-    title: "13.9 Plan de vuelo: página F-PLN A",
+    title: "13.9 Flight plan: F-PLN A page",
     subtitle: "ATA 22 · FLIGHT PLAN Pages",
     leftPct: 52,
     leftTitle: "FLIGHT PLAN A PAGE",
@@ -279,7 +279,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.10: F-PLN B page and missed approach",
     eyebrow: EYEBROW,
-    title: "13.10 Página F-PLN B y lectura del plan de vuelo",
+    title: "13.10 F-PLN B page and reading the flight plan",
     subtitle: "ATA 22 · FLIGHT PLAN Pages",
     leftPct: 55,
     leftTitle: "FLIGHT PLAN PAGES",
@@ -311,7 +311,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.11: Lateral revision pages",
     eyebrow: EYEBROW,
-    title: "13.11 Revisión lateral (LAT REV)",
+    title: "13.11 Lateral revision (LAT REV)",
     subtitle: "ATA 22 · LATERAL REVISION Pages",
     leftPct: 55,
     leftTitle: "LATERAL REVISION PAGES",
@@ -344,7 +344,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.12: FIX INFO page",
     eyebrow: EYEBROW,
-    title: "13.12 Página FIX INFO: radial, círculo y través",
+    title: "13.12 FIX INFO page: radial, circle and abeam",
     subtitle: "ATA 22 · FIX INFO Page",
     leftPct: 55,
     leftTitle: "FIX INFO PAGE",
@@ -372,7 +372,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.13: AIRWAYS page",
     eyebrow: EYEBROW,
-    title: "13.13 Página AIRWAYS",
+    title: "13.13 AIRWAYS page",
     subtitle: "ATA 22 · AIRWAYS Page",
     leftPct: 50,
     leftTitle: "AIRWAYS PAGE",
@@ -400,7 +400,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.14: ALTERNATE page and ROUTE SELECTION page",
     eyebrow: EYEBROW,
-    title: "13.14 Páginas ALTERNATE y ROUTE SELECTION",
+    title: "13.14 ALTERNATE and ROUTE SELECTION pages",
     subtitle: "ATA 22 · ALTERNATE Page · ROUTE SELECTION Page",
     leftPct: 55,
     leftTitle: "ALTERNATE · ROUTE SELECTION PAGES",
@@ -427,7 +427,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.15: Departure pages",
     eyebrow: EYEBROW,
-    title: "13.15 Páginas DEPARTURE: pista, SID y transición",
+    title: "13.15 DEPARTURE pages: runway, SID and transition",
     subtitle: "ATA 22 · DEPARTURE Pages",
     leftPct: 58,
     leftTitle: "DEPARTURE PAGES",
@@ -455,7 +455,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.16: Arrival pages",
     eyebrow: EYEBROW,
-    title: "13.16 Páginas ARRIVAL: aproximación, STAR y VIA",
+    title: "13.16 ARRIVAL pages: approach, STAR and VIA",
     subtitle: "ATA 22 · ARRIVAL Pages",
     leftPct: 58,
     leftTitle: "ARRIVAL PAGES",
@@ -483,7 +483,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.17: Hold pages",
     eyebrow: EYEBROW,
-    title: "13.17 Páginas HOLD: esperas",
+    title: "13.17 HOLD pages",
     subtitle: "ATA 22 · HOLD Pages",
     leftPct: 52,
     leftTitle: "HOLD PAGES",
@@ -511,7 +511,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.18: Direct to page",
     eyebrow: EYEBROW,
-    title: "13.18 Página DIR TO",
+    title: "13.18 DIR TO page",
     subtitle: "ATA 22 · DIRECT TO Page",
     leftPct: 52,
     leftTitle: "DIRECT TO PAGE",
@@ -541,7 +541,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.19: Vertical revision pages",
     eyebrow: EYEBROW,
-    title: "13.19 Revisión vertical (VERT REV)",
+    title: "13.19 Vertical revision (VERT REV)",
     subtitle: "ATA 22 · VERTICAL REVISION Pages",
     leftPct: 58,
     leftTitle: "VERTICAL REVISION PAGES",
@@ -569,7 +569,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.20: STEP ALTS page",
     eyebrow: EYEBROW,
-    title: "13.20 Página STEP ALTS: escalones de crucero",
+    title: "13.20 STEP ALTS page: cruise steps",
     subtitle: "ATA 22 · STEP ALTS Page",
     leftPct: 55,
     leftTitle: "STEP ALTS PAGE",
@@ -597,7 +597,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.21: RTA page",
     eyebrow: EYEBROW,
-    title: "13.21 Página RTA: hora requerida de llegada",
+    title: "13.21 RTA page: required time of arrival",
     subtitle: "ATA 22 · RTA Page",
     leftPct: 55,
     leftTitle: "RTA PAGE",
@@ -625,7 +625,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.22: Secondary flight plan",
     eyebrow: EYEBROW,
-    title: "13.22 Plan de vuelo secundario (SEC F-PLN)",
+    title: "13.22 Secondary flight plan (SEC F-PLN)",
     subtitle: "ATA 22 · SECONDARY Pages",
     leftPct: 55,
     leftTitle: "SECONDARY PAGES",
@@ -654,7 +654,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.23: PERF pages and flight phases",
     eyebrow: EYEBROW,
-    title: "13.23 Páginas PERF y fases de vuelo del FMGS",
+    title: "13.23 PERF pages and FMGS flight phases",
     subtitle: "ATA 22 · PERF Page",
     leftPct: 52,
     leftTitle: "PERF PAGE",
@@ -682,7 +682,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.24: PERF TAKEOFF page",
     eyebrow: EYEBROW,
-    title: "13.24 Página PERF TAKE OFF",
+    title: "13.24 PERF TAKE OFF page",
     subtitle: "ATA 22 · PERF TAKEOFF Page",
     leftPct: 55,
     leftTitle: "PERF TAKEOFF PAGE",
@@ -710,7 +710,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.25: PERF CLIMB page",
     eyebrow: EYEBROW,
-    title: "13.25 Página PERF CLB",
+    title: "13.25 PERF CLB page",
     subtitle: "ATA 22 · PERF CLIMB Page",
     leftPct: 52,
     leftTitle: "PERF CLIMB PAGE",
@@ -735,7 +735,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.26: PERF CRUISE page",
     eyebrow: EYEBROW,
-    title: "13.26 Página PERF CRZ",
+    title: "13.26 PERF CRZ page",
     subtitle: "ATA 22 · PERF CRUISE Page",
     leftPct: 52,
     leftTitle: "PERF CRUISE PAGE",
@@ -762,7 +762,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.27: PERF DESCENT page",
     eyebrow: EYEBROW,
-    title: "13.27 Página PERF DES",
+    title: "13.27 PERF DES page",
     subtitle: "ATA 22 · PERF DESCENT Page",
     leftPct: 52,
     leftTitle: "PERF DESCENT PAGE",
@@ -786,7 +786,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.28: PERF APPR page",
     eyebrow: EYEBROW,
-    title: "13.28 Página PERF APPR",
+    title: "13.28 PERF APPR page",
     subtitle: "ATA 22 · PERF APPR Page",
     leftPct: 55,
     leftTitle: "PERF APPR PAGE",
@@ -802,7 +802,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
           "[3L] MAG WIND: the magnetic wind in knots at the destination.",
           "[5L] VAPP = VLS + 5 + 1/3 of the headwind components (1/3 of the headwind component is limited to 15 kt).",
           "[2R] MDA · [3R] DH: for a CAT II or CAT III approach, the flight crew inserts the decision height. The system will accept an entry of NO, NODH or NO DH.",
-          "[2R] MDA/MDH or BARO · [3R] DH or RADIO (BARO/RADIO opcional, si está instalado): the DH or RADIO range is 0 to 700 ft.",
+          "[2R] MDA/MDH or BARO · [3R] DH or RADIO (BARO/RADIO optional, if installed): the DH or RADIO range is 0 to 700 ft.",
           "[4R] CONF 3 · [5R] FULL: CONF FULL is the default landing configuration.",
         ],
       },
@@ -815,7 +815,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.29: PERF GO AROUND page",
     eyebrow: EYEBROW,
-    title: "13.29 Página PERF GO AROUND",
+    title: "13.29 PERF GO AROUND page",
     subtitle: "ATA 22 · PERF GO AROUND Page",
     leftPct: 52,
     leftTitle: "PERF GO AROUND PAGE",
@@ -842,7 +842,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.30: PROG page",
     eyebrow: EYEBROW,
-    title: "13.30 Página PROG",
+    title: "13.30 PROG page",
     subtitle: "ATA 22 · PROG Pages",
     leftPct: 55,
     leftTitle: "PROG PAGES",
@@ -871,7 +871,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.31: RADIO NAV page",
     eyebrow: EYEBROW,
-    title: "13.31 Página RADIO NAV",
+    title: "13.31 RADIO NAV page",
     subtitle: "ATA 22 · RADIO NAV Page",
     leftPct: 52,
     leftTitle: "RADIO NAV PAGE",
@@ -894,7 +894,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
         ],
       },
       {
-        heading: "ADF (opcional, si está instalado; lo tiene el simulador)",
+        heading: "ADF (optional, if installed; fitted on the simulator)",
         paragraph:
           "Line 5 ADF1/FREQ - FREQ/ADF2: the flight crew can use the ident or the frequency to manually tune the ADF. Line 6 ADF1 BFO - BFO ADF2: one press puts the ADF in BFO mode.",
       },
@@ -903,7 +903,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.32: DATA INDEX pages",
     eyebrow: EYEBROW,
-    title: "13.32 Páginas DATA INDEX",
+    title: "13.32 DATA INDEX pages",
     subtitle: "ATA 22 · DATA INDEX Pages",
     leftPct: 50,
     leftTitle: "DATA INDEX PAGES",
@@ -927,7 +927,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.33: Pilot-stored waypoints, navaids, runways and routes",
     eyebrow: EYEBROW,
-    title: "13.33 Elementos guardados por el piloto: waypoints, ayudas, pistas y rutas",
+    title: "13.33 Pilot-stored waypoints, navaids, runways and routes",
     subtitle: "ATA 22 · WAYPOINT / NAVAID / RUNWAY / ROUTE Pages",
     leftPct: 55,
     leftTitle: "STORED / NEW ELEMENT PAGES",
@@ -956,7 +956,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.34: AIRCRAFT STATUS page",
     eyebrow: EYEBROW,
-    title: "13.34 Página A/C STATUS: base de datos y factores IDLE/PERF",
+    title: "13.34 A/C STATUS page: database and IDLE/PERF factors",
     subtitle: "ATA 22 · AIRCRAFT STATUS Page",
     leftPct: 55,
     leftTitle: "AIRCRAFT STATUS PAGE",
@@ -969,7 +969,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
         heading: "General",
         bullets: [
           "The system automatically displays this page at power up, but the pilot may also call it up by pressing the DATA key on the MCDU console.",
-          "Nota: la figura es un ejemplo del FCOM con motor CFM56-5A1; en el avión del curso, [1L] muestra CFM56-5B.",
+          "Note: the figure is an FCOM example with a CFM56-5A1 engine; on the course aircraft, [1L] shows CFM56-5B.",
         ],
       },
       {
@@ -990,7 +990,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.35: POSITION MONITOR and SELECTED NAVAIDS pages",
     eyebrow: EYEBROW,
-    title: "13.35 Páginas POSITION MONITOR y SELECTED NAVAIDS",
+    title: "13.35 POSITION MONITOR and SELECTED NAVAIDS pages",
     subtitle: "ATA 22 · POSITION MONITOR Page · SELECTED NAVAIDS Page",
     leftPct: 50,
     leftTitle: "POSITION MONITOR · SELECTED NAVAIDS",
@@ -1011,7 +1011,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
         heading: "SELECTED NAVAIDS",
         bullets: [
           "Line 1: the NAVAID tuned for display purposes, and the tuning mode (AUTO, MAN, or RMP). Lines 2–3: the NAVAIDs tuned for the calculation of the FMGC position.",
-          "[1R] to [4R] DESELECT: once deselected, the NAVAID can no longer be tuned manually, nor autotuned for the rest of the flight; cleared by CLR or upon transition to the done or preflight phase. [6L]: select or deselect the GPS for position computation. (Nota: en la figura del FCOM, SELECT *GPS aparece en [5L] y RETURN en [6L].)",
+          "[1R] to [4R] DESELECT: once deselected, the NAVAID can no longer be tuned manually, nor autotuned for the rest of the flight; cleared by CLR or upon transition to the done or preflight phase. [6L]: select or deselect the GPS for position computation. (Note: in the FCOM figure, SELECT *GPS is shown at [5L] and RETURN at [6L].)",
         ],
       },
     ],
@@ -1019,7 +1019,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.36: IRS MONITOR and GPS MONITOR pages",
     eyebrow: EYEBROW,
-    title: "13.36 Páginas IRS MONITOR y GPS MONITOR",
+    title: "13.36 IRS MONITOR and GPS MONITOR pages",
     subtitle: "ATA 22 · IRS MONITOR Page · GPS MONITOR Page",
     leftPct: 50,
     leftTitle: "IRS MONITOR · GPS MONITOR",
@@ -1048,7 +1048,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.37: CLOSEST AIRPORTS pages",
     eyebrow: EYEBROW,
-    title: "13.37 Páginas CLOSEST AIRPORTS",
+    title: "13.37 CLOSEST AIRPORTS pages",
     subtitle: "ATA 22 · CLOSEST AIRPORTS Pages",
     leftPct: 50,
     leftTitle: "CLOSEST AIRPORTS PAGES",
@@ -1075,7 +1075,7 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.38: EQUI-TIME POINT page",
     eyebrow: EYEBROW,
-    title: "13.38 Página EQUI-TIME POINT",
+    title: "13.38 EQUI-TIME POINT page",
     subtitle: "ATA 22 · EQUI-TIME POINT Page",
     leftPct: 50,
     leftTitle: "EQUI-TIME POINT PAGE",
@@ -1107,10 +1107,10 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-13.39: Optional practice - external MCDU trainer",
     eyebrow: EYEBROW,
-    title: "13.39 Práctica voluntaria: entrenador de MCDU en el navegador",
-    subtitle: "Recurso externo · Práctica de la MCDU",
+    title: "13.39 Optional practice: browser-based MCDU trainer",
+    subtitle: "External resource · MCDU practice",
     leftPct: 50,
-    leftTitle: "PRÁCTICA VOLUNTARIA",
+    leftTitle: "OPTIONAL PRACTICE",
     rightTitle: "MCDU",
     image: fig("mcdu"),
     imageAlt: "MCDU with its display and keyboard",
@@ -1118,35 +1118,35 @@ const SIS_13_BASE_SLIDES: MccSlideSpec[] = [
       "Source: FCOM A320 DSC-22_20-20-10-25 General (figure) · External practice link: SimTuts A320 MCDU Trainer (https://simtuts.com/mcdu-tutor), free, not company material",
     cards: [
       {
-        heading: "Entrenador de MCDU (externo)",
+        heading: "MCDU trainer (external)",
         paragraph:
-          '<a href="https://simtuts.com/mcdu-tutor" target="_blank" rel="noopener noreferrer" data-glossary-skip="true" class="font-bold text-[#1a80ff] underline">Abrir el entrenador de MCDU de SimTuts</a> (se abre en otra pestaña). Es gratuito, funciona en el navegador y no necesita registro ni instalación.',
+          '<a href="https://simtuts.com/mcdu-tutor" target="_blank" rel="noopener noreferrer" data-glossary-skip="true" class="font-bold text-[#1a80ff] underline">Open the SimTuts MCDU trainer</a> (opens in a new tab). It is free, runs in the browser and needs no registration or installation.',
       },
       {
-        heading: "Cómo usarlo",
+        heading: "How to use it",
         bullets: [
-          "Practica la navegación por las páginas vistas en esta lección: INIT A/B, F-PLN, revisiones laterales y verticales, PERF y PROG.",
-          "Repite la secuencia de preparación del FMGS de SOP-03 antes de la sesión de simulador.",
+          "Practise navigating the pages covered in this lesson: INIT A/B, F-PLN, lateral and vertical revisions, PERF and PROG.",
+          "Repeat the SOP-03 FMGS preparation sequence before the simulator session.",
         ],
       },
     ],
     alert: {
       level: "CAUTION",
-      text: "Recurso externo de práctica, no material de la compañía. Si algo difiere del FCOM o del SOP, prevalecen el FCOM y el SOP.",
+      text: "External practice resource, not company material. If anything differs from the FCOM or the SOP, the FCOM and the SOP prevail.",
     },
   },
 ];
 
 // Etapa 10 (4-dic-2026): vídeos propuestos en docs/mcc/17_PLAN_AMPLIACION_CONTENIDO.md, privados hasta la aprobación del HT.
 const SIS_13_SLIDES = insertVideoSlides(SIS_13_BASE_SLIDES, [
-  { after: "13.10", suffix: "b", title: "Vídeo: preparación del MCDU", video: { youtubeId: "DP8soiH_4jE", title: "A320 FMS - MCDU Preparation in 5 Minutes", channel: "FlyJV", durationSeconds: 425 } },
-  { after: "13.38", suffix: "b", title: "Vídeo: mensajes del MCDU", video: { youtubeId: "yjj8YJkiLG8", title: "A320 MCDU Messages Explained: What They Mean & What To Do", channel: "Airbus Cockpit Coach", durationSeconds: 1022 } },
+  { after: "13.10", suffix: "b", title: "Video: MCDU preparation", video: { youtubeId: "DP8soiH_4jE", title: "A320 FMS - MCDU Preparation in 5 Minutes", channel: "FlyJV", durationSeconds: 425 } },
+  { after: "13.38", suffix: "b", title: "Video: MCDU messages", video: { youtubeId: "yjj8YJkiLG8", title: "A320 MCDU Messages Explained: What They Mean & What To Do", channel: "Airbus Cockpit Coach", durationSeconds: 1022 } },
 ]);
 
 export const MCC_SIS_13: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000206",
   course_id: MCC_COURSE_ID,
-  title: "SIS-13. Uso del FMS: FMGS y MCDU",
+  title: "SIS-13. Using the FMS: FMGS and MCDU",
   slug: "sis-13-fms-fmgs-mcdu",
   sequence_order: 30,
   lesson_order: 30,

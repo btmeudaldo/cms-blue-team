@@ -32,6 +32,8 @@ vi.mock("react", async (original) => ({
     harness.effects.push(effect);
   },
   useMemo: (fn: () => unknown) => fn(),
+  useCallback: (fn: unknown) => fn,
+  useSyncExternalStore: (_subscribe: unknown, _get: unknown, getServer: () => unknown) => getServer(),
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("next/link", () => ({ default: "a" }));
@@ -343,6 +345,21 @@ it("hides the POH documentation button for the APS MCC course even when course d
     }),
   );
   expect(html).not.toContain("Documentación POH");
+});
+
+it("shows the slide narration player only for MCC slides that carry an audio file", () => {
+  const narrated =
+    '<div class="lesson-slide-container" data-narration="https://www.blueteam.es/elearning/media/mcc/audio/crm-01/CRM-01.2.mp3?v=abc" data-narration-seconds="130.8"><p>Uno</p></div>' +
+    "<!-- pagebreak --><p>Dos</p>";
+  const mcc = renderToStaticMarkup(render({ courseId: "aps-mcc-a320", contentHtml: narrated }));
+  expect(mcc).toContain("Escuchar la diapositiva");
+  expect(mcc).toContain("Narración");
+  expect(mcc).toContain("0:00 / 2:11");
+  expect(mcc).toContain('aria-pressed="false"');
+  expect(renderToStaticMarkup(render({ courseId: "c", contentHtml: narrated }))).not.toContain("Escuchar la diapositiva");
+  expect(renderToStaticMarkup(render({ courseId: "aps-mcc-a320", contentHtml: "<p>Uno</p><!-- pagebreak --><p>Dos</p>" }))).not.toContain(
+    "Escuchar la diapositiva",
+  );
 });
 
 it("renders slide pagination when content contains pagebreaks", () => {

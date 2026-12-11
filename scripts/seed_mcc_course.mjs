@@ -33,6 +33,7 @@ const supabase = createClient(supabaseUrl, supabaseKey);
  *   --private           Las lecciones que aún no existen en Supabase se crean con todas sus
  *                       diapositivas privadas (solo las ve el superadmin), y en las que ya existen
  *                       las diapositivas nuevas (sin equivalente remoto) también se crean privadas.
+ *   --course-only       Solo actualiza la fila del curso (título, descripción, imagen); no toca lecciones.
  *   --dry-run           Muestra lo que haría sin escribir nada.
  */
 const args = process.argv.slice(2);
@@ -42,9 +43,10 @@ const ORDER_ONLY = args.includes("--order-only");
 const FORCE_PRIVATE_NEW = args.includes("--private");
 const DRY_RUN = args.includes("--dry-run");
 const FORCE_LAYOUT = args.includes("--force-layout");
+const COURSE_ONLY = args.includes("--course-only");
 
-if (ONLY_SLUGS && ORDER_ONLY) {
-  console.error("❌ No puedes combinar --only y --order-only.");
+if ([ONLY_SLUGS, ORDER_ONLY, COURSE_ONLY].filter(Boolean).length > 1) {
+  console.error("❌ --only, --order-only y --course-only no se pueden combinar.");
   process.exit(1);
 }
 
@@ -120,6 +122,12 @@ async function seedMCC() {
   console.log(
     `🚀 Sincronizando curso APS MCC en Supabase...${DRY_RUN ? " (DRY RUN: no se escribe nada)" : ""}`,
   );
+
+  if (COURSE_ONLY) {
+    console.log("📌 Modo --course-only: solo se actualiza la fila del curso.");
+    await upsertCourse();
+    return;
+  }
 
   if (ORDER_ONLY) {
     console.log("📌 Modo --order-only: solo se actualizan sequence_order, lesson_order y module_title.");

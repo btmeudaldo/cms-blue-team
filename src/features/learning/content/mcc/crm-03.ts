@@ -17,7 +17,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-03.1: Attention",
     eyebrow: EYEBROW,
-    title: "3.1 La atención es limitada",
+    title: "3.1 Attention is limited",
     subtitle: "CAP 737 · Chapter 3 - Attention",
     leftPct: 50,
     leftTitle: "ATTENTION",
@@ -51,7 +51,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-03.2: Inattentional blindness",
     eyebrow: EYEBROW,
-    title: "3.2 Ceguera por falta de atención",
+    title: "3.2 Inattentional blindness",
     subtitle: "CAP 737 · Chapter 3 - Attention",
     leftPct: 50,
     leftTitle: "ONLY A SMALL PROPORTION CATCHES ATTENTION",
@@ -85,7 +85,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-03.3: Attentional breakthrough",
     eyebrow: EYEBROW,
-    title: "3.3 Qué capta la atención",
+    title: "3.3 Attentional breakthrough",
     subtitle: "CAP 737 · Chapter 3 - Attention",
     leftPct: 50,
     leftTitle: "ATTENTIONAL ‘BREAKTHROUGH’",
@@ -119,7 +119,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-03.4: Application - attention",
     eyebrow: EYEBROW,
-    title: "3.4 Aplicación: no darse cuenta",
+    title: "3.4 Application: failing to notice",
     subtitle: "CAP 737 · Application of knowledge - attention",
     leftPct: 50,
     leftTitle: "‘NOT NOTICING SOMETHING’",
@@ -157,7 +157,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-03.5: Case study - Everglades, 29 December 1972 (NTSB AAR-73-14)",
     eyebrow: EYEBROW,
-    title: "3.5 Caso: Everglades, 29 de diciembre de 1972",
+    title: "3.5 Case study: Everglades, 29 December 1972",
     subtitle: "NTSB · Aircraft Accident Report AAR-73-14",
     leftPct: 50,
     leftTitle: "L-1011 · NEAR MIAMI, FLORIDA",
@@ -192,7 +192,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-03.6: Vigilance and the vigilance decrement",
     eyebrow: EYEBROW,
-    title: "3.6 Vigilancia: el decremento de la vigilancia",
+    title: "3.6 Vigilance and the vigilance decrement",
     subtitle: "CAP 737 · Chapter 4 - Vigilance and Monitoring",
     leftPct: 50,
     leftTitle: "VIGILANCE",
@@ -230,7 +230,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-03.7: Monitoring",
     eyebrow: EYEBROW,
-    title: "3.7 Monitorización",
+    title: "3.7 Monitoring",
     subtitle: "CAP 737 · Chapter 4 - Monitoring",
     leftPct: 50,
     leftTitle: "MONITORING",
@@ -269,7 +269,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-03.8: Application - vigilance and monitoring in automated aircraft",
     eyebrow: EYEBROW,
-    title: "3.8 Aplicación: vigilancia en aviones automatizados",
+    title: "3.8 Application: vigilance in automated aircraft",
     subtitle: "CAP 737 · Application of knowledge - vigilance & monitoring",
     leftPct: 50,
     leftTitle: "MODERN AUTOMATED AIRCRAFT",
@@ -303,7 +303,7 @@ const CRM_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-03.9: We monitor less than we think",
     eyebrow: EYEBROW,
-    title: "3.9 Monitorizamos menos de lo que creemos",
+    title: "3.9 We monitor less than we think",
     subtitle: "CAP 737 · Application of knowledge - vigilance & monitoring",
     leftPct: 50,
     leftTitle: "A FALSE IMPRESSION",
@@ -341,13 +341,13 @@ const CRM_03_VIDEOS: MccVideoInsert[] = [
   {
     after: "3.2",
     suffix: "b",
-    title: "Vídeo: prueba de atención selectiva",
+    title: "Video: selective attention test",
     video: { youtubeId: "vJG698U2Mvo", title: "Selective attention test (Simons and Chabris)", channel: "Daniel Simons", durationSeconds: 82 },
   },
   {
     after: "3.4",
     suffix: "b",
-    title: "Vídeo: procesamiento humano de la información",
+    title: "Video: human information processing",
     video: { youtubeId: "Hbhi3sVgNkg", title: "Human factors for pilots - Human information processing", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 794 },
   },
 ];
@@ -357,7 +357,7 @@ const CRM_03_SLIDES = insertVideoSlides(CRM_03_BASE_SLIDES, CRM_03_VIDEOS);
 export const MCC_CRM_03: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000503",
   course_id: MCC_COURSE_ID,
-  title: "CRM-03. Atención, vigilancia y monitorización",
+  title: "CRM-03. Attention, vigilance and monitoring",
   slug: "crm-03-atencion-vigilancia-monitorizacion",
   sequence_order: 39,
   lesson_order: 39,

@@ -41,7 +41,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.1: Thrust margin at high altitude",
     eyebrow: EYEBROW,
-    title: "6.1 Margen de empuje a gran altitud",
+    title: "6.1 Thrust margin at high altitude",
     subtitle: "FCTM · Standard Operating Procedures - Cruise · Speed Decay During Cruise",
     leftPct: 55,
     leftTitle: "THRUST MARGIN AND EXTERNAL PARAMETERS",
@@ -67,7 +67,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.2: Factors that cause a speed decay during cruise",
     eyebrow: EYEBROW,
-    title: "6.2 Causas de pérdida de velocidad en crucero",
+    title: "6.2 Causes of speed decay in cruise",
     subtitle: "FCTM · Standard Operating Procedures - Cruise · Speed Decay During Cruise",
     leftPct: 55,
     leftTitle: "FACTORS THAT CAUSE A SPEED DECAY DURING CRUISE",
@@ -93,7 +93,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.3: Green Dot speed as a reference",
     eyebrow: EYEBROW,
-    title: "6.3 GREEN DOT como referencia",
+    title: "6.3 GREEN DOT as a reference",
     subtitle: "FCTM · Standard Operating Procedures - Cruise · Speed Decay During Cruise",
     leftPct: 55,
     leftTitle: "GREEN DOT SPEED AS A REFERENCE",
@@ -125,7 +125,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.4: Do not fly below Green Dot at high altitude",
     eyebrow: EYEBROW,
-    title: "6.4 No volar por debajo de GREEN DOT a gran altitud",
+    title: "6.4 Do not fly below GREEN DOT at high altitude",
     subtitle: "FCTM · Climb · Cruise · Overspeed Prevention",
     leftPct: 55,
     leftTitle: "SPEED CONSIDERATIONS",
@@ -157,7 +157,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.5: REC MAX FL, buffet margin and step climb",
     eyebrow: EYEBROW,
-    title: "6.5 REC MAX, margen de buffet y step climb",
+    title: "6.5 REC MAX, buffet margin and step climb",
     subtitle: "FCTM · Standard Operating Procedures - Cruise · Altitude Considerations · Step Climb",
     leftPct: 55,
     leftTitle: "ALTITUDE CONSIDERATIONS · STEP CLIMB",
@@ -187,7 +187,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.6: Fuel temperature in cruise",
     eyebrow: EYEBROW,
-    title: "6.6 Temperatura del combustible en crucero",
+    title: "6.6 Fuel temperature in cruise",
     subtitle: "FCTM · Standard Operating Procedures - Cruise · Fuel Temperature",
     leftPct: 52,
     leftTitle: "FUEL TEMPERATURE",
@@ -220,7 +220,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.7: Engine response at high altitude",
     eyebrow: EYEBROW,
-    title: "6.7 El motor a gran altitud: stall y respuesta lenta",
+    title: "6.7 The engine at high altitude: stall and slow response",
     subtitle: "FCTM · Abnormal and Emergency Procedures · ENG · Engine Stall",
     leftPct: 56,
     leftTitle: "ENGINE STALL",
@@ -248,7 +248,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.8: Engines acceleration at go-around",
     eyebrow: EYEBROW,
-    title: "6.8 Aceleración de los motores: pérdida de altitud en el motor y al aire",
+    title: "6.8 Engine acceleration: altitude loss in go-around",
     subtitle: "FCTM · Standard Operating Procedures - Go-Around · Engines Acceleration",
     leftPct: 50,
     leftTitle: "ENGINES ACCELERATION",
@@ -270,7 +270,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.9: Volcanic ash encounter",
     eyebrow: EYEBROW,
-    title: "6.9 Ceniza volcánica: avisos en el motor y en cabina",
+    title: "6.9 Volcanic ash: engine and cockpit indications",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Volcanic Ash Encounter",
     leftPct: 56,
     leftTitle: "VOLCANIC ASH ENCOUNTER",
@@ -304,7 +304,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.10: Weather turbulence in flight",
     eyebrow: EYEBROW,
-    title: "6.10 Turbulencia: no luchar contra ella",
+    title: "6.10 Turbulence: do not fight it",
     subtitle: "FCTM · Supplementary Procedures - Adverse Weather · Weather Turbulence",
     leftPct: 56,
     leftTitle: "WEATHER TURBULENCE · IN FLIGHT",
@@ -337,7 +337,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.11: Clear air turbulence",
     eyebrow: EYEBROW,
-    title: "6.11 Turbulencia severa y turbulencia en aire claro (CAT)",
+    title: "6.11 Severe turbulence and clear air turbulence (CAT)",
     subtitle: "FCTM · Supplementary Procedures - Adverse Weather · Weather Turbulence",
     leftPct: 56,
     leftTitle: "INTRODUCTION · CLEAR AIR TURBULENCE (CAT)",
@@ -368,7 +368,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.12: Descent and energy - speed brakes at high altitude",
     eyebrow: EYEBROW,
-    title: "6.12 Descenso y energía: speed brakes a gran altitud",
+    title: "6.12 Descent and energy: speed brakes at high altitude",
     subtitle: "FCTM · Standard Operating Procedures - Descent · Overspeed Prevention",
     leftPct: 52,
     leftTitle: "DESCENT · USE OF SPEED BRAKES",
@@ -398,7 +398,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.13: Overspeed recovery technique",
     eyebrow: EYEBROW,
-    title: "6.13 Sobrevelocidad: técnica de recuperación",
+    title: "6.13 Overspeed recovery technique",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Overspeed",
     leftPct: 56,
     leftTitle: "OVERSPEED · OVERSPEED RECOVERY",
@@ -429,7 +429,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.14: After the overspeed",
     eyebrow: EYEBROW,
-    title: "6.14 Tras la sobrevelocidad: speed brakes, informe y turbulencia",
+    title: "6.14 After the overspeed: speed brakes, report and turbulence",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Overspeed",
     leftPct: 55,
     leftTitle: "WHEN THE SPEED IS BELOW VMO/MMO",
@@ -458,7 +458,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.15: Slats/flaps retraction at heavy weight",
     eyebrow: EYEBROW,
-    title: "6.15 Slats y flaps a peso elevado: ARS y alpha lock",
+    title: "6.15 Slats and flaps at heavy weight: ARS and alpha lock",
     subtitle: "FCTM · Standard Operating Procedures - Takeoff · Slats/Flaps Retraction at Heavy Weight",
     leftPct: 56,
     leftTitle: "SLATS/FLAPS RETRACTION AT HEAVY WEIGHT",
@@ -487,7 +487,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.16: Stall characteristics of a swept wing",
     eyebrow: EYEBROW,
-    title: "6.16 La pérdida en un ala en flecha",
+    title: "6.16 Stall characteristics of a swept wing",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Stall Recovery",
     leftPct: 52,
     leftTitle: "DEFINITION OF THE STALL",
@@ -513,7 +513,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.17: Mach number, buffet and stall warning",
     eyebrow: EYEBROW,
-    title: "6.17 El Mach, el buffet y el aviso de pérdida",
+    title: "6.17 Mach number, buffet and stall warning",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Stall Recognition · Stall Recovery",
     leftPct: 56,
     leftTitle: "STALL RECOGNITION · STALL RECOVERY",
@@ -542,7 +542,7 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T6.18: Rudder at high speed and Dutch roll",
     eyebrow: EYEBROW,
-    title: "6.18 El timón a alta velocidad y el Dutch roll",
+    title: "6.18 Rudder at high speed and Dutch roll",
     subtitle: "FCTM · Aircraft Systems · Rudder · Operational Recommendations",
     leftPct: 56,
     leftTitle: "RUDDER · OPERATIONAL RECOMMENDATIONS",
@@ -572,14 +572,14 @@ const VAAF_T6_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const VAAF_T6_SLIDES = insertVideoSlides(VAAF_T6_BASE_SLIDES, [
-  { after: "6.13", suffix: "b", title: "Vídeo: protección de alta velocidad, prevención y recuperación", video: { youtubeId: "HuD7r3T7Eac", title: "Heads Up! High Speed Protection, Prevention, Recovery", channel: "Airbus 'Whats it doing now?'", durationSeconds: 430 } },
-  { after: "6.17", suffix: "b", title: "Vídeo: pérdida a gran altitud", video: { youtubeId: "Tyg_qFbnnUU", title: "A320 High Altitude Stall", channel: "Olivier Rouchard", durationSeconds: 224 } },
+  { after: "6.13", suffix: "b", title: "Video: high speed protection, prevention and recovery", video: { youtubeId: "HuD7r3T7Eac", title: "Heads Up! High Speed Protection, Prevention, Recovery", channel: "Airbus 'Whats it doing now?'", durationSeconds: 430 } },
+  { after: "6.17", suffix: "b", title: "Video: high altitude stall", video: { youtubeId: "Tyg_qFbnnUU", title: "A320 High Altitude Stall", channel: "Olivier Rouchard", durationSeconds: 224 } },
 ]);
 
 export const MCC_VAAF_T6: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000406",
   course_id: MCC_COURSE_ID,
-  title: "VAAF-T6. Introducción al reactor y al vuelo con ala en flecha",
+  title: "VAAF-T6. Introduction to jet aircraft and swept-wing flight",
   slug: "vaaf-t6-reactores-ala-flecha",
   sequence_order: 36,
   lesson_order: 36,

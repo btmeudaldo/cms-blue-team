@@ -38,7 +38,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.1: Taxi initiation",
     eyebrow: EYEBROW,
-    title: "5.1 Inicio del rodaje",
+    title: "5.1 Taxi initiation",
     subtitle: "Taxi Initiation",
     leftPct: 45,
     leftTitle: "BRAKES · FLIGHT CONTROLS",
@@ -64,7 +64,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.2: Taxi speed",
     eyebrow: EYEBROW,
-    title: "5.2 Velocidad de rodaje y limitaciones en tierra",
+    title: "5.2 Taxi speed and ground limitations",
     subtitle: "Taxi · Taxi Speed",
     leftPct: 50,
     leftTitle: "TAXI LIMITATIONS (LIM-AG-SPD · LIM-LG)",
@@ -95,7 +95,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.3: Taxi — ATC clearance and flight instruments",
     eyebrow: EYEBROW,
-    title: "5.3 Rodaje: autorización ATC e instrumentos",
+    title: "5.3 Taxi: ATC clearance and flight instruments",
     subtitle: "Taxi · AFS / Flight Instruments",
     leftPct: 50,
     leftTitle: "AFS / FLIGHT INSTRUMENTS (PM)",
@@ -121,13 +121,13 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
     ],
     alert: {
       level: "NOTE",
-      text: "En el FCOM vigente se retiró la comprobación FMS F-PLN/SPD en rodaje y el FCU ALT es CHECK (HDG solo PRESET si ATC da vectores), aunque la lámina de apoyo aún muestre el esquema anterior.",
+      text: "The current FCOM has removed the FMS F-PLN/SPD check during taxi and the FCU ALT item is CHECK (HDG PRESET only if ATC gives vectors), although the supporting chart still shows the previous layout.",
     },
   },
   {
     comment: "SLIDE SOP-05.4: Taxi flow pattern",
     eyebrow: EYEBROW,
-    title: "5.4 Flujo de rodaje del PM",
+    title: "5.4 PM taxi flow",
     subtitle: "Taxi · Flow Pattern",
     leftPct: 50,
     leftTitle: "WHAT EACH FLOW ITEM CHECKS",
@@ -157,7 +157,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.5: Departure change",
     eyebrow: EYEBROW,
-    title: "5.5 Cambio de salida durante el rodaje",
+    title: "5.5 Departure change during taxi",
     subtitle: "PRO-NOR-SOP-10B · Departure Change",
     leftPct: 55,
     leftTitle: "WHO DOES WHAT (FCOM)",
@@ -174,7 +174,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
         ],
       },
       {
-        heading: "PM (el PF hace el crosscheck)",
+        heading: "PM (the PF crosschecks)",
         bullets: [
           "FMS ……… REVISE — The PM revises the FMS as necessary, including the takeoff data, runway and/or SID, as applicable. Carefully confirm that the ATC clearance agrees with the FMS, if NAV mode is to be used.",
           "FLAPS lever ……… SET · FCU ALT ……… SET · T.O CONFIG pb ……… TEST",
@@ -190,14 +190,14 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
     ],
     alert: {
       level: "NOTE",
-      text: "El FCOM vigente incluye además FCU ALT SET y T.O CONFIG pb TEST en el cambio de salida, pasos no detallados en la lámina de apoyo.",
+      text: "The current FCOM also includes FCU ALT SET and T.O CONFIG pb TEST in the departure change, steps not shown on the supporting chart.",
     },
   },
   // ── B. Before takeoff ────────────────────────────────────────────────────
   {
     comment: "SLIDE SOP-05.6: Brake temperature and TCAS",
     eyebrow: EYEBROW,
-    title: "5.6 Temperatura de frenos y TCAS",
+    title: "5.6 Brake temperature and TCAS",
     subtitle: "Before Takeoff · Brake Fans / TCAS",
     leftPct: 50,
     leftTitle: "WHY 150 °C · TCAS MODE",
@@ -225,7 +225,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.7: Line-up — takeoff runway and approach path",
     eyebrow: EYEBROW,
-    title: "5.7 Alineación: pista correcta y senda libre",
+    title: "5.7 Line-up: correct runway and clear approach path",
     subtitle: "Before Takeoff · Line-Up",
     leftPct: 50,
     leftTitle: "TAKEOFF RUNWAY · APPROACH PATH",
@@ -253,7 +253,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.8: Line-up — packs, EFB, cabin crew and strobe",
     eyebrow: EYEBROW,
-    title: "5.8 Alineación: packs, EFB, cabina y luces",
+    title: "5.8 Line-up: packs, EFB, cabin and lights",
     subtitle: "Before Takeoff · Packs / EFB / Cabin Crew",
     leftPct: 50,
     leftTitle: "PACKS · EFB · CABIN CREW",
@@ -282,7 +282,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.9: 180 degrees turn on runway",
     eyebrow: EYEBROW,
-    title: "5.9 Giro de 180° en pista",
+    title: "5.9 180° turn on runway",
     subtitle: "Before Takeoff · 180° Turn on Runway",
     leftPct: 48,
     leftTitle: "FCOM · LIMITATIONS",
@@ -312,7 +312,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.10: Takeoff sequence",
     eyebrow: EYEBROW,
-    title: "5.10 Secuencia del despegue",
+    title: "5.10 Takeoff sequence",
     subtitle: "Takeoff · Overview",
     leftPct: 48,
     leftTitle: "TAKEOFF CLEARANCE · EXTERIOR LIGHTS · THRUST SETTING",
@@ -343,7 +343,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.11: Thrust setting",
     eyebrow: EYEBROW,
-    title: "5.11 Ajuste de empuje y control direccional",
+    title: "5.11 Thrust setting and directional control",
     subtitle: "Takeoff · Thrust Setting",
     leftPct: 52,
     leftTitle: "WHAT THE FCOM ADDS",
@@ -372,7 +372,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.12: Crosswind and tailwind",
     eyebrow: EYEBROW,
-    title: "5.12 Viento cruzado y viento en cola",
+    title: "5.12 Crosswind and tailwind",
     subtitle: "Takeoff · Crosswind / Tailwind",
     leftPct: 50,
     leftTitle: "WIND FOR TAKEOFF (LIM-AG-OPS)",
@@ -404,7 +404,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.13: Takeoff roll",
     eyebrow: EYEBROW,
-    title: "5.13 Carrera de despegue: 80 kt, 100 kt y V1",
+    title: "5.13 Takeoff roll: 80 kt, 100 kt and V1",
     subtitle: "Takeoff · Takeoff Roll",
     leftPct: 45,
     leftTitle: "BELOW 80 KT · AT 100 KT",
@@ -430,7 +430,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.14: Rotation",
     eyebrow: EYEBROW,
-    title: "5.14 Rotación",
+    title: "5.14 Rotation",
     subtitle: "Takeoff · Rotation",
     leftPct: 48,
     leftTitle: "ROTATION ……… PERFORM (PF)",
@@ -455,7 +455,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.15: Lift off",
     eyebrow: EYEBROW,
-    title: "5.15 Despegue: tren, AP y límites de velocidad",
+    title: "5.15 Lift off: gear, AP and speed limits",
     subtitle: "Takeoff · Lift Off",
     leftPct: 45,
     leftTitle: "LIMITATIONS AFTER LIFT-OFF",
@@ -477,7 +477,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.16: Thrust reduction",
     eyebrow: EYEBROW,
-    title: "5.16 Reducción de empuje y packs",
+    title: "5.16 Thrust reduction and packs",
     subtitle: "Takeoff · Thrust Reduction",
     leftPct: 45,
     leftTitle: "AT THRUST REDUCTION ALTITUDE",
@@ -503,7 +503,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.17: Acceleration",
     eyebrow: EYEBROW,
-    title: "5.17 Aceleración: flaps, spoilers y luces",
+    title: "5.17 Acceleration: flaps, spoilers and lights",
     subtitle: "Takeoff · Acceleration",
     leftPct: 45,
     leftTitle: "ABOVE ACCELERATION ALTITUDE",
@@ -529,7 +529,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.18: After takeoff",
     eyebrow: EYEBROW,
-    title: "5.18 Después del despegue: motor y antihielo",
+    title: "5.18 After takeoff: engine and anti-ice",
     subtitle: "PRO-NOR-SOP-13 · After Takeoff",
     leftPct: 50,
     leftTitle: "ENG MODE · ANTI ICE",
@@ -559,7 +559,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-05.19: Transition altitude",
     eyebrow: EYEBROW,
-    title: "5.19 Altitud de transición",
+    title: "5.19 Transition altitude",
     subtitle: "PRO-NOR-SOP-14 · At the Transition Altitude",
     leftPct: 45,
     leftTitle: "BAROMETRIC REFERENCE · MCDU",
@@ -590,7 +590,7 @@ const SOP_05_SLIDES: MccSlideSpec[] = [
 export const MCC_SOP_05: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000105",
   course_id: MCC_COURSE_ID,
-  title: "SOP-05. Rodaje, antes del despegue y despegue",
+  title: "SOP-05. Taxi, before takeoff and takeoff",
   slug: "sop-05-rodaje-despegue",
   sequence_order: 8,
   lesson_order: 8,

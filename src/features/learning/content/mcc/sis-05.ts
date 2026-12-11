@@ -33,7 +33,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.1: Fuel system general and tanks",
     eyebrow: EYEBROW,
-    title: "5.1 Sistema de combustible: depósitos",
+    title: "5.1 Fuel system: tanks",
     subtitle: "ATA 28 · Fuel",
     leftPct: 50,
     leftTitle: "GENERAL / TANKS (DSC-28-10)",
@@ -73,7 +73,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.2: Engine feed",
     eyebrow: EYEBROW,
-    title: "5.2 Alimentación de los motores",
+    title: "5.2 Engine feed",
     subtitle: "ATA 28 · Engine Feed",
     leftPct: 45,
     leftTitle: "ENGINE FEED (DSC-28-10-30)",
@@ -105,7 +105,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.3: Fuel feed sequence and recirculation",
     eyebrow: EYEBROW,
-    title: "5.3 Secuencia de alimentación y recirculación",
+    title: "5.3 Fuel feed sequence and recirculation",
     subtitle: "ATA 28 · Feed Sequence",
     leftPct: 55,
     leftTitle: "FUEL FEED SEQUENCE / RECIRCULATION (DSC-28-10)",
@@ -138,7 +138,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.4: FUEL overhead panel",
     eyebrow: EYEBROW,
-    title: "5.4 Panel FUEL del techo",
+    title: "5.4 FUEL overhead panel",
     subtitle: "ATA 28 · Controls and Indicators",
     leftPct: 50,
     leftTitle: "OVERHEAD PANEL (DSC-28-20)",
@@ -162,7 +162,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.5: ECAM FUEL page",
     eyebrow: EYEBROW,
-    title: "5.5 Página ECAM FUEL",
+    title: "5.5 ECAM FUEL page",
     subtitle: "ATA 28 · ECAM FUEL Page",
     leftPct: 45,
     leftTitle: "ECAM FUEL PAGE (DSC-28-20)",
@@ -187,7 +187,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.6: ECAM FUEL page quantities and temperatures",
     eyebrow: EYEBROW,
-    title: "5.6 Página FUEL: cantidades y temperaturas",
+    title: "5.6 FUEL page: quantities and temperatures",
     subtitle: "ATA 28 · ECAM FUEL Page",
     leftPct: 50,
     leftTitle: "QUANTITY / TEMPERATURE (DSC-28-20)",
@@ -215,7 +215,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.7: Total fuel indication and fuel memos",
     eyebrow: EYEBROW,
-    title: "5.7 FOB en la pantalla superior y memos de combustible",
+    title: "5.7 FOB on the upper display and fuel memos",
     subtitle: "ATA 28 · ECAM Upper Display",
     leftPct: 50,
     leftTitle: "TOTAL FUEL / MEMO DISPLAY (DSC-28-20)",
@@ -246,7 +246,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.8: Fuel quantity indication and level sensing",
     eyebrow: EYEBROW,
-    title: "5.8 Medición de combustible: FQI y FLSCU",
+    title: "5.8 Fuel quantity indication: FQI and FLSCU",
     subtitle: "ATA 28 · Fuel Quantity Indication and Level Sensing",
     leftPct: 55,
     leftTitle: "FQI / FLSCU (DSC-28-10-80)",
@@ -275,7 +275,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.9: Refueling and defueling",
     eyebrow: EYEBROW,
-    title: "5.9 Repostaje y vaciado",
+    title: "5.9 Refueling and defueling",
     subtitle: "ATA 28 · Refueling and Defueling",
     leftPct: 50,
     leftTitle: "REFUELING - DEFUELING (DSC-28-10-70)",
@@ -302,7 +302,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.10: External refuel panel",
     eyebrow: EYEBROW,
-    title: "5.10 Panel exterior de repostaje",
+    title: "5.10 External refuel panel",
     subtitle: "ATA 28 · Controls and Indicators",
     leftPct: 55,
     leftTitle: "EXTERNAL REFUEL PANEL (DSC-28-20)",
@@ -327,7 +327,7 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-05.11: Cockpit refuel panel",
     eyebrow: EYEBROW,
-    title: "5.11 Panel de repostaje en cabina",
+    title: "5.11 Cockpit refuel panel",
     subtitle: "ATA 28 · Controls and Indicators",
     leftPct: 50,
     leftTitle: "REFUEL PANEL (DSC-28-20)",
@@ -362,13 +362,13 @@ const SIS_05_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const SIS_05_SLIDES = insertVideoSlides(SIS_05_BASE_SLIDES, [
-  { after: "5.3", suffix: "b", title: "Vídeo: secuencia de alimentación de combustible", video: { youtubeId: "DFNzGxa3lAA", title: "A320 Fuel Feeding Sequence", channel: "MindSpaceX Aviation", durationSeconds: 398 } },
+  { after: "5.3", suffix: "b", title: "Video: fuel feeding sequence", video: { youtubeId: "DFNzGxa3lAA", title: "A320 Fuel Feeding Sequence", channel: "MindSpaceX Aviation", durationSeconds: 398 } },
 ]);
 
 export const MCC_SIS_05: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000209",
   course_id: MCC_COURSE_ID,
-  title: "SIS-05. Sistema de combustible",
+  title: "SIS-05. Fuel system",
   slug: "sis-05-combustible",
   sequence_order: 22,
   lesson_order: 22,

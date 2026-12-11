@@ -40,7 +40,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.1: Advisory and warning classification",
     eyebrow: EYEBROW,
-    title: "11.1 Advisory y clasificación de avisos",
+    title: "11.1 Advisory and warning classification",
     subtitle: "Management of Abnormal Operations · Advisory",
     leftPct: 50,
     leftTitle: "WARNING/CAUTION CLASSIFICATION (DSC-31-10)",
@@ -66,7 +66,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.2: Memory items and audio indicators",
     eyebrow: EYEBROW,
-    title: "11.2 Memory items y avisos sonoros",
+    title: "11.2 Memory items and aural alerts",
     subtitle: "Management of Abnormal Operations · Memory Items",
     leftPct: 45,
     leftTitle: "AUDIO INDICATORS (DSC-31-10)",
@@ -89,7 +89,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.3: Detection and ECAM sequence",
     eyebrow: EYEBROW,
-    title: "11.3 Detección del fallo",
+    title: "11.3 Failure detection",
     subtitle: "Management of Abnormal Operations · Detection",
     leftPct: 45,
     leftTitle: "ECAM SEQUENCE (DSC-31-25-10 · DSC-31-10)",
@@ -148,7 +148,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.5: When to stop ECAM and flight phase inhibition",
     eyebrow: EYEBROW,
-    title: "11.5 Parar el ECAM e inhibición por fases",
+    title: "11.5 Stopping ECAM and flight phase inhibition",
     subtitle: "Management of Abnormal Operations · Stop ECAM",
     leftPct: 45,
     leftTitle: "FLIGHT PHASE INHIBITION (DSC-31-15)",
@@ -178,7 +178,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.6: System display and ECAM controls",
     eyebrow: EYEBROW,
-    title: "11.6 Páginas de sistema (SD)",
+    title: "11.6 System display (SD) pages",
     subtitle: "Management of Abnormal Operations · System Display",
     leftPct: 45,
     leftTitle: "ECAM CONTROLS (DSC-31-30 · DSC-31-25-10)",
@@ -207,7 +207,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.7: Actions confirmed by both pilots, RCL and EMER CANC",
     eyebrow: EYEBROW,
-    title: "11.7 Acciones confirmadas por los dos pilotos",
+    title: "11.7 Actions confirmed by both pilots",
     subtitle: "Management of Abnormal Operations · Crosscheck",
     leftPct: 45,
     leftTitle: "RCL · EMER CANC (DSC-31-30)",
@@ -240,7 +240,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.8: PROC APPLY and OEB reminder",
     eyebrow: EYEBROW,
-    title: "11.8 PROC … APPLY y OEB en el ECAM",
+    title: "11.8 PROC … APPLY and OEB in the ECAM",
     subtitle: "Management of Abnormal Operations · ECAM / OEB Actions",
     leftPct: 45,
     leftTitle: "OEB REMINDER (DSC-31-27)",
@@ -271,11 +271,11 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.8b: Video - ECAM and OEB handling",
     eyebrow: EYEBROW,
-    title: "11.8b Vídeo: gestión del ECAM y de los OEB",
+    title: "11.8b Video: ECAM and OEB handling",
     subtitle: "Management of Abnormal Operations · Handling of ECAM/QRH/OEB",
     leftPct: 45,
     leftTitle: "HANDLING OF ECAM/QRH/OEB (FCTM AOP-30-30)",
-    rightTitle: "VÍDEO · ECAM / OEB",
+    rightTitle: "VIDEO · ECAM / OEB",
     video: {
       youtubeId: "8aFtIpZGKFA",
       title: "A320 Abnormal Procedures: how to manage ECAM / OEB within an ECAM procedure",
@@ -303,7 +303,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.9: STATUS page",
     eyebrow: EYEBROW,
-    title: "11.9 Página STATUS",
+    title: "11.9 STATUS page",
     subtitle: "Management of Abnormal Operations · Status Page",
     leftPct: 45,
     leftTitle: "STATUS PAGE (DSC-31-20)",
@@ -331,7 +331,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.10: Reading the STATUS page",
     eyebrow: EYEBROW,
-    title: "11.10 Leer la STATUS completa",
+    title: "11.10 Reading the full STATUS",
     subtitle: "Management of Abnormal Operations · Status … Read",
     leftPct: 45,
     leftTitle: "STATUS PAGE (DSC-31-20 · EFB-LDG-50)",
@@ -360,7 +360,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.11: QRH procedures",
     eyebrow: EYEBROW,
-    title: "11.11 Procedimientos QRH",
+    title: "11.11 QRH procedures",
     subtitle: "Management of Abnormal Operations · QRH Procedures",
     leftPct: 45,
     leftTitle: "ECAM OPERATING MODES (DSC-31-10)",
@@ -385,7 +385,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.12: ECAM, QRH and OEB actions completed",
     eyebrow: EYEBROW,
-    title: "11.12 Acciones completadas: evaluar y decidir",
+    title: "11.12 Actions completed: assess and decide",
     subtitle: "Management of Abnormal Operations · Actions Completed",
     leftPct: 40,
     leftTitle: "IN-FLIGHT PERFORMANCE ASSESSMENT (EFB-LDG-50)",
@@ -411,7 +411,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.13: Descent preparation after a failure",
     eyebrow: EYEBROW,
-    title: "11.13 Preparación del descenso tras una avería",
+    title: "11.13 Descent preparation after a failure",
     subtitle: "Management of Abnormal Operations · Descent Preparation",
     leftPct: 45,
     leftTitle: "LANDING PERFORMANCE FOLLOWING IN-FLIGHT FAILURE (EFB-LDG)",
@@ -443,7 +443,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.14: Summary situation assessment",
     eyebrow: EYEBROW,
-    title: "11.14 Summary: evaluación de la situación",
+    title: "11.14 Summary: situation assessment",
     subtitle: "Use of Summary · Situation Assessment",
     leftPct: 40,
     leftTitle: "QRH SUMMARIES (DSC-31-15)",
@@ -470,7 +470,7 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-11.15: Summary approach",
     eyebrow: EYEBROW,
-    title: "11.15 Summary: preparación y aproximación",
+    title: "11.15 Summary: preparation and approach",
     subtitle: "Use of Summary · Approach",
     leftPct: 40,
     leftTitle: "APPROACH PREPARATION · ARRIVAL BRIEFING",
@@ -498,13 +498,13 @@ const SOP_11_BASE_SLIDES: MccSlideSpec[] = [
 
 /** Vídeo largo de gestión de anormales (30-nov-2026, a petición del HT). Público; el HT revisa su contenido. */
 const SOP_11_SLIDES = insertVideoSlides(SOP_11_BASE_SLIDES, [
-  { after: "11.8", suffix: "c", title: "Vídeo: gestión de anormales con el ECAM (versión larga)", video: { youtubeId: "1YhNBeTBr5U", title: "A320 Type Rating course: ECAM Handling, Abnormal SOP", channel: "JETLINE Training", durationSeconds: 1049 } },
+  { after: "11.8", suffix: "c", title: "Video: abnormal management with the ECAM (long version)", video: { youtubeId: "1YhNBeTBr5U", title: "A320 Type Rating course: ECAM Handling, Abnormal SOP", channel: "JETLINE Training", durationSeconds: 1049 } },
 ]);
 
 export const MCC_SOP_11: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000111",
   course_id: MCC_COURSE_ID,
-  title: "SOP-11. Gestión de situaciones anormales: ECAM, OEB, QRH y uso del Summary",
+  title: "SOP-11. Management of abnormal operations: ECAM, OEB, QRH and use of the Summary",
   slug: "sop-11-gestion-anormales-ecam-qrh",
   sequence_order: 14,
   lesson_order: 14,

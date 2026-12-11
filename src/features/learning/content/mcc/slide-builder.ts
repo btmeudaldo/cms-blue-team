@@ -8,6 +8,8 @@
  * (`node scripts/seed_mcc_course.mjs`) puedan cargar estos módulos sin compilar.
  */
 import { estimateSlideSeconds } from "../../domain/lesson-progress.ts";
+import { mccNarrationUrl, mccSlideId } from "./narration.ts";
+import { MCC_NARRATION } from "./narration-manifest.ts";
 
 export interface MccCard {
   heading: string;
@@ -164,7 +166,7 @@ export function renderVideo(video: MccVideo): string {
               <iframe src="${youtubeEmbedUrl(video)}" title="${escapeAttr(video.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full" style="border: 0; width: 100%; height: 100%;"></iframe>
             </div>
             <div class="w-full flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-              <p class="text-[11px] text-[#6A7686] dark:text-slate-400 my-0" data-glossary-skip="true">Vídeo: ${escapeAttr(video.channel)} (YouTube)</p>
+              <p class="text-[11px] text-[#6A7686] dark:text-slate-400 my-0" data-glossary-skip="true">Video: ${escapeAttr(video.channel)} (YouTube)</p>
               <span data-video-actions-slot="true"></span>
             </div>
           </div>`;
@@ -191,10 +193,16 @@ function renderRightBody(spec: MccSlideSpec): string {
 export function buildMccSlide(spec: MccSlideSpec): string {
   const leftPct = clampLeftPct(spec.leftPct);
   const rightPct = 100 - leftPct;
+  // Narración en inglés (narration.ts): solo diapositivas sin vídeo con audio generado.
+  const slideId = mccSlideId(spec.comment);
+  const narrationUrl = spec.video ? null : mccNarrationUrl(slideId);
+  const narrationAttrs = narrationUrl && slideId
+    ? ` data-narration="${narrationUrl}" data-narration-seconds="${MCC_NARRATION[slideId].seconds}"`
+    : "";
 
   // La fuente no se muestra al alumno: queda como comentario HTML para trazabilidad y revisión.
   return `<!-- ${spec.comment} | ${spec.sourceRef} -->
-<div class="lesson-slide-container h-full flex flex-col justify-start text-slate-800 dark:text-slate-100">
+<div class="lesson-slide-container h-full flex flex-col justify-start text-slate-800 dark:text-slate-100"${narrationAttrs}>
   <div class="border-b border-[#DCE4EE] dark:border-slate-800 pb-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1 shrink-0">
     <div>
       <div class="text-[10px] font-bold text-[#2361A8] dark:text-sky-400 uppercase tracking-wider">${spec.eyebrow}</div>
@@ -233,7 +241,7 @@ export interface MccVideoInsert {
   after: string;
   /** Letra de la diapositiva intercalada: "b", "c"… */
   suffix: string;
-  /** Título en español, sin número (p. ej. "Vídeo: fallo de motor tras V1"). */
+  /** Título sin número (p. ej. "Video: engine failure after V1"); en inglés en los bloques ya traducidos (CRM). */
   title: string;
   video: MccVideo;
 }
@@ -265,7 +273,7 @@ export function insertVideoSlides(slides: MccSlideSpec[], inserts: MccVideoInser
       subtitle: anchor.subtitle,
       leftPct: anchor.leftPct,
       leftTitle: anchor.leftTitle,
-      rightTitle: `VÍDEO · ${insert.video.title.toUpperCase()}`.slice(0, 70),
+      rightTitle: `VIDEO · ${insert.video.title.toUpperCase()}`.slice(0, 70),
       video: insert.video,
       sourceRef: `${anchor.sourceRef} · Video: ${insert.video.channel} (YouTube ${insert.video.youtubeId})`,
       cards: anchor.cards,
@@ -309,12 +317,12 @@ export function mccMinSeconds(slideCount: number, videoSeconds = 0): number {
 }
 
 export const MCC_MODULES = {
-  INTRO: "Módulo 0 · Introducción a la filosofía Airbus",
-  NORMAL_SOP: "Módulo 1 · Procedimientos Estándar y Normales",
-  ABNORMAL_SOP: "Módulo 2 · Situaciones Anormales y Emergencias",
-  SYSTEMS: "Módulo 3 · Sistemas del Avión y FMS",
-  VAAF: "Módulo 4 · Ala en Flecha, Performance y UPRT",
-  CRM: "Módulo 5 · CRM y Factores Humanos",
+  INTRO: "Module 0 · Introduction to the Airbus Philosophy",
+  NORMAL_SOP: "Module 1 · Standard and Normal Procedures",
+  ABNORMAL_SOP: "Module 2 · Abnormal and Emergency Procedures",
+  SYSTEMS: "Module 3 · Aircraft Systems and FMS",
+  VAAF: "Module 4 · Swept Wing, Performance and UPRT",
+  CRM: "Module 5 · CRM and Human Factors",
 } as const;
 
 /** Lección del curso MCC tal como la consumen mock-store y el script de siembra. */

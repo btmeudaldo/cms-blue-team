@@ -37,7 +37,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.1: Approach types",
     eyebrow: EYEBROW,
-    title: "7.1 Tipos de aproximación del A320",
+    title: "7.1 A320 approach types",
     subtitle: "Approach General · Introduction",
     leftPct: 45,
     leftTitle: "APPROACH TYPES (PRO-NOR-SOP-18-A)",
@@ -64,7 +64,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.2: Guidance modes per approach type",
     eyebrow: EYEBROW,
-    title: "7.2 Modo de guiado según el tipo de aproximación",
+    title: "7.2 Guidance mode per approach type",
     subtitle: "Approach General · Cross-Reference Table",
     leftPct: 50,
     leftTitle: "GUIDANCE MODES PER APPROACH TYPE",
@@ -93,7 +93,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.3: Flying reference and approach speed technique",
     eyebrow: EYEBROW,
-    title: "7.3 Referencia de vuelo y técnica de velocidad",
+    title: "7.3 Flying reference and approach speed technique",
     subtitle: "Approach General · Flying Reference",
     leftPct: 50,
     leftTitle: "FLYING REFERENCE · SPEED TECHNIQUE",
@@ -124,7 +124,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.4: Approach using FPA guidance",
     eyebrow: EYEBROW,
-    title: "7.4 Aproximación con guiado FPA",
+    title: "7.4 Approach using FPA guidance",
     subtitle: "Approach using FPA Guidance · General",
     leftPct: 50,
     leftTitle: "APPROACH USING FPA GUIDANCE",
@@ -150,7 +150,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.5: Stabilization criteria and discontinued approach",
     eyebrow: EYEBROW,
-    title: "7.5 Criterios de estabilización y aproximación interrumpida",
+    title: "7.5 Stabilization criteria and discontinued approach",
     subtitle: "Approach General · Stabilization Criteria",
     leftPct: 55,
     leftTitle: "STABILIZATION CRITERIA",
@@ -199,7 +199,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.6: Initial approach",
     eyebrow: EYEBROW,
-    title: "7.6 Initial approach: secuenciado del F-PLN y fase de aproximación",
+    title: "7.6 Initial approach: F-PLN sequencing and approach phase",
     subtitle: "Initial Approach · F-PLN Sequencing / Phase",
     leftPct: 50,
     leftTitle: "INITIAL APPROACH (PRO-NOR-SOP-18-B)",
@@ -227,7 +227,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.7: Flight path and speed brakes",
     eyebrow: EYEBROW,
-    title: "7.7 Velocidad, trayectoria y uso de speedbrakes",
+    title: "7.7 Speed, flight path and use of speedbrakes",
     subtitle: "Initial Approach · Speed / Flight Path / Speed Brakes",
     leftPct: 55,
     leftTitle: "SPEED · FLIGHT PATH · SPEED BRAKES (PF)",
@@ -264,7 +264,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.8: Decelerated approach pattern",
     eyebrow: EYEBROW,
-    title: "7.8 Aproximación decelerada: velocidades y flaps",
+    title: "7.8 Decelerated approach: speeds and flaps",
     subtitle: "Aircraft Configuration · Pattern (Decelerated)",
     leftPct: 50,
     leftTitle: "PATTERN (DECELERATED) — NOTES",
@@ -290,7 +290,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.9: Navigation accuracy in approach",
     eyebrow: EYEBROW,
-    title: "7.9 Precisión de navegación en la aproximación",
+    title: "7.9 Navigation accuracy in approach",
     subtitle: "Initial Approach · NAV Accuracy",
     leftPct: 45,
     leftTitle: "NAV ACCURACY ……… MONITOR (PM)",
@@ -318,7 +318,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.10: Flaps 1 at green dot",
     eyebrow: EYEBROW,
-    title: "7.10 Configuración: flaps 1 en green dot",
+    title: "7.10 Configuration: flaps 1 at green dot",
     subtitle: "Aircraft Configuration · At Green Dot Speed",
     leftPct: 50,
     leftTitle: "AT GREEN DOT SPEED",
@@ -346,7 +346,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.11: Flaps 2 and landing gear down",
     eyebrow: EYEBROW,
-    title: "7.11 Configuración: flaps 2 y tren abajo",
+    title: "7.11 Configuration: flaps 2 and landing gear down",
     subtitle: "Aircraft Configuration · Flaps 2 / L/G Down",
     leftPct: 50,
     leftTitle: "AT 2 000 FT AGL MINIMUM · WHEN FLAPS ARE AT 2",
@@ -376,7 +376,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.12: Landing gear down, flaps 3 and flaps full",
     eyebrow: EYEBROW,
-    title: "7.12 Tren abajo: flaps 3 y flaps full",
+    title: "7.12 Gear down: flaps 3 and flaps full",
     subtitle: "Aircraft Configuration · When Landing Gear is Down",
     leftPct: 50,
     leftTitle: "WHEN LANDING GEAR IS DOWN",
@@ -407,7 +407,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.13: Flight parameters monitoring",
     eyebrow: EYEBROW,
-    title: "7.13 Vigilancia de parámetros en la aproximación final",
+    title: "7.13 Flight parameters monitoring in final approach",
     subtitle: "Approach · Flight Parameters",
     leftPct: 48,
     leftTitle: "FLIGHT PARAMETERS ……… MONITOR (PM)",
@@ -442,7 +442,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.14: Intermediate approach 2D — lateral guidance",
     eyebrow: EYEBROW,
-    title: "7.14 Aproximación 2D: guiado lateral",
+    title: "7.14 2D approach: lateral guidance",
     subtitle: "Approach using FPA Guidance · Intermediate",
     leftPct: 50,
     leftTitle: "LATERAL GUIDANCE MODE ……… SET FOR APPROACH (PF)",
@@ -469,7 +469,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.15: Final approach 2D — FPA engagement",
     eyebrow: EYEBROW,
-    title: "7.15 Aproximación 2D: enganche del FPA en el FDP",
+    title: "7.15 2D approach: FPA engagement at the FDP",
     subtitle: "Approach using FPA Guidance · Final 1/2",
     leftPct: 45,
     leftTitle: "AT 0.3 NM FROM THE FDP · AT THE FDP",
@@ -498,7 +498,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.16: FPA approach preparation",
     eyebrow: EYEBROW,
-    title: "7.16 Preparación de una aproximación FPA",
+    title: "7.16 FPA approach preparation",
     subtitle: "Approach using FPA Guidance · Descent Preparation",
     leftPct: 50,
     leftTitle: "DESCENT PREPARATION · DESCENT (PF-PM)",
@@ -529,7 +529,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.17: Final approach 2D — at minimum and degraded navigation",
     eyebrow: EYEBROW,
-    title: "7.17 Aproximación 2D: en el mínimo y navegación degradada",
+    title: "7.17 2D approach: at minimum and degraded navigation",
     subtitle: "Approach using FPA Guidance · Final 2/2",
     leftPct: 52,
     leftTitle: "AT ENTERED MINIMUM · DEGRADED NAVIGATION",
@@ -559,7 +559,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.18: Autopilot minimum use height",
     eyebrow: EYEBROW,
-    title: "7.18 Altura mínima de uso del piloto automático",
+    title: "7.18 Autopilot minimum use height",
     subtitle: "LIM-AFS-10 · Autopilot Function",
     leftPct: 52,
     leftTitle: "THE AUTOPILOT CAN BE USED WITH THE FOLLOWING MINIMUM VALUES",
@@ -588,7 +588,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.19: ILS approach preparation",
     eyebrow: EYEBROW,
-    title: "7.19 ILS: mínimos y briefing",
+    title: "7.19 ILS: minima and briefing",
     subtitle: "Approach using LOC G/S Guidance · Descent Preparation",
     leftPct: 50,
     leftTitle: "DESCENT PREPARATION (LOC G/S)",
@@ -613,7 +613,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.20: ILS interception",
     eyebrow: EYEBROW,
-    title: "7.20 ILS: armado de APPR y captura",
+    title: "7.20 ILS: APPR arming and capture",
     subtitle: "Approach using LOC G/S Guidance · Initial/Intermediate",
     leftPct: 52,
     leftTitle: "APPR pb ON FCU ……… PRESS (PF)",
@@ -642,7 +642,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.21: Glide interception from above",
     eyebrow: EYEBROW,
-    title: "7.21 ILS: interceptación del glide desde arriba",
+    title: "7.21 ILS: glide interception from above",
     subtitle: "Approach using LOC G/S Guidance · Glide Interception from Above",
     leftPct: 52,
     leftTitle: "GLIDE INTERCEPTION FROM ABOVE",
@@ -670,7 +670,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.22: ILS final approach",
     eyebrow: EYEBROW,
-    title: "7.22 ILS: aproximación final y mínimos",
+    title: "7.22 ILS: final approach and minima",
     subtitle: "Approach using LOC G/S Guidance · Final Approach",
     leftPct: 50,
     leftTitle: "FINAL APPROACH (LOC G/S)",
@@ -702,7 +702,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.23: FINAL APP preparation",
     eyebrow: EYEBROW,
-    title: "7.23 FINAL APP: preparación",
+    title: "7.23 FINAL APP: preparation",
     subtitle: "Approach using FINAL APP Guidance · Descent Preparation",
     leftPct: 52,
     leftTitle: "DESCENT PREPARATION (FINAL APP)",
@@ -732,7 +732,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.24: FINAL APP engagement",
     eyebrow: EYEBROW,
-    title: "7.24 FINAL APP: descenso, armado y enganche",
+    title: "7.24 FINAL APP: descent, arming and engagement",
     subtitle: "Approach using FINAL APP Guidance · Final 1/2",
     leftPct: 50,
     leftTitle: "DESCENT · APPR pb · FINAL",
@@ -762,7 +762,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.25: FINAL APP at minimum",
     eyebrow: EYEBROW,
-    title: "7.25 FINAL APP: en el mínimo",
+    title: "7.25 FINAL APP: at minimum",
     subtitle: "Approach using FINAL APP Guidance · Final 2/2",
     leftPct: 50,
     leftTitle: "AT ENTERED MINIMUM (FINAL APP)",
@@ -788,7 +788,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-07.26: FINAL APP monitoring and degraded navigation",
     eyebrow: EYEBROW,
-    title: "7.26 FINAL APP: vigilancia y navegación degradada",
+    title: "7.26 FINAL APP: monitoring and degraded navigation",
     subtitle: "Approach using FINAL APP Guidance · Monitoring",
     leftPct: 48,
     leftTitle: "FLIGHT PARAMETERS ……… MONITOR (PM)",
@@ -827,7 +827,7 @@ const SOP_07_SLIDES: MccSlideSpec[] = [
 export const MCC_SOP_07: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000107",
   course_id: MCC_COURSE_ID,
-  title: "SOP-07. Aproximación 2D y 3D: ILS, FINAL APP y guiado FPA",
+  title: "SOP-07. 2D and 3D approaches: ILS, FINAL APP and FPA guidance",
   slug: "sop-07-aproximacion-2d-3d",
   sequence_order: 10,
   lesson_order: 10,

@@ -1,4 +1,14 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import {
+  isVideoSlideHtml,
+  mccNarrationText,
+  mccNarrationUrl,
+  mccSlideId,
+  readSlideNarration,
+  speakableText,
+} from "./mcc/narration";
+import { MCC_NARRATION } from "./mcc/narration-manifest";
 
 import { MCC_CRM_LESSONS, MCC_LESSONS, MCC_PDP_LESSONS, clampLeftPct } from "./mcc-course-data";
 import {
@@ -169,11 +179,11 @@ describe("MCC video embeds", () => {
     expect(html).toContain('referrerpolicy="strict-origin-when-cross-origin"');
     expect(html).toContain('data-video-seconds="245"');
     expect(html).toContain('title="Briefing &quot;demo&quot;"');
-    expect(html).toContain('data-glossary-skip="true">Vídeo: Canal de prueba (YouTube)</p>');
+    expect(html).toContain('data-glossary-skip="true">Video: Canal de prueba (YouTube)</p>');
     expect(html).not.toContain("<img ");
 
     const escaped = buildMccSlide({ ...spec, video: { ...video, channel: "A&B <Channel>" } });
-    expect(escaped).toContain("Vídeo: A&amp;B &lt;Channel> (YouTube)");
+    expect(escaped).toContain("Video: A&amp;B &lt;Channel> (YouTube)");
   });
 
   it("survives the lesson HTML sanitizer", () => {
@@ -185,9 +195,7 @@ describe("MCC video embeds", () => {
   it("embeds the proposed videos (pending HT approval) in their lessons, privacy-enhanced", () => {
     const expected: [string, string][] = [
       [MCC_INT_02.content_html, "DquDO2RRyoo"],
-      [MCC_INT_02.content_html, "DOSPGHPrqao"],
       [MCC_INT_02.content_html, "csprlxip1WE"],
-      [MCC_INT_02.content_html, "ZNT3MlZmZdY"],
       [MCC_INT_02.content_html, "pNL1h9BRTVk"],
       [MCC_INT_02.content_html, "Q9RNqbDEb0A"],
       // Anormales (30-nov-2026)
@@ -809,8 +817,8 @@ const SIS_CASES: {
   { code: "SIS-12", lesson: MCC_SIS_12, count: SIS_12_SLIDE_COUNT, img: /fcom_a320_(sis5_[a-z_]+\.webp\?v=\d+|ewd_cfm\.webp)$/, check: (h) => {
       // Criterio 4-dic: ADF/BFO e ISIS son opcionales relevantes (los lleva el simulador) y van marcados.
       expect(h).not.toMatch(/\bGLS\b|\bMLS\b|RMP3/i);
-      expect(h).toMatch(/ADF key · BFO key \(opcional, si está instalado/);
-      expect(h).toMatch(/12\.8 ISIS[\s\S]*opcional, si está instalado/);
+      expect(h).toMatch(/ADF key · BFO key \(optional, if installed/);
+      expect(h).toMatch(/12\.8 ISIS[\s\S]*optional, if installed/);
     } },
   {
     code: "SIS-13",
@@ -820,8 +828,8 @@ const SIS_CASES: {
     check: (h) => {
       // Criterio 4-dic: ADF y BARO/RADIO se incluyen marcados como opcionales.
       expect(h).not.toMatch(/third MCDU|\bGLS\b|\bMLS\b|\bQFE\b|Honeywell|release/i);
-      expect(h).toMatch(/ADF \(opcional, si está instalado/);
-      expect(h).toMatch(/BARO\/RADIO opcional, si está instalado/);
+      expect(h).toMatch(/ADF \(optional, if installed/);
+      expect(h).toMatch(/BARO\/RADIO optional, if installed/);
     },
   },
 ];
@@ -1199,5 +1207,84 @@ describe("CRM block", () => {
       expect(htmlNoUrls, lesson.slug).not.toMatch(/\b(?:iberia|vueling|ibs|united airlines|eastern(?! (?:standard|daylight|cultures))|colgan|continental|comair|us airways|delta|spanair|psa|air france|pan am|klm|cathay|asiana|kalitta|avianca|korean air|air florida|american international|hl7742|n814ck|ec-[a-z]{3}|g-[a-z]{4}|n\d{2,3}[a-z0-9]{1,3})\b/i);
       expect(htmlNoUrls.replace(/<!--[\s\S]*?-->/g, ""), lesson.slug).not.toMatch(/Application to Training|CRM trainer should|trainer \/ checker/i);
     }
+  });
+});
+
+describe("MCC visible text in English (translated blocks)", () => {
+  // Decisión 11-dic: todo el texto visible en inglés salvo el glosario, bloque a bloque (CRM, INT…).
+  // Detecta acentos, ¿¡ y palabras españolas frecuentes.
+  const SPANISH = /[áéíóúñÁÉÍÓÚÑ¿¡]|\b(?:de|del|la|las|los|el|y|en|con|para|por|una|qué|cómo|Vídeo|VÍDEO|Caso)\b/;
+  // Todo el curso traducido (11-dic): CRM, INT, SOP, SIS y VAAF.
+  const TRANSLATED = MCC_LESSONS;
+
+  it("covers every MCC block", () => {
+    expect(new Set(TRANSLATED.map((l) => l.slug.split("-")[0]))).toEqual(new Set(["int", "sop", "sis", "vaaf", "crm"]));
+  });
+
+  it("keeps the visible slide body in English (outside the glossary)", () => {
+    // En el cuerpo hay inglés literal con «de-plane», «en route»…: aquí solo palabras inequívocamente españolas.
+    const SPANISH_BODY = /[áéíóúñÁÉÍÓÚÑ¿¡]|\b(?:del|los|las|una|para|que|con|por|sin|Vídeo|VÍDEO)\b/;
+    for (const lesson of TRANSLATED) {
+      for (const slide of lesson.content_html.split("<!-- pagebreak -->")) {
+        const body = slide.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]*data-glossary[^>]*>/g, "");
+        for (const m of body.matchAll(/>([^<>]+)</g)) {
+          const text = m[1].trim();
+          if (text) expect(text, lesson.slug).not.toMatch(SPANISH_BODY);
+        }
+      }
+    }
+  });
+
+  it("keeps lesson titles, module and course row in English", () => {
+    for (const lesson of TRANSLATED) {
+      expect(lesson.title, lesson.slug).not.toMatch(SPANISH);
+      expect(lesson.module_title ?? "", lesson.slug).not.toMatch(SPANISH);
+    }
+  });
+
+  it("keeps every slide title and video credit in English", () => {
+    for (const lesson of TRANSLATED) {
+      for (const m of lesson.content_html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)) {
+        expect(m[1].trim(), lesson.slug).not.toMatch(SPANISH);
+      }
+      expect(lesson.content_html, lesson.slug).not.toContain(">Vídeo: ");
+    }
+  });
+});
+
+describe("MCC narration", () => {
+  const slides = MCC_LESSONS.flatMap((lesson) => lesson.content_html.split("<!-- pagebreak -->"));
+  const byId = new Map(slides.map((slide) => [mccSlideId(slide), slide]));
+
+  it("keeps every generated audio in sync with its slide text (regenerate with scripts/generate_mcc_narration.mjs)", () => {
+    for (const [id, entry] of Object.entries(MCC_NARRATION)) {
+      const slide = byId.get(id);
+      expect(slide, `${id} no existe`).toBeDefined();
+      const text = mccNarrationText(slide!);
+      expect(createHash("sha256").update(text, "utf8").digest("hex"), `${id}: el texto cambió; regenera su audio`).toBe(entry.sha256);
+      expect(entry.seconds).toBeGreaterThan(5);
+    }
+  });
+
+  it("links the audio only on narrated text slides, never on video slides", () => {
+    for (const slide of slides) {
+      const id = mccSlideId(slide);
+      const narration = readSlideNarration(slide);
+      if (id && MCC_NARRATION[id] && !isVideoSlideHtml(slide)) {
+        expect(narration?.url, id!).toBe(mccNarrationUrl(id));
+        expect(narration?.seconds, id!).toBe(MCC_NARRATION[id].seconds);
+      } else {
+        expect(narration, String(id)).toBeNull();
+      }
+    }
+  });
+
+  it("reads the English body, not the Spanish title, and cleans editorial marks", () => {
+    const slide = byId.get("CRM-01.2")!;
+    const text = mccNarrationText(slide);
+    expect(text).toContain("The introduction of cockpit voice recorders");
+    expect(text).not.toContain("Origen y evolución");
+    expect(text).not.toContain("[...]");
+    expect(speakableText("Climb to 5000ft at 250 kts, e.g. [the operator]")).toBe("Climb to 5000 feet at 250 knots, for example the operator");
   });
 });

@@ -24,7 +24,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-01.1: Crew resource management and human factors",
     eyebrow: EYEBROW,
-    title: "1.1 CRM y factores humanos",
+    title: "1.1 Crew resource management and human factors",
     subtitle: "CAP 737 · Introduction to CRM and TEM",
     leftPct: 50,
     leftTitle: "CREW RESOURCE MANAGEMENT AND HUMAN FACTORS",
@@ -67,7 +67,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-01.2: Emergence and development of CRM",
     eyebrow: EYEBROW,
-    title: "1.2 Origen y evolución del CRM",
+    title: "1.2 Emergence and development of CRM",
     subtitle: "CAP 737 · Emergence and development of CRM",
     leftPct: 46,
     leftTitle: "EMERGENCE OF CRM",
@@ -106,7 +106,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-01.3: Case study - Portland, 28 December 1978 (NTSB AAR-79-07)",
     eyebrow: EYEBROW,
-    title: "1.3 Caso: Portland, 28 de diciembre de 1978",
+    title: "1.3 Case study: Portland, 28 December 1978",
     subtitle: "NTSB · Aircraft Accident Report AAR-79-07",
     leftPct: 50,
     leftTitle: "DC-8 · FUEL EXHAUSTION · PORTLAND, OREGON",
@@ -149,7 +149,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-01.4: Threat and error management",
     eyebrow: EYEBROW,
-    title: "1.4 Gestión de amenazas y errores (TEM)",
+    title: "1.4 Threat and error management (TEM)",
     subtitle: "CAP 737 · Threat and error management",
     leftPct: 50,
     leftTitle: "THREAT AND ERROR MANAGEMENT",
@@ -187,7 +187,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-01.5: Model of flight crew error management",
     eyebrow: EYEBROW,
-    title: "1.5 Modelo de gestión de errores de la tripulación",
+    title: "1.5 Model of flight crew error management",
     subtitle: "CAP 737 · Figure 1 (Helmreich et al, 1999a)",
     leftPct: 58,
     leftTitle: "MODEL OF FLIGHT CREW ERROR MANAGEMENT",
@@ -216,7 +216,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-01.6: Avoid, trap, mitigate",
     eyebrow: EYEBROW,
-    title: "1.6 Evitar, atrapar y mitigar",
+    title: "1.6 Avoid, trap, mitigate",
     subtitle: "CAP 737 · Figure 2 (Helmreich et al, 1999b)",
     leftPct: 52,
     leftTitle: "AVOID, TRAP, MITIGATE",
@@ -245,7 +245,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-01.7: Pilot competencies",
     eyebrow: EYEBROW,
-    title: "1.7 Las competencias del piloto",
+    title: "1.7 Pilot competencies",
     subtitle: "CAP 737 · Table 1 · EASA 100 KSA",
     leftPct: 56,
     leftTitle: "COMPETENCIES MAPPED ONTO CAP 737 CHAPTERS (TABLE 1)",
@@ -299,7 +299,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-01.8: Resilience and the human factors of upsets (EASA 100 KSA)",
     eyebrow: EYEBROW,
-    title: "1.8 TEM, UPRT y resiliencia en el 100 KSA",
+    title: "1.8 TEM, UPRT and resilience in the 100 KSA",
     subtitle: "EASA Part-FCL · Subject 100 KSA",
     leftPct: 50,
     leftTitle: "100 03 00 00 ADDITIONAL TEM RELATED LEARNING OBJECTIVES",
@@ -335,7 +335,7 @@ const CRM_01_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-01.9: Structure of the human factors knowledge",
     eyebrow: EYEBROW,
-    title: "1.9 El individuo y la tripulación: mapa del bloque CRM",
+    title: "1.9 The individual and the crew: CRM block map",
     subtitle: "CAP 737 · Section A - Human Factors Knowledge and Application",
     leftPct: 50,
     leftTitle: "SECTION A",
@@ -386,13 +386,13 @@ const CRM_01_VIDEOS: MccVideoInsert[] = [
   {
     after: "1.3",
     suffix: "b",
-    title: "Vídeo: Portland, 1978",
+    title: "Video: Portland, 1978",
     video: { youtubeId: "Dork7AAHLyU", title: "Plane loses power in all 4 engines over Portland", channel: "Smithsonian Channel Aviation Nation", durationSeconds: 245 },
   },
   {
     after: "1.4",
     suffix: "b",
-    title: "Vídeo: gestión de amenazas y errores",
+    title: "Video: threat and error management",
     video: { youtubeId: "bJ1XTsOhXgM", title: "Enhancing pilot skills - Threat and error management", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 1257 },
   },
 ];
@@ -401,7 +401,7 @@ const CRM_01_SLIDES = insertVideoSlides(CRM_01_BASE_SLIDES, CRM_01_VIDEOS);
 
 export const MCC_CRM_01: MccLesson = {  id: "a3200000-0000-0000-0000-000000000501",
   course_id: MCC_COURSE_ID,
-  title: "CRM-01. Introducción: factores humanos, CRM, TEM y competencias",
+  title: "CRM-01. Introduction: human factors, CRM, TEM and competencies",
   slug: "crm-01-introduccion-hf-crm-tem",
   sequence_order: 37,
   lesson_order: 37,

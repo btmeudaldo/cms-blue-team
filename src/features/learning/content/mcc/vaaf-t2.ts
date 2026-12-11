@@ -38,7 +38,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.1: Declared distances and RTOW",
     eyebrow: EYEBROW,
-    title: "2.1 Distancias declaradas y peso máximo de despegue (RTOW)",
+    title: "2.1 Declared distances and maximum takeoff weight (RTOW)",
     subtitle: "Performance Manual · Section 2 Take-off",
     leftPct: 52,
     leftTitle: "DEFINITIONS · RTOW",
@@ -69,7 +69,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.2: Take-off regulation",
     eyebrow: EYEBROW,
-    title: "2.2 Requisitos del cálculo de despegue",
+    title: "2.2 Takeoff regulation",
     subtitle: "Performance Manual · Section 2 · CAT.POL.A.205",
     leftPct: 55,
     leftTitle: "REGULATION (CAT.POL.A.205)",
@@ -99,7 +99,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.3: Take-off obstacle clearance",
     eyebrow: EYEBROW,
-    title: "2.3 Franqueamiento de obstáculos en el despegue",
+    title: "2.3 Takeoff obstacle clearance",
     subtitle: "Performance Manual · Section 2 Take-off · CAT.POL.A.210",
     leftPct: 52,
     leftTitle: "OBSTACLE CLEARANCE (CAT.POL.A.210)",
@@ -132,7 +132,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.4: Take-off speeds optimization and V2 limited by VMU/VMCA",
     eyebrow: EYEBROW,
-    title: "2.4 Optimización de velocidades y V2 mínima (VMU/VMCA)",
+    title: "2.4 Speed optimization and minimum V2 (VMU/VMCA)",
     subtitle: "Performance Manual · Section 2 Take-off · Take-off Charts",
     leftPct: 55,
     leftTitle: "TAKE-OFF SPEEDS",
@@ -161,7 +161,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.5: Flexible temperature determination",
     eyebrow: EYEBROW,
-    title: "2.5 Temperatura flexible: método y prohibiciones",
+    title: "2.5 Flexible temperature: method and prohibitions",
     subtitle: "Performance Manual · Section 2 Take-off · Flexible Temperature Determination",
     leftPct: 56,
     leftTitle: "FLEXIBLE TEMPERATURE DETERMINATION",
@@ -195,7 +195,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.6: Corrections for different take-off conditions",
     eyebrow: EYEBROW,
-    title: "2.6 Correcciones: QNH, purgas, CG y peso",
+    title: "2.6 Corrections: QNH, bleeds, CG and weight",
     subtitle: "Performance Manual · Section 2 Take-off · Corrections for Different T.O Conditions",
     leftPct: 52,
     leftTitle: "CORRECTIONS FOR DIFFERENT T.O CONDITIONS",
@@ -223,7 +223,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.7: Standard take-off flight path",
     eyebrow: EYEBROW,
-    title: "2.7 Segmentos de la trayectoria de despegue",
+    title: "2.7 Takeoff flight path segments",
     subtitle: "Performance Manual · Section 3 Engine Failure Procedure",
     leftPct: 50,
     leftTitle: "STANDARD TAKE-OFF FLIGHT PATH",
@@ -250,7 +250,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.8: Turns with one engine inoperative",
     eyebrow: EYEBROW,
-    title: "2.8 Virajes con un motor inoperativo",
+    title: "2.8 Turns with one engine inoperative",
     subtitle: "Performance Manual · Section 3 Engine Failure Procedure · CAT.POL.A.210",
     leftPct: 52,
     leftTitle: "BANK ANGLE AND LOSS OF GRADIENT",
@@ -283,7 +283,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.9: Level-off, acceleration altitude and MCT",
     eyebrow: EYEBROW,
-    title: "2.9 Nivelación, altitud de aceleración y MCT",
+    title: "2.9 Level-off, acceleration altitude and MCT",
     subtitle: "Performance Manual · Section 3 Engine Failure Procedure",
     leftPct: 54,
     leftTitle: "ACCELERATION WITH ONE ENGINE INOPERATIVE",
@@ -316,7 +316,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.10: Noise abatement departure procedure",
     eyebrow: EYEBROW,
-    title: "2.10 Procedimientos de atenuación de ruido (NADP)",
+    title: "2.10 Noise abatement departure procedures (NADP)",
     subtitle: "Performance Manual · Section 2 Take-off · FCTM PR-NP-SOP-120 · CAT.OP.MPA.130",
     leftPct: 50,
     leftTitle: "NOISE ABATEMENT DEPARTURE PROCEDURE",
@@ -349,7 +349,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.11: Engine failure during take-off and EOSID",
     eyebrow: EYEBROW,
-    title: "2.11 Fallo de motor en el despegue: EOSID",
+    title: "2.11 Engine failure during takeoff: EOSID",
     subtitle: "Performance Manual · Section 3 Engine Failure Procedure",
     leftPct: 55,
     leftTitle: "FLIGHT PATH IN CASE OF ENGINE FAILURE DURING T.O",
@@ -376,7 +376,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.12: Standard and straight out EOSID",
     eyebrow: EYEBROW,
-    title: "2.12 EOSID estándar y en línea recta",
+    title: "2.12 Standard and straight-out EOSID",
     subtitle: "Performance Manual · Section 3 Engine Failure Procedure",
     leftPct: 55,
     leftTitle: "STANDARD EOSID · STRAIGHT OUT EOSID",
@@ -404,7 +404,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.13: Special EOSID and engine failure after diversion point",
     eyebrow: EYEBROW,
-    title: "2.13 EOSID especial y fallo tras el punto de desvío (EFADP)",
+    title: "2.13 Special EOSID and engine failure after diversion point (EFADP)",
     subtitle: "Performance Manual · Section 3 Engine Failure Procedure",
     leftPct: 55,
     leftTitle: "SPECIAL EOSID · EFADP",
@@ -437,7 +437,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.14: En-route one engine inoperative",
     eyebrow: EYEBROW,
-    title: "2.14 Crucero con un motor inoperativo: drift down",
+    title: "2.14 En-route one engine inoperative: drift down",
     subtitle: "Performance Manual · Section 4 Cruise · CAT.POL.A.215",
     leftPct: 55,
     leftTitle: "ONE ENGINE INOPERATIVE (CAT.POL.A.215)",
@@ -466,7 +466,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.15: Depressurization and emergency profile",
     eyebrow: EYEBROW,
-    title: "2.15 Despresurización: perfil de emergencia y oxígeno",
+    title: "2.15 Depressurization: emergency profile and oxygen",
     subtitle: "Performance Manual · Section 4 Cruise · CAT.IDE.A.235",
     leftPct: 52,
     leftTitle: "DEPRESSURIZATION (CAT.IDE.A.235)",
@@ -497,7 +497,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.16: Landing performance",
     eyebrow: EYEBROW,
-    title: "2.16 Performance de aterrizaje: RLD y distancia en vuelo",
+    title: "2.16 Landing performance: RLD and airborne distance",
     subtitle: "Performance Manual · Section 5 Landing",
     leftPct: 55,
     leftTitle: "LANDING (SECTION 5)",
@@ -532,7 +532,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.17: Landing regulation",
     eyebrow: EYEBROW,
-    title: "2.17 Normativa de aterrizaje: RLD en pista seca, mojada y contaminada",
+    title: "2.17 Landing regulation: RLD on dry, wet and contaminated runways",
     subtitle: "Performance Manual · Section 5 Landing · Regulation",
     leftPct: 55,
     leftTitle: "REGULATION (CAT.POL.A.230 / 235)",
@@ -561,7 +561,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.18: Contaminated runway",
     eyebrow: EYEBROW,
-    title: "2.18 Pista contaminada",
+    title: "2.18 Contaminated runway",
     subtitle: "Performance Manual · Section 6 Contaminated Runway",
     leftPct: 58,
     leftTitle: "CONTAMINATED RUNWAY (SECTION 6)",
@@ -591,7 +591,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.19: Low visibility operations",
     eyebrow: EYEBROW,
-    title: "2.19 Operaciones con baja visibilidad (LVO)",
+    title: "2.19 Low visibility operations (LVO)",
     subtitle: "Performance Manual · Section 7 Low Visibility Operations",
     leftPct: 55,
     leftTitle: "LVO APPROVAL · RVR LANDING MINIMA",
@@ -624,7 +624,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.20: IFR charts general information",
     eyebrow: EYEBROW,
-    title: "2.20 Cartas IFR: información general",
+    title: "2.20 IFR charts: general information",
     subtitle: "PDP · IFR Charts · General Information",
     leftPct: 46,
     leftTitle: "IFR CHARTS SUMMARY",
@@ -650,7 +650,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.21: Radar minimum altitude chart",
     eyebrow: EYEBROW,
-    title: "2.21 Carta de altitudes mínimas radar",
+    title: "2.21 Radar minimum altitude chart",
     subtitle: "PDP · IFR Charts · Radar Minimum Altitude",
     leftPct: 46,
     leftTitle: "RADAR MINIMUM ALTITUDE · ARRIVAL AND DEPARTURE INFORMATION",
@@ -684,7 +684,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.22: RNAV STAR chart",
     eyebrow: EYEBROW,
-    title: "2.22 Llegadas: carta STAR RNAV",
+    title: "2.22 Arrivals: RNAV STAR chart",
     subtitle: "PDP · IFR Charts · STAR",
     leftPct: 46,
     leftTitle: "STAR = STANDARD ARRIVAL",
@@ -715,7 +715,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.23: SID chart",
     eyebrow: EYEBROW,
-    title: "2.23 Salidas: carta SID y gradiente mínimo",
+    title: "2.23 Departures: SID chart and minimum climb gradient",
     subtitle: "PDP · IFR Charts · SID",
     leftPct: 46,
     leftTitle: "SID = STANDARD INSTRUMENT DEPARTURE",
@@ -747,7 +747,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.24: Airport chart",
     eyebrow: EYEBROW,
-    title: "2.24 Carta de aeropuerto",
+    title: "2.24 Airport chart",
     subtitle: "PDP · IFR Charts · Airport Charts",
     leftPct: 46,
     leftTitle: "AIRPORT CHARTS",
@@ -777,7 +777,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.25: ILS final approach chart",
     eyebrow: EYEBROW,
-    title: "2.25 Aproximación ILS: perfil vertical y mínimos",
+    title: "2.25 ILS approach: vertical profile and minima",
     subtitle: "PDP · IFR Charts · ILS or LOC Final Approach",
     leftPct: 38,
     leftTitle: "ILS OR LOC – FINAL APPROACH",
@@ -802,7 +802,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.26: RNAV (GNSS) approach chart",
     eyebrow: EYEBROW,
-    title: "2.26 Aproximación RNAV (GNSS)",
+    title: "2.26 RNAV (GNSS) approach",
     subtitle: "PDP · IFR Charts · RNAV (GNSS)",
     leftPct: 46,
     leftTitle: "RNAV (GNSS) – INITIAL AND FINAL APPROACH",
@@ -836,7 +836,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.27: Computerized flight plan structure",
     eyebrow: EYEBROW,
-    title: "2.27 Plan de vuelo computarizado (CFP)",
+    title: "2.27 Computerized flight plan (CFP)",
     subtitle: "PDP · Computerized Flight Plan",
     leftPct: 46,
     leftTitle: "COMPUTERIZED FLIGHT PLAN",
@@ -865,7 +865,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.28: Fuel planning",
     eyebrow: EYEBROW,
-    title: "2.28 Planificación del combustible",
+    title: "2.28 Fuel planning",
     subtitle: "PDP · Computerized Flight Plan · Fuel Planning",
     leftPct: 45,
     leftTitle: "HOW TO CALCULATE TOTAL FUEL (Q) FOR THE FLIGHT?",
@@ -889,7 +889,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.29: Ground miles and air miles",
     eyebrow: EYEBROW,
-    title: "2.29 Millas terrestres y millas aire (NAM)",
+    title: "2.29 Ground miles and air miles (NAM)",
     subtitle: "PDP · Computerized Flight Plan · Ground Miles & Air Miles",
     leftPct: 38,
     leftTitle: "GROUND MILES & AIR MILES",
@@ -911,7 +911,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.30: Estimated weights",
     eyebrow: EYEBROW,
-    title: "2.30 Pesos estimados",
+    title: "2.30 Estimated weights",
     subtitle: "PDP · Computerized Flight Plan · A/C Estimated Weights",
     leftPct: 40,
     leftTitle: "A/C ESTIMATED WEIGHTS",
@@ -935,7 +935,7 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T2.31: Navigation log",
     eyebrow: EYEBROW,
-    title: "2.31 Navigation log y registro en vuelo",
+    title: "2.31 Navigation log and in-flight record",
     subtitle: "PDP · Computerized Flight Plan · Navigation Log",
     leftPct: 38,
     leftTitle: "NAVIGATION LOG",
@@ -961,14 +961,14 @@ const VAAF_T2_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const VAAF_T2_SLIDES = insertVideoSlides(VAAF_T2_BASE_SLIDES, [
-  { after: "2.4", suffix: "b", title: "Vídeo: velocidades límite del despegue", video: { youtubeId: "i-zX1QnT6yM", title: "A320 Takeoff Performance - Limiting Speeds (Part 2)", channel: "MindSpaceX Aviation", durationSeconds: 389 } },
-  { after: "2.5", suffix: "b", title: "Vídeo: despegue con temperatura flexible", video: { youtubeId: "cxXVjOF9dRM", title: "A320 Takeoff Performance - FLEX Temperature Takeoff", channel: "MindSpaceX Aviation", durationSeconds: 581 } },
+  { after: "2.4", suffix: "b", title: "Video: takeoff limiting speeds", video: { youtubeId: "i-zX1QnT6yM", title: "A320 Takeoff Performance - Limiting Speeds (Part 2)", channel: "MindSpaceX Aviation", durationSeconds: 389 } },
+  { after: "2.5", suffix: "b", title: "Video: flexible temperature takeoff", video: { youtubeId: "cxXVjOF9dRM", title: "A320 Takeoff Performance - FLEX Temperature Takeoff", channel: "MindSpaceX Aviation", durationSeconds: 581 } },
 ]);
 
 export const MCC_VAAF_T2: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000402",
   course_id: MCC_COURSE_ID,
-  title: "VAAF-T2. Performance y planificación del vuelo (cartas IFR y CFP)",
+  title: "VAAF-T2. Performance and flight planning (IFR charts and CFP)",
   slug: "vaaf-t2-performance-planificacion",
   sequence_order: 32,
   lesson_order: 32,

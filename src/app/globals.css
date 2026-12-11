@@ -224,6 +224,41 @@ article::after,
   color: #000000 !important;
 }
 
+/* Reproductor de narración incrustado en la cabecera de la diapositiva (MCC): conserva la tipografía y los
+   tamaños de la insignia de la barra superior en lugar del texto uniforme de 18 px de la diapositiva. */
+.lesson-slide-container [data-narration-slot] {
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  line-height: 1;
+}
+.lesson-slide-container [data-narration-slot] .text-\[10px\] {
+  font-size: 10px !important;
+  line-height: 1 !important;
+  color: #94a3b8 !important;
+}
+.lesson-slide-container [data-narration-slot] .text-\[11px\] {
+  font-size: 11px !important;
+  line-height: 1 !important;
+  color: #475569 !important;
+}
+.lesson-slide-container [data-narration-slot] .text-xs {
+  font-size: 12px !important;
+  line-height: 1 !important;
+  color: #1e293b !important;
+}
+.lesson-slide-container [data-narration-slot] [aria-pressed="true"].text-\[11px\] {
+  color: #0369a1 !important;
+}
+.dark .lesson-slide-container [data-narration-slot] .text-\[11px\] {
+  color: #cbd5e1 !important;
+}
+.dark .lesson-slide-container [data-narration-slot] .text-xs {
+  color: #e2e8f0 !important;
+}
+.dark .lesson-slide-container [data-narration-slot] [aria-pressed="true"].text-\[11px\] {
+  color: #7dd3fc !important;
+}
+
 .lesson-slide-container strong,
 .lesson-slide-container b {
   font-weight: 700;

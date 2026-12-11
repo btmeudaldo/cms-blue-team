@@ -42,7 +42,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.1: GPWS overview and mode 1",
     eyebrow: EYEBROW,
-    title: "14.1 GPWS: modos básicos",
+    title: "14.1 GPWS: basic modes",
     subtitle: "EGPWS · GPWS Basic Functions",
     leftPct: 45,
     leftTitle: "GPWS OVERVIEW (DSC-34-SURV-40-10)",
@@ -68,7 +68,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.2: GPWS and EGPWS comparison",
     eyebrow: EYEBROW,
-    title: "14.2 GPWS frente a EGPWS",
+    title: "14.2 GPWS and EGPWS compared",
     subtitle: "EGPWS · Enhanced Functions",
     leftPct: 40,
     leftTitle: "PRINCIPLE · TAD NOTES (DSC-34-SURV-40)",
@@ -95,7 +95,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.3: Terrain awareness and display alerts",
     eyebrow: EYEBROW,
-    title: "14.3 Avisos de terreno y obstáculos",
+    title: "14.3 Terrain and obstacle alerts",
     subtitle: "EGPWS · Warning Display",
     leftPct: 45,
     leftTitle: "TERRAIN AWARENESS AND DISPLAY (DSC-34-SURV-40-35)",
@@ -125,7 +125,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.4: Terrain clearance floor and runway field clearance floor",
     eyebrow: EYEBROW,
-    title: "14.4 TCF y RFCF",
+    title: "14.4 TCF and RFCF",
     subtitle: "EGPWS · Terrain Clearance Floor",
     leftPct: 45,
     leftTitle: "TCF · RFCF (DSC-34-SURV-40-35)",
@@ -152,7 +152,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.5: Pull up warning alerts and terrain display",
     eyebrow: EYEBROW,
-    title: "14.5 Maniobra PULL UP",
+    title: "14.5 PULL UP manoeuvre",
     subtitle: "EGPWS · Warning Alerts",
     leftPct: 40,
     leftTitle: "TERRAIN ON ND (DSC-34-SURV-40-35)",
@@ -179,7 +179,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.6: Stall recovery and stall warning speed",
     eyebrow: EYEBROW,
-    title: "14.6 Recuperación de la pérdida",
+    title: "14.6 Stall recovery",
     subtitle: "Stall Recovery · Memory Item",
     leftPct: 40,
     leftTitle: "STALL WARNING SPEED (DSC-31-40)",
@@ -203,7 +203,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.7: TCAS intruder classification",
     eyebrow: EYEBROW,
-    title: "14.7 TCAS: clasificación de intrusos",
+    title: "14.7 TCAS: intruder classification",
     subtitle: "TCAS · Intruder Classification",
     leftPct: 45,
     leftTitle: "TCAS - DESCRIPTION (DSC-34-SURV-60-10)",
@@ -231,7 +231,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.8: TCAS panel",
     eyebrow: EYEBROW,
-    title: "14.8 Panel ATC/TCAS",
+    title: "14.8 ATC/TCAS panel",
     subtitle: "TCAS · TCAS Panel",
     leftPct: 45,
     leftTitle: "ATC/TCAS PANEL (DSC-34-SURV-60-20)",
@@ -289,7 +289,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.10: Why FDs off and TA only mode",
     eyebrow: EYEBROW,
-    title: "14.10 ¿Por qué FDs OFF?",
+    title: "14.10 Why FDs OFF?",
     subtitle: "TCAS · Why FDs Off",
     leftPct: 40,
     leftTitle: "TA ONLY MODE (DSC-34-SURV-60-10)",
@@ -321,7 +321,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.11: Windshear symptoms and reactive detection",
     eyebrow: EYEBROW,
-    title: "14.11 Windshear: síntomas y detección reactiva",
+    title: "14.11 Windshear: symptoms and reactive detection",
     subtitle: "Windshear · Symptoms",
     leftPct: 40,
     leftTitle: "WINDSHEAR DETECTION FUNCTION (DSC-22_40-40)",
@@ -351,7 +351,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.12: Predictive windshear alert zones",
     eyebrow: EYEBROW,
-    title: "14.12 Windshear predictiva: zonas de aviso",
+    title: "14.12 Predictive windshear: alert zones",
     subtitle: "Windshear · Predictive Windshear at Takeoff",
     leftPct: 45,
     leftTitle: "PREDICTIVE WINDSHEAR SYSTEM (DSC-34-SURV-30-20)",
@@ -379,7 +379,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.13: Predictive windshear warning in approach",
     eyebrow: EYEBROW,
-    title: "14.13 Windshear predictiva: avisos",
+    title: "14.13 Predictive windshear: alerts",
     subtitle: "Windshear · Predictive Windshear in Approach",
     leftPct: 45,
     leftTitle: "PWS ALERTS (DSC-34-SURV-30-20)",
@@ -409,7 +409,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.14: Predictive windshear in approach procedure and inhibition",
     eyebrow: EYEBROW,
-    title: "14.14 Windshear predictiva en aproximación",
+    title: "14.14 Predictive windshear in approach",
     subtitle: "Windshear · Predictive Windshear in Approach",
     leftPct: 40,
     leftTitle: "PWS ALERTS ABOVE 50 FT · INHIBITION",
@@ -436,7 +436,7 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-14.15: Reactive windshear alert and detection principles",
     eyebrow: EYEBROW,
-    title: "14.15 Windshear reactiva",
+    title: "14.15 Reactive windshear",
     subtitle: "Windshear · Reactive Windshear",
     leftPct: 45,
     leftTitle: "WINDSHEAR DETECTION PRINCIPLES (DSC-22_40-40)",
@@ -459,16 +459,16 @@ const SOP_14_BASE_SLIDES: MccSlideSpec[] = [
 
 /** Vídeos de anormales (30-nov-2026, a petición del HT). Públicos; el HT revisa su contenido. */
 const SOP_14_SLIDES = insertVideoSlides(SOP_14_BASE_SLIDES, [
-  { after: "14.9", suffix: "b", title: "Vídeo: TCAS RA", video: { youtubeId: "0LmVp6LCW8o", title: "A320 TCAS RA", channel: "1StepPrepAcademy", durationSeconds: 124 } },
+  { after: "14.9", suffix: "b", title: "Video: TCAS RA", video: { youtubeId: "0LmVp6LCW8o", title: "A320 TCAS RA", channel: "1StepPrepAcademy", durationSeconds: 124 } },
   // 1-dic-2026: sustituye a WbfPZckhbUY (Airbus Cockpit Coach), que pasó a ser solo para miembros de pago del canal.
-  { after: "14.11", suffix: "b", title: "Vídeo: el sistema de windshear, predictivo y reactivo", video: { youtubeId: "vPdY8CMpsNo", title: "Airbus A320 Windshear system explained - Predictive and Reactive", channel: "Tech Tips A320", durationSeconds: 181 } },
-  { after: "14.15", suffix: "b", title: "Vídeo: windshear predictiva y reactiva", video: { youtubeId: "Z-ptBJD326M", title: "V-Prep: A320 Predictive and Reactive Windshear", channel: "V-Prep Visual Training", durationSeconds: 129 } },
+  { after: "14.11", suffix: "b", title: "Video: the windshear system, predictive and reactive", video: { youtubeId: "vPdY8CMpsNo", title: "Airbus A320 Windshear system explained - Predictive and Reactive", channel: "Tech Tips A320", durationSeconds: 181 } },
+  { after: "14.15", suffix: "b", title: "Video: predictive and reactive windshear", video: { youtubeId: "Z-ptBJD326M", title: "V-Prep: A320 Predictive and Reactive Windshear", channel: "V-Prep Visual Training", durationSeconds: 129 } },
 ]);
 
 export const MCC_SOP_14: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000114",
   course_id: MCC_COURSE_ID,
-  title: "SOP-14. Avisos de trayectoria: EGPWS, pérdida, TCAS y windshear",
+  title: "SOP-14. Flight path warnings: EGPWS, stall, TCAS and windshear",
   slug: "sop-14-avisos-trayectoria",
   sequence_order: 17,
   lesson_order: 17,

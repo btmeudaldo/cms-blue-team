@@ -43,10 +43,10 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.1: Use of tutorials",
     eyebrow: EYEBROW,
-    title: "1.1 Uso de los tutoriales",
+    title: "1.1 Use of tutorials",
     subtitle: "Use of Tutorials",
     leftPct: 54,
-    leftTitle: "OBJECTIVE · NAVIGATION · ENTRENAMIENTO A320",
+    leftTitle: "OBJECTIVE · NAVIGATION · A320 TRAINING",
     rightTitle: "APT & FFS TUTORIAL USAGE",
     image: img("p006_use_of_tutorials"),
     imageAlt: "When and how to use the tutorials in APT and FFS sessions",
@@ -57,23 +57,23 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
         paragraph: "The objective is to provide a good mental picturing before a training exercise.",
       },
       {
-        heading: "Entrenamiento en simulador (Entrol A32)",
+        heading: "Simulator training (Entrol A32)",
         bullets: [
-          "<strong>Briefing y debriefing:</strong> Se realizará una hora de briefing previa a cada sesión de simulador y media hora de debriefing tras la finalización de cada sesión.",
-          "<strong>Metodología LOFT:</strong> Ejercicios de vuelo LOFT (Line Oriented Flight Training), empleando el reparto de roles como Pilot Flying (PF) y Pilot Monitoring (PM).",
-          "<strong>Documentación técnica:</strong> FCOM A320 (Vol. 1–4), QRH y A32 FCOM differences.",
+          "<strong>Briefing and debriefing:</strong> Each simulator session is preceded by a one-hour briefing and followed by a half-hour debriefing.",
+          "<strong>LOFT methodology:</strong> LOFT (Line Oriented Flight Training) exercises, with the crew sharing the roles of Pilot Flying (PF) and Pilot Monitoring (PM).",
+          "<strong>Technical documentation:</strong> A320 FCOM (Vol. 1–4), QRH and A32 FCOM differences.",
         ],
       },
     ],
     alert: {
       level: "NOTE",
-      text: "En los diagramas estándar de Airbus, los términos APT y FFS equivalen a las sesiones preparatorias y de simulador A320 (Entrol A32) del curso.",
+      text: "In the standard Airbus diagrams, the terms APT and FFS correspond to the course's preparatory sessions and A320 simulator sessions (Entrol A32).",
     },
   },
   {
     comment: "SLIDE SOP-01.2: Organization of the tutorials",
     eyebrow: EYEBROW,
-    title: "1.2 Organización de los tutoriales",
+    title: "1.2 Organization of the tutorials",
     subtitle: "Use of Tutorials · Organization",
     leftPct: 45,
     leftTitle: "SLIDE READING ORDER · FCOM DEFINITIONS",
@@ -105,7 +105,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.3: Standard Operating Procedures — foreword",
     eyebrow: EYEBROW,
-    title: "1.3 Qué son los Standard Operating Procedures (SOP)",
+    title: "1.3 What are Standard Operating Procedures (SOP)",
     subtitle: "FCOM PRO-NOR-SOP-01 · Foreword",
     leftTitle: "STANDARD OPERATING PROCEDURES",
     rightTitle: "STANDARDIZED COCKPIT SCAN SEQUENCE",
@@ -133,7 +133,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.4: Communications, standard terms and checklist callouts",
     eyebrow: EYEBROW,
-    title: "1.4 Comunicación estándar y callouts de checklist",
+    title: "1.4 Standard communications and checklist callouts",
     subtitle: `${SCO} · Standard Callouts`,
     leftTitle: "COMMUNICATIONS & CHECKLIST CALLOUTS",
     rightTitle: "FINAL COCKPIT PREPARATION (PF / PM)",
@@ -166,7 +166,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.5: Actions commanded by PF — general and SET",
     eyebrow: EYEBROW,
-    title: "1.5 Acciones ordenadas por el PF: generalidades y SET",
+    title: "1.5 Actions commanded by PF: general and SET",
     subtitle: `${SCO} · Actions commanded by PF`,
     leftTitle: "GENERAL & SET",
     rightTitle: "FCU ACTION CHECKED ON PFD / FMA",
@@ -195,7 +195,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.6: Actions commanded by PF — MANAGE / PULL",
     eyebrow: EYEBROW,
-    title: "1.6 Acciones ordenadas por el PF: MANAGE y PULL",
+    title: "1.6 Actions commanded by PF: MANAGE and PULL",
     subtitle: `${SCO} · Actions commanded by PF`,
     leftTitle: "MANAGE / PULL",
     rightTitle: "FCU ACTION CHECKED ON PFD / FMA",
@@ -228,7 +228,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.7: V/S-FPA knob, ARM and ON/OFF commands",
     eyebrow: EYEBROW,
-    title: "1.7 Mando V/S-FPA, ARM y ON/OFF",
+    title: "1.7 V/S-FPA knob, ARM and ON/OFF commands",
     subtitle: `${SCO} · Actions commanded by PF`,
     leftTitle: "V/S-FPA · ARM · ON/OFF",
     rightTitle: "BIRD ON (TRK-FPA)",
@@ -262,43 +262,43 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.8: FCU callouts guide — SET (A320)",
     eyebrow: EYEBROW,
-    title: "1.8 Guía de callouts del FCU: SET",
+    title: "1.8 FCU callouts guide: SET",
     subtitle: `${SCO} · FCU SET (A320)`,
-    leftTitle: "01 | SET (ROTAR SELECTOR)",
+    leftTitle: "01 | SET (TURN THE KNOB)",
     rightTitle: "A320 FCU & EFIS CONTROL PANELS",
     image: img("fcom_a320_fcu_panels"),
     imageAlt: "A320 FCU and EFIS control panels schematic showing windows, dots and selector knobs",
     sourceRef: `Source: FCOM A320 · ${SCO}-A · DSC-22_10-40-20 — FCU Overview & SET`,
     cards: [
       {
-        heading: "SET — Cambiar un valor sin cambiar el modo",
+        heading: "SET — Change a value without changing the mode",
         paragraph:
-          "Girar un selector del FCU sin empujar ni tirar modifica únicamente el <strong>valor preseleccionado</strong> (en azul en PFD/ND) sin alterar el modo activo.",
+          "Turning an FCU knob without pushing or pulling it only changes the <strong>preselected value</strong> (blue on the PFD/ND) without changing the active mode.",
       },
     ],
     table: {
-      headers: ["PF command", "Verificación PFD / ND (PF)", "PM"],
+      headers: ["PF command", "PFD / ND check (PF)", "PM"],
       rows: [
         ["“SET SPEED ___ KT”", "SPEED ___ BLUE", "CHECKED"],
-        ["“SET HDG ___” <em>(3 dígitos, ej. 090)</em>", "HDG ___ BLUE", "CHECKED"],
+        ["“SET HDG ___” <em>(3 digits, e.g. 090)</em>", "HDG ___ BLUE", "CHECKED"],
         ["“SET FL ___” / “SET ALT ____ FT”", "FL ___ / ALT ____ BLUE", "CHECKED"],
         ["“SET V/S PLUS (MINUS) ___”", "V/S ±___ BLUE", "CHECKED"],
         [
           "“SET GO AROUND ALTITUDE __ FT”",
-          "<em>— (si ordena PF al PM)</em>",
+          "<em>— (if the PF orders the PM)</em>",
           "“GA ALTITUDE __ SET”",
         ],
       ],
     },
     alert: {
       level: "NOTE",
-      text: "En modo <em>managed</em> (guiones), al girar SPD/MACH o HDG/TRK o V/S la ventana muestra el valor temporalmente (10 s en SPD/MACH; 45 s en HDG/TRK y V/S) antes de volver a guiones. La ventana ALT siempre muestra altitud.",
+      text: "In <em>managed</em> mode (dashes), turning the SPD/MACH, HDG/TRK or V/S knob displays the value temporarily (10 s for SPD/MACH; 45 s for HDG/TRK and V/S) before the window returns to dashes. The ALT window always displays an altitude.",
     },
   },
   {
     comment: "SLIDE SOP-01.9: FCU callouts guide — PULL and MANAGE (A320)",
     eyebrow: EYEBROW,
-    title: "1.9 Guía de callouts del FCU: PULL y MANAGE",
+    title: "1.9 FCU callouts guide: PULL and MANAGE",
     subtitle: `${SCO} · FCU PULL & MANAGE (A320)`,
     leftPct: 56,
     leftTitle: "02 | PULL · 03 | MANAGE",
@@ -308,33 +308,33 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
     sourceRef: `Source: FCOM A320 · ${SCO}-A · DSC-22_10-40-20 — FCU PULL & MANAGE`,
     cards: [
       {
-        heading: "Cambio entre guiado Managed (PUSH) y Selected (PULL)",
+        heading: "Switching between Managed (PUSH) and Selected (PULL) guidance",
         paragraph:
-          "<strong>PULL (Selected):</strong> tira del selector para enganchar un modo o target seleccionado (punto blanco apagado). <strong>MANAGE (Managed):</strong> empuja el selector para armar o enganchar el guiado del FMGS (punto blanco encendido; <strong>V/S-FPA no tiene función managed</strong>).",
+          "<strong>PULL (Selected):</strong> pull the knob to engage a selected mode or target (white dot off). <strong>MANAGE (Managed):</strong> push the knob to arm or engage FMGS guidance (white dot on; <strong>V/S-FPA has no managed function</strong>).",
       },
     ],
     table: {
-      headers: ["Acción", "PF command", "FMA / PFD (PF)", "PM"],
+      headers: ["Action", "PF command", "FMA / PFD (PF)", "PM"],
       rows: [
         ["PULL", "“PULL SPEED 250 KNOTS”", "SPEED 250 BLUE", "CHECKED"],
-        ["PULL", "“PULL HDG 090”", "HDG <em>(activo, sin color)</em> · 090 BLUE", "CHECKED"],
-        ["PULL", "“FL 190 PULL”", "OPEN CLB <em>(o OPEN DES)</em> · FL 190 BLUE", "CHECKED"],
-        ["PULL", "“V/S PLUS (MINUS) 700 PULL”", "V/S +700 <em>(o FPA -3.0°)</em>", "CHECKED"],
-        ["MANAGE", "“MANAGE SPEED”", "SPEED / MACH <em>(target magenta)</em>", "CHECKED"],
-        ["MANAGE", "“MANAGE NAV”", "NAV <em>(sin color; o NAV BLUE si armado)</em>", "CHECKED"],
-        ["MANAGE", "“FL 190 MANAGE”", "CLB / DES <em>(sin color)</em> · FL 190", "CHECKED"],
-        ["LEVEL OFF", "“PUSH TO LEVEL OFF”", "V/S 0 / ALT <em>(sin color)</em>", "CHECKED"],
+        ["PULL", "“PULL HDG 090”", "HDG <em>(active, no colour)</em> · 090 BLUE", "CHECKED"],
+        ["PULL", "“FL 190 PULL”", "OPEN CLB <em>(or OPEN DES)</em> · FL 190 BLUE", "CHECKED"],
+        ["PULL", "“V/S PLUS (MINUS) 700 PULL”", "V/S +700 <em>(or FPA -3.0°)</em>", "CHECKED"],
+        ["MANAGE", "“MANAGE SPEED”", "SPEED / MACH <em>(magenta target)</em>", "CHECKED"],
+        ["MANAGE", "“MANAGE NAV”", "NAV <em>(no colour; or NAV BLUE if armed)</em>", "CHECKED"],
+        ["MANAGE", "“FL 190 MANAGE”", "CLB / DES <em>(no colour)</em> · FL 190", "CHECKED"],
+        ["LEVEL OFF", "“PUSH TO LEVEL OFF”", "V/S 0 / ALT <em>(no colour)</em>", "CHECKED"],
       ],
     },
     alert: {
       level: "NOTE",
-      text: "Regla FMA A320: modos <strong>armados</strong> con color (<em>“LOC blue”</em>, <em>“G/S blue”</em>); modos <strong>activos</strong> sin color (<em>“NAV”</em>, <em>“ALT”</em>, <em>“OPEN CLB”</em>).",
+      text: "A320 FMA rule: <strong>armed</strong> modes are called with their colour (<em>“LOC blue”</em>, <em>“G/S blue”</em>); <strong>active</strong> modes without colour (<em>“NAV”</em>, <em>“ALT”</em>, <em>“OPEN CLB”</em>).",
     },
   },
   {
     comment: "SLIDE SOP-01.10: FMA and altitude callouts",
     eyebrow: EYEBROW,
-    title: "1.10 Callouts de FMA y de altitud",
+    title: "1.10 FMA and altitude callouts",
     subtitle: `${SCO} · FMA · Altitude`,
     leftTitle: "FMA & ALTITUDE",
     rightTitle: "INITIAL TAKEOFF FMA: NAV vs RWY TRK",
@@ -362,7 +362,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.11: Flaps and gear callouts",
     eyebrow: EYEBROW,
-    title: "1.11 Callouts de flaps y tren",
+    title: "1.11 Flaps and gear callouts",
     subtitle: `${SCO} · Flaps or Gear Callouts`,
     leftTitle: "FLAPS & GEAR CALLOUTS",
     rightTitle: "ACCELERATION FLOW (FLAPS · L/G)",
@@ -400,7 +400,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.12: Flight parameters deviation callouts — approach",
     eyebrow: EYEBROW,
-    title: "1.12 Callouts de desviación en aproximación",
+    title: "1.12 Flight parameters deviation callouts: approach",
     subtitle: `${SCO} · Flight Parameters`,
     leftTitle: "APPROACH",
     rightTitle: "PM CALLOUTS ON FINAL APPROACH",
@@ -431,7 +431,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.13: Flight parameters deviation callouts — landing and go-around",
     eyebrow: EYEBROW,
-    title: "1.13 Callouts de desviación en aterrizaje y motor y al aire",
+    title: "1.13 Deviation callouts: landing and go-around",
     subtitle: `${SCO} · Flight Parameters`,
     leftTitle: "LANDING · GO-AROUND",
     rightTitle: "LANDING DEVIATION CALLOUTS (PM)",
@@ -459,7 +459,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.14: PF/PM duties transfer and ground supply",
     eyebrow: EYEBROW,
-    title: "1.14 Transferencia de mandos y alimentación de tierra",
+    title: "1.14 PF/PM duties transfer and ground supply",
     subtitle: `${SCO} · Duties Transfer · Ground`,
     leftTitle: "PF/PM TRANSFER & GROUND SUPPLY",
     rightTitle: "EXTERNAL POWER & GROUND CREW",
@@ -486,7 +486,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.15: Pushback and engine start callouts",
     eyebrow: EYEBROW,
-    title: "1.15 Callouts de pushback y arranque",
+    title: "1.15 Pushback and engine start callouts",
     subtitle: `${SCO} · Pushback/Engine Start`,
     leftTitle: "PUSHBACK / ENGINE START",
     rightTitle: "BEFORE PUSHBACK / START FLOW",
@@ -517,7 +517,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.16: Taxi callouts",
     eyebrow: EYEBROW,
-    title: "1.16 Callouts de rodaje",
+    title: "1.16 Taxi callouts",
     subtitle: `${SCO} · Taxi`,
     leftTitle: "TAXI",
     rightTitle: "PUSHBACK → TAXI → LINE-UP",
@@ -546,7 +546,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.17: Takeoff and altimeter setting callouts",
     eyebrow: EYEBROW,
-    title: "1.17 Callouts de despegue y cambio de altímetro",
+    title: "1.17 Takeoff and altimeter setting callouts",
     subtitle: `${SCO} · Takeoff · Altimeter`,
     leftTitle: "TAKEOFF · ALTIMETER SETTING",
     rightTitle: "TAKEOFF SEQUENCE",
@@ -572,7 +572,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.18: Approach callouts — approach phase and go-around altitude",
     eyebrow: EYEBROW,
-    title: "1.18 Callouts de aproximación: fase de aproximación y altitud de motor y al aire",
+    title: "1.18 Approach callouts: approach phase and go-around altitude",
     subtitle: `${SCO}-D · Approach and Landing`,
     leftTitle: "APPROACH PHASE · GO-AROUND ALTITUDE",
     rightTitle: "ARM APPROACH vs ACTIVATE APPROACH PHASE",
@@ -601,7 +601,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.19: Approach callouts — FDP, 1 000 ft and minima",
     eyebrow: EYEBROW,
-    title: "1.19 Callouts de aproximación: FDP, 1 000 ft y mínimos",
+    title: "1.19 Approach callouts: FDP, 1 000 ft and minima",
     subtitle: `${SCO}-D · Approach and Landing`,
     leftTitle: "FDP · 1 000 FT · MINIMA",
     rightTitle: "FDP & EARLY STABILIZED APPROACH",
@@ -624,7 +624,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.20: Landing, discontinued approach and go-around callouts",
     eyebrow: EYEBROW,
-    title: "1.20 Callouts de aterrizaje, aproximación interrumpida y motor y al aire",
+    title: "1.20 Landing, discontinued approach and go-around callouts",
     subtitle: `${SCO}-D · Landing · Discontinued Approach · Go Around`,
     leftTitle: "AFTER TOUCHDOWN · GO AROUND",
     rightTitle: "DISCONTINUED APPROACH vs GO-AROUND",
@@ -650,7 +650,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-01.21: Approach and landing callouts — notes",
     eyebrow: EYEBROW,
-    title: "1.21 Notas a los callouts de aproximación y aterrizaje",
+    title: "1.21 Approach and landing callouts: notes",
     subtitle: `${SCO}-D · Approach and Landing · Notes`,
     leftTitle: "NOTES (1) – (8)",
     rightTitle: "TOUCHDOWN · ROLLOUT · AFTER LANDING",
@@ -683,7 +683,7 @@ const SOP_01_SLIDES: MccSlideSpec[] = [
 export const MCC_SOP_01: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000101",
   course_id: MCC_COURSE_ID,
-  title: "SOP-01. Fundamentos MCC: tutoriales, SOP y callouts estándar",
+  title: "SOP-01. MCC fundamentals: tutorials, SOP and standard callouts",
   slug: "sop-01-filosofia-airbus-fundamentos-mcc",
   sequence_order: 4,
   lesson_order: 4,

@@ -58,7 +58,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-02.1: Flow patterns — index",
     eyebrow: EYEBROW,
-    title: "2.1 Flow patterns del A320",
+    title: "2.1 A320 flow patterns",
     subtitle: "Flow Patterns",
     leftPct: 48,
     leftTitle: "PANEL SCAN & TASKSHARING PHILOSOPHY",
@@ -87,13 +87,13 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
     ],
     alert: {
       level: "NOTE",
-      text: "En las láminas de flujo, los números marcan el orden del recorrido en cabina: verde para PF (o CAPT en RTO) y amarillo para PM (o F/O en RTO).",
+      text: "On the flow pattern charts, the numbers show the scan order in the cockpit: green for the PF (or CAPT in RTO) and yellow for the PM (or F/O in RTO).",
     },
   },
   flowSlide({
     n: 2,
     page: 24,
-    title: "Preparación de cabina: overhead panel",
+    title: "Cockpit preparation: overhead panel",
     subtitle: "Cockpit Preparation – Overhead Panel",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-06 C Overhead Panel & PDP Flow Patterns (p.24)",
     table: {
@@ -122,7 +122,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 3,
     page: 25,
-    title: "Preparación de cabina: center instrument panel",
+    title: "Cockpit preparation: center instrument panel",
     subtitle: "Cockpit Preparation – Center Instrument Panel",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-06 D CTR Instrument Panel & PDP Flow Patterns (p.25)",
     cards: [
@@ -137,7 +137,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 4,
     page: 26,
-    title: "Preparación de cabina: pedestal",
+    title: "Cockpit preparation: pedestal",
     subtitle: "Cockpit Preparation – Pedestal",
     leftPct: 54,
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-06 E Pedestal & PDP Flow Patterns (p.26)",
@@ -160,7 +160,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 5,
     page: 27,
-    title: "Preparación final de cabina",
+    title: "Final cockpit preparation",
     subtitle: "Cockpit Preparation – Final Cockpit Preparation",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-06 I/J/K/L/M/N & PDP Flow Patterns (p.27)",
     splitCards: [
@@ -190,7 +190,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 6,
     page: 28,
-    title: "Estructura del departure briefing",
+    title: "Structure of the departure briefing",
     subtitle: "Structure of the Departure Briefing",
     rightTitle: "STRUCTURE OF THE DEPARTURE BRIEFING",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-06 O Departure Briefing & PRO-NOR-SOP-10 Taxi (p.28)",
@@ -219,7 +219,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 7,
     page: 29,
-    title: "Flujo en la autorización de pushback y arranque",
+    title: "At pushback/start clearance flow",
     subtitle: "At Pushback/Start Clearance",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-07 B At Pushback/Start Clearance & PDP Flow Patterns (p.29)",
     splitCards: [
@@ -244,7 +244,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 8,
     page: 30,
-    title: "Flujo después del arranque",
+    title: "After start flow",
     subtitle: "After Start",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-09 After Start & PDP Flow Patterns (p.30)",
     splitCards: [
@@ -277,7 +277,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 9,
     page: 31,
-    title: "Flujo de rodaje",
+    title: "Taxi flow",
     subtitle: "Taxi",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-10 Taxi & PDP Flow Patterns (p.31)",
     cards: [
@@ -299,7 +299,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 10,
     page: 32,
-    title: "Flujo de alineación en pista",
+    title: "Line-up flow",
     subtitle: "Line-up",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-11 Before Takeoff & PDP Flow Patterns (p.32)",
     splitCards: [
@@ -321,7 +321,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 11,
     page: 33,
-    title: "Flujo de aceleración",
+    title: "Acceleration flow",
     subtitle: "Acceleration",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-12 Takeoff (Above Acceleration Altitude) & PRO-NOR-SOP-13 & PDP Flow Patterns (p.33)",
     cards: [
@@ -344,7 +344,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 12,
     page: 34,
-    title: "Flujo en ascenso a 10 000 ft AAL",
+    title: "Climb at 10 000 ft AAL flow",
     subtitle: "Climb 10 000 FT AAL",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-14 Climb (At 10 000 ft AAL) & PDP Flow Patterns (p.34)",
     splitCards: [
@@ -364,7 +364,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 13,
     page: 35,
-    title: "Preparación del FMS para el descenso",
+    title: "FMS preparation for descent",
     subtitle: "Descent – FMS Preparation",
     rightTitle: "DESCENT – FMS PREPARATION",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-16 Descent Preparation & PDP Flow Patterns (p.35)",
@@ -393,7 +393,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 14,
     page: 36,
-    title: "Estructura del arrival briefing",
+    title: "Structure of the arrival briefing",
     subtitle: "Structure of the Arrival Briefing",
     rightTitle: "STRUCTURE OF THE ARRIVAL BRIEFING",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-16 Descent Preparation (Arrival Briefing) & PDP Flow Patterns (p.36)",
@@ -423,7 +423,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 15,
     page: 37,
-    title: "Flujo en descenso a 10 000 ft AAL",
+    title: "Descent at 10 000 ft AAL flow",
     subtitle: "Descent 10 000 FT AAL",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-17 Descent (At 10 000 ft AAL) & PDP Flow Patterns (p.37)",
     splitCards: [
@@ -446,7 +446,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 16,
     page: 38,
-    title: "Flujo después del aterrizaje",
+    title: "After landing flow",
     subtitle: "After Landing",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-21 After Landing & PDP Flow Patterns (p.38)",
     splitCards: [
@@ -477,7 +477,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 17,
     page: 39,
-    title: "Flujo de aparcamiento",
+    title: "Parking flow",
     subtitle: "Parking",
     sourceRef: "Source: FCOM A320 PRO-NOR-SOP-22 Parking & PDP Flow Patterns (p.39)",
     splitCards: [
@@ -500,7 +500,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 18,
     page: 40,
-    title: "Flujo de descenso de emergencia",
+    title: "Emergency descent flow",
     subtitle: "Emergency Descent",
     sourceRef: "Source: Airbus Tutorial Emergency Descent & PDP Flow Patterns (p.40)",
     splitCards: [
@@ -531,7 +531,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
   flowSlide({
     n: 19,
     page: 41,
-    title: "Flujo de despegue abortado",
+    title: "Rejected takeoff flow",
     subtitle: "Rejected Takeoff",
     sourceRef: "Source: Airbus Tutorial Rejected Takeoff & PDP Flow Patterns (p.41)",
     splitCards: [
@@ -563,7 +563,7 @@ const SOP_02_SLIDES: MccSlideSpec[] = [
 export const MCC_SOP_02: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000102",
   course_id: MCC_COURSE_ID,
-  title: "SOP-02. Flow patterns: preparación de cabina, rodaje, despegue, llegada, aparcamiento y flujos anormales",
+  title: "SOP-02. Flow patterns: cockpit preparation, taxi, takeoff, arrival, parking and abnormal flows",
   slug: "sop-02-flow-patterns",
   sequence_order: 5,
   lesson_order: 5,

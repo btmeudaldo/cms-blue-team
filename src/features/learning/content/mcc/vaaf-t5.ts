@@ -28,7 +28,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.1: Introduction to the MEL",
     eyebrow: EYEBROW,
-    title: "5.1 Qué es la MEL",
+    title: "5.1 What the MEL is",
     subtitle: "MEL · General Information · Introduction to the MEL",
     leftPct: 58,
     leftTitle: "INTRODUCTION TO THE MEL",
@@ -55,7 +55,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.2: MEL and the Commander",
     eyebrow: EYEBROW,
-    title: "5.2 La MEL y la decisión del Comandante",
+    title: "5.2 The MEL and the Commander's decision",
     subtitle: "MEL · General Information · Introduction to the MEL",
     leftPct: 58,
     leftTitle: "INTRODUCTION TO THE MEL",
@@ -81,7 +81,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.3: MEL contents and documentary units",
     eyebrow: EYEBROW,
-    title: "5.3 Estructura de la MEL",
+    title: "5.3 MEL structure",
     subtitle: "MEL · General Information · MEL Contents · Documentary Unit",
     leftPct: 55,
     leftTitle: "MEL CONTENTS · DOCUMENTARY UNIT (DU)",
@@ -109,7 +109,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.4: MEL Entries - aircraft status",
     eyebrow: EYEBROW,
-    title: "5.4 MEL Entries: de la alerta ECAM al ítem",
+    title: "5.4 MEL Entries: from the ECAM alert to the item",
     subtitle: "MEL · How to Use the MEL Entries Section?",
     leftPct: 50,
     leftTitle: "AIRCRAFT STATUS COLUMN",
@@ -135,7 +135,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.5: MEL Entries - condition of dispatch",
     eyebrow: EYEBROW,
-    title: "5.5 Condición de despacho: NO DISPATCH y «Not related to MEL»",
+    title: "5.5 Condition of dispatch: NO DISPATCH and “Not related to MEL”",
     subtitle: "MEL · How to Use the MEL Entries Section?",
     leftPct: 52,
     leftTitle: "CONDITION OF DISPATCH COLUMN",
@@ -161,7 +161,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.6: MEL Items - item numbering",
     eyebrow: EYEBROW,
-    title: "5.6 MEL Items: numeración",
+    title: "5.6 MEL Items: numbering",
     subtitle: "MEL · How to Use the MEL Items Section?",
     leftPct: 52,
     leftTitle: "ITEM NUMBERING",
@@ -187,7 +187,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.7: Dispatch conditions",
     eyebrow: EYEBROW,
-    title: "5.7 Condiciones de despacho, provisos e instalados/requeridos",
+    title: "5.7 Dispatch conditions, provisos and installed/required",
     subtitle: "MEL · How to Use the MEL Items Section?",
     leftPct: 55,
     leftTitle: "DISPATCH CONDITIONS",
@@ -214,7 +214,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.8: Repair interval",
     eyebrow: EYEBROW,
-    title: "5.8 Intervalo de reparación (categorías A, B, C y D)",
+    title: "5.8 Repair interval (categories A, B, C and D)",
     subtitle: "MEL · Preamble · MI-00-05 Repair Interval",
     leftPct: 58,
     leftTitle: "REPAIR INTERVAL",
@@ -245,7 +245,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.9: Placard and (o)(m) procedures",
     eyebrow: EYEBROW,
-    title: "5.9 Placard y procedimientos (o) y (m)",
+    title: "5.9 Placard and (o) and (m) procedures",
     subtitle: "MEL · How to Use the MEL Items Section?",
     leftPct: 55,
     leftTitle: "PLACARD · OPERATIONAL AND MAINTENANCE PROCEDURES",
@@ -300,7 +300,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.11: Criteria for dispatch and maintenance action",
     eyebrow: EYEBROW,
-    title: "5.11 Criterios de despacho y acción de mantenimiento",
+    title: "5.11 Dispatch criteria and maintenance action",
     subtitle: "MEL · Preamble · MI-00-03 · MI-00-04",
     leftPct: 58,
     leftTitle: "CRITERIA FOR DISPATCH · MAINTENANCE ACTION",
@@ -328,7 +328,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.12: ECAM and maintenance status",
     eyebrow: EYEBROW,
-    title: "5.12 Alertas ECAM y mensajes MAINTENANCE en STATUS",
+    title: "5.12 ECAM alerts and MAINTENANCE messages on STATUS",
     subtitle: "MEL · Preamble · MI-00-08 ECAM and Maintenance Status",
     leftPct: 58,
     leftTitle: "ECAM AND MAINTENANCE STATUS",
@@ -356,7 +356,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T5.13: Specific operations included in MEL",
     eyebrow: EYEBROW,
-    title: "5.13 Operaciones específicas: CAT 2/3, PBN y RVSM",
+    title: "5.13 Specific operations: CAT 2/3, PBN and RVSM",
     subtitle: "MEL · Specific Operations Included in MEL",
     leftPct: 55,
     leftTitle: "SPECIFIC OPERATIONS INCLUDED IN MEL",
@@ -384,7 +384,7 @@ const VAAF_T5_SLIDES: MccSlideSpec[] = [
 export const MCC_VAAF_T5: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000405",
   course_id: MCC_COURSE_ID,
-  title: "VAAF-T5. Uso de la MEL",
+  title: "VAAF-T5. Use of the MEL",
   slug: "vaaf-t5-uso-mel",
   sequence_order: 35,
   lesson_order: 35,

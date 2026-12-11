@@ -33,7 +33,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.1: Landing gear general and operation",
     eyebrow: EYEBROW,
-    title: "9.1 Tren de aterrizaje: descripción y funcionamiento",
+    title: "9.1 Landing gear: description and operation",
     subtitle: "ATA 32 · Landing Gear",
     leftPct: 55,
     leftTitle: "GEARS AND DOORS (DSC-32-10-10)",
@@ -63,7 +63,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.2: LGCIU",
     eyebrow: EYEBROW,
-    title: "9.2 LGCIU: posición del tren y señal aire/tierra",
+    title: "9.2 LGCIU: gear position and air/ground signal",
     subtitle: "ATA 32 · Landing Gear System/Interface",
     leftPct: 50,
     leftTitle: "LGCIU (DSC-32-10-20)",
@@ -90,7 +90,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.3: Landing gear lever and indicator panel",
     eyebrow: EYEBROW,
-    title: "9.3 Palanca del tren y panel indicador",
+    title: "9.3 Landing gear lever and indicator panel",
     subtitle: "ATA 32 · Controls and Indicators",
     leftPct: 55,
     leftTitle: "L/G LEVER · INDICATOR PANEL (DSC-32-10-40)",
@@ -119,7 +119,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.4: ECAM WHEEL page",
     eyebrow: EYEBROW,
-    title: "9.4 Página ECAM WHEEL",
+    title: "9.4 ECAM WHEEL page",
     subtitle: "ATA 32 · WHEEL SD Page",
     leftPct: 50,
     leftTitle: "WHEEL SD PAGE (DSC-32)",
@@ -154,7 +154,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.5: Landing gear gravity extension",
     eyebrow: EYEBROW,
-    title: "9.5 Extensión del tren por gravedad",
+    title: "9.5 Landing gear gravity extension",
     subtitle: "ATA 32 · Gravity Extension",
     leftPct: 58,
     leftTitle: "GRAVITY EXTENSION (DSC-32-10-10 · 32-10-40)",
@@ -185,7 +185,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.6: Nose wheel steering",
     eyebrow: EYEBROW,
-    title: "9.6 Dirección de la rueda de morro",
+    title: "9.6 Nose wheel steering",
     subtitle: "ATA 32 · Nose Wheel Steering",
     leftPct: 55,
     leftTitle: "NOSE WHEEL STEERING (DSC-32-20-10)",
@@ -216,7 +216,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.7: Nose wheel steering angle limits, handwheels and towing",
     eyebrow: EYEBROW,
-    title: "9.7 Dirección: límites de ángulo, volantes y remolque",
+    title: "9.7 Steering: angle limits, handwheels and towing",
     subtitle: "ATA 32 · Nose Wheel Steering",
     leftPct: 52,
     leftTitle: "STEERING LIMITS (DSC-32-20-10 · 32-20-20)",
@@ -246,7 +246,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.8: Brakes and antiskid",
     eyebrow: EYEBROW,
-    title: "9.8 Frenos y antiskid",
+    title: "9.8 Brakes and antiskid",
     subtitle: "ATA 32 · Brakes and Antiskid",
     leftPct: 55,
     leftTitle: "BRAKES AND ANTISKID (DSC-32-30-10)",
@@ -276,7 +276,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.9: Normal and alternate braking modes",
     eyebrow: EYEBROW,
-    title: "9.9 Modos de frenado: normal y alterno",
+    title: "9.9 Braking modes: normal and alternate",
     subtitle: "ATA 32 · Braking Modes",
     leftPct: 58,
     leftTitle: "BRAKING MODES (DSC-32-30-10)",
@@ -309,7 +309,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.10: Parking brake",
     eyebrow: EYEBROW,
-    title: "9.10 Freno de aparcamiento",
+    title: "9.10 Parking brake",
     subtitle: "ATA 32 · Parking Brake",
     leftPct: 55,
     leftTitle: "PARKING BRAKE (DSC-32-30-10 · 32-30-20)",
@@ -338,7 +338,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
     // Criterio 4-dic: BRK FAN es opcional (GEN-IFIT: Yes en el grupo de referencia) y relevante para el MCC (SOP-02/05/08).
     comment: "SLIDE SIS-09.11: A/SKID & N/W STRG switch and BRK FAN pb-sw",
     eyebrow: EYEBROW,
-    title: "9.11 Interruptor A/SKID & N/W STRG y pulsador BRK FAN",
+    title: "9.11 A/SKID & N/W STRG switch and BRK FAN pushbutton",
     subtitle: "ATA 32 · Center Instrument Panel",
     leftPct: 60,
     leftTitle: "A/SKID & N/W STRG SW · BRK FAN (DSC-32-30-20)",
@@ -363,7 +363,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
         ],
       },
       {
-        heading: "(4) BRK FAN pb-sw (opcional, si está instalado)",
+        heading: "(4) BRK FAN pb-sw (optional, if installed)",
         bullets: [
           "ON light: the brake fans run if the lefthand main landing gear is down and locked. Off: the brake fans stop.",
           "HOT light: this amber light comes on when the brakes get too hot (a caution appears on ECAM, also).",
@@ -374,7 +374,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.12: Autobrake",
     eyebrow: EYEBROW,
-    title: "9.12 Autobrake: armado, activación y desarme",
+    title: "9.12 Autobrake: arming, activation and disarming",
     subtitle: "ATA 32 · Auto Brake",
     leftPct: 58,
     leftTitle: "AUTO BRAKE (DSC-32-30-10)",
@@ -402,7 +402,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.13: Doors and emergency exits",
     eyebrow: EYEBROW,
-    title: "9.13 Puertas y salidas de emergencia",
+    title: "9.13 Doors and emergency exits",
     subtitle: "ATA 52 · Doors",
     leftPct: 45,
     leftTitle: "DOORS (DSC-52-10-10)",
@@ -434,7 +434,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.14: Oxygen — system and cockpit fixed oxygen",
     eyebrow: EYEBROW,
-    title: "9.14 Oxígeno: sistema y máscaras de la tripulación",
+    title: "9.14 Oxygen: system and crew masks",
     subtitle: "ATA 35 · Oxygen",
     leftPct: 55,
     leftTitle: "OXYGEN (DSC-35-10 · 35-20-10)",
@@ -464,7 +464,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.15: Crew oxygen supply and ECAM DOOR/OXY page",
     eyebrow: EYEBROW,
-    title: "9.15 CREW SUPPLY y página ECAM DOOR/OXY",
+    title: "9.15 CREW SUPPLY and ECAM DOOR/OXY page",
     subtitle: "ATA 35 · ATA 52 · Controls and Indicators",
     leftPct: 52,
     leftTitle: "CREW OXYGEN · DOOR/OXY (DSC-35-20-20 · 52-10-80)",
@@ -491,7 +491,7 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-09.16: Cabin fixed oxygen",
     eyebrow: EYEBROW,
-    title: "9.16 Oxígeno fijo de cabina",
+    title: "9.16 Cabin fixed oxygen",
     subtitle: "ATA 35 · Fixed Oxygen System for Cabin",
     leftPct: 55,
     leftTitle: "CABIN OXYGEN (DSC-35-30-10)",
@@ -521,14 +521,14 @@ const SIS_09_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const SIS_09_SLIDES = insertVideoSlides(SIS_09_BASE_SLIDES, [
-  { after: "9.5", suffix: "b", title: "Vídeo: el tren de aterrizaje", video: { youtubeId: "g33BzOeUcns", title: "A320 Landing Gear Systems MADE EASY", channel: "Captain SQ", durationSeconds: 744 } },
-  { after: "9.7", suffix: "b", title: "Vídeo: dirección de la rueda de morro", video: { youtubeId: "uaFIWayORO8", title: "A320 Nose Wheel Steering Explained", channel: "A320 Knowledge", durationSeconds: 248 } },
+  { after: "9.5", suffix: "b", title: "Video: the landing gear", video: { youtubeId: "g33BzOeUcns", title: "A320 Landing Gear Systems MADE EASY", channel: "Captain SQ", durationSeconds: 744 } },
+  { after: "9.7", suffix: "b", title: "Video: nose wheel steering", video: { youtubeId: "uaFIWayORO8", title: "A320 Nose Wheel Steering Explained", channel: "A320 Knowledge", durationSeconds: 248 } },
 ]);
 
 export const MCC_SIS_09: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000211",
   course_id: MCC_COURSE_ID,
-  title: "SIS-09. Tren de aterrizaje, puertas y oxígeno",
+  title: "SIS-09. Landing gear, doors and oxygen",
   slug: "sis-09-tren-puertas-oxigeno",
   sequence_order: 26,
   lesson_order: 26,

@@ -31,7 +31,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.1: Flight controls — basic principle and control surfaces",
     eyebrow: EYEBROW,
-    title: "8.1 Mandos de vuelo: principio y superficies",
+    title: "8.1 Flight controls: principle and surfaces",
     subtitle: "ATA 27 · Flight Controls",
     leftPct: 50,
     leftTitle: "GENERAL (DSC-27-10-10)",
@@ -61,7 +61,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.2: Flight control computers and cockpit controls",
     eyebrow: EYEBROW,
-    title: "8.2 Ordenadores de mandos de vuelo y mandos en cabina",
+    title: "8.2 Flight control computers and cockpit controls",
     subtitle: "ATA 27 · Computers",
     leftPct: 50,
     leftTitle: "COMPUTERS · COCKPIT CONTROLS (DSC-27-10-10)",
@@ -87,7 +87,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.3: Pitch control architecture",
     eyebrow: EYEBROW,
-    title: "8.3 Control en cabeceo: elevadores y THS",
+    title: "8.3 Pitch control: elevators and THS",
     subtitle: "ATA 27 · Pitch Control",
     leftPct: 55,
     leftTitle: "PITCH CONTROL (DSC-27-10-20)",
@@ -118,7 +118,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.4: Roll control",
     eyebrow: EYEBROW,
-    title: "8.4 Control en alabeo: alerones y spoilers",
+    title: "8.4 Roll control: ailerons and spoilers",
     subtitle: "ATA 27 · Roll Control",
     leftPct: 55,
     leftTitle: "ROLL CONTROL (DSC-27-10-20)",
@@ -151,7 +151,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.5: Yaw control",
     eyebrow: EYEBROW,
-    title: "8.5 Control en guiñada: timón, yaw damper y coordinación",
+    title: "8.5 Yaw control: rudder, yaw damper and coordination",
     subtitle: "ATA 27 · Yaw Control",
     leftPct: 50,
     leftTitle: "YAW CONTROL (DSC-27-10-20)",
@@ -179,7 +179,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.6: Rudder travel limit and rudder trim",
     eyebrow: EYEBROW,
-    title: "8.6 Limitación del recorrido del timón y compensación",
+    title: "8.6 Rudder travel limit and rudder trim",
     subtitle: "ATA 27 · Yaw Control / Pedestal",
     leftPct: 55,
     leftTitle: "RUDDER TRAVEL LIMIT · RUDDER TRIM (DSC-27-10-20 · 27-20-30)",
@@ -209,7 +209,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.7: Speed brakes",
     eyebrow: EYEBROW,
-    title: "8.7 Speed brakes: mando, inhibiciones y deflexión",
+    title: "8.7 Speed brakes: control, inhibitions and deflection",
     subtitle: "ATA 27 · Speed Brakes",
     leftPct: 62,
     leftTitle: "SPEED BRAKE CONTROL (DSC-27-10-20 · 27-20-30)",
@@ -240,7 +240,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.8: Ground spoilers at landing",
     eyebrow: EYEBROW,
-    title: "8.8 Ground spoilers en el aterrizaje",
+    title: "8.8 Ground spoilers at landing",
     subtitle: "ATA 27 · Ground Spoilers",
     leftPct: 62,
     leftTitle: "GROUND SPOILER CONTROL (DSC-27-10-20)",
@@ -270,7 +270,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.9: FLT CTL overhead panel",
     eyebrow: EYEBROW,
-    title: "8.9 Panel FLT CTL: ELAC, SEC y FAC",
+    title: "8.9 FLT CTL panel: ELAC, SEC and FAC",
     subtitle: "ATA 27 · Overhead Panel",
     leftPct: 60,
     leftTitle: "FLT CTL PANELS (DSC-27-20-30)",
@@ -297,7 +297,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.10: ECAM F/CTL page",
     eyebrow: EYEBROW,
-    title: "8.10 Página ECAM F/CTL",
+    title: "8.10 ECAM F/CTL page",
     subtitle: "ATA 27 · Controls and Indicators",
     leftPct: 58,
     leftTitle: "ECAM F/CTL PAGE (DSC-27-20)",
@@ -327,7 +327,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.11: Slats and flaps description",
     eyebrow: EYEBROW,
-    title: "8.11 Slats y flaps: componentes",
+    title: "8.11 Slats and flaps: components",
     subtitle: "ATA 27 · Flaps and Slats",
     leftPct: 55,
     leftTitle: "FLAPS AND SLATS (DSC-27-30-10)",
@@ -354,7 +354,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.12: Flaps lever and alpha/speed lock",
     eyebrow: EYEBROW,
-    title: "8.12 Palanca de flaps, CONF 1+F y alpha/speed lock",
+    title: "8.12 Flaps lever, CONF 1+F and alpha/speed lock",
     subtitle: "ATA 27 · Flaps and Slats",
     leftPct: 55,
     leftTitle: "FLAPS LEVER · ALPHA/SPEED LOCK (DSC-27-30-10)",
@@ -383,7 +383,7 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-08.13: Slat and flap indication on the E/WD",
     eyebrow: EYEBROW,
-    title: "8.13 Indicación de slats y flaps en el E/WD",
+    title: "8.13 Slat and flap indication on the E/WD",
     subtitle: "ATA 27 · ECAM Upper Display",
     leftPct: 55,
     leftTitle: "ECAM UPPER DISPLAY (DSC-27-30-20)",
@@ -410,14 +410,14 @@ const SIS_08_BASE_SLIDES: MccSlideSpec[] = [
 ];
 
 const SIS_08_SLIDES = insertVideoSlides(SIS_08_BASE_SLIDES, [
-  { after: "8.12", suffix: "b", title: "Vídeo: flaps bloqueados", video: { youtubeId: "WfErm0rvCXA", title: "Airbus Type Rating Course - Flaps Lock", channel: "TheGlobalflight", durationSeconds: 193 } },
-  { after: "8.12", suffix: "c", title: "Vídeo: slats bloqueados", video: { youtubeId: "Q74yiAStZ2o", title: "Airbus Type Rating Course - Slats Lock", channel: "TheGlobalflight", durationSeconds: 259 } },
+  { after: "8.12", suffix: "b", title: "Video: flaps lock", video: { youtubeId: "WfErm0rvCXA", title: "Airbus Type Rating Course - Flaps Lock", channel: "TheGlobalflight", durationSeconds: 193 } },
+  { after: "8.12", suffix: "c", title: "Video: slats lock", video: { youtubeId: "Q74yiAStZ2o", title: "Airbus Type Rating Course - Slats Lock", channel: "TheGlobalflight", durationSeconds: 259 } },
 ]);
 
 export const MCC_SIS_08: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000204",
   course_id: MCC_COURSE_ID,
-  title: "SIS-08. Mandos de vuelo",
+  title: "SIS-08. Flight controls",
   slug: "sis-08-mandos-de-vuelo",
   sequence_order: 25,
   lesson_order: 25,

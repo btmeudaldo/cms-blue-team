@@ -43,7 +43,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.1: Before pushback, engine start and after start overview",
     eyebrow: EYEBROW,
-    title: "4.1 Del pushback al after start: visión general",
+    title: "4.1 From pushback to after start: overview",
     subtitle: "Before Pushback/Start · Engine Start · After Start",
     leftPct: 45,
     leftTitle: "WHAT TRIGGERS EACH PHASE",
@@ -70,7 +70,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.2: Loadsheet, fuel and takeoff data",
     eyebrow: EYEBROW,
-    title: "4.2 Hoja de carga, combustible y datos de despegue",
+    title: "4.2 Loadsheet, fuel and takeoff data",
     subtitle: "Before Pushback/Start Clearance · Loadsheet",
     leftPct: 50,
     leftTitle: "LOADSHEET · FUEL · TAKEOFF DATA",
@@ -102,7 +102,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.3: Seating, MCDU and external power",
     eyebrow: EYEBROW,
-    title: "4.3 Asiento, MCDU y desconexión de la alimentación exterior",
+    title: "4.3 Seating, MCDU and external power disconnection",
     subtitle: "Before Pushback/Start Clearance · EXT PWR",
     leftPct: 45,
     leftTitle: "SEATING · MCDU · AIR COND · ELEC",
@@ -139,7 +139,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.4: At pushback/start clearance",
     eyebrow: EYEBROW,
-    title: "4.4 Con la autorización de pushback y arranque",
+    title: "4.4 At pushback/start clearance",
     subtitle: "At Pushback/Start Clearance",
     leftPct: 50,
     leftTitle: "ATC · WINDOWS AND DOORS · SLIDES",
@@ -173,7 +173,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.5: Nosewheel steering disconnection for pushback",
     eyebrow: EYEBROW,
-    title: "4.5 Pushback: desconexión de la dirección de la rueda de morro",
+    title: "4.5 Pushback: nosewheel steering disconnection",
     subtitle: "At Pushback/Start Clearance · NW STRG DISC",
     leftPct: 50,
     leftTitle: "IF PUSHBACK IS REQUIRED",
@@ -201,7 +201,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.6: Parking brake, accumulator and brakes during pushback",
     eyebrow: EYEBROW,
-    title: "4.6 Freno de aparcamiento y frenos durante el pushback",
+    title: "4.6 Parking brake and brakes during pushback",
     subtitle: "At Pushback/Start Clearance · Brakes",
     leftPct: 50,
     leftTitle: "ACCU PRESS · NO PUSHBACK · AFTER PUSHBACK",
@@ -233,7 +233,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.7: Automatic engine start",
     eyebrow: EYEBROW,
-    title: "4.7 Arranque automático de motores",
+    title: "4.7 Automatic engine start",
     subtitle: "Engine Start · Automatic Engine Start",
     leftPct: 50,
     leftTitle: "AUTOMATIC ENGINE START — FCOM NOTES",
@@ -264,7 +264,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.8: Automatic starting sequence",
     eyebrow: EYEBROW,
-    title: "4.8 Qué hace el FADEC en el arranque automático",
+    title: "4.8 What the FADEC does during the automatic start",
     subtitle: "DSC-70-80-40 · Automatic Starting Sequence",
     leftPct: 52,
     leftTitle: "SEQUENCE OF THE AUTOMATIC START",
@@ -298,7 +298,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.9: ECAM indications during the start",
     eyebrow: EYEBROW,
-    title: "4.9 Indicaciones ECAM durante el arranque",
+    title: "4.9 ECAM indications during the start",
     subtitle: "PRO-NOR-SOP-08 · Start Indications (CFM56-5B)",
     leftPct: 54,
     leftTitle: "ON ECAM UPPER / LOWER DISPLAY",
@@ -325,7 +325,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.10: Engine idle parameters and engine 2 start (all engine taxi)",
     eyebrow: EYEBROW,
-    title: "4.10 Parámetros de ralentí y arranque del motor 2",
+    title: "4.10 Idle parameters and engine 2 start",
     subtitle: "PRO-NOR-SOP-08 · Engine Idle Parameters (CFM56-5B)",
     leftPct: 50,
     leftTitle: "ENG IDLE PARAMETERS ……… CHECK",
@@ -356,7 +356,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.11: FADEC start protection",
     eyebrow: EYEBROW,
-    title: "4.11 Protecciones del FADEC en el arranque",
+    title: "4.11 FADEC start protection",
     subtitle: "DSC-70-80 · Protection",
     leftPct: 50,
     leftTitle: "FADEC PROTECTION",
@@ -387,7 +387,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.12: Ignition for starting",
     eyebrow: EYEBROW,
-    title: "4.12 Sistema de ignición en el arranque",
+    title: "4.12 Ignition for starting",
     subtitle: "DSC-70-80-30 · Ignition for Starting",
     leftPct: 50,
     leftTitle: "IGNITION FOR STARTING — ON THE GROUND",
@@ -416,7 +416,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.13: Manual engine start — when and how to abort",
     eyebrow: EYEBROW,
-    title: "4.13 Arranque manual: cuándo se usa y cómo se aborta",
+    title: "4.13 Manual engine start: when to use it and how to abort",
     subtitle: "PRO-NOR-SUP-ENG · Manual Engine Start",
     leftPct: 55,
     leftTitle: "WHEN RECOMMENDED · ABORTING A MANUAL START",
@@ -451,7 +451,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.14: Manual engine start procedure — motoring",
     eyebrow: EYEBROW,
-    title: "4.14 Procedimiento de arranque manual (1/2): motoring",
+    title: "4.14 Manual engine start procedure (1/2): motoring",
     subtitle: "PRO-NOR-SUP-ENG · Manual Engine Start Procedure",
     leftPct: 52,
     leftTitle: "MOTORING (ENG MAN START ON)",
@@ -484,7 +484,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.15: Manual engine start procedure — light-up and stabilization",
     eyebrow: EYEBROW,
-    title: "4.15 Procedimiento de arranque manual (2/2): encendido y estabilización",
+    title: "4.15 Manual engine start procedure (2/2): light-up and stabilization",
     subtitle: "PRO-NOR-SUP-ENG · Manual Engine Start Procedure",
     leftPct: 52,
     leftTitle: "LIGHT-UP AND STABILIZATION",
@@ -514,7 +514,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.16: Engine start with an air start unit — setup and engine 2",
     eyebrow: EYEBROW,
-    title: "4.16 Arranque con unidad de aire de tierra (1/2): preparación y motor 2",
+    title: "4.16 Start with an air start unit (1/2): setup and engine 2",
     subtitle: "PRO-NOR-SUP-ENG · Engine Start with an Air Start Unit",
     leftPct: 52,
     leftTitle: "BEFORE CONNECTING · ENGINE 2 START",
@@ -543,7 +543,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.17: Engine start with an air start unit — engine 1 and restore",
     eyebrow: EYEBROW,
-    title: "4.17 Arranque con unidad de aire de tierra (2/2): motor 1 y restauración",
+    title: "4.17 Start with an air start unit (2/2): engine 1 and restore",
     subtitle: "PRO-NOR-SUP-ENG · Engine Start with an Air Start Unit",
     leftPct: 52,
     leftTitle: "ENGINE 1 START · RESTORE",
@@ -577,7 +577,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.18: After start PF actions",
     eyebrow: EYEBROW,
-    title: "4.18 Después del arranque: acciones del PF",
+    title: "4.18 After start: PF actions",
     subtitle: "After Start · PF",
     leftPct: 50,
     leftTitle: "ENG MODE · APU BLEED · ANTI ICE",
@@ -610,7 +610,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.19: After start PM actions and pitch trim",
     eyebrow: EYEBROW,
-    title: "4.19 Después del arranque: acciones del PM y pitch trim",
+    title: "4.19 After start: PM actions and pitch trim",
     subtitle: "After Start · PM",
     leftPct: 50,
     leftTitle: "GND SPLRS · RUDDER TRIM · FLAPS",
@@ -646,7 +646,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-04.20: ECAM status, ground crew disconnection and after start checklist",
     eyebrow: EYEBROW,
-    title: "4.20 Status ECAM, desconexión del personal de tierra y checklist",
+    title: "4.20 ECAM status, ground crew disconnection and checklist",
     subtitle: "After Start · Flow Pattern",
     leftPct: 50,
     leftTitle: "ECAM STATUS · NWS · GROUND CREW · C/L",
@@ -681,7 +681,7 @@ const SOP_04_SLIDES: MccSlideSpec[] = [
 export const MCC_SOP_04: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000104",
   course_id: MCC_COURSE_ID,
-  title: "SOP-04. Antes del pushback, arranque de motores y después del arranque",
+  title: "SOP-04. Before pushback, engine start and after start",
   slug: "sop-04-pushback-arranque-after-start",
   sequence_order: 7,
   lesson_order: 7,

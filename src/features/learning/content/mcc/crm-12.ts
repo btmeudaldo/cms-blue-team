@@ -20,7 +20,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.1: Synergy, groups and cohesion",
     eyebrow: EYEBROW,
-    title: "12.1 Sinergia, grupos y cohesión",
+    title: "12.1 Synergy, groups and cohesion",
     subtitle: "CAP 737 · Chapter 14 - Effects of groups and teams",
     leftPct: 50,
     leftTitle: "SYNERGY",
@@ -88,7 +88,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.3: The power of roles (Zimbardo)",
     eyebrow: EYEBROW,
-    title: "12.3 El poder de los roles",
+    title: "12.3 The power of roles",
     subtitle: "CAP 737 · Chapter 14 - Zimbardo, Stanford University (1970s)",
     leftPct: 50,
     leftTitle: "PRISONERS OR GUARDS",
@@ -122,7 +122,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.4: The presence of others (airshow flying)",
     eyebrow: EYEBROW,
-    title: "12.4 La presencia de los demás",
+    title: "12.4 The presence of others",
     subtitle: "CAP 737 · Chapter 14 - Effects of groups and teams",
     leftPct: 50,
     leftTitle: "AIRSHOW FLYING",
@@ -151,7 +151,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.5: Compliance and obedience (Milgram)",
     eyebrow: EYEBROW,
-    title: "12.5 Conformidad y obediencia",
+    title: "12.5 Compliance and obedience",
     subtitle: "CAP 737 · Chapter 14 - Milgram, Yale (1960s)",
     leftPct: 50,
     leftTitle: "GROUP COMPLIANCE",
@@ -185,7 +185,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.6: Group decision-making - group-think and risky-shift",
     eyebrow: EYEBROW,
-    title: "12.6 Decisiones en grupo: «group-think» y «risky-shift»",
+    title: "12.6 Group decision-making: group-think and risky-shift",
     subtitle: "CAP 737 · Chapter 14 - Group decision-making",
     leftPct: 50,
     leftTitle: "GROUP-THINK",
@@ -219,7 +219,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.7: Temporary teams and first impressions",
     eyebrow: EYEBROW,
-    title: "12.7 Equipos temporales y primeras impresiones",
+    title: "12.7 Temporary teams and first impressions",
     subtitle: "CAP 737 · Application of knowledge - Effects of groups and teams",
     leftPct: 50,
     leftTitle: "SETTING THE RIGHT TONE",
@@ -258,7 +258,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.8: Shared goals and experience gaps",
     eyebrow: EYEBROW,
-    title: "12.8 Objetivo común y diferencias de experiencia",
+    title: "12.8 Shared goals and experience gaps",
     subtitle: "CAP 737 · Application of knowledge - Effects of groups and teams",
     leftPct: 50,
     leftTitle: "SETTING THE SCENE",
@@ -292,7 +292,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.9: Compliance on the flight deck",
     eyebrow: EYEBROW,
-    title: "12.9 Conformidad en la cabina de vuelo",
+    title: "12.9 Compliance on the flight deck",
     subtitle: "CAP 737 · Application of knowledge - Effects of groups and teams",
     leftPct: 50,
     leftTitle: "ACTING IS NOT AGREEING",
@@ -326,7 +326,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.10: Group-think on the flight deck - open questions",
     eyebrow: EYEBROW,
-    title: "12.10 «Group-think» en cabina y preguntas abiertas",
+    title: "12.10 Group-think on the flight deck and open questions",
     subtitle: "CAP 737 · Application of knowledge - Group decision-making",
     leftPct: 50,
     leftTitle: "STEEP AUTHORITY GRADIENTS",
@@ -363,7 +363,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.11: Voicing a concern",
     eyebrow: EYEBROW,
-    title: "12.11 Expresar la duda",
+    title: "12.11 Voicing a concern",
     subtitle: "CAP 737 · Application of knowledge - Group decision-making",
     leftPct: 50,
     leftTitle: "ANECDOTE (TAXIING OUT IN VERY BAD WEATHER)",
@@ -397,7 +397,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.12: The captain's discretion",
     eyebrow: EYEBROW,
-    title: "12.12 La discreción del comandante",
+    title: "12.12 The captain's discretion",
     subtitle: "CAP 737 · Application of knowledge - Group decision-making",
     leftPct: 50,
     leftTitle: "NOT ALL DECISIONS MUST INCLUDE THE WHOLE CREW",
@@ -429,7 +429,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.13: Leadership theories",
     eyebrow: EYEBROW,
-    title: "12.13 Teorías del liderazgo",
+    title: "12.13 Leadership theories",
     subtitle: "CAP 737 · Chapter 15 - Leadership",
     leftPct: 50,
     leftTitle: "FROM PLATO TO THE SOCIAL CLIMATE",
@@ -463,7 +463,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.14: Leadership styles",
     eyebrow: EYEBROW,
-    title: "12.14 Estilos de liderazgo",
+    title: "12.14 Leadership styles",
     subtitle: "CAP 737 · Chapter 15 - Leadership",
     leftPct: 50,
     leftTitle: "AUTOCRATIC, DEMOCRATIC, LAISSEZ-FAIRE",
@@ -502,7 +502,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.15: Authority",
     eyebrow: EYEBROW,
-    title: "12.15 La autoridad",
+    title: "12.15 Authority",
     subtitle: "CAP 737 · Chapter 15 - Leadership",
     leftPct: 50,
     leftTitle: "IMPLICIT ‘AUTHORITY’",
@@ -536,7 +536,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.16: Flight deck authority gradients",
     eyebrow: EYEBROW,
-    title: "12.16 Gradientes de autoridad en cabina",
+    title: "12.16 Flight deck authority gradients",
     subtitle: "CAP 737 · Application of Knowledge - Leadership",
     leftPct: 50,
     leftTitle: "FROM AUTOCRATIC TO LAISSEZ-FAIRE",
@@ -575,7 +575,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.17: Task and relationship",
     eyebrow: EYEBROW,
-    title: "12.17 Tarea y relación",
+    title: "12.17 Task and relationship",
     subtitle: "CAP 737 · Application of Knowledge - Leadership",
     leftPct: 50,
     leftTitle: "NEITHER FLAT NOR STEEP",
@@ -609,7 +609,7 @@ const CRM_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-12.18: Followership and single-pilot leadership",
     eyebrow: EYEBROW,
-    title: "12.18 Saber seguir y liderazgo en solitario",
+    title: "12.18 Followership and single-pilot leadership",
     subtitle: "CAP 737 · Application of Knowledge - Leadership",
     leftPct: 50,
     leftTitle: "FOLLOWERSHIP",
@@ -647,19 +647,19 @@ const CRM_12_VIDEOS: MccVideoInsert[] = [
   {
     after: "12.12",
     suffix: "b",
-    title: "Vídeo: trabajo en equipo (CASA Australia)",
+    title: "Video: teamwork (CASA Australia)",
     video: { youtubeId: "zvfUi4kmYdw", title: "Human factors for pilots - Teamwork", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 726 },
   },
   {
     after: "12.18",
     suffix: "b",
-    title: "Vídeo: lo que dicen los expertos sobre liderazgo",
+    title: "Video: what the experts say about leadership",
     video: { youtubeId: "r4aZLOX9xFE", title: "What the Experts say: Leadership", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 159 },
   },
   {
     after: "12.18",
     suffix: "c",
-    title: "Vídeo: competencia de liderazgo y trabajo en equipo",
+    title: "Video: leadership and teamwork competency",
     video: { youtubeId: "2jAj-Z7_K0E", title: "CBTA Overview: Leadership and Teamwork", channel: "Boeing", durationSeconds: 498 },
   },
 ];
@@ -669,7 +669,7 @@ const CRM_12_SLIDES = insertVideoSlides(CRM_12_BASE_SLIDES, CRM_12_VIDEOS);
 export const MCC_CRM_12: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000512",
   course_id: MCC_COURSE_ID,
-  title: "CRM-12. Grupos, equipos y liderazgo",
+  title: "CRM-12. Groups, teams and leadership",
   slug: "crm-12-equipos-y-liderazgo",
   sequence_order: 48,
   lesson_order: 48,

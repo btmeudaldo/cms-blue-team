@@ -29,7 +29,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.1: Management of abnormal operations — introduction and sequence",
     eyebrow: EYEBROW,
-    title: "3.1 Gestión de anormales: READ & DO y orden de los procedimientos",
+    title: "3.1 Management of abnormal operations: READ & DO and sequence",
     subtitle: "Management of Abnormal Operations · General",
     leftPct: 52,
     leftTitle: "INTRODUCTION / SEQUENCE OF PROCEDURE (AOP-30-10)",
@@ -61,7 +61,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.2: One procedure at a time, use of autopilot, LAND ASAP",
     eyebrow: EYEBROW,
-    title: "3.2 Un procedimiento cada vez, uso del AP y LAND ASAP",
+    title: "3.2 One procedure at a time, use of AP and LAND ASAP",
     subtitle: "Management of Abnormal Operations · General",
     leftPct: 52,
     leftTitle: "GENERAL (AOP-30-10)",
@@ -95,7 +95,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.3: Handling of cockpit controls",
     eyebrow: EYEBROW,
-    title: "3.3 Mandos que se confirman entre los dos pilotos",
+    title: "3.3 Cockpit controls confirmed by both pilots",
     subtitle: "Management of Abnormal Operations · Handling of Cockpit Controls",
     leftPct: 52,
     leftTitle: "HANDLING OF COCKPIT CONTROLS (AOP-30-20)",
@@ -129,7 +129,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.4: Thrust levers and overhead panel controls",
     eyebrow: EYEBROW,
-    title: "3.4 Palancas de empuje y mandos del panel del techo",
+    title: "3.4 Thrust levers and overhead panel controls",
     subtitle: "Management of Abnormal Operations · Handling of Cockpit Controls",
     leftPct: 55,
     leftTitle: "THRUST LEVERS / OVERHEAD PANEL (AOP-30-20)",
@@ -158,7 +158,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.5: Handling of ECAM/QRH/OEB — general",
     eyebrow: EYEBROW,
-    title: "3.5 Primero la trayectoria, después el READ & DO",
+    title: "3.5 Flight path first, then READ & DO",
     subtitle: "Management of Abnormal Operations · Handling of ECAM/QRH/OEB",
     leftPct: 52,
     leftTitle: "HANDLING OF ECAM/QRH/OEB — GENERAL (AOP-30-30)",
@@ -189,7 +189,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.6: Tasksharing rules in abnormal operations",
     eyebrow: EYEBROW,
-    title: "3.6 Quién hace qué durante el ECAM",
+    title: "3.6 Tasksharing during ECAM",
     subtitle: "Management of Abnormal Operations · Tasksharing Rules",
     leftPct: 55,
     leftTitle: "TASKSHARING RULES (AOP-30-30)",
@@ -222,7 +222,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.7: Why stop ECAM before the STATUS page",
     eyebrow: EYEBROW,
-    title: "3.7 Por qué se para el ECAM antes de la STATUS",
+    title: "3.7 Why stop ECAM before the STATUS page",
     subtitle: "Management of Abnormal Operations · Stop ECAM",
     leftPct: 58,
     leftTitle: "STOP ECAM (AOP-30-30)",
@@ -255,7 +255,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.8: Advisory and spurious caution",
     eyebrow: EYEBROW,
-    title: "3.8 Advisory y avisos espurios",
+    title: "3.8 Advisory and spurious caution",
     subtitle: "Management of Abnormal Operations · Advisory / Spurious Caution",
     leftPct: 52,
     leftTitle: "ADVISORY / SPURIOUS CAUTION (AOP-30-40 · AOP-30-50)",
@@ -319,11 +319,11 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.9b: Video - Golden Rules",
     eyebrow: EYEBROW,
-    title: "3.9b Vídeo: las Golden Rules",
+    title: "3.9b Video: the Golden Rules",
     subtitle: "Airbus Operational Philosophy · Golden Rules",
     leftPct: 42,
     leftTitle: "GOLDEN RULES FOR PILOTS (AOP-40)",
-    rightTitle: "VÍDEO · GOLDEN RULES",
+    rightTitle: "VIDEO · GOLDEN RULES",
     video: {
       youtubeId: "fxlJtiAfk0E",
       title: "Airbus Golden Rules",
@@ -375,7 +375,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.11: Golden Rule 1 — Navigate and Communicate",
     eyebrow: EYEBROW,
-    title: "3.11 Golden Rule 1: Navigate y Communicate",
+    title: "3.11 Golden Rule 1: Navigate and Communicate",
     subtitle: "Golden Rules · Fly, Navigate, Communicate",
     leftPct: 55,
     leftTitle: "1. FLY. NAVIGATE. COMMUNICATE (AOP-40)",
@@ -407,7 +407,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.12: Golden Rule 2 — Automation",
     eyebrow: EYEBROW,
-    title: "3.12 Golden Rule 2: nivel de automatización adecuado",
+    title: "3.12 Golden Rule 2: appropriate level of automation",
     subtitle: "Golden Rules · Use the Appropriate Level of Automation",
     leftPct: 52,
     leftTitle: "2. APPROPRIATE LEVEL OF AUTOMATION (AOP-40)",
@@ -437,7 +437,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.13: Golden Rule 3 — Understand the FMA",
     eyebrow: EYEBROW,
-    title: "3.13 Golden Rule 3: entender el FMA en todo momento",
+    title: "3.13 Golden Rule 3: understand the FMA at all times",
     subtitle: "Golden Rules · Understand the FMA at All Times",
     leftPct: 52,
     leftTitle: "3. UNDERSTAND THE FMA AT ALL TIMES (AOP-40)",
@@ -469,7 +469,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-03.14: Golden Rule 4 — Take action",
     eyebrow: EYEBROW,
-    title: "3.14 Golden Rule 4: actuar si algo no va según lo previsto",
+    title: "3.14 Golden Rule 4: take action if things do not go as expected",
     subtitle: "Golden Rules · Take Action if Things Do Not Go as Expected",
     leftPct: 52,
     leftTitle: "4. TAKE ACTION (AOP-40)",
@@ -498,7 +498,7 @@ const INT_03_SLIDES: MccSlideSpec[] = [
 export const MCC_INT_03: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000303",
   course_id: MCC_COURSE_ID,
-  title: "INT-03. Gestión de situaciones anormales y Golden Rules",
+  title: "INT-03. Management of abnormal operations and Golden Rules",
   slug: "int-03-anormales-golden-rules",
   sequence_order: 3,
   lesson_order: 3,

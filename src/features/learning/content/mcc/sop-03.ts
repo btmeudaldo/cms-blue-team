@@ -46,7 +46,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.1: Cockpit preparation overview",
     eyebrow: EYEBROW,
-    title: "3.1 Secuencia de la preparación de cabina",
+    title: "3.1 Cockpit preparation sequence",
     subtitle: "Cockpit Preparation · Overview",
     leftPct: 45,
     leftTitle: "SAFETY CHECKS · TRANSIT STOP",
@@ -75,7 +75,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.2: Safety exterior inspection",
     eyebrow: EYEBROW,
-    title: "3.2 Inspección exterior de seguridad",
+    title: "3.2 Safety exterior inspection",
     subtitle: "PRO-NOR-SOP-03 · Safety Exterior Inspection",
     leftPct: 52,
     leftTitle: "SAFETY EXTERIOR INSPECTION (CM2)",
@@ -108,7 +108,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.2b: Aircraft setup",
     eyebrow: EYEBROW,
-    title: "3.2b Configuración inicial del avión",
+    title: "3.2b Aircraft setup",
     subtitle: "PRO-NOR-SOP-04 · Aircraft Setup",
     leftPct: 48,
     leftTitle: "AIRCRAFT SETUP (CM2)",
@@ -136,7 +136,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.3: Batteries check and external power",
     eyebrow: EYEBROW,
-    title: "3.3 Comprobación de baterías",
+    title: "3.3 Batteries check",
     subtitle: "PRO-NOR-SOP-04 · Batteries Check / External Power",
     leftPct: 55,
     leftTitle: "NOT ELECTRICALLY SUPPLIED FOR 6 H OR MORE",
@@ -168,7 +168,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.3b: Batteries to AUTO and external power",
     eyebrow: EYEBROW,
-    title: "3.3b Baterías en AUTO y alimentación exterior",
+    title: "3.3b Batteries to AUTO and external power",
     subtitle: "PRO-NOR-SOP-04 · Batteries Check / External Power",
     leftPct: 50,
     leftTitle: "BATTERY VOLTAGE OK · SUPPLIED IN THE LAST 6 H",
@@ -194,7 +194,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.4: APU fire test",
     eyebrow: EYEBROW,
-    title: "3.4 Test de fuego de la APU",
+    title: "3.4 APU fire test",
     subtitle: "PRO-NOR-SOP-04 · APU Fire Test",
     leftPct: 52,
     leftTitle: "APU FIRE TEST (CM2)",
@@ -229,7 +229,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.4b: APU start",
     eyebrow: EYEBROW,
-    title: "3.4b Arranque de la APU",
+    title: "3.4b APU start",
     subtitle: "PRO-NOR-SOP-04 · APU Start",
     leftPct: 48,
     leftTitle: "APU START (CM2)",
@@ -251,7 +251,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.4c: Air conditioning when the APU is available",
     eyebrow: EYEBROW,
-    title: "3.4c Aire acondicionado con la APU disponible",
+    title: "3.4c Air conditioning with the APU available",
     subtitle: "PRO-NOR-SOP-04 · Air Cond",
     leftPct: 48,
     leftTitle: "AIR COND — WHEN THE APU IS AVAIL (CM2)",
@@ -273,7 +273,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.5: Aircraft acceptance",
     eyebrow: EYEBROW,
-    title: "3.5 Aceptación del avión",
+    title: "3.5 Aircraft acceptance",
     subtitle: "PRO-NOR-SOP-04 · Aircraft Acceptance",
     leftPct: 55,
     leftTitle: "AIRCRAFT ACCEPTANCE",
@@ -300,7 +300,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.5b: Preliminary performance determination",
     eyebrow: EYEBROW,
-    title: "3.5b Performance preliminar",
+    title: "3.5b Preliminary performance determination",
     subtitle: "PRO-NOR-SOP-04 · Preliminary Performance Determination",
     leftPct: 55,
     leftTitle: "PRELIMINARY PERFORMANCE DETERMINATION",
@@ -328,7 +328,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.6: Before walkaround",
     eyebrow: EYEBROW,
-    title: "3.6 Antes de la vuelta exterior: páginas ECAM y mandos de vuelo",
+    title: "3.6 Before walkaround: ECAM pages and flight controls",
     subtitle: "PRO-NOR-SOP-04 · Before Walkaround",
     leftPct: 55,
     leftTitle: "ECAM PAGES · F/CTL (PM)",
@@ -361,7 +361,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.6b: Before walkaround - parking brake, emergency equipment and gear pins",
     eyebrow: EYEBROW,
-    title: "3.6b Antes de la vuelta exterior: freno, equipo de emergencia y pasadores",
+    title: "3.6b Before walkaround: parking brake, emergency equipment and gear pins",
     subtitle: "PRO-NOR-SOP-04 · Before Walkaround",
     leftPct: 55,
     leftTitle: "PARKING BRAKE · EMER EQPT · GEAR PINS (PM)",
@@ -396,7 +396,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.7: Exterior walkaround general",
     eyebrow: EYEBROW,
-    title: "3.7 Vuelta exterior: objetivo y recorrido",
+    title: "3.7 Exterior walkaround: objective and path",
     subtitle: "PRO-NOR-SOP-05 · Exterior Walkaround",
     leftPct: 52,
     leftTitle: "GENERAL",
@@ -432,7 +432,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.7b: Exterior walkaround zones",
     eyebrow: EYEBROW,
-    title: "3.7b Vuelta exterior: las 21 zonas del recorrido",
+    title: "3.7b Exterior walkaround: the 21 zones",
     subtitle: "PRO-NOR-SOP-05 · Exterior Walkaround Schematic",
     leftPct: 48,
     leftTitle: "WALKAROUND SEQUENCE (1) – (21)",
@@ -461,7 +461,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.8: Exterior walkaround key items",
     eyebrow: EYEBROW,
-    title: "3.8 Vuelta exterior: fuselaje delantero, morro y tren de morro",
+    title: "3.8 Exterior walkaround: forward fuselage, nose and nose gear",
     subtitle: "PRO-NOR-SOP-05 · Exterior Walkaround Items",
     leftPct: 52,
     leftTitle: "FWD FUSELAGE · NOSE · NOSE L/G",
@@ -502,7 +502,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.8b: Exterior walkaround - engines, main gear, tail and APU",
     eyebrow: EYEBROW,
-    title: "3.8b Vuelta exterior: motores, tren principal, cola y APU",
+    title: "3.8b Exterior walkaround: engines, main gear, tail and APU",
     subtitle: "PRO-NOR-SOP-05 · Exterior Walkaround Items",
     leftPct: 52,
     leftTitle: "ENGINES · MAIN L/G · TAIL · APU",
@@ -542,7 +542,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.9: Cockpit preparation scan sequence",
     eyebrow: EYEBROW,
-    title: "3.9 Preparación de cabina: secuencia del PF",
+    title: "3.9 Cockpit preparation: PF scan sequence",
     subtitle: "Cockpit Preparation · Scan Sequence",
     leftPct: 45,
     leftTitle: "TASKSHARING · FMGS POWER-UP · LIGHTS",
@@ -664,7 +664,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.13: FMGS preparation D-I-F-R-I-P",
     eyebrow: EYEBROW,
-    title: "3.13 Preparación del FMGS: D-I-F-R-I-P",
+    title: "3.13 FMGS preparation: D-I-F-R-I-P",
     subtitle: "Cockpit Preparation · FMGS Preparation",
     leftPct: 56,
     leftTitle: "DATA · INIT A · NAVAIDS",
@@ -699,7 +699,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.14: F-PLN A page",
     eyebrow: EYEBROW,
-    title: "3.14 Plan de vuelo activo y secundario",
+    title: "3.14 Active and secondary flight plan",
     subtitle: "Cockpit Preparation · F-PLN / SEC F-PLN",
     leftPct: 52,
     leftTitle: "ACTIVE F-PLN · WINDS · SEC F-PLN",
@@ -733,7 +733,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.15: FMGS preparation crosscheck",
     eyebrow: EYEBROW,
-    title: "3.15 Radio NAV, pesos, despegue y crosscheck del PM",
+    title: "3.15 Radio NAV, weights, takeoff and PM crosscheck",
     subtitle: "Cockpit Preparation · INIT B / PERF / Crosscheck",
     leftTitle: "RAD NAV · INIT B · PERF TAKEOFF · GREEN DOT",
     rightTitle: "FMGS PREPARATION — PM CROSSCHECK",
@@ -769,7 +769,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.16: Final cockpit preparation glareshield",
     eyebrow: EYEBROW,
-    title: "3.16 Preparación final: glareshield",
+    title: "3.16 Final cockpit preparation: glareshield",
     subtitle: "Final Cockpit Preparation · Glareshield",
     leftPct: 45,
     leftTitle: "BARO CROSSCHECK · FCU",
@@ -803,7 +803,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.17: Oxygen mask test",
     eyebrow: EYEBROW,
-    title: "3.17 Test de la máscara de oxígeno",
+    title: "3.17 Oxygen mask test",
     subtitle: "Final Cockpit Preparation · Oxygen Mask Test",
     leftTitle: "OXYGEN MASK TEST — STEP BY STEP (PF-PM)",
     rightTitle: "OXYGEN MASK ……… TEST",
@@ -835,7 +835,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.18: Instrument panels",
     eyebrow: EYEBROW,
-    title: "3.18 Paneles de instrumentos: PFD y ND",
+    title: "3.18 Instrument panels: PFD and ND",
     subtitle: "Final Cockpit Preparation · Instrument Panels",
     leftPct: 45,
     leftTitle: "PFD · ND · LOUDSPEAKER (PF-PM)",
@@ -865,7 +865,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.19: ECP and ADIRS",
     eyebrow: EYEBROW,
-    title: "3.19 ECAM control panel y alineación de los IRS",
+    title: "3.19 ECAM control panel and IRS alignment",
     subtitle: "Final Cockpit Preparation · ECP / ADIRS",
     leftPct: 48,
     leftTitle: "IRS ALIGNMENT RULES (SOP-04) · ND POSITION",
@@ -897,7 +897,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.20: Fuel on board",
     eyebrow: EYEBROW,
-    title: "3.20 Combustible a bordo",
+    title: "3.20 Fuel on board",
     subtitle: "Final Cockpit Preparation · FOB",
     leftPct: 45,
     leftTitle: "ABNORMAL FOB DIFFERENCE",
@@ -928,7 +928,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SOP-03.21: Departure briefing and cockpit preparation checklist",
     eyebrow: EYEBROW,
-    title: "3.21 Departure briefing y checklist de preparación",
+    title: "3.21 Departure briefing and cockpit preparation checklist",
     subtitle: "Cockpit Preparation · Departure Briefing",
     leftPct: 42,
     leftTitle: "DEPARTURE BRIEFING · C/L",
@@ -963,7 +963,7 @@ const SOP_03_SLIDES: MccSlideSpec[] = [
 export const MCC_SOP_03: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000103",
   course_id: MCC_COURSE_ID,
-  title: "SOP-03. Inspección exterior y preparación de cabina: safety checks, walkaround, FMGS y departure briefing",
+  title: "SOP-03. Exterior inspection and cockpit preparation: safety checks, walkaround, FMGS and departure briefing",
   slug: "sop-03-inspeccion-exterior-preparacion-cabina",
   sequence_order: 6,
   lesson_order: 6,

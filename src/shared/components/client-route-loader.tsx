@@ -171,6 +171,35 @@ function isNotFoundError(err: unknown): boolean {
   );
 }
 
+/**
+ * Una pestaña abierta antes de un despliegue conserva el cargador de JavaScript antiguo; al navegar pide
+ * piezas del despliegue nuevo y falla con «x[e] is not a function» o «Loading chunk … failed».
+ */
+export function isStaleBuildError(err: unknown): boolean {
+  const name = (err as { name?: string })?.name ?? "";
+  const message = (err as { message?: string })?.message ?? "";
+  return (
+    name === "ChunkLoadError" ||
+    /Loading (?:CSS )?chunk [\w-]+ failed/i.test(message) ||
+    /^\w{1,2}\[\w{1,2}\] is not a function$/.test(message)
+  );
+}
+
+const STALE_RELOAD_KEY = "cms:stale-build-reload";
+
+/** Recarga la página completa una sola vez por URL; devuelve false si ya se intentó. */
+function reloadOnceForStaleBuild(): boolean {
+  try {
+    const url = window.location.pathname + window.location.search;
+    if (window.sessionStorage.getItem(STALE_RELOAD_KEY) === url) return false;
+    window.sessionStorage.setItem(STALE_RELOAD_KEY, url);
+  } catch {
+    return false;
+  }
+  window.location.reload();
+  return true;
+}
+
 export function ClientRouteLoader({ route }: { route: RouteId }) {
   const [rendered, setRendered] = useState<{
     node: ReactNode;
@@ -207,6 +236,9 @@ export function ClientRouteLoader({ route }: { route: RouteId }) {
       setErrorMessage("");
       try {
         const node = await renderRouteView(route);
+        try {
+          window.sessionStorage.removeItem(STALE_RELOAD_KEY);
+        } catch {}
         if (!cancelled) {
           setRendered({ node, url: currentUrl });
           setStatus("ready");
@@ -218,6 +250,9 @@ export function ClientRouteLoader({ route }: { route: RouteId }) {
         }
         if (isNotFoundError(err)) {
           setStatus("not_found");
+          return;
+        }
+        if (isStaleBuildError(err) && reloadOnceForStaleBuild()) {
           return;
         }
         setErrorMessage(
@@ -266,7 +301,7 @@ export function ClientRouteLoader({ route }: { route: RouteId }) {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => setReloadToken((n) => n + 1)}
+            onClick={() => window.location.reload()}
             className="rounded-xl bg-[#1a80ff] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0066e6] transition-colors cursor-pointer"
           >
             Reintentar

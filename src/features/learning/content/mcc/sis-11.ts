@@ -31,7 +31,7 @@ const SIS_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-11.1: FMGS architecture",
     eyebrow: EYEBROW,
-    title: "11.1 FMGS: componentes y funciones",
+    title: "11.1 FMGS: components and functions",
     subtitle: "ATA 22 · Auto Flight - General",
     leftPct: 50,
     leftTitle: "FMGS (DSC-22_10-10)",
@@ -57,7 +57,7 @@ const SIS_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-11.2: FMGS modes of operation",
     eyebrow: EYEBROW,
-    title: "11.2 Modos del FMGS: dual, independiente y single",
+    title: "11.2 FMGS modes: dual, independent and single",
     subtitle: "ATA 22 · FMGS Modes of Operation",
     leftPct: 55,
     leftTitle: "FMGS MODES OF OPERATION (DSC-22_10-30)",
@@ -86,7 +86,7 @@ const SIS_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-11.3: FCU",
     eyebrow: EYEBROW,
-    title: "11.3 FCU: guiado seleccionado y gestionado",
+    title: "11.3 FCU: selected and managed guidance",
     subtitle: "ATA 22 · Flight Control Unit",
     leftPct: 52,
     leftTitle: "FCU — GUIDANCE & LATERAL CONTROL (DSC-22_10-40-20)",
@@ -115,7 +115,7 @@ const SIS_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-11.4: FCU description and SPD/MACH control area",
     eyebrow: EYEBROW,
-    title: "11.4 FCU: mandos y área de velocidad",
+    title: "11.4 FCU: controls and speed area",
     subtitle: "ATA 22 · Flight Control Unit",
     leftPct: 50,
     leftTitle: "FCU — SPEED/MACH CONTROL AREA (DSC-22_10-40-20)",
@@ -148,7 +148,7 @@ const SIS_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-11.5: FCU vertical control area",
     eyebrow: EYEBROW,
-    title: "11.5 FCU: área vertical",
+    title: "11.5 FCU: vertical area",
     subtitle: "ATA 22 · Flight Control Unit",
     leftPct: 52,
     leftTitle: "FCU — VERTICAL CONTROL AREA (DSC-22_10-40-20)",
@@ -181,7 +181,7 @@ const SIS_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-11.6: Autothrust and thrust levers",
     eyebrow: EYEBROW,
-    title: "11.6 Autothrust y palancas de empuje",
+    title: "11.6 Autothrust and thrust levers",
     subtitle: "ATA 22 · Autothrust",
     leftPct: 45,
     leftTitle: "MANUAL / AUTOTHRUST MODE (DSC-70-30-40)",
@@ -209,7 +209,7 @@ const SIS_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-11.7: FMA layout",
     eyebrow: EYEBROW,
-    title: "11.7 FMA: columnas y estado de enganche",
+    title: "11.7 FMA: columns and engagement status",
     subtitle: "ATA 22 · Flight Mode Annunciator",
     leftPct: 50,
     leftTitle: "FMA DISPLAY (DSC-22_30-80-20)",
@@ -238,7 +238,7 @@ const SIS_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-11.8: Flight director symbology",
     eyebrow: EYEBROW,
-    title: "11.8 Flight director: barras y desconexión",
+    title: "11.8 Flight director: bars and disconnection",
     subtitle: "ATA 22 · Flight Director",
     leftPct: 52,
     leftTitle: "FD SYMBOLOGY · FD DISENGAGEMENT (DSC-22_30-20)",
@@ -269,13 +269,13 @@ const SIS_11_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const SIS_11_SLIDES = insertVideoSlides(SIS_11_BASE_SLIDES, [
-  { after: "11.7", suffix: "b", title: "Vídeo: lectura del FMA", video: { youtubeId: "dPE9pgZ1dEY", title: "A320 Flight Mode Annunciator MADE EASY", channel: "Captain SQ", durationSeconds: 862 } },
+  { after: "11.7", suffix: "b", title: "Video: reading the FMA", video: { youtubeId: "dPE9pgZ1dEY", title: "A320 Flight Mode Annunciator MADE EASY", channel: "Captain SQ", durationSeconds: 862 } },
 ]);
 
 export const MCC_SIS_11: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000212",
   course_id: MCC_COURSE_ID,
-  title: "SIS-11. Auto flight: FMGS, FCU y autothrust",
+  title: "SIS-11. Auto flight: FMGS, FCU and autothrust",
   slug: "sis-11-auto-flight",
   sequence_order: 28,
   lesson_order: 28,

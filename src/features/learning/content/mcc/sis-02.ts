@@ -36,7 +36,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.1: EIS introduction and cockpit arrangement",
     eyebrow: EYEBROW,
-    title: "2.1 EIS: introducción y disposición en cabina",
+    title: "2.1 EIS: introduction and cockpit arrangement",
     subtitle: "ATA 31 · EIS General",
     leftPct: 45,
     leftTitle: "INTRODUCTION (DSC-31-05-10)",
@@ -57,7 +57,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.2: EIS architecture",
     eyebrow: EYEBROW,
-    title: "2.2 Arquitectura del EIS",
+    title: "2.2 EIS architecture",
     subtitle: "ATA 31 · EIS Architecture",
     leftPct: 50,
     leftTitle: "ARCHITECTURE (DSC-31-05-30)",
@@ -85,7 +85,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.3: Switching panel",
     eyebrow: EYEBROW,
-    title: "2.3 Panel SWITCHING",
+    title: "2.3 SWITCHING panel",
     subtitle: "ATA 31 · Controls and Switching",
     leftPct: 45,
     leftTitle: "SWITCHING PANEL (DSC-31-30 · DSC-31-05-40)",
@@ -116,7 +116,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.4: DU reconfiguration",
     eyebrow: EYEBROW,
-    title: "2.4 Reconfiguración de pantallas",
+    title: "2.4 Display reconfiguration",
     subtitle: "ATA 31 · Reconfiguring DUs",
     leftPct: 50,
     leftTitle: "RECONFIGURING DUs (DSC-31-05-60)",
@@ -146,7 +146,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.5: PFD general and attitude data",
     eyebrow: EYEBROW,
-    title: "2.5 PFD: actitud",
+    title: "2.5 PFD: attitude",
     subtitle: "ATA 31 · Indications on PFD",
     leftPct: 50,
     leftTitle: "PFD GENERAL · ATTITUDE DATA (DSC-31-40)",
@@ -174,7 +174,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.6: PFD airspeed scale",
     eyebrow: EYEBROW,
-    title: "2.6 PFD: escala de velocidad",
+    title: "2.6 PFD: airspeed scale",
     subtitle: "ATA 31 · Airspeed",
     leftPct: 50,
     leftTitle: "AIRSPEED (DSC-31-40)",
@@ -200,7 +200,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.7: PFD altitude scale",
     eyebrow: EYEBROW,
-    title: "2.7 PFD: escala de altitud",
+    title: "2.7 PFD: altitude scale",
     subtitle: "ATA 31 · Altitude",
     leftPct: 55,
     leftTitle: "ALTITUDE (DSC-31-40)",
@@ -223,7 +223,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.8: PFD radio height, landing elevation and ground reference",
     eyebrow: EYEBROW,
-    title: "2.8 PFD: radioaltura, elevación de aterrizaje y referencia de suelo",
+    title: "2.8 PFD: radio height, landing elevation and ground reference",
     subtitle: "ATA 31 · Altitude (cont'd)",
     leftPct: 50,
     leftTitle: "ALTITUDE (CONT'D) (DSC-31-40)",
@@ -252,7 +252,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.9: PFD vertical speed and heading",
     eyebrow: EYEBROW,
-    title: "2.9 PFD: velocidad vertical y rumbo",
+    title: "2.9 PFD: vertical speed and heading",
     subtitle: "ATA 31 · Vertical Speed · Heading",
     leftPct: 50,
     leftTitle: "VERTICAL SPEED · HEADING (DSC-31-40)",
@@ -284,8 +284,8 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
     // GEN-IFIT-00016588 dice «No»), pero es relevante para el aterrizaje: se mantiene marcado como opcional.
     comment: "SLIDE SIS-02.10: Altitude alert and tailstrike pitch limit",
     eyebrow: EYEBROW,
-    title: "2.10 PFD: alerta de altitud y límite de cabeceo por tailstrike",
-    subtitle: "ATA 31 · Altitude Alert · Tailstrike Pitch Limit (opcional, si está instalado)",
+    title: "2.10 PFD: altitude alert and tailstrike pitch limit",
+    subtitle: "ATA 31 · Altitude Alert · Tailstrike Pitch Limit (optional, if installed)",
     leftPct: 45,
     leftTitle: "ALTITUDE ALERT · TAILSTRIKE PITCH LIMIT (DSC-31-40)",
     rightTitle: "ALTITUDE ALERT · TAILSTRIKE PITCH LIMIT",
@@ -302,7 +302,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
         ],
       },
       {
-        heading: "Tailstrike pitch limit (opcional, si está instalado)",
+        heading: "Tailstrike pitch limit (optional, if installed)",
         paragraph:
           "The pitch limit indicates the maximum pitch attitude to avoid the tailstrike risk at landing. The indication is a fixed value corresponding to the main landing gear compressed. It appears at 400 ft radio height and disappears, when there is no longer a risk of tailstrike.",
       },
@@ -311,7 +311,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.11: ND general and ROSE modes",
     eyebrow: EYEBROW,
-    title: "2.11 ND: modos ROSE",
+    title: "2.11 ND: ROSE modes",
     subtitle: "ATA 31 · Indications on ND",
     leftPct: 45,
     leftTitle: "ND GENERAL · ROSE MODES (DSC-31-45)",
@@ -339,7 +339,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.12: ND ROSE NAV and ARC modes",
     eyebrow: EYEBROW,
-    title: "2.12 ND: ROSE NAV y ARC",
+    title: "2.12 ND: ROSE NAV and ARC",
     subtitle: "ATA 31 · ROSE NAV Mode / ARC Mode",
     leftPct: 40,
     leftTitle: "ROSE NAV MODE / ARC MODE (DSC-31-45)",
@@ -364,7 +364,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.13: ND ROSE LS and ROSE VOR modes",
     eyebrow: EYEBROW,
-    title: "2.13 ND: ROSE LS y ROSE VOR",
+    title: "2.13 ND: ROSE LS and ROSE VOR",
     subtitle: "ATA 31 · ROSE LS Mode / ROSE VOR Mode",
     leftPct: 58,
     leftTitle: "ROSE LS MODE · ROSE VOR MODE (DSC-31-45)",
@@ -395,7 +395,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.14: EFIS control panel",
     eyebrow: EYEBROW,
-    title: "2.14 Panel de control EFIS",
+    title: "2.14 EFIS control panel",
     subtitle: "ATA 31 · EFIS Controls",
     leftPct: 50,
     leftTitle: "EFIS CONTROL PANEL (DSC-31-50)",
@@ -426,7 +426,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.15: ECAM DU arrangement, colour code and FWC",
     eyebrow: EYEBROW,
-    title: "2.15 ECAM: disposición y código de colores",
+    title: "2.15 ECAM: arrangement and colour code",
     subtitle: "ATA 31 · ECAM Description",
     leftPct: 50,
     leftTitle: "COLOR CODE · FWC (DSC-31-10 · DSC-31-05-30)",
@@ -457,7 +457,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
     // Solo filas ALL o del grupo de referencia; el CABIN … CHECK de los memos (opcional) está tapado en la figura.
     comment: "SLIDE SIS-02.16: E/WD memos, TO and LDG memos",
     eyebrow: EYEBROW,
-    title: "2.16 E/WD: memos de despegue y aterrizaje",
+    title: "2.16 E/WD: takeoff and landing memos",
     subtitle: "ATA 31 · Indications on E/WD",
     leftPct: 55,
     leftTitle: "MEMOS · TO AND LDG MEMOS (DSC-31-15)",
@@ -480,7 +480,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.17: Takeoff configuration warnings",
     eyebrow: EYEBROW,
-    title: "2.17 E/WD: avisos de configuración de despegue",
+    title: "2.17 E/WD: takeoff configuration warnings",
     subtitle: "ATA 31 · Configuration Warnings",
     leftPct: 60,
     leftTitle: "CONFIGURATION WARNINGS (DSC-31-15)",
@@ -507,7 +507,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.18: SD system pages and permanent data",
     eyebrow: EYEBROW,
-    title: "2.18 SD: páginas de sistema y datos permanentes",
+    title: "2.18 SD: system pages and permanent data",
     subtitle: "ATA 31 · Indications on SD",
     leftPct: 50,
     leftTitle: "INDICATIONS ON SD (DSC-31-20)",
@@ -543,7 +543,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.19: Clock",
     eyebrow: EYEBROW,
-    title: "2.19 Reloj de cabina",
+    title: "2.19 Clock",
     subtitle: "ATA 31 · Clock",
     leftPct: 52,
     leftTitle: "CLOCK (DSC-31-55)",
@@ -571,7 +571,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-02.20: Flight data recording system",
     eyebrow: EYEBROW,
-    title: "2.20 Registradores de datos de vuelo",
+    title: "2.20 Flight data recording system",
     subtitle: "ATA 31 · Flight Recorders",
     leftPct: 52,
     leftTitle: "FLIGHT DATA RECORDING SYSTEM (DSC-31-60)",
@@ -602,7 +602,7 @@ const SIS_02_SLIDES: MccSlideSpec[] = [
 export const MCC_SIS_02: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000207",
   course_id: MCC_COURSE_ID,
-  title: "SIS-02. Pantallas: EIS, EFIS y ECAM",
+  title: "SIS-02. Displays: EIS, EFIS and ECAM",
   slug: "sis-02-eis-ecam",
   sequence_order: 19,
   lesson_order: 19,

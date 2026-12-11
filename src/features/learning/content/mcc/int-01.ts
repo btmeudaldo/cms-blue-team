@@ -33,7 +33,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.1: Introduction and cockpit objective",
     eyebrow: EYEBROW,
-    title: "1.1 Filosofía Airbus: introducción y objetivo de la cabina",
+    title: "1.1 Airbus philosophy: introduction and cockpit objective",
     subtitle: "Airbus Operational Philosophy · Design Philosophy",
     leftPct: 50,
     leftTitle: "INTRODUCTION / OBJECTIVE (AOP-10-10 · AOP-10-20-10)",
@@ -57,7 +57,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.2: The 10 high level design requirements",
     eyebrow: EYEBROW,
-    title: "1.2 Los 10 requisitos de diseño de la cabina",
+    title: "1.2 The 10 high-level design requirements",
     subtitle: "Cockpit Philosophy · Objective",
     leftPct: 50,
     leftTitle: "REQUIREMENTS 1–5 · AUTHORITY & AWARENESS (AOP-10-20-10)",
@@ -91,7 +91,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.3: Arrangement of panels — general, overhead panel, glareshield",
     eyebrow: EYEBROW,
-    title: "1.3 Disposición de los paneles: techo y glareshield",
+    title: "1.3 Arrangement of panels: overhead panel and glareshield",
     subtitle: "Cockpit Philosophy · Design Principles",
     leftPct: 50,
     leftTitle: "ARRANGEMENT OF PANELS (AOP-10-20-20)",
@@ -124,7 +124,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.4: Main instrument panel and pedestal",
     eyebrow: EYEBROW,
-    title: "1.4 Panel principal de instrumentos y pedestal",
+    title: "1.4 Main instrument panel and pedestal",
     subtitle: "Cockpit Philosophy · Design Principles",
     leftPct: 50,
     leftTitle: "ARRANGEMENT OF PANELS (AOP-10-20-20)",
@@ -160,7 +160,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.5: Alerts — triggering and indication",
     eyebrow: EYEBROW,
-    title: "1.5 Alertas: cuándo se activan y cómo se presentan",
+    title: "1.5 Alerts: triggering and indication",
     subtitle: "Cockpit Philosophy · Alerts",
     leftPct: 60,
     leftTitle: "ALERTS (AOP-10-20-20)",
@@ -196,7 +196,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.6: Dark cockpit concept for overhead panel",
     eyebrow: EYEBROW,
-    title: "1.6 Dark cockpit en el panel del techo",
+    title: "1.6 Dark cockpit concept for the overhead panel",
     subtitle: "Cockpit Philosophy · Utilization Principles",
     leftPct: 50,
     leftTitle: "DARK COCKPIT CONCEPT (AOP-10-20-30)",
@@ -225,7 +225,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.7: Color coding",
     eyebrow: EYEBROW,
-    title: "1.7 Código de colores",
+    title: "1.7 Color coding",
     subtitle: "Cockpit Philosophy · Color Coding",
     leftPct: 50,
     leftTitle: "COLOR CODING (AOP-10-20-30)",
@@ -255,7 +255,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.8: Need to see concept and less paper cockpit",
     eyebrow: EYEBROW,
-    title: "1.8 «Need to see» y cabina con menos papel",
+    title: "1.8 Need to see concept and less paper cockpit",
     subtitle: "Cockpit Philosophy · Utilization Principles",
     leftPct: 50,
     leftTitle: "NEED TO SEE / LESS PAPER COCKPIT (AOP-10-20-30)",
@@ -287,7 +287,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.9: Cockpit controls best practices",
     eyebrow: EYEBROW,
-    title: "1.9 Buenas prácticas con los mandos de cabina",
+    title: "1.9 Cockpit controls: best practices",
     subtitle: "Cockpit Philosophy · Cockpit Controls",
     leftPct: 58,
     leftTitle: "COCKPIT CONTROLS - BEST PRACTICES (AOP-10-20-30)",
@@ -316,7 +316,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.10: Fly-by-wire — basic principle and control law",
     eyebrow: EYEBROW,
-    title: "1.10 Fly-by-wire: principio básico y ley de control",
+    title: "1.10 Fly-by-wire: basic principle and control law",
     subtitle: "Fly-By-Wire · Design Principles",
     leftPct: 58,
     leftTitle: "FLY-BY-WIRE (AOP-10-30-10 · DSC-27-10-10)",
@@ -348,7 +348,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.11: Normal law — pitch control",
     eyebrow: EYEBROW,
-    title: "1.11 Normal law en cabeceo: el sidestick pide factor de carga",
+    title: "1.11 Normal law: pitch control",
     subtitle: "Fly-By-Wire · Normal Law · Pitch Control",
     leftPct: 60,
     leftTitle: "NORMAL LAW — PITCH (DSC-27-20-10-20)",
@@ -380,7 +380,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.12: Normal law — lateral control",
     eyebrow: EYEBROW,
-    title: "1.12 Normal law en alabeo: régimen de alabeo y viraje coordinado",
+    title: "1.12 Normal law: lateral control",
     subtitle: "Fly-By-Wire · Normal Law · Lateral Control",
     leftPct: 58,
     leftTitle: "NORMAL LAW — LATERAL (DSC-27-20-10-30)",
@@ -413,7 +413,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.13: Flight control protections",
     eyebrow: EYEBROW,
-    title: "1.13 Protecciones de los mandos de vuelo",
+    title: "1.13 Flight control protections",
     subtitle: "Fly-By-Wire · Flight Control Protections",
     leftPct: 66,
     leftTitle: "FLIGHT CONTROL PROTECTIONS (AOP-10-30-10)",
@@ -448,7 +448,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.14: Sidestick operational benefits",
     eyebrow: EYEBROW,
-    title: "1.14 Sidestick: ventajas operativas",
+    title: "1.14 Sidestick operational benefits",
     subtitle: "Fly-By-Wire · Sidestick",
     leftPct: 50,
     leftTitle: "SIDESTICK (AOP-10-30-10)",
@@ -479,7 +479,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.15: Use of sidestick",
     eyebrow: EYEBROW,
-    title: "1.15 Uso del sidestick: solo vuela un piloto",
+    title: "1.15 Use of the sidestick",
     subtitle: "Fly-By-Wire · Utilization Principles",
     leftPct: 50,
     leftTitle: "USE OF SIDESTICK (AOP-10-30-20)",
@@ -509,7 +509,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.16: Non back-driven thrust lever concept",
     eyebrow: EYEBROW,
-    title: "1.16 Palancas de empuje que no se mueven con el autothrust",
+    title: "1.16 Non back-driven thrust lever concept",
     subtitle: "Fly-By-Wire · Thrust/Autothrust",
     leftPct: 52,
     leftTitle: "NON BACK-DRIVEN THRUST LEVER CONCEPT (AOP-10-30-10)",
@@ -531,7 +531,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.17: Flying in reconfiguration laws and mechanical backup",
     eyebrow: EYEBROW,
-    title: "1.17 Volar en leyes degradadas y con mechanical backup",
+    title: "1.17 Reconfiguration laws and mechanical backup",
     subtitle: "Fly-By-Wire · Reconfiguration Laws",
     leftPct: 55,
     leftTitle: "RECONFIGURATION LAWS (AOP-10-30-20)",
@@ -565,7 +565,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.18: Procedures design — SOP and supplementary procedures",
     eyebrow: EYEBROW,
-    title: "1.18 Diseño de procedimientos: SOP y suplementarios",
+    title: "1.18 Procedures design: SOP and supplementary procedures",
     subtitle: "Procedures Design · Normal Procedures",
     leftPct: 52,
     leftTitle: "PROCEDURES DESIGN (AOP-10-40)",
@@ -599,7 +599,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-01.19: Abnormal and emergency procedures design",
     eyebrow: EYEBROW,
-    title: "1.19 Diseño de los procedimientos anormales y de emergencia",
+    title: "1.19 Abnormal and emergency procedures design",
     subtitle: "Procedures Design · Abnormal and Emergency Procedures",
     leftPct: 52,
     leftTitle: "ABNORMAL AND EMERGENCY PROCEDURES (AOP-10-40)",
@@ -633,7 +633,7 @@ const INT_01_SLIDES: MccSlideSpec[] = [
 export const MCC_INT_01: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000301",
   course_id: MCC_COURSE_ID,
-  title: "INT-01. Filosofía de diseño Airbus: cabina, fly-by-wire y procedimientos",
+  title: "INT-01. Airbus design philosophy: cockpit, fly-by-wire and procedures",
   slug: "int-01-filosofia-diseno-airbus",
   sequence_order: 1,
   lesson_order: 1,

@@ -34,7 +34,7 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-12.1: ADIRS",
     eyebrow: EYEBROW,
-    title: "12.1 ADIRS: datos de aire e inerciales",
+    title: "12.1 ADIRS: air data and inertial references",
     subtitle: "ATA 34 · ADIRS",
     leftPct: 52,
     leftTitle: "ADIRS (DSC-34-NAV-10-10)",
@@ -64,7 +64,7 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-12.2: ADIRS control panel",
     eyebrow: EYEBROW,
-    title: "12.2 Panel ADIRS",
+    title: "12.2 ADIRS panel",
     subtitle: "ATA 34 · ADIRS Controls",
     leftPct: 50,
     leftTitle: "ADIRS CONTROL PANEL (DSC-34-NAV-10)",
@@ -93,7 +93,7 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-12.3: IR lights, IR MODE selectors and ADR pb sw",
     eyebrow: EYEBROW,
-    title: "12.3 Luces IR, selector IR MODE y pulsadores ADR",
+    title: "12.3 IR lights, IR MODE selector and ADR pushbuttons",
     subtitle: "ATA 34 · ADIRS Controls",
     leftPct: 52,
     leftTitle: "IR · IR MODE · ADR (DSC-34-NAV-10-20)",
@@ -126,7 +126,7 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-12.4: GPS",
     eyebrow: EYEBROW,
-    title: "12.4 GPS y posición híbrida GPIRS",
+    title: "12.4 GPS and GPIRS hybrid position",
     subtitle: "ATA 34 · GPS",
     leftPct: 50,
     leftTitle: "GPS (DSC-34-NAV-15-10)",
@@ -148,7 +148,7 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-12.5: Radio navigation tuning",
     eyebrow: EYEBROW,
-    title: "12.5 Sintonía de radioayudas",
+    title: "12.5 Radio navigation tuning",
     subtitle: "ATA 34 · Radio Nav",
     leftPct: 52,
     leftTitle: "RADIO NAV - TUNING (DSC-34-NAV-30-10)",
@@ -170,7 +170,7 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-12.6: RMP radio navigation back-up mode",
     eyebrow: EYEBROW,
-    title: "12.6 RMP: modo de reserva de radionavegación",
+    title: "12.6 RMP: radio navigation back-up mode",
     subtitle: "ATA 34 · Radio Management Panel",
     leftPct: 52,
     leftTitle: "RADIO MANAGEMENT PANEL (DSC-34-NAV-30-30)",
@@ -191,7 +191,7 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
         heading: "Keys, knobs and windows",
         bullets: [
           "VOR or ILS STBY NAV key (back-up mode on): the ACTIVE window displays the frequency to which that receiver is tuned.",
-          "ADF key · BFO key (opcional, si está instalado; lo tiene el simulador del curso): the ADF STBY NAV key works in the same way. If the ADF is selected, pressing BFO activates the BFO.",
+          "ADF key · BFO key (optional, if installed; fitted on the course simulator): the ADF STBY NAV key works in the same way. If the ADF is selected, pressing BFO activates the BFO.",
           "Two concentric knobs set the STBY/CRS window: outer knob for units, inner knob for decimals; only the outer knob can set a course. The transfer key interchanges ACTIVE and STBY frequencies.",
         ],
       },
@@ -200,8 +200,8 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-12.7: Standby instruments",
     eyebrow: EYEBROW,
-    title: "12.7 Instrumentos de reserva convencionales (según el avión)",
-    subtitle: "ATA 34 · Standby Instruments · el simulador del curso lleva ISIS (12.8)",
+    title: "12.7 Conventional standby instruments (aircraft dependent)",
+    subtitle: "ATA 34 · Standby Instruments · the course simulator has ISIS (12.8)",
     leftPct: 50,
     leftTitle: "STANDBY INSTRUMENTS (DSC-34-NAV-20)",
     rightTitle: "STANDBY HORIZON · AIRSPEED · ALTIMETER",
@@ -235,8 +235,8 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
     // panel central), así que se explica junto a los instrumentos convencionales. Fuente: bloques ISIS del FCOM.
     comment: "SLIDE SIS-12.8: ISIS",
     eyebrow: EYEBROW,
-    title: "12.8 ISIS: instrumento integrado de reserva",
-    subtitle: "ATA 34 · Standby Instruments · opcional, si está instalado (lo lleva el simulador del curso)",
+    title: "12.8 ISIS: integrated standby instrument system",
+    subtitle: "ATA 34 · Standby Instruments · optional, if installed (fitted on the course simulator)",
     leftPct: 52,
     leftTitle: "INTEGRATED STANDBY INSTRUMENT SYSTEM (DSC-34-NAV-20)",
     rightTitle: "ISIS",
@@ -267,13 +267,13 @@ const SIS_12_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const SIS_12_SLIDES = insertVideoSlides(SIS_12_BASE_SLIDES, [
-  { after: "12.3", suffix: "b", title: "Vídeo: el ADIRS", video: { youtubeId: "p7SDU_kVJkA", title: "A320 Air Data Inertial Reference System (ADIRS)", channel: "MindSpaceX Aviation", durationSeconds: 564 } },
+  { after: "12.3", suffix: "b", title: "Video: the ADIRS", video: { youtubeId: "p7SDU_kVJkA", title: "A320 Air Data Inertial Reference System (ADIRS)", channel: "MindSpaceX Aviation", durationSeconds: 564 } },
 ]);
 
 export const MCC_SIS_12: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000213",
   course_id: MCC_COURSE_ID,
-  title: "SIS-12. Navegación: ADIRS, GPS y radioayudas",
+  title: "SIS-12. Navigation: ADIRS, GPS and radio navigation",
   slug: "sis-12-navegacion",
   sequence_order: 29,
   lesson_order: 29,

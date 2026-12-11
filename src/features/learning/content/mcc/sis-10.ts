@@ -32,7 +32,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.1: Engines overview",
     eyebrow: EYEBROW,
-    title: "10.1 Motores CFM56-5B: visión general",
+    title: "10.1 CFM56-5B engines: overview",
     subtitle: "ATA 70 · Engines",
     leftPct: 50,
     leftTitle: "OVERVIEW / SYSTEM DESCRIPTION (DSC-70-05 · 70-10)",
@@ -59,7 +59,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.2: Engine components",
     eyebrow: EYEBROW,
-    title: "10.2 Componentes del motor: rotores, cámara y caja de accesorios",
+    title: "10.2 Engine components: rotors, combustion chamber and gearbox",
     subtitle: "ATA 70 · System Description",
     leftPct: 52,
     leftTitle: "SYSTEM DESCRIPTION (DSC-70-10)",
@@ -86,7 +86,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.3: FADEC",
     eyebrow: EYEBROW,
-    title: "10.3 FADEC: arquitectura y funciones",
+    title: "10.3 FADEC: architecture and functions",
     subtitle: "ATA 70 · FADEC",
     leftPct: 55,
     leftTitle: "FADEC (DSC-70-20)",
@@ -113,7 +113,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.4: Thrust control and idle modes",
     eyebrow: EYEBROW,
-    title: "10.4 Control de empuje y modos de ralentí",
+    title: "10.4 Thrust control and idle modes",
     subtitle: "ATA 70 · Thrust Control System",
     leftPct: 55,
     leftTitle: "THRUST CONTROL · IDLE (DSC-70-20 · 70-30)",
@@ -143,7 +143,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.5: Thrust levers and detents",
     eyebrow: EYEBROW,
-    title: "10.5 Palancas de empuje y posiciones",
+    title: "10.5 Thrust levers and detents",
     subtitle: "ATA 70 · Thrust Levers",
     leftPct: 50,
     leftTitle: "THRUST LEVERS (DSC-70-30-20)",
@@ -169,7 +169,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.6: Thrust rating limit and flexible takeoff",
     eyebrow: EYEBROW,
-    title: "10.6 Límites de empuje y despegue flexible",
+    title: "10.6 Thrust limits and flexible takeoff",
     subtitle: "ATA 70 · Thrust Rating Limit",
     leftPct: 52,
     leftTitle: "THRUST RATING LIMIT · FLEX (DSC-70-30)",
@@ -200,7 +200,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.7: Engine fuel system",
     eyebrow: EYEBROW,
-    title: "10.7 Sistema de combustible del motor",
+    title: "10.7 Engine fuel system",
     subtitle: "ATA 70 · Fuel System (CFM56)",
     leftPct: 52,
     leftTitle: "FUEL SYSTEM (DSC-70-40)",
@@ -229,7 +229,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.8: Engine oil system",
     eyebrow: EYEBROW,
-    title: "10.8 Sistema de aceite del motor",
+    title: "10.8 Engine oil system",
     subtitle: "ATA 70 · Oil System",
     leftPct: 52,
     leftTitle: "OIL SYSTEM (DSC-70-50 · 70-90-40)",
@@ -261,7 +261,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.9: Thrust reverser",
     eyebrow: EYEBROW,
-    title: "10.9 Reversas: sistema, lógica y protecciones",
+    title: "10.9 Thrust reversers: system, logic and protections",
     subtitle: "ATA 70 · Thrust Reverser System",
     leftPct: 58,
     leftTitle: "THRUST REVERSER (DSC-70-70)",
@@ -292,7 +292,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.10: Engine indications on the E/WD",
     eyebrow: EYEBROW,
-    title: "10.10 Indicaciones de motor en el E/WD",
+    title: "10.10 Engine indications on the E/WD",
     subtitle: "ATA 70 · Engine/Warning Display",
     leftPct: 45,
     leftTitle: "ENGINE/WARNING DISPLAY (DSC-70-90-40)",
@@ -319,7 +319,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
     comment: "SLIDE SIS-10.11: Thrust rating mode, FLEX temperature and E/WD memos",
     eyebrow: EYEBROW,
     // Auditoría 4-dic: sin AVAIL (GEN-IFIT-00018780: «No» en el grupo de referencia).
-    title: "10.11 Modo de empuje, temperatura FLEX e indicaciones IDLE y REV",
+    title: "10.11 Thrust rating mode, FLEX temperature, IDLE and REV indications",
     subtitle: "ATA 70 · Engine/Warning Display",
     leftPct: 58,
     leftTitle: "THRUST RATING MODE · INDICATIONS (DSC-70-90-40)",
@@ -346,7 +346,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.12: N1 indicator",
     eyebrow: EYEBROW,
-    title: "10.12 Indicador de N1",
+    title: "10.12 N1 indicator",
     subtitle: "ATA 70 · Engine/Warning Display",
     leftPct: 55,
     leftTitle: "N1 INDICATOR (DSC-70-90-40)",
@@ -369,7 +369,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.13: EGT and N2 indicators",
     eyebrow: EYEBROW,
-    title: "10.13 Indicadores de EGT y N2",
+    title: "10.13 EGT and N2 indicators",
     subtitle: "ATA 70 · Engine/Warning Display",
     leftPct: 55,
     leftTitle: "EGT · N2 (DSC-70-90-40)",
@@ -398,7 +398,7 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-10.14: ECAM ENG page",
     eyebrow: EYEBROW,
-    title: "10.14 Página ECAM ENG",
+    title: "10.14 ECAM ENG page",
     subtitle: "ATA 70 · ENG SD Page",
     leftPct: 55,
     leftTitle: "ENG SD PAGE (DSC-70-90-40)",
@@ -423,14 +423,14 @@ const SIS_10_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const SIS_10_SLIDES = insertVideoSlides(SIS_10_BASE_SLIDES, [
-  { after: "10.3", suffix: "b", title: "Vídeo: control del motor por el FADEC", video: { youtubeId: "U5eJ7gSmwno", title: "A320, CFM56-5B, Session 3, Engine control", channel: "Aviation Nuggets", durationSeconds: 304 } },
-  { after: "10.9", suffix: "b", title: "Vídeo: las reversas", video: { youtubeId: "c6TyW240O8s", title: "A320 Engines - Thrust Reversers", channel: "MindSpaceX Aviation", durationSeconds: 286 } },
+  { after: "10.3", suffix: "b", title: "Video: FADEC engine control", video: { youtubeId: "U5eJ7gSmwno", title: "A320, CFM56-5B, Session 3, Engine control", channel: "Aviation Nuggets", durationSeconds: 304 } },
+  { after: "10.9", suffix: "b", title: "Video: the thrust reversers", video: { youtubeId: "c6TyW240O8s", title: "A320 Engines - Thrust Reversers", channel: "MindSpaceX Aviation", durationSeconds: 286 } },
 ]);
 
 export const MCC_SIS_10: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000205",
   course_id: MCC_COURSE_ID,
-  title: "SIS-10. Motores CFM56-5B",
+  title: "SIS-10. CFM56-5B engines",
   slug: "sis-10-motores-cfm56",
   sequence_order: 27,
   lesson_order: 27,

@@ -29,7 +29,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.1: Tasksharing — general and normal operations",
     eyebrow: EYEBROW,
-    title: "2.1 Reparto de tareas en operación normal",
+    title: "2.1 Tasksharing: general and normal operations",
     subtitle: "Tasksharing Rules and Communication · General",
     leftPct: 45,
     leftTitle: "TASKSHARING (AOP-20)",
@@ -56,11 +56,11 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.1b: Video - Pilot Monitoring",
     eyebrow: EYEBROW,
-    title: "2.1b Vídeo: el papel del Pilot Monitoring",
+    title: "2.1b Video: the role of the Pilot Monitoring",
     subtitle: "Tasksharing Rules and Communication · Monitoring",
     leftPct: 42,
     leftTitle: "PILOT MONITORING (AOP-20 · AOP-40)",
-    rightTitle: "VÍDEO · PILOT MONITORING",
+    rightTitle: "VIDEO · PILOT MONITORING",
     video: {
       youtubeId: "DquDO2RRyoo",
       title: "PM – Pilot Monitoring, the power of monitoring",
@@ -85,7 +85,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.2: Tasksharing — supplementary procedures",
     eyebrow: EYEBROW,
-    title: "2.2 Reparto de tareas en los procedimientos suplementarios",
+    title: "2.2 Tasksharing: supplementary procedures",
     subtitle: "Tasksharing Rules and Communication · Supplementary Procedures",
     leftPct: 50,
     leftTitle: "SUPPLEMENTARY PROCEDURES (AOP-20)",
@@ -113,7 +113,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.3: Tasksharing — abnormal operations",
     eyebrow: EYEBROW,
-    title: "2.3 Reparto de tareas en situaciones anormales",
+    title: "2.3 Tasksharing: abnormal operations",
     subtitle: "Tasksharing Rules and Communication · Abnormal Operations",
     leftPct: 50,
     leftTitle: "ABNORMAL OPERATIONS (AOP-20)",
@@ -139,7 +139,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.4: FCU and EFIS control panels",
     eyebrow: EYEBROW,
-    title: "2.4 FCU y paneles EFIS: quién hace qué",
+    title: "2.4 FCU and EFIS control panels: who does what",
     subtitle: "Tasksharing Rules and Communication · FCU and EFIS CP",
     leftPct: 52,
     leftTitle: "FCU AND EFIS CONTROL PANELS (AOP-20)",
@@ -172,7 +172,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.5: FMS entries via MCDU",
     eyebrow: EYEBROW,
-    title: "2.5 Entradas en el FMS con la MCDU",
+    title: "2.5 FMS entries via the MCDU",
     subtitle: "Tasksharing Rules and Communication · FMS Entries",
     leftPct: 50,
     leftTitle: "FMS ENTRIES VIA MCDU (AOP-20)",
@@ -198,7 +198,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.6: Objective of operational briefings",
     eyebrow: EYEBROW,
-    title: "2.6 Para qué sirve un briefing operativo",
+    title: "2.6 Objective of operational briefings",
     subtitle: "How to Conduct Briefings · Objective",
     leftPct: 55,
     leftTitle: "OBJECTIVE OF OPERATIONAL BRIEFINGS (AOP-20)",
@@ -212,6 +212,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
         bullets: [
           "Operational briefings are an integral element of the Threat and Error Management process for each mission. Briefings should focus on the identification of threats that affect the intended operations and agreement on mitigation (avoidance, management) of those identified threats.",
           "The second purpose of the flight crew briefing should be the identification of significant differences or deviations to “routine” operations.",
+          "The briefing should create more capacity in thinking and acting. It should enable team confidence building and minimize the startle effect when non-standard situations are encountered.",
           "At the end of the briefing, the flight crew should have a shared mental model of the intended operations, the identified threats, their mitigations and deviations from routine operations. The flight crew briefing should provide the PM the expected monitoring framework.",
         ],
       },
@@ -224,7 +225,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.7: Briefing technique — general and length",
     eyebrow: EYEBROW,
-    title: "2.7 Técnica de briefing: conversación, no lectura",
+    title: "2.7 Briefing technique: a conversation, not a reading",
     subtitle: "How to Conduct Briefings · Briefing Technique",
     leftPct: 55,
     leftTitle: "BRIEFING TECHNIQUE (AOP-20)",
@@ -256,11 +257,11 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.7b: Video - Airbus briefing technique",
     eyebrow: EYEBROW,
-    title: "2.7b Vídeo: la técnica de briefing de Airbus",
+    title: "2.7b Video: the Airbus briefing technique",
     subtitle: "How to Conduct Briefings · Briefing Technique",
     leftPct: 42,
     leftTitle: "BRIEFING TECHNIQUE (AOP-20)",
-    rightTitle: "VÍDEO · BRIEFING TECHNIQUE",
+    rightTitle: "VIDEO · BRIEFING TECHNIQUE",
     video: {
       youtubeId: "csprlxip1WE",
       title: "Airbus NEW Briefing Technique",
@@ -282,7 +283,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.8: Threats",
     eyebrow: EYEBROW,
-    title: "2.8 Amenazas: qué son y cómo identificarlas",
+    title: "2.8 Threats: what they are and how to identify them",
     subtitle: "How to Conduct Briefings · Threats",
     leftPct: 63,
     leftTitle: "THREATS (AOP-20)",
@@ -314,7 +315,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.9: Types of operational briefing and debriefing",
     eyebrow: EYEBROW,
-    title: "2.9 Tipos de briefing y debriefing",
+    title: "2.9 Types of operational briefing and debriefing",
     subtitle: "How to Conduct Briefings · Types of Operational Briefing",
     leftPct: 55,
     leftTitle: "TYPES OF OPERATIONAL BRIEFING (AOP-20)",
@@ -344,7 +345,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.10: Preparation for briefing",
     eyebrow: EYEBROW,
-    title: "2.10 Preparación del briefing",
+    title: "2.10 Preparation for the briefing",
     subtitle: "How to Conduct Briefings · Preparation",
     leftPct: 52,
     leftTitle: "PREPARATION FOR BRIEFING (AOP-20)",
@@ -376,7 +377,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.11: Departure briefing — structure",
     eyebrow: EYEBROW,
-    title: "2.11 Departure briefing: estructura",
+    title: "2.11 Departure briefing: structure",
     subtitle: "How to Conduct Briefings · Departure Briefing",
     leftPct: 52,
     leftTitle: "DEPARTURE BRIEFING (AOP-20)",
@@ -402,35 +403,9 @@ const INT_02_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE INT-02.11b: Video - Departure briefing old vs new",
-    eyebrow: EYEBROW,
-    title: "2.11b Vídeo: departure briefing, antes y ahora",
-    subtitle: "How to Conduct Briefings · Departure Briefing",
-    leftPct: 42,
-    leftTitle: "BRIEFING TECHNIQUE (AOP-20)",
-    rightTitle: "VÍDEO · DEPARTURE BRIEFING OLD vs NEW",
-    video: {
-      youtubeId: "ZNT3MlZmZdY",
-      title: "Airbus: Departure Briefing, Old vs New",
-      channel: "YourVirtualCockpit",
-      durationSeconds: 357,
-    },
-    sourceRef: "Source: FCTM A320 AOP-20 How to Conduct Briefings - Briefing Technique · Video: YourVirtualCockpit (YouTube ZNT3MlZmZdY, pending HT approval)",
-    cards: [
-      {
-        heading: "What the briefing is not",
-        bullets: [
-          "A briefing is complementary to SOPs but is not a repetition of SOP items. A briefing is not to be confused with setting and checking of the aircraft systems for the intended flight phase.",
-          "A review of Memory Items or Operating Techniques should normally only be part of the briefing when they may be potentially required for threat management (e.g. windshear reported in ATIS – a review of [MEM] Windshear).",
-          "A briefing of the techniques for rejected takeoff and/or for engine failure after V1 is normally not required on a routine basis for each takeoff.",
-        ],
-      },
-    ],
-  },
-  {
     comment: "SLIDE INT-02.12: Departure briefing — notes",
     eyebrow: EYEBROW,
-    title: "2.12 Departure briefing: plan, amenazas y mitigaciones",
+    title: "2.12 Departure briefing: plan, threats and mitigations",
     subtitle: "How to Conduct Briefings · Departure Briefing",
     leftPct: 55,
     leftTitle: "DEPARTURE BRIEFING — NOTES (AOP-20)",
@@ -458,35 +433,9 @@ const INT_02_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE INT-02.12b: Video - Departure briefing",
-    eyebrow: EYEBROW,
-    title: "2.12b Vídeo: el departure briefing",
-    subtitle: "How to Conduct Briefings · Departure Briefing",
-    leftPct: 42,
-    leftTitle: "OBJECTIVE OF OPERATIONAL BRIEFINGS (AOP-20)",
-    rightTitle: "VÍDEO · DEPARTURE BRIEFING",
-    video: {
-      youtubeId: "DOSPGHPrqao",
-      title: "Airbus New Departure Briefing Explained",
-      channel: "A320 Knowledge",
-      durationSeconds: 307,
-    },
-    sourceRef: "Source: FCTM A320 AOP-20 How to Conduct Briefings · Video: A320 Knowledge (YouTube DOSPGHPrqao, pending HT approval)",
-    cards: [
-      {
-        heading: "Key points",
-        bullets: [
-          "Briefings should focus on the identification of threats that affect the intended operations and agreement on mitigation (avoidance, management) of those identified threats.",
-          "The briefing should create more capacity in thinking and acting. It should enable team confidence building and minimize the startle effect when non-standard situations are encountered.",
-          "A briefing is complementary to SOPs but is not a repetition of SOP items.",
-        ],
-      },
-    ],
-  },
-  {
     comment: "SLIDE INT-02.13: Arrival briefing — structure",
     eyebrow: EYEBROW,
-    title: "2.13 Arrival briefing: estructura",
+    title: "2.13 Arrival briefing: structure",
     subtitle: "How to Conduct Briefings · Arrival Briefing",
     leftPct: 52,
     leftTitle: "ARRIVAL BRIEFING (AOP-20)",
@@ -514,7 +463,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.14: Arrival briefing — notes",
     eyebrow: EYEBROW,
-    title: "2.14 Arrival briefing: plan, amenazas y mitigaciones",
+    title: "2.14 Arrival briefing: plan, threats and mitigations",
     subtitle: "How to Conduct Briefings · Arrival Briefing",
     leftPct: 50,
     leftTitle: "ARRIVAL BRIEFING — NOTES (AOP-20)",
@@ -545,11 +494,11 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.14b: Video - Arrival briefing",
     eyebrow: EYEBROW,
-    title: "2.14b Vídeo: el arrival briefing",
+    title: "2.14b Video: the arrival briefing",
     subtitle: "How to Conduct Briefings · Arrival Briefing",
     leftPct: 42,
     leftTitle: "TYPES OF OPERATIONAL BRIEFING (AOP-20)",
-    rightTitle: "VÍDEO · ARRIVAL BRIEFING",
+    rightTitle: "VIDEO · ARRIVAL BRIEFING",
     video: {
       youtubeId: "pNL1h9BRTVk",
       title: "Airbus: New Arrival Briefing Technique",
@@ -574,11 +523,11 @@ const INT_02_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE INT-02.14c: Video - Departure, arrival and approach briefing review",
     eyebrow: EYEBROW,
-    title: "2.14c Vídeo: repaso de departure, arrival y approach briefing",
+    title: "2.14c Video: departure, arrival and approach briefing review",
     subtitle: "How to Conduct Briefings · Types of Operational Briefing",
     leftPct: 42,
     leftTitle: "OTHER OPERATIONAL BRIEFINGS (AOP-20)",
-    rightTitle: "VÍDEO · FLIGHT CREW BRIEFINGS",
+    rightTitle: "VIDEO · FLIGHT CREW BRIEFINGS",
     video: {
       youtubeId: "Q9RNqbDEb0A",
       title: "Departure Briefing, Arrival Briefing, Approach Briefing - Flight crew briefings",
@@ -601,7 +550,7 @@ const INT_02_SLIDES: MccSlideSpec[] = [
 export const MCC_INT_02: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000302",
   course_id: MCC_COURSE_ID,
-  title: "INT-02. Reparto de tareas, comunicación y briefings",
+  title: "INT-02. Tasksharing, communication and briefings",
   slug: "int-02-reparto-tareas-briefings",
   sequence_order: 2,
   lesson_order: 2,

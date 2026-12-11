@@ -23,7 +23,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.1: Information processing",
     eyebrow: EYEBROW,
-    title: "2.1 Procesamiento de la información",
+    title: "2.1 Information processing",
     subtitle: "CAP 737 · Chapter 1 - Information processing",
     leftPct: 50,
     leftTitle: "INFORMATION PROCESSING",
@@ -52,7 +52,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.2: Processing - System 1 and System 2",
     eyebrow: EYEBROW,
-    title: "2.2 Procesamiento consciente e inconsciente",
+    title: "2.2 Conscious and unconscious processing",
     subtitle: "CAP 737 · Chapter 1 - Processing",
     leftPct: 60,
     leftTitle: "2. PROCESSING (PROCESS THE INFORMATION)",
@@ -91,7 +91,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.3: Overall theory of information processing",
     eyebrow: EYEBROW,
-    title: "2.3 Modelo general: memoria y atención",
+    title: "2.3 Overall theory: memory and attention",
     subtitle: "CAP 737 · Figure 3",
     leftPct: 42,
     leftTitle: "OVERALL THEORY OF INFORMATION PROCESSING",
@@ -120,7 +120,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.4: Application - information processing",
     eyebrow: EYEBROW,
-    title: "2.4 Aplicación: una decisión de desvío",
+    title: "2.4 Application: a diversion decision",
     subtitle: "CAP 737 · Application of knowledge - information processing",
     leftPct: 50,
     leftTitle: "APPLICATION OF KNOWLEDGE",
@@ -153,7 +153,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.5: Perception",
     eyebrow: EYEBROW,
-    title: "2.5 Percepción e ilusiones ópticas",
+    title: "2.5 Perception and optical illusions",
     subtitle: "CAP 737 · Chapter 2 - Perception",
     leftPct: 54,
     leftTitle: "PERCEPTION",
@@ -182,7 +182,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.6: Context, perspective and expectation",
     eyebrow: EYEBROW,
-    title: "2.6 Contexto, perspectiva y expectativa",
+    title: "2.6 Context, perspective and expectation",
     subtitle: "CAP 737 · Figure 6 · Classic Perspective Illusion",
     leftPct: 62,
     leftTitle: "CONTEXT AND PERCEPTION",
@@ -216,7 +216,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.7: Perceptual illusions in flying - glideslope",
     eyebrow: EYEBROW,
-    title: "2.7 Ilusiones en vuelo: senda de planeo",
+    title: "2.7 Perceptual illusions in flying: glideslope",
     subtitle: "CAP 737 · Application of knowledge - Perception",
     leftPct: 58,
     leftTitle: "GLIDESLOPE",
@@ -245,7 +245,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.8: Black-hole illusion",
     eyebrow: EYEBROW,
-    title: "2.8 La ilusión del agujero negro",
+    title: "2.8 The black-hole illusion",
     subtitle: "CAP 737 · Application of knowledge - Glideslope",
     leftPct: 50,
     leftTitle: "GROUND CUES",
@@ -274,7 +274,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.9: Height",
     eyebrow: EYEBROW,
-    title: "2.9 Ilusiones de altura",
+    title: "2.9 Height illusions",
     subtitle: "CAP 737 · Application of knowledge - Height",
     leftPct: 50,
     leftTitle: "HEIGHT",
@@ -317,7 +317,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.10: Speed",
     eyebrow: EYEBROW,
-    title: "2.10 Ilusiones de velocidad",
+    title: "2.10 Speed illusions",
     subtitle: "CAP 737 · Application of knowledge - Speed",
     leftPct: 50,
     leftTitle: "SPEED",
@@ -355,7 +355,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.11: Tailwind - anecdote and AAIB report",
     eyebrow: EYEBROW,
-    title: "2.11 Viento en cola: la sensación de velocidad",
+    title: "2.11 Tailwind: the sensation of speed",
     subtitle: "CAP 737 · Application of knowledge - Speed",
     leftPct: 50,
     leftTitle: "ANECDOTE",
@@ -389,7 +389,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.12: Attitude and bank angle",
     eyebrow: EYEBROW,
-    title: "2.12 Actitud y alabeo: ilusiones vestibulares",
+    title: "2.12 Attitude and bank angle: vestibular illusions",
     subtitle: "CAP 737 · Application of knowledge - Attitude and Bank angle",
     leftPct: 50,
     leftTitle: "ATTITUDE AND BANK ANGLE",
@@ -418,7 +418,7 @@ const CRM_02_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-02.13: The leans and pitch illusions",
     eyebrow: EYEBROW,
-    title: "2.13 «The leans» y la ilusión de cabeceo",
+    title: "2.13 The leans and pitch illusions",
     subtitle: "CAP 737 · Application of knowledge - Attitude and Bank angle",
     leftPct: 50,
     leftTitle: "‘THE LEANS’",
@@ -460,13 +460,13 @@ const CRM_02_VIDEOS: MccVideoInsert[] = [
   {
     after: "2.8",
     suffix: "b",
-    title: "Vídeo: agujero negro y desorientación nocturna",
+    title: "Video: black holes and night disorientation",
     video: { youtubeId: "F84ZyIYGIrY", title: "Black Holes and Little Grey Cells - Spatial disorientation", channel: "TransportCanada", durationSeconds: 603 },
   },
   {
     after: "2.12",
     suffix: "b",
-    title: "Vídeo: desorientación espacial (FAA)",
+    title: "Video: spatial disorientation (FAA)",
     video: { youtubeId: "R-sl95NDRmk", title: "Physiology of Flight: Spatial Disorientation, Part 1", channel: "PublicResourceOrg", durationSeconds: 985 },
   },
 ];
@@ -475,7 +475,7 @@ const CRM_02_SLIDES = insertVideoSlides(CRM_02_BASE_SLIDES, CRM_02_VIDEOS);
 
 export const MCC_CRM_02: MccLesson = {  id: "a3200000-0000-0000-0000-000000000502",
   course_id: MCC_COURSE_ID,
-  title: "CRM-02. Procesamiento de la información y percepción",
+  title: "CRM-02. Information processing and perception",
   slug: "crm-02-procesamiento-informacion-percepcion",
   sequence_order: 38,
   lesson_order: 38,

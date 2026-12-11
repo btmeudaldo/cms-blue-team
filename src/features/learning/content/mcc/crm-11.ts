@@ -20,7 +20,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.1: Background",
     eyebrow: EYEBROW,
-    title: "11.1 Evolución de la automatización",
+    title: "11.1 Evolution of automation",
     subtitle: "CAP 737 · Chapter 13 - Automation (including manual flying skills)",
     leftPct: 50,
     leftTitle: "BACKGROUND",
@@ -59,7 +59,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.2: Levels of automation",
     eyebrow: EYEBROW,
-    title: "11.2 Niveles de automatización",
+    title: "11.2 Levels of automation",
     subtitle: "CAP 737 · Chapter 13 - Levels of automation",
     leftPct: 50,
     leftTitle: "A CONTINUUM",
@@ -98,7 +98,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.3: Automation management",
     eyebrow: EYEBROW,
-    title: "11.3 Gestión de la automatización",
+    title: "11.3 Automation management",
     subtitle: "CAP 737 · Chapter 13 - Automation management",
     leftPct: 50,
     leftTitle: "POLICIES AND EVIDENCE",
@@ -142,7 +142,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.4: Automation and pilot workload",
     eyebrow: EYEBROW,
-    title: "11.4 Automatización y carga de trabajo",
+    title: "11.4 Automation and pilot workload",
     subtitle: "CAP 737 · Chapter 13 - Automation and pilot workload",
     leftPct: 50,
     leftTitle: "MANUAL FLYING AND AUTOPILOT",
@@ -176,7 +176,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.5: Automation can create workload",
     eyebrow: EYEBROW,
-    title: "11.5 Cuando la automatización genera carga",
+    title: "11.5 When automation creates workload",
     subtitle: "CAP 737 · Chapter 13 - Automation and pilot workload",
     leftPct: 50,
     leftTitle: "BUSY ARRIVALS",
@@ -210,7 +210,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.6: Automation awareness",
     eyebrow: EYEBROW,
-    title: "11.6 Conciencia de la automatización",
+    title: "11.6 Automation awareness",
     subtitle: "CAP 737 · Chapter 13 - Automation awareness",
     leftPct: 50,
     leftTitle: "“WHAT’S IT DOING NOW?”",
@@ -244,7 +244,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.7: FMA call-outs and mode awareness",
     eyebrow: EYEBROW,
-    title: "11.7 Llamadas FMA y conciencia de modos",
+    title: "11.7 FMA call-outs and mode awareness",
     subtitle: "CAP 737 · Chapter 13 - Automation awareness",
     leftPct: 50,
     leftTitle: "FMA CALLOUT PROCESSES",
@@ -278,7 +278,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.8: Automation and flight path awareness",
     eyebrow: EYEBROW,
-    title: "11.8 Automatización y conciencia de la trayectoria",
+    title: "11.8 Automation and flight path awareness",
     subtitle: "CAP 737 · Chapter 13 - Automation and Flight Path Awareness",
     leftPct: 50,
     leftTitle: "FLIGHT PATH AWARENESS",
@@ -315,7 +315,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.9: Hypothesis 1 - insufficient manual flying skills",
     eyebrow: EYEBROW,
-    title: "11.9 Hipótesis 1: una amenaza moderna",
+    title: "11.9 Hypothesis 1: a modern threat",
     subtitle: "CAP 737 · Chapter 13 - Insufficient manual flying skills are a modern safety threat",
     leftPct: 50,
     leftTitle: "THE CLAIMS",
@@ -348,7 +348,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.10: Hypothesis 2 - skill fade",
     eyebrow: EYEBROW,
-    title: "11.10 Hipótesis 2: la erosión de la habilidad",
+    title: "11.10 Hypothesis 2: skill fade",
     subtitle: "CAP 737 · Chapter 13 - Pilot manual flying skills are eroding",
     leftPct: 50,
     leftTitle: "‘SKILL FADE’",
@@ -382,7 +382,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.11: Measuring manual flying skills",
     eyebrow: EYEBROW,
-    title: "11.11 ¿Se puede medir la habilidad manual?",
+    title: "11.11 Can manual flying skill be measured?",
     subtitle: "CAP 737 · Chapter 13 - Pilot manual flying skills are eroding",
     leftPct: 50,
     leftTitle: "A MULTI-FACETED SKILL",
@@ -416,7 +416,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.12: Hypothesis 3 - does automation cause the erosion?",
     eyebrow: EYEBROW,
-    title: "11.12 Hipótesis 3: ¿la automatización causa la erosión?",
+    title: "11.12 Hypothesis 3: does automation cause the erosion?",
     subtitle: "CAP 737 · Chapter 13 - Increased use of automation causes manual flying skills to erode",
     leftPct: 50,
     leftTitle: "THE THEORY",
@@ -450,7 +450,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.13: Casner, Ebbatson and Veillette",
     eyebrow: EYEBROW,
-    title: "11.13 Otras investigaciones y balance",
+    title: "11.13 Further research and balance",
     subtitle: "CAP 737 · Chapter 13 - Increased use of automation causes manual flying skills to erode",
     leftPct: 56,
     leftTitle: "THE RESEARCH",
@@ -489,7 +489,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.14: Industry solutions and conclusions",
     eyebrow: EYEBROW,
-    title: "11.14 Soluciones de la industria y conclusiones",
+    title: "11.14 Industry solutions and conclusions",
     subtitle: "CAP 737 · Chapter 13 - Industry solutions to the manual skills deficiency",
     leftPct: 50,
     leftTitle: "INDUSTRY SOLUTIONS",
@@ -523,7 +523,7 @@ const CRM_11_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-11.15: Case study - San Francisco, 6 July 2013 (NTSB AAR-14-01)",
     eyebrow: EYEBROW,
-    title: "11.15 Caso: San Francisco, 6 de julio de 2013",
+    title: "11.15 Case study: San Francisco, 6 July 2013",
     subtitle: "NTSB · Aircraft Accident Report AAR-14-01",
     leftPct: 50,
     leftTitle: "B777-200ER · VISUAL APPROACH TO RUNWAY 28L",
@@ -566,13 +566,13 @@ const CRM_11_VIDEOS: MccVideoInsert[] = [
   {
     after: "11.7",
     suffix: "b",
-    title: "Vídeo: diseño y automatización (CASA Australia)",
+    title: "Video: design and automation (CASA Australia)",
     video: { youtubeId: "1k6YxjOlUEw", title: "Human factors for pilots - Design and automation", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 847 },
   },
   {
     after: "11.14",
     suffix: "b",
-    title: "Vídeo: gestión de la trayectoria con automatización",
+    title: "Video: flight path management with automation",
     video: { youtubeId: "4aOi1lCOHdY", title: "CBTA Overview: Flight Path Management (Automation)", channel: "Boeing", durationSeconds: 593 },
   },
 ];
@@ -582,7 +582,7 @@ const CRM_11_SLIDES = insertVideoSlides(CRM_11_BASE_SLIDES, CRM_11_VIDEOS);
 export const MCC_CRM_11: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000511",
   course_id: MCC_COURSE_ID,
-  title: "CRM-11. Automatización y pilotaje manual",
+  title: "CRM-11. Automation and manual flying",
   slug: "crm-11-automatizacion",
   sequence_order: 47,
   lesson_order: 47,

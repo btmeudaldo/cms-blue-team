@@ -23,7 +23,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.1: Skill acquisition",
     eyebrow: EYEBROW,
-    title: "4.1 Cómo se adquiere una habilidad",
+    title: "4.1 Skill acquisition",
     subtitle: "CAP 737 · Chapter 5 - Skill acquisition",
     leftPct: 50,
     leftTitle: "SKILL ACQUISITION",
@@ -62,7 +62,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.2: Human error",
     eyebrow: EYEBROW,
-    title: "4.2 El error humano",
+    title: "4.2 Human error",
     subtitle: "CAP 737 · Chapter 5 - Human Error",
     leftPct: 50,
     leftTitle: "HUMAN ERROR",
@@ -101,7 +101,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.3: The old view and the new view of human error",
     eyebrow: EYEBROW,
-    title: "4.3 Visión antigua y visión sistémica del error",
+    title: "4.3 The old view and the systemic view of error",
     subtitle: "CAP 737 · Chapter 5 - Human Error (Dekker 2002)",
     leftPct: 50,
     leftTitle: "THE ‘OLD VIEW’",
@@ -142,7 +142,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.4: Constant and variable error (Chapanis)",
     eyebrow: EYEBROW,
-    title: "4.4 Error constante y error disperso",
+    title: "4.4 Constant and variable error",
     subtitle: "CAP 737 · Figure 7 (Chapanis 1951)",
     leftPct: 58,
     leftTitle: "TWO PATTERNS OF ERROR",
@@ -171,7 +171,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.5: Unsafe acts - skill-based errors",
     eyebrow: EYEBROW,
-    title: "4.5 Actos inseguros: errores basados en habilidades",
+    title: "4.5 Unsafe acts: skill-based errors",
     subtitle: "CAP 737 · Chapter 5 - Error types",
     leftPct: 50,
     leftTitle: "ERROR TYPES · UNSAFE ACTS",
@@ -209,7 +209,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.6: Knowledge-based mistakes and violations",
     eyebrow: EYEBROW,
-    title: "4.6 Equivocaciones y violaciones",
+    title: "4.6 Mistakes and violations",
     subtitle: "CAP 737 · Chapter 5 - Knowledge based mistakes, Violations",
     leftPct: 50,
     leftTitle: "KNOWLEDGE BASED MISTAKES · VIOLATIONS",
@@ -243,7 +243,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.7: Error management - defences in depth",
     eyebrow: EYEBROW,
-    title: "4.7 Gestión del error: defensas en profundidad",
+    title: "4.7 Error management: defences in depth",
     subtitle: "CAP 737 · Figure 8 · Reason’s Swiss Cheese Accident Metaphor",
     leftPct: 46,
     leftTitle: "DEFENCES IN DEPTH",
@@ -272,7 +272,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.8: Error detection and prevention",
     eyebrow: EYEBROW,
-    title: "4.8 Detección y prevención del error",
+    title: "4.8 Error detection and prevention",
     subtitle: "CAP 737 · Chapter 5 - Error detection and prevention",
     leftPct: 50,
     leftTitle: "REDUNDANCY",
@@ -305,7 +305,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.9: Application - slips and negative transfer",
     eyebrow: EYEBROW,
-    title: "4.9 Aplicación: deslices y transferencia negativa",
+    title: "4.9 Application: slips and negative transfer",
     subtitle: "CAP 737 · Application - Slips",
     leftPct: 50,
     leftTitle: "SLIPS",
@@ -344,7 +344,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.10: Application - lapses and checklists",
     eyebrow: EYEBROW,
-    title: "4.10 Aplicación: omisiones y listas de comprobación",
+    title: "4.10 Application: lapses and checklists",
     subtitle: "CAP 737 · Application - Lapses",
     leftPct: 50,
     leftTitle: "LAPSES · ‘EXPECTATION BIAS’",
@@ -383,7 +383,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.11: Application - a situation that normally prompts an action",
     eyebrow: EYEBROW,
-    title: "4.11 Cuando falta la señal que dispara la acción",
+    title: "4.11 When the cue that prompts an action is missing",
     subtitle: "CAP 737 · Application - Lapses",
     leftPct: 50,
     leftTitle: "ANECDOTE (COMMERCIAL ROTARY WING)",
@@ -417,7 +417,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.12: Rule-based performance and re-checking when hurried",
     eyebrow: EYEBROW,
-    title: "4.12 Prisa: parar, revisar y volver a comprobar",
+    title: "4.12 Hurried: stop, review and re-check",
     subtitle: "CAP 737 · Application - Defence against error",
     leftPct: 50,
     leftTitle: "RULE-BASED PERFORMANCE",
@@ -451,7 +451,7 @@ const CRM_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-04.13: Application - violations",
     eyebrow: EYEBROW,
-    title: "4.13 Aplicación: las violaciones",
+    title: "4.13 Application: violations",
     subtitle: "CAP 737 · Application - Violations",
     leftPct: 50,
     leftTitle: "THE INTENTION TO VIOLATE",
@@ -489,13 +489,13 @@ const CRM_04_VIDEOS: MccVideoInsert[] = [
   {
     after: "4.7",
     suffix: "b",
-    title: "Vídeo: James Reason explica el modelo del queso suizo",
+    title: "Video: James Reason explains the Swiss cheese model",
     video: { youtubeId: "KND5py-z8yI", title: "Reason explains Swiss Cheese Model (IFA documentary extract)", channel: "Cengiz Turkoglu", durationSeconds: 248 },
   },
   {
     after: "4.13",
     suffix: "b",
-    title: "Vídeo: errores individuales, de equipo y del sistema",
+    title: "Video: individual, team and system errors",
     video: { youtubeId: "XjiwSFD4gBY", title: "Human factors for pilots - Airtime", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 1518 },
   },
 ];
@@ -505,7 +505,7 @@ const CRM_04_SLIDES = insertVideoSlides(CRM_04_BASE_SLIDES, CRM_04_VIDEOS);
 export const MCC_CRM_04: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000504",
   course_id: MCC_COURSE_ID,
-  title: "CRM-04. Error humano, habilidades y fiabilidad",
+  title: "CRM-04. Human error, skill and reliability",
   slug: "crm-04-error-humano-fiabilidad",
   sequence_order: 40,
   lesson_order: 40,

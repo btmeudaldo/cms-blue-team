@@ -17,7 +17,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-06.1: Startle reflex",
     eyebrow: EYEBROW,
-    title: "6.1 El reflejo de sobresalto",
+    title: "6.1 The startle reflex",
     subtitle: "CAP 737 · Chapter 7 - Surprise and Startle",
     leftPct: 50,
     leftTitle: "STARTLE REFLEX",
@@ -56,7 +56,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-06.2: Fight or flight",
     eyebrow: EYEBROW,
-    title: "6.2 Lucha o huida",
+    title: "6.2 Fight or flight",
     subtitle: "CAP 737 · Chapter 7 - Fight or Flight",
     leftPct: 40,
     leftTitle: "FIGHT OR FLIGHT",
@@ -95,7 +95,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-06.3: A vicious circle",
     eyebrow: EYEBROW,
-    title: "6.3 Un círculo vicioso",
+    title: "6.3 A vicious circle",
     subtitle: "CAP 737 · Chapter 7 - A vicious circle",
     leftPct: 50,
     leftTitle: "MENTALLY ‘STUCK’",
@@ -129,7 +129,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-06.4: No easy solution",
     eyebrow: EYEBROW,
-    title: "6.4 No hay una salida fácil",
+    title: "6.4 No easy solution",
     subtitle: "CAP 737 · Chapter 7 - A vicious circle",
     leftPct: 50,
     leftTitle: "THERE IS NO EASY SOLUTION",
@@ -163,7 +163,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-06.5: Application - startle reflex and fight or flight",
     eyebrow: EYEBROW,
-    title: "6.5 Aplicación: el «startle effect»",
+    title: "6.5 Application: the startle effect",
     subtitle: "CAP 737 · Application of knowledge - Surprise and Startle",
     leftPct: 50,
     leftTitle: "STARTLE REFLEX",
@@ -197,7 +197,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-06.6: Application - simple, rule-based responses",
     eyebrow: EYEBROW,
-    title: "6.6 Aplicación: respuestas simples y basadas en reglas",
+    title: "6.6 Application: simple, rule-based responses",
     subtitle: "CAP 737 · Application of knowledge - Surprise and Startle",
     leftPct: 50,
     leftTitle: "ALIGN THE TASK EXPECTATION",
@@ -231,7 +231,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-06.7: Case study - Buffalo, 12 February 2009 (NTSB AAR-10-01)",
     eyebrow: EYEBROW,
-    title: "6.7 Caso: Buffalo, 12 de febrero de 2009",
+    title: "6.7 Case study: Buffalo, 12 February 2009",
     subtitle: "NTSB · Aircraft Accident Report AAR-10-01",
     leftPct: 50,
     leftTitle: "Q400 · INSTRUMENT APPROACH TO BUFFALO",
@@ -270,7 +270,7 @@ const CRM_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-06.8: Application - when ‘aviate’ is not simple enough",
     eyebrow: EYEBROW,
-    title: "6.8 Cuando «aviate» no es lo bastante simple",
+    title: "6.8 When ‘aviate’ is not simple enough",
     subtitle: "CAP 737 · Application of knowledge - Surprise and Startle",
     leftPct: 50,
     leftTitle: "A PREPARED LINEAR, SIMPLE, RULE-BASED RESPONSE",
@@ -308,19 +308,19 @@ const CRM_06_VIDEOS: MccVideoInsert[] = [
   {
     after: "6.7",
     suffix: "b",
-    title: "Vídeo: animación de la NTSB (Buffalo, 2009)",
+    title: "Video: NTSB animation (Buffalo, 2009)",
     video: { youtubeId: "fj_pfMhCR3U", title: "NTSB 3-D animation - Q400 loss of control on approach near Buffalo, 2009", channel: "NTSBgov", durationSeconds: 175 },
   },
   {
     after: "6.8",
     suffix: "b",
-    title: "Vídeo: la respuesta de sobresalto en 57 segundos",
+    title: "Video: the startle response in 57 seconds",
     video: { youtubeId: "Tc-eVxV2-IQ", title: "The Startle Response in 57 Seconds", channel: "Federal Aviation Administration", durationSeconds: 106 },
   },
   {
     after: "6.8",
     suffix: "c",
-    title: "Vídeo: respuesta de sobresalto (FAA Safety Minute)",
+    title: "Video: startle response (FAA Safety Minute)",
     video: { youtubeId: "LJncO9Jg6y8", title: "Startle Response Safety Minute", channel: "Federal Aviation Administration", durationSeconds: 191 },
   },
 ];
@@ -330,7 +330,7 @@ const CRM_06_SLIDES = insertVideoSlides(CRM_06_BASE_SLIDES, CRM_06_VIDEOS);
 export const MCC_CRM_06: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000506",
   course_id: MCC_COURSE_ID,
-  title: "CRM-06. Sorpresa y sobresalto",
+  title: "CRM-06. Surprise and startle",
   slug: "crm-06-sorpresa-sobresalto",
   sequence_order: 42,
   lesson_order: 42,

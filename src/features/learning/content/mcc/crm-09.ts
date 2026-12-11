@@ -24,7 +24,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.1: What is stress",
     eyebrow: EYEBROW,
-    title: "9.1 Qué es el estrés",
+    title: "9.1 What is stress",
     subtitle: "CAP 737 · Chapter 10 - Stress",
     leftPct: 50,
     leftTitle: "STRESS AND STRESSORS",
@@ -70,7 +70,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.2: Acute and chronic stress - general adaptation syndrome",
     eyebrow: EYEBROW,
-    title: "9.2 Estrés agudo y crónico",
+    title: "9.2 Acute and chronic stress",
     subtitle: "CAP 737 · Chapter 10 - Selye’s general adaptation syndrome",
     leftPct: 46,
     leftTitle: "STRESS CAN BE ACUTE OR CHRONIC",
@@ -111,7 +111,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.3: Environmental stressors",
     eyebrow: EYEBROW,
-    title: "9.3 Estresores ambientales",
+    title: "9.3 Environmental stressors",
     subtitle: "CAP 737 · Chapter 10 - Stressors",
     leftPct: 43,
     leftTitle: "ENVIRONMENTAL (PHYSICAL)",
@@ -156,7 +156,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.4: Life stressors",
     eyebrow: EYEBROW,
-    title: "9.4 Estresores de la vida diaria",
+    title: "9.4 Life stressors",
     subtitle: "CAP 737 · Chapter 10 - Life (psychological) stressors",
     leftPct: 54,
     leftTitle: "LIFE (PSYCHOLOGICAL)",
@@ -204,7 +204,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.5: Reactive and organisational stressors - stress overload",
     eyebrow: EYEBROW,
-    title: "9.5 Estrés reactivo, organizativo y sobrecarga",
+    title: "9.5 Reactive and organisational stressors, overload",
     subtitle: "CAP 737 · Chapter 10 - Reactive, Organisational, Stress Overload",
     leftPct: 50,
     leftTitle: "REACTIVE AND ORGANISATIONAL",
@@ -254,7 +254,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.6: Anxiety and fight or flight",
     eyebrow: EYEBROW,
-    title: "9.6 Ansiedad y respuesta de lucha o huida",
+    title: "9.6 Anxiety and fight or flight",
     subtitle: "CAP 737 · Chapter 10 - Anxiety and its Relationship to Stress",
     leftPct: 50,
     leftTitle: "ANXIETY AND ITS RELATIONSHIP TO STRESS",
@@ -288,7 +288,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.7: Psychological effects of stress (1)",
     eyebrow: EYEBROW,
-    title: "9.7 Efectos psicológicos del estrés (1)",
+    title: "9.7 Psychological effects of stress (1)",
     subtitle: "CAP 737 · Chapter 10 - Effects of Stress",
     leftPct: 50,
     leftTitle: "SUBCONSCIOUS COPING MECHANISMS",
@@ -327,7 +327,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.8: Psychological effects of stress (2)",
     eyebrow: EYEBROW,
-    title: "9.8 Efectos psicológicos del estrés (2)",
+    title: "9.8 Psychological effects of stress (2)",
     subtitle: "CAP 737 · Chapter 10 - Effects of Stress",
     leftPct: 50,
     leftTitle: "CONING, REGRESSION AND ESCAPE",
@@ -359,7 +359,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.9: Stress management - actions",
     eyebrow: EYEBROW,
-    title: "9.9 Gestión del estrés",
+    title: "9.9 Stress management",
     subtitle: "CAP 737 · Chapter 10 - Stress Management",
     leftPct: 45,
     leftTitle: "RECOGNISE THE LIMIT",
@@ -405,7 +405,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.10: Coping strategies and stress management techniques",
     eyebrow: EYEBROW,
-    title: "9.10 Estrategias de afrontamiento",
+    title: "9.10 Coping strategies",
     subtitle: "CAP 737 · Chapter 10 - Coping Strategies",
     leftPct: 50,
     leftTitle: "THREE COPING STRATEGIES",
@@ -453,7 +453,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.11: Sleep and sleep debt",
     eyebrow: EYEBROW,
-    title: "9.11 El sueño y la deuda de sueño",
+    title: "9.11 Sleep and sleep debt",
     subtitle: "CAP 737 · Chapter 11 - Sleep and fatigue",
     leftPct: 50,
     leftTitle: "WHY WE SLEEP",
@@ -487,7 +487,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.12: Stages of sleep (Figure 15, Hypnogram)",
     eyebrow: EYEBROW,
-    title: "9.12 Las fases del sueño",
+    title: "9.12 Stages of sleep",
     subtitle: "CAP 737 · Figure 15, Hypnogram",
     leftPct: 50,
     leftTitle: "STAGES OF SLEEP",
@@ -516,7 +516,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.13: Circadian rhythm and desynchronosis",
     eyebrow: EYEBROW,
-    title: "9.13 Ritmo circadiano y desincronización",
+    title: "9.13 Circadian rhythm and desynchronosis",
     subtitle: "CAP 737 · Chapter 11 - Performance and alertness",
     leftPct: 50,
     leftTitle: "THE INTERNAL CIRCADIAN CLOCK",
@@ -555,7 +555,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.14: Fatigue and sleepiness",
     eyebrow: EYEBROW,
-    title: "9.14 Fatiga y somnolencia",
+    title: "9.14 Fatigue and sleepiness",
     subtitle: "CAP 737 · Chapter 11 - Fatigue",
     leftPct: 50,
     leftTitle: "FATIGUE",
@@ -598,7 +598,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.15: Management of fatigue - symptoms and effects",
     eyebrow: EYEBROW,
-    title: "9.15 Síntomas y efectos de la fatiga",
+    title: "9.15 Symptoms and effects of fatigue",
     subtitle: "CAP 737 · Chapter 11 - Management of Fatigue",
     leftPct: 50,
     leftTitle: "SHORT-TERM AND CHRONIC FATIGUE",
@@ -638,7 +638,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.16: Preventative measures - jet lag and sleep habits",
     eyebrow: EYEBROW,
-    title: "9.16 Prevención: jet lag y hábitos de sueño",
+    title: "9.16 Prevention: jet lag and sleep habits",
     subtitle: "CAP 737 · Chapter 11 - Preventative Measures",
     leftPct: 50,
     leftTitle: "COPING STRATEGIES FOR JET LAG",
@@ -686,7 +686,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.17: Hypovigilance and fatigue prevention",
     eyebrow: EYEBROW,
-    title: "9.17 Hipovigilancia y prevención de la fatiga",
+    title: "9.17 Hypovigilance and fatigue prevention",
     subtitle: "CAP 737 · Chapter 11 - Preventative Measures",
     leftPct: 50,
     leftTitle: "DELAYING THE ONSET OF HYPOVIGILANCE",
@@ -731,7 +731,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.18: Light, drugs and alcohol",
     eyebrow: EYEBROW,
-    title: "9.18 Luz, fármacos y alcohol",
+    title: "9.18 Light, drugs and alcohol",
     subtitle: "CAP 737 · Chapter 11 - Preventative Measures",
     leftPct: 55,
     leftTitle: "RESETTING THE CIRCADIAN CLOCK",
@@ -774,7 +774,7 @@ const CRM_09_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-09.19: Case study - Guantanamo Bay, 18 August 1993 (NTSB AAR-94-04)",
     eyebrow: EYEBROW,
-    title: "9.19 Caso: Guantánamo, 18 de agosto de 1993",
+    title: "9.19 Case study: Guantanamo Bay, 18 August 1993",
     subtitle: "NTSB · Aircraft Accident Report AAR-94-04",
     leftPct: 50,
     leftTitle: "DC-8-61 FREIGHTER · APPROACH TO LEEWARD POINT AIRFIELD",
@@ -822,13 +822,13 @@ const CRM_09_VIDEOS: MccVideoInsert[] = [
   {
     after: "9.10",
     suffix: "b",
-    title: "Vídeo: el estrés en la aviación (FAA)",
+    title: "Video: stress in aviation (FAA)",
     video: { youtubeId: "aeOlBs-XVYU", title: "Stress in Aviation", channel: "Federal Aviation Administration", durationSeconds: 1258 },
   },
   {
     after: "9.19",
     suffix: "b",
-    title: "Vídeo: por qué la fatiga es tan peligrosa (FAA)",
+    title: "Video: why fatigue is so dangerous (FAA)",
     video: { youtubeId: "UACJlE829Rk", title: "Why is Fatigue so Dangerous to Pilots in Alaska?", channel: "Federal Aviation Administration", durationSeconds: 111 },
   },
 ];
@@ -838,7 +838,7 @@ const CRM_09_SLIDES = insertVideoSlides(CRM_09_BASE_SLIDES, CRM_09_VIDEOS);
 export const MCC_CRM_09: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000509",
   course_id: MCC_COURSE_ID,
-  title: "CRM-09. Estrés y fatiga",
+  title: "CRM-09. Stress and fatigue",
   slug: "crm-09-estres-y-fatiga",
   sequence_order: 45,
   lesson_order: 45,

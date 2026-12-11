@@ -51,7 +51,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.1: Upset recovery techniques reminder (1)",
     eyebrow: EYEBROW,
-    title: "4.1 Qué es un upset: reconocer y recuperar",
+    title: "4.1 What an upset is: recognize and recover",
     subtitle: "UPRT · Upset Recovery Techniques – Reminder",
     leftPct: 55,
     leftTitle: "UPSET RECOVERY TECHNIQUES – REMINDER",
@@ -80,7 +80,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.2: Upset recovery techniques reminder (2)",
     eyebrow: EYEBROW,
-    title: "4.2 Principios de las técnicas de recuperación",
+    title: "4.2 Principles of the recovery techniques",
     subtitle: "UPRT · Upset Recovery Techniques – Reminder",
     leftPct: 55,
     leftTitle: "UPSET RECOVERY TECHNIQUES – REMINDER",
@@ -104,7 +104,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.3: Upset prevention",
     eyebrow: EYEBROW,
-    title: "4.3 Prevención del upset: qué hace cada tripulante",
+    title: "4.3 Upset prevention: what each crew member does",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Upset Prevention and Recovery",
     leftPct: 55,
     leftTitle: "UPSET PREVENTION",
@@ -137,7 +137,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.4: Communication, situation analysis and references for recovery",
     eyebrow: EYEBROW,
-    title: "4.4 Comunicación, análisis de la situación y referencias",
+    title: "4.4 Communication, situation analysis and references",
     subtitle: "FCTM · Abnormal and Emergency Procedures · MISC · Upset Prevention and Recovery",
     leftPct: 56,
     leftTitle: "COMMUNICATION · SITUATION ANALYSIS · REFERENCES",
@@ -166,7 +166,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.5: Nose high - recognize and take over",
     eyebrow: EYEBROW,
-    title: "4.5 Morro alto: reconocer y tomar el control",
+    title: "4.5 Nose high: recognize and take over",
     subtitle: "UPRT · Upset Recovery Techniques – Nose High",
     leftPct: 55,
     leftTitle: "NOSE HIGH ACTIONS",
@@ -189,7 +189,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.6: Nose high - nose down pitch order",
     eyebrow: EYEBROW,
-    title: "4.6 Morro alto: orden de picado",
+    title: "4.6 Nose high: nose down pitch order",
     subtitle: "UPRT · Upset Recovery Techniques – Nose High",
     leftPct: 52,
     leftTitle: "APPLY NOSE DOWN PITCH ORDER",
@@ -211,7 +211,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.7: Nose high - adjust the thrust",
     eyebrow: EYEBROW,
-    title: "4.7 Morro alto: ajustar el empuje",
+    title: "4.7 Nose high: adjust the thrust",
     subtitle: "UPRT · Upset Recovery Techniques – Nose High",
     leftPct: 52,
     leftTitle: "ADJUST THE THRUST",
@@ -233,7 +233,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.8: Nose high - roll and level flight",
     eyebrow: EYEBROW,
-    title: "4.8 Morro alto: alabeo máximo 60° y vuelo nivelado",
+    title: "4.8 Nose high: bank 60° maximum and level flight",
     subtitle: "UPRT · Upset Recovery Techniques – Nose High",
     leftPct: 45,
     leftTitle: "ADJUST THE ROLL · RECOVER THE LEVEL FLIGHT",
@@ -258,7 +258,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.9: Nose low - recognize and recover from stall",
     eyebrow: EYEBROW,
-    title: "4.9 Morro bajo: reconocer y salir primero de la pérdida",
+    title: "4.9 Nose low: recognize and recover from the stall first",
     subtitle: "UPRT · Upset Recovery Techniques – Nose Low",
     leftPct: 55,
     leftTitle: "NOSE LOW ACTIONS",
@@ -280,7 +280,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.10: Nose low - roll, thrust and drag",
     eyebrow: EYEBROW,
-    title: "4.10 Morro bajo: alas a nivel, empuje y resistencia",
+    title: "4.10 Nose low: wings level, thrust and drag",
     subtitle: "UPRT · Upset Recovery Techniques – Nose Low",
     leftPct: 45,
     leftTitle: "ADJUST THE ROLL · THRUST AND DRAG",
@@ -308,7 +308,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.11: Wake turbulence",
     eyebrow: EYEBROW,
-    title: "4.11 Turbulencia de estela: prevención y recuperación",
+    title: "4.11 Wake turbulence: prevention and recovery",
     subtitle: "FCTM · Supplementary Procedures - Adverse Weather · Wake Turbulence",
     leftPct: 56,
     leftTitle: "WAKE TURBULENCE",
@@ -340,7 +340,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.12: Extreme attitude training aim and objectives",
     eyebrow: EYEBROW,
-    title: "4.12 Entrenamiento en actitudes extremas",
+    title: "4.12 Extreme attitude training",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 52,
     leftTitle: "AIM · OBJECTIVES",
@@ -367,7 +367,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.13: Extreme attitude 1",
     eyebrow: EYEBROW,
-    title: "4.13 Actitud extrema 1: morro bajo",
+    title: "4.13 Extreme attitude 1: nose low",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 45,
     leftTitle: "NOSE LOW ACTIONS",
@@ -384,7 +384,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.14: Extreme attitude 2",
     eyebrow: EYEBROW,
-    title: "4.14 Actitud extrema 2: morro alto",
+    title: "4.14 Extreme attitude 2: nose high",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 38,
     leftTitle: "NOSE HIGH ACTIONS",
@@ -408,7 +408,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.15: Extreme attitude 3",
     eyebrow: EYEBROW,
-    title: "4.15 Actitud extrema 3: morro bajo con V/S negativa",
+    title: "4.15 Extreme attitude 3: nose low with negative V/S",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 38,
     leftTitle: "NOSE LOW ACTIONS (V/S IS NEGATIVE)",
@@ -427,7 +427,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.16: Extreme attitude 4",
     eyebrow: EYEBROW,
-    title: "4.16 Actitud extrema 4: morro bajo, alabeo a la derecha",
+    title: "4.16 Extreme attitude 4: nose low, right bank",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 38,
     leftTitle: "NOSE LOW ACTIONS",
@@ -451,7 +451,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.17: Extreme attitude 5",
     eyebrow: EYEBROW,
-    title: "4.17 Actitud extrema 5: morro alto con alabeo",
+    title: "4.17 Extreme attitude 5: nose high with bank",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 45,
     leftTitle: "NOSE HIGH ACTIONS",
@@ -471,7 +471,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.18: Extreme attitude 6",
     eyebrow: EYEBROW,
-    title: "4.18 Actitud extrema 6: morro bajo, alabeo a la izquierda",
+    title: "4.18 Extreme attitude 6: nose low, left bank",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 38,
     leftTitle: "NOSE LOW ACTIONS",
@@ -492,7 +492,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.19: Extreme attitude 7 - stall",
     eyebrow: EYEBROW,
-    title: "4.19 Actitud extrema 7: pérdida con alabeo",
+    title: "4.19 Extreme attitude 7: stall with bank",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 40,
     leftTitle: "STALL RECOVERY",
@@ -515,7 +515,7 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE VAAF-T4.20: Extreme attitude 8 - stall",
     eyebrow: EYEBROW,
-    title: "4.20 Actitud extrema 8: pérdida a baja velocidad",
+    title: "4.20 Extreme attitude 8: low speed stall",
     subtitle: "UPRT · Extreme Attitude Training",
     leftPct: 40,
     leftTitle: "STALL RECOVERY",
@@ -543,13 +543,13 @@ const VAAF_T4_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const VAAF_T4_SLIDES = insertVideoSlides(VAAF_T4_BASE_SLIDES, [
-  { after: "4.2", suffix: "b", title: "Vídeo: UPRT y pilotaje manual", video: { youtubeId: "WzPwSfXEe08", title: "Upset Recovery Training and Manual Flight", channel: "a321training team", durationSeconds: 1059 } },
+  { after: "4.2", suffix: "b", title: "Video: UPRT and manual flight", video: { youtubeId: "WzPwSfXEe08", title: "Upset Recovery Training and Manual Flight", channel: "a321training team", durationSeconds: 1059 } },
 ]);
 
 export const MCC_VAAF_T4: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000404",
   course_id: MCC_COURSE_ID,
-  title: "VAAF-T4. UPRT II: técnicas de recuperación y actitudes extremas",
+  title: "VAAF-T4. UPRT II: recovery techniques and extreme attitudes",
   slug: "vaaf-t4-uprt-recuperacion-actitudes-extremas",
   sequence_order: 34,
   lesson_order: 34,

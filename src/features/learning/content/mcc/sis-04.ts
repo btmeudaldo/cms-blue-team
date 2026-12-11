@@ -31,7 +31,7 @@ const SIS_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-04.1: Hydraulic system general and generation",
     eyebrow: EYEBROW,
-    title: "4.1 Sistema hidráulico: generalidades y generación",
+    title: "4.1 Hydraulic system: general and generation",
     subtitle: "ATA 29 · Hydraulic",
     leftPct: 45,
     leftTitle: "GENERAL / GENERATION (DSC-29-10)",
@@ -63,7 +63,7 @@ const SIS_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-04.2: PTU, RAT and HYD overhead panel",
     eyebrow: EYEBROW,
-    title: "4.2 PTU, RAT y panel HYD",
+    title: "4.2 PTU, RAT and HYD panel",
     subtitle: "ATA 29 · Generation / Controls",
     leftPct: 55,
     leftTitle: "PTU / RAT / OVERHEAD PANEL (DSC-29)",
@@ -97,7 +97,7 @@ const SIS_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-04.3: Reservoir pressurization and filters",
     eyebrow: EYEBROW,
-    title: "4.3 Depósitos: presurización y filtros",
+    title: "4.3 Reservoirs: pressurization and filters",
     subtitle: "ATA 29 · Generation",
     leftPct: 45,
     leftTitle: "RESERVOIRS / FILTERS (DSC-29-10-20)",
@@ -125,7 +125,7 @@ const SIS_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-04.4: Generation indications and ENG PUMP pushbutton",
     eyebrow: EYEBROW,
-    title: "4.4 Indicaciones de la generación y pulsador ENG PUMP",
+    title: "4.4 Generation indications and ENG PUMP pushbutton",
     subtitle: "ATA 29 · Generation / Controls",
     leftPct: 45,
     leftTitle: "ENG 1(2) PUMP PB (DSC-29-20)",
@@ -152,7 +152,7 @@ const SIS_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-04.5: Blue electric pump and RAT MAN ON",
     eyebrow: EYEBROW,
-    title: "4.5 Bomba eléctrica azul y RAT MAN ON",
+    title: "4.5 Blue electric pump and RAT MAN ON",
     subtitle: "ATA 29 · Controls",
     leftPct: 50,
     leftTitle: "BLUE SYSTEM CONTROLS (DSC-29-20)",
@@ -183,7 +183,7 @@ const SIS_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-04.6: Yellow electric pump and PTU pushbutton",
     eyebrow: EYEBROW,
-    title: "4.6 Bomba eléctrica amarilla y pulsador PTU",
+    title: "4.6 Yellow electric pump and PTU pushbutton",
     subtitle: "ATA 29 · Controls",
     leftPct: 50,
     leftTitle: "YELLOW SYSTEM / PTU CONTROLS (DSC-29)",
@@ -216,7 +216,7 @@ const SIS_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-04.7: Hydraulic distribution and valves",
     eyebrow: EYEBROW,
-    title: "4.7 Distribución hidráulica y válvulas",
+    title: "4.7 Hydraulic distribution and valves",
     subtitle: "ATA 29 · Distribution",
     leftPct: 45,
     leftTitle: "SYSTEM COMPONENTS (DSC-29-10-20)",
@@ -249,7 +249,7 @@ const SIS_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-04.8: HYD maintenance panel",
     eyebrow: EYEBROW,
-    title: "4.8 Panel de mantenimiento HYD",
+    title: "4.8 HYD maintenance panel",
     subtitle: "ATA 29 · Controls",
     leftPct: 50,
     leftTitle: "MAINTENANCE PANEL (DSC-29-20)",
@@ -277,7 +277,7 @@ const SIS_04_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-04.9: ECAM HYD page",
     eyebrow: EYEBROW,
-    title: "4.9 Página ECAM HYD",
+    title: "4.9 ECAM HYD page",
     subtitle: "ATA 29 · ECAM HYD Page",
     leftPct: 55,
     leftTitle: "ECAM HYD PAGE (DSC-29-20)",
@@ -305,14 +305,14 @@ const SIS_04_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const SIS_04_SLIDES = insertVideoSlides(SIS_04_BASE_SLIDES, [
-  { after: "4.2", suffix: "b", title: "Vídeo: el sistema hidráulico", video: { youtubeId: "O5DFo8ehd_w", title: "The A320 Hydraulics Made Easy", channel: "FSclips", durationSeconds: 861 } },
-  { after: "4.6", suffix: "b", title: "Vídeo: la PTU", video: { youtubeId: "kTxnvI_RtHo", title: "A320 Hydraulic Power Transfer Unit (PTU)", channel: "MindSpaceX Aviation", durationSeconds: 224 } },
+  { after: "4.2", suffix: "b", title: "Video: the hydraulic system", video: { youtubeId: "O5DFo8ehd_w", title: "The A320 Hydraulics Made Easy", channel: "FSclips", durationSeconds: 861 } },
+  { after: "4.6", suffix: "b", title: "Video: the PTU", video: { youtubeId: "kTxnvI_RtHo", title: "A320 Hydraulic Power Transfer Unit (PTU)", channel: "MindSpaceX Aviation", durationSeconds: 224 } },
 ]);
 
 export const MCC_SIS_04: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000208",
   course_id: MCC_COURSE_ID,
-  title: "SIS-04. Sistema hidráulico",
+  title: "SIS-04. Hydraulic system",
   slug: "sis-04-hidraulico",
   sequence_order: 21,
   lesson_order: 21,

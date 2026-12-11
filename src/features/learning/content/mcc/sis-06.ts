@@ -31,7 +31,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.1: Pneumatic system general",
     eyebrow: EYEBROW,
-    title: "6.1 Sistema neumático: fuentes y usuarios",
+    title: "6.1 Pneumatic system: sources and users",
     subtitle: "ATA 36 · Pneumatic",
     leftPct: 50,
     leftTitle: "GENERAL (DSC-36-10-10)",
@@ -58,7 +58,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.2: Engine bleed — air selection, pressure and temperature",
     eyebrow: EYEBROW,
-    title: "6.2 Sangrado de motor: IP/HP, presión y temperatura",
+    title: "6.2 Engine bleed: IP/HP, pressure and temperature",
     subtitle: "ATA 36 · Engine Bleed System",
     leftPct: 52,
     leftTitle: "ENGINE BLEED SYSTEM (DSC-36-10-20)",
@@ -89,7 +89,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.3: APU bleed, crossbleed and leak detection",
     eyebrow: EYEBROW,
-    title: "6.3 Sangrado del APU, crossbleed y detección de fugas",
+    title: "6.3 APU bleed, crossbleed and leak detection",
     subtitle: "ATA 36 · APU Bleed / Crossbleed / Leak Detection",
     leftPct: 55,
     leftTitle: "APU BLEED · CROSSBLEED · LEAK (DSC-36-10)",
@@ -120,7 +120,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.4: Leak detection logic and BMC failure",
     eyebrow: EYEBROW,
-    title: "6.4 Detección de fugas y fallo de un BMC",
+    title: "6.4 Leak detection and BMC failure",
     subtitle: "ATA 36 · Leak Detection / Operation Following Failures",
     leftPct: 58,
     leftTitle: "LEAK DETECTION / BMC FAILURE (DSC-36-10)",
@@ -149,7 +149,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.5: Air conditioning general",
     eyebrow: EYEBROW,
-    title: "6.5 Aire acondicionado: tres zonas, dos packs",
+    title: "6.5 Air conditioning: three zones, two packs",
     subtitle: "ATA 21 · Air Conditioning",
     leftPct: 50,
     leftTitle: "AIR CONDITIONING - GENERAL (DSC-21-10-10)",
@@ -182,7 +182,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.6: Pack and main components",
     eyebrow: EYEBROW,
-    title: "6.6 El pack y los componentes principales",
+    title: "6.6 The pack and its main components",
     subtitle: "ATA 21 · Main Components",
     leftPct: 55,
     leftTitle: "MAIN COMPONENTS (DSC-21-10-20 · 30)",
@@ -214,7 +214,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.7: Zone controller and ECAM COND page",
     eyebrow: EYEBROW,
-    title: "6.7 Controlador de zona y página ECAM COND",
+    title: "6.7 Zone controller and ECAM COND page",
     subtitle: "ATA 21 · Temperature and Flow Regulation",
     leftPct: 52,
     leftTitle: "ZONE CONTROLLER (DSC-21-10-30)",
@@ -240,7 +240,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.8: Zone temperature selectors and HOT AIR pushbutton",
     eyebrow: EYEBROW,
-    title: "6.8 Temperatura de las zonas y pulsador HOT AIR",
+    title: "6.8 Zone temperature and HOT AIR pushbutton",
     subtitle: "ATA 21 · Temperature Regulation / Controls",
     leftPct: 52,
     leftTitle: "TEMPERATURE / HOT AIR (DSC-21-10)",
@@ -271,7 +271,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.9: PACK, PACK FLOW and RAM AIR controls",
     eyebrow: EYEBROW,
-    title: "6.9 Pulsadores PACK, selector PACK FLOW y RAM AIR",
+    title: "6.9 PACK pushbuttons, PACK FLOW selector and RAM AIR",
     subtitle: "ATA 21 · Controls on Overhead Panel",
     leftPct: 58,
     leftTitle: "PACK / PACK FLOW / RAM AIR (DSC-21-10-50)",
@@ -303,7 +303,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.10: Pressurization general and main components",
     eyebrow: EYEBROW,
-    title: "6.10 Presurización: funciones y componentes",
+    title: "6.10 Pressurization: functions and components",
     subtitle: "ATA 21 · Pressurization",
     leftPct: 55,
     leftTitle: "PRESSURIZATION (DSC-21-20-10 · 20)",
@@ -334,7 +334,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.11: Automatic pressure control mode",
     eyebrow: EYEBROW,
-    title: "6.11 Presurización automática",
+    title: "6.11 Automatic pressure control",
     subtitle: "ATA 21 · System Operation",
     leftPct: 55,
     leftTitle: "AUTOMATIC PRESSURE CONTROL MODE (DSC-21-20-30)",
@@ -365,7 +365,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.12: Pressurization modes in climb, cruise, descent and abort",
     eyebrow: EYEBROW,
-    title: "6.12 Modos de presurización: subida, crucero, descenso y abort",
+    title: "6.12 Pressurization modes: climb, cruise, descent and abort",
     subtitle: "ATA 21 · System Operation",
     leftPct: 52,
     leftTitle: "AUTOMATIC PRESSURE CONTROL MODE (DSC-21-20-30)",
@@ -394,7 +394,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.13: Manual pressure control mode",
     eyebrow: EYEBROW,
-    title: "6.13 Presurización manual: MODE SEL y MAN V/S CTL",
+    title: "6.13 Manual pressure control: MODE SEL and MAN V/S CTL",
     subtitle: "ATA 21 · Manual Pressure Control Mode",
     leftPct: 52,
     leftTitle: "MANUAL PRESSURE CONTROL MODE (DSC-21-20)",
@@ -421,7 +421,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.14: ECAM CAB PRESS page",
     eyebrow: EYEBROW,
-    title: "6.14 Página ECAM CAB PRESS",
+    title: "6.14 ECAM CAB PRESS page",
     subtitle: "ATA 21 · ECAM CAB PRESS Page",
     leftPct: 52,
     leftTitle: "ECAM CAB PRESS PAGE (DSC-21-20-40)",
@@ -447,7 +447,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.15: Avionics ventilation",
     eyebrow: EYEBROW,
-    title: "6.15 Ventilación de aviónica: componentes y configuraciones",
+    title: "6.15 Avionics ventilation: components and configurations",
     subtitle: "ATA 21 · Avionics Ventilation",
     leftPct: 52,
     leftTitle: "AVIONICS VENTILATION (DSC-21-30-20)",
@@ -474,7 +474,7 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-06.16: VENTILATION panel, battery, lavatory and galley ventilation",
     eyebrow: EYEBROW,
-    title: "6.16 Panel VENTILATION, baterías, lavabos y galleys",
+    title: "6.16 VENTILATION panel, batteries, lavatories and galleys",
     subtitle: "ATA 21 · Ventilation Controls",
     leftPct: 55,
     leftTitle: "VENTILATION (DSC-21-30)",
@@ -502,14 +502,14 @@ const SIS_06_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const SIS_06_SLIDES = insertVideoSlides(SIS_06_BASE_SLIDES, [
-  { after: "6.3", suffix: "b", title: "Vídeo: el sistema neumático", video: { youtubeId: "Z1SuXW88qLI", title: "A320 Pneumatics Made Easy", channel: "FSclips", durationSeconds: 1002 } },
-  { after: "6.12", suffix: "b", title: "Vídeo: el sistema de presurización", video: { youtubeId: "QwSbiScmxQ8", title: "Airbus A320 Pressurisation System Explained", channel: "ASK Aviation School", durationSeconds: 877 } },
+  { after: "6.3", suffix: "b", title: "Video: the pneumatic system", video: { youtubeId: "Z1SuXW88qLI", title: "A320 Pneumatics Made Easy", channel: "FSclips", durationSeconds: 1002 } },
+  { after: "6.12", suffix: "b", title: "Video: the pressurization system", video: { youtubeId: "QwSbiScmxQ8", title: "Airbus A320 Pressurisation System Explained", channel: "ASK Aviation School", durationSeconds: 877 } },
 ]);
 
 export const MCC_SIS_06: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000203",
   course_id: MCC_COURSE_ID,
-  title: "SIS-06. Neumático, aire acondicionado y presurización",
+  title: "SIS-06. Pneumatics, air conditioning and pressurization",
   slug: "sis-06-neumatico-aire-presurizacion",
   sequence_order: 23,
   lesson_order: 23,

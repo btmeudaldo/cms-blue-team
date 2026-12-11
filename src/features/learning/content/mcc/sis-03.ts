@@ -35,7 +35,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.1: Electrical system general and generation",
     eyebrow: EYEBROW,
-    title: "3.1 Sistema eléctrico: generalidades y generación",
+    title: "3.1 Electrical system: general and generation",
     subtitle: "ATA 24 · Electrical",
     leftPct: 50,
     leftTitle: "GENERAL / GENERATION (DSC-24-10)",
@@ -70,7 +70,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.2: Normal configuration and priorities",
     eyebrow: EYEBROW,
-    title: "3.2 Configuración normal y prioridades",
+    title: "3.2 Normal configuration and priorities",
     subtitle: "ATA 24 · Normal Configuration",
     leftPct: 45,
     leftTitle: "OPERATIONS (DSC-24-10-30)",
@@ -106,7 +106,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.3: On ground - APU generator and external power",
     eyebrow: EYEBROW,
-    title: "3.3 En tierra: APU GEN y alimentación exterior",
+    title: "3.3 On ground: APU GEN and external power",
     subtitle: "ATA 24 · On Ground",
     leftPct: 55,
     leftTitle: "APU GEN / EXT PWR (DSC-24-10-20 / DSC-24-20)",
@@ -138,7 +138,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.4: Ground servicing - MAINT BUS and external power panel",
     eyebrow: EYEBROW,
-    title: "3.4 Servicio en tierra: MAINT BUS",
+    title: "3.4 Ground servicing: MAINT BUS",
     subtitle: "ATA 24 · On Ground",
     leftPct: 55,
     leftTitle: "ON GROUND / FORWARD CABIN / EXTERNAL POWER PANEL",
@@ -169,7 +169,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.5: Failure of one engine generator and of AC BUS 1",
     eyebrow: EYEBROW,
-    title: "3.5 Fallo de un generador y de AC BUS 1",
+    title: "3.5 Failure of one generator and of AC BUS 1",
     subtitle: "ATA 24 · Abnormal Configurations",
     leftPct: 45,
     leftTitle: "ABNORMAL CONFIGURATIONS (DSC-24-10-30-30)",
@@ -208,7 +208,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.6: TR failures and batteries only",
     eyebrow: EYEBROW,
-    title: "3.6 Fallo de TR y vuelo con solo baterías",
+    title: "3.6 TR failures and flight on batteries only",
     subtitle: "ATA 24 · Abnormal Configurations",
     leftPct: 50,
     leftTitle: "ABNORMAL CONFIGURATIONS (DSC-24-10-30-30)",
@@ -241,7 +241,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.7: Flight with batteries only - essential network",
     eyebrow: EYEBROW,
-    title: "3.7 Sin generadores: las baterías alimentan la red esencial",
+    title: "3.7 No generators: batteries supply the essential network",
     subtitle: "ATA 24 · Flight with Batteries Only",
     leftPct: 55,
     leftTitle: "BATTERIES / AC ESS FEED / C/Bs (DSC-24)",
@@ -279,7 +279,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.8: On ground with batteries only",
     eyebrow: EYEBROW,
-    title: "3.8 En tierra solo con baterías",
+    title: "3.8 On ground with batteries only",
     subtitle: "ATA 24 · On Ground, Batteries Only (Speed < 50 kt)",
     leftPct: 55,
     leftTitle: "EMERGENCY NETWORK ON GROUND / BATTERY CUT-OFF",
@@ -306,7 +306,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.9: EMER ELEC PWR panel - EMER GEN TEST and GEN 1 LINE",
     eyebrow: EYEBROW,
-    title: "3.9 Panel EMER ELEC PWR: prueba del EMER GEN y GEN 1 LINE",
+    title: "3.9 EMER ELEC PWR panel: EMER GEN TEST and GEN 1 LINE",
     subtitle: "ATA 24 · Overhead Panel (Cont'd)",
     leftPct: 55,
     leftTitle: "EMER GEN / EMER ELEC PWR PANEL (DSC-24)",
@@ -337,7 +337,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.10: ELEC overhead panel",
     eyebrow: EYEBROW,
-    title: "3.10 Panel ELEC del techo",
+    title: "3.10 ELEC overhead panel",
     subtitle: "ATA 24 · Controls and Indicators",
     leftPct: 45,
     leftTitle: "OVERHEAD PANEL (DSC-24-20)",
@@ -364,7 +364,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.11: BAT pushbuttons - battery connection",
     eyebrow: EYEBROW,
-    title: "3.11 Pulsadores BAT: cuándo se conectan las baterías",
+    title: "3.11 BAT pushbuttons: when the batteries are connected",
     subtitle: "ATA 24 · Controls and Indicators",
     leftPct: 55,
     leftTitle: "BAT 1(2) pb-sw (DSC-24-20)",
@@ -395,7 +395,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.12: IDG, GEN and APU GEN pushbuttons",
     eyebrow: EYEBROW,
-    title: "3.12 IDG, GEN y APU GEN: lógica y avisos FAULT",
+    title: "3.12 IDG, GEN and APU GEN: logic and FAULT lights",
     subtitle: "ATA 24 · Controls and Indicators",
     leftPct: 58,
     leftTitle: "GCU / OVERHEAD PANEL (DSC-24-10-20 / DSC-24-20)",
@@ -430,7 +430,7 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE SIS-03.13: ECAM ELEC page",
     eyebrow: EYEBROW,
-    title: "3.13 Página ECAM ELEC",
+    title: "3.13 ECAM ELEC page",
     subtitle: "ATA 24 · ECAM ELEC Page",
     leftPct: 50,
     leftTitle: "ECAM ELEC PAGE (DSC-24-20)",
@@ -458,13 +458,13 @@ const SIS_03_BASE_SLIDES: MccSlideSpec[] = [
 
 // Etapa 9 (3-dic-2026): vídeos propuestos en docs/mcc/18_VIDEOS_ETAPA9.md, privados hasta la aprobación del HT.
 const SIS_03_SLIDES = insertVideoSlides(SIS_03_BASE_SLIDES, [
-  { after: "3.2", suffix: "b", title: "Vídeo: el sistema eléctrico", video: { youtubeId: "951U1CnyXpo", title: "A320 - Electrical", channel: "Planes Over Head (POH)", durationSeconds: 801 } },
+  { after: "3.2", suffix: "b", title: "Video: the electrical system", video: { youtubeId: "951U1CnyXpo", title: "A320 - Electrical", channel: "Planes Over Head (POH)", durationSeconds: 801 } },
 ]);
 
 export const MCC_SIS_03: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000202",
   course_id: MCC_COURSE_ID,
-  title: "SIS-03. Sistema eléctrico",
+  title: "SIS-03. Electrical system",
   slug: "sis-03-electrico",
   sequence_order: 20,
   lesson_order: 20,

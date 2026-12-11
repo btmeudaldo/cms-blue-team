@@ -23,7 +23,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.1: A continuum of decision types",
     eyebrow: EYEBROW,
-    title: "8.1 Un continuo de tipos de decisión",
+    title: "8.1 A continuum of decision types",
     subtitle: "CAP 737 · Chapter 9 - Decision Making",
     leftPct: 50,
     leftTitle: "SIMPLE CONTINUUM FOR DECISION TYPES (FIG 11)",
@@ -55,7 +55,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.2: Analytical decision making - method 1",
     eyebrow: EYEBROW,
-    title: "8.2 La decisión analítica",
+    title: "8.2 Analytical decision making",
     subtitle: "CAP 737 · Figure 12. Analytical decision matrix of Jessie’s perceptions",
     leftPct: 52,
     leftTitle: "KNOWLEDGE – ANALYTICAL DECISION MAKING",
@@ -83,7 +83,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.3: Analytical decision making - methods 2 and 3",
     eyebrow: EYEBROW,
-    title: "8.3 Dimensiones, pesos y revisión",
+    title: "8.3 Dimensions, weightings and review",
     subtitle: "CAP 737 · Figure 14. Method 3. Scores on all dimensions weighted and summed",
     leftPct: 54,
     leftTitle: "DECISION DIMENSIONS",
@@ -114,7 +114,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.4: Application - analytical decisions in flight and decision aids",
     eyebrow: EYEBROW,
-    title: "8.4 Aplicación: decisiones analíticas en vuelo",
+    title: "8.4 Application: analytical decisions in flight",
     subtitle: "CAP 737 · Application of knowledge – Analytical Decision Making",
     leftPct: 50,
     leftTitle: "WHEN ANALYTICAL DECISIONS ARE ATTEMPTED",
@@ -148,7 +148,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.5: Application - time available (T-DODAR)",
     eyebrow: EYEBROW,
-    title: "8.5 Aplicación: el tiempo disponible",
+    title: "8.5 Application: time available",
     subtitle: "CAP 737 · Application of knowledge – Analytical Decision Making",
     leftPct: 50,
     leftTitle: "ONLY IF TIME ALLOWS",
@@ -187,7 +187,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.6: Application - options, dimensions and the review",
     eyebrow: EYEBROW,
-    title: "8.6 Aplicación: opciones, requisitos y revisión",
+    title: "8.6 Application: options, requirements and review",
     subtitle: "CAP 737 · Application of knowledge – Analytical Decision Making",
     leftPct: 50,
     leftTitle: "PROBLEMS EVEN IN OPTIMAL SITUATIONS",
@@ -225,7 +225,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.7: Quicker decision mechanisms and shortcuts",
     eyebrow: EYEBROW,
-    title: "8.7 Mecanismos rápidos y atajos",
+    title: "8.7 Quicker decision mechanisms and shortcuts",
     subtitle: "CAP 737 · Knowledge – Quicker Decision Mechanisms and Shortcuts",
     leftPct: 50,
     leftTitle: "BOUNDED RATIONALITY",
@@ -258,7 +258,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.8: Mechanisms for shortening information assessment",
     eyebrow: EYEBROW,
-    title: "8.8 Atajos al evaluar la información",
+    title: "8.8 Shortcuts in assessing information",
     subtitle: "CAP 737 · Mechanisms for shortening information assessment",
     leftPct: 50,
     leftTitle: "BIASES & SHORTCUTS",
@@ -292,7 +292,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.9: Mechanisms for shortening decision choices",
     eyebrow: EYEBROW,
-    title: "8.9 Atajos al elegir",
+    title: "8.9 Shortcuts in decision choices",
     subtitle: "CAP 737 · Mechanisms for shortening decision choices",
     leftPct: 50,
     leftTitle: "SATISFYCING · ANCHORING AND ADJUSTMENT",
@@ -326,7 +326,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.10: Application - shortcuts on the flight deck",
     eyebrow: EYEBROW,
-    title: "8.10 Aplicación: los atajos en cabina",
+    title: "8.10 Application: shortcuts on the flight deck",
     subtitle: "CAP 737 · Application of Knowledge – Quicker Decision Mechanisms and shortcuts",
     leftPct: 50,
     leftTitle: "‘THE CREW JUMPED TO A CONCLUSION’",
@@ -360,7 +360,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.11: Very fast decision-making (RPD)",
     eyebrow: EYEBROW,
-    title: "8.11 Decisiones muy rápidas (RPD)",
+    title: "8.11 Very fast decision-making (RPD)",
     subtitle: "CAP 737 · Knowledge - Very fast decision-making",
     leftPct: 50,
     leftTitle: "AN ANSWER ‘COMES TO THE MIND’",
@@ -394,7 +394,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.12: Application - RPD and situational typicality",
     eyebrow: EYEBROW,
-    title: "8.12 Aplicación: lo «típico»",
+    title: "8.12 Application: situational typicality",
     subtitle: "CAP 737 · Application of Knowledge - Very fast decision-making",
     leftPct: 50,
     leftTitle: "RECOGNITION-PRIMED DECISIONS ON THE FLIGHT DECK",
@@ -423,7 +423,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.13: Application - bottom lines",
     eyebrow: EYEBROW,
-    title: "8.13 Aplicación: fijar límites y respetarlos",
+    title: "8.13 Application: bottom lines",
     subtitle: "CAP 737 · Application of Knowledge - Very fast decision-making",
     leftPct: 46,
     leftTitle: "‘BEND THE RULES’",
@@ -447,7 +447,7 @@ const CRM_08_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-08.14: Case study - Hudson River, 15 January 2009 (NTSB AAR-10-03)",
     eyebrow: EYEBROW,
-    title: "8.14 Caso: río Hudson, 15 de enero de 2009",
+    title: "8.14 Case study: Hudson River, 15 January 2009",
     subtitle: "NTSB · Aircraft Accident Report AAR-10-03",
     leftPct: 50,
     leftTitle: "A320 · DUAL ENGINE FAILURE AFTER BIRD STRIKE",
@@ -488,13 +488,13 @@ const CRM_08_VIDEOS: MccVideoInsert[] = [
   {
     after: "8.6",
     suffix: "b",
-    title: "Vídeo: toma de decisiones",
+    title: "Video: decision making",
     video: { youtubeId: "UhfA1pCImlQ", title: "Human factors for pilots - Decision making", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 977 },
   },
   {
     after: "8.14",
     suffix: "b",
-    title: "Vídeo: animación de la NTSB (río Hudson, 2009)",
+    title: "Video: NTSB animation (Hudson River, 2009)",
     video: { youtubeId: "z70mT0h8ooA", title: "NTSB flight path animation - A320 ditching on the Hudson River, 2009", channel: "NTSBgov", durationSeconds: 274 },
   },
 ];
@@ -504,7 +504,7 @@ const CRM_08_SLIDES = insertVideoSlides(CRM_08_BASE_SLIDES, CRM_08_VIDEOS);
 export const MCC_CRM_08: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000508",
   course_id: MCC_COURSE_ID,
-  title: "CRM-08. Toma de decisiones",
+  title: "CRM-08. Decision making",
   slug: "crm-08-toma-de-decisiones",
   sequence_order: 44,
   lesson_order: 44,

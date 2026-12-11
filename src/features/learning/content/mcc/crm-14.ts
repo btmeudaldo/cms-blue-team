@@ -27,7 +27,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.1: CRM beyond the aircraft door",
     eyebrow: EYEBROW,
-    title: "14.1 El CRM más allá de la puerta del avión",
+    title: "14.1 CRM beyond the aircraft door",
     subtitle: "CAP 737 · Chapter 18 - Working with external teams",
     leftPct: 50,
     leftTitle: "THOUSANDS OF PEOPLE SUPPORT AIRCRAFT OPERATIONS",
@@ -61,7 +61,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.2: Cost, contractors and the CAA HF strategy",
     eyebrow: EYEBROW,
-    title: "14.2 Coste, subcontratas y la estrategia de factores humanos",
+    title: "14.2 Cost, contractors and the human factors strategy",
     subtitle: "CAP 737 · Chapter 18 - Research",
     leftPct: 50,
     leftTitle: "RESEARCH",
@@ -99,7 +99,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.3: Air Traffic Control",
     eyebrow: EYEBROW,
-    title: "14.3 Control de tránsito aéreo",
+    title: "14.3 Air traffic control",
     subtitle: "CAP 737 · Chapter 18 - Air Traffic Control",
     leftPct: 50,
     leftTitle: "CRM HAS TRANSFERRED TO ATC",
@@ -133,7 +133,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.4: Traffic Officers (TCO) and Dispatchers",
     eyebrow: EYEBROW,
-    title: "14.4 Coordinadores de rampa (TCO) y despachadores",
+    title: "14.4 Traffic officers (TCO) and dispatchers",
     subtitle: "CAP 737 · Chapter 18 - Traffic Officers (TCO) and Dispatchers",
     leftPct: 50,
     leftTitle: "NO MANDATED HF TRAINING",
@@ -167,7 +167,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.5: Conflicts of interest - delay codes",
     eyebrow: EYEBROW,
-    title: "14.5 Conflicto de intereses: los códigos de retraso",
+    title: "14.5 Conflicts of interest: delay codes",
     subtitle: "CAP 737 · Chapter 18 - Traffic Officers (TCO) and Dispatchers",
     leftPct: 50,
     leftTitle: "ON TIME DEPARTURE",
@@ -201,7 +201,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.6: Two cases from the turnaround",
     eyebrow: EYEBROW,
-    title: "14.6 Dos casos en la escala",
+    title: "14.6 Two cases from the turnaround",
     subtitle: "CAP 737 · Chapter 18 - Traffic Officers (TCO) and Dispatchers",
     leftPct: 50,
     leftTitle: "THE TCO POINT OF VIEW",
@@ -235,7 +235,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.7: Customer Service Agents (CSA)",
     eyebrow: EYEBROW,
-    title: "14.7 Agentes de servicio al pasajero (CSA)",
+    title: "14.7 Customer service agents (CSA)",
     subtitle: "CAP 737 · Chapter 18 - Customer Service Agents (CSA)",
     leftPct: 50,
     leftTitle: "GET THE PASSENGERS ON AND THE DOORS SHUT",
@@ -264,7 +264,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.8: CSA case 2 and the HF principles",
     eyebrow: EYEBROW,
-    title: "14.8 Un pasajero no apto para volar",
+    title: "14.8 A passenger unfit to fly",
     subtitle: "CAP 737 · Chapter 18 - Customer Service Agents (CSA)",
     leftPct: 50,
     leftTitle: "CASE 2 (UK CHARTER OPERATOR, FLORIDA)",
@@ -301,7 +301,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.9: Airport Operations Staff",
     eyebrow: EYEBROW,
-    title: "14.9 Personal de operaciones del aeropuerto",
+    title: "14.9 Airport operations staff",
     subtitle: "CAP 737 · Chapter 18 - Airport Operations Staff",
     leftPct: 50,
     leftTitle: "HF TRAINING AT AIRPORTS",
@@ -335,7 +335,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.10: Line Engineering",
     eyebrow: EYEBROW,
-    title: "14.10 Mantenimiento de línea",
+    title: "14.10 Line engineering",
     subtitle: "CAP 737 · Chapter 18 - Line Engineering",
     leftPct: 50,
     leftTitle: "ENGINEERING HUMAN FACTORS",
@@ -369,7 +369,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.11: Cargo and ground handlers - just culture",
     eyebrow: EYEBROW,
-    title: "14.11 Carga, handling y cultura justa",
+    title: "14.11 Cargo, ground handling and just culture",
     subtitle: "CAP 737 · Chapter 18 - Cargo and Ground Handlers; In summary",
     leftPct: 50,
     leftTitle: "CARGO AND GROUND HANDLERS",
@@ -403,7 +403,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.12: EASA framework - CRM and the operator",
     eyebrow: EYEBROW,
-    title: "14.12 Normativa EASA: el CRM y el operador",
+    title: "14.12 EASA framework: CRM and the operator",
     subtitle: "Regulation (EU) No 965/2012 · ORO.FC.115 and AMC1 ORO.FC.115",
     leftPct: 50,
     leftTitle: "ORO.FC.115 CREW RESOURCE MANAGEMENT (CRM) TRAINING",
@@ -442,7 +442,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.13: The operator's management system",
     eyebrow: EYEBROW,
-    title: "14.13 El sistema de gestión del operador",
+    title: "14.13 The operator's management system",
     subtitle: "Regulation (EU) No 965/2012 · ORO.GEN.200 Management system",
     leftPct: 54,
     leftTitle: "ORO.GEN.200 (a) THE OPERATOR SHALL ESTABLISH, IMPLEMENT AND MAINTAIN A MANAGEMENT SYSTEM THAT INCLUDES:",
@@ -486,7 +486,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.14: Safety culture and just culture",
     eyebrow: EYEBROW,
-    title: "14.14 Cultura de seguridad y cultura justa",
+    title: "14.14 Safety culture and just culture",
     subtitle: "Regulation (EU) No 376/2014 · Occurrence reporting in civil aviation",
     leftPct: 50,
     leftTitle: "RECITALS (36) AND (37)",
@@ -527,7 +527,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.15: Coordination with cabin crew",
     eyebrow: EYEBROW,
-    title: "14.15 Coordinación con la tripulación de cabina",
+    title: "14.15 Coordination with cabin crew",
     subtitle: "AMC1 ORO.FC.115 · CAP 737 Chapter 14",
     leftPct: 50,
     leftTitle: "COMBINED CRM TRAINING (AMC1 ORO.FC.115 (a)(5)–(6))",
@@ -564,7 +564,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.16: Leadership, cooperation and delegation (NOTECHS)",
     eyebrow: EYEBROW,
-    title: "14.16 Liderazgo, cooperación y delegación",
+    title: "14.16 Leadership, cooperation and delegation",
     subtitle: "AMC1 ORO.FC.115 Table 1 · GM1 and GM6 ORO.FC.115 (NOTECHS)",
     leftPct: 40,
     leftTitle: "CRM TRAINING ELEMENTS",
@@ -606,7 +606,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.17: Resilience development",
     eyebrow: EYEBROW,
-    title: "14.17 Desarrollo de la resiliencia",
+    title: "14.17 Resilience development",
     subtitle: "AMC1 ORO.FC.115 (f)(3) · GM5 ORO.FC.115",
     leftPct: 50,
     leftTitle: "THE MAIN ASPECTS OF RESILIENCE DEVELOPMENT",
@@ -647,7 +647,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.18: Case studies in this module (1/2)",
     eyebrow: EYEBROW,
-    title: "14.18 Estudio de casos del módulo (1/2)",
+    title: "14.18 Case studies in this module (1/2)",
     subtitle: "NTSB Aircraft Accident Reports (public domain)",
     leftPct: 22,
     leftTitle: "CASE STUDIES",
@@ -673,7 +673,7 @@ const CRM_14_BASE_SLIDES: MccSlideSpec[] = [
   {
     comment: "SLIDE CRM-14.19: Case studies in this module (2/2)",
     eyebrow: EYEBROW,
-    title: "14.19 Estudio de casos del módulo (2/2)",
+    title: "14.19 Case studies in this module (2/2)",
     subtitle: "NTSB Aircraft Accident Reports (public domain)",
     leftPct: 22,
     leftTitle: "CASE STUDIES",
@@ -702,19 +702,19 @@ const CRM_14_VIDEOS: MccVideoInsert[] = [
   {
     after: "14.6",
     suffix: "b",
-    title: "Vídeo: los factores humanos en la organización",
+    title: "Video: human factors within an organisation",
     video: { youtubeId: "qAXR4FvpG0Y", title: "What the Experts say: Human Factors within an Organisation", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 385 },
   },
   {
     after: "14.11",
     suffix: "b",
-    title: "Vídeo: qué significa la cultura justa (Airways NZ)",
+    title: "Video: what just culture means (Airways NZ)",
     video: { youtubeId: "FaRZ36DyQqI", title: "What Just Culture means at Airways", channel: "Airways New Zealand", durationSeconds: 140 },
   },
   {
     after: "14.11",
     suffix: "c",
-    title: "Vídeo: cultura de seguridad (CASA Australia)",
+    title: "Video: safety culture (CASA Australia)",
     video: { youtubeId: "TfuUQZfkqpA", title: "Human factors for pilots - Safety culture", channel: "Civil Aviation Safety Authority - Australia", durationSeconds: 991 },
   },
 ];
@@ -724,7 +724,7 @@ const CRM_14_SLIDES = insertVideoSlides(CRM_14_BASE_SLIDES, CRM_14_VIDEOS);
 export const MCC_CRM_14: MccLesson = {
   id: "a3200000-0000-0000-0000-000000000514",
   course_id: MCC_COURSE_ID,
-  title: "CRM-14. Organización, equipos externos y casos",
+  title: "CRM-14. Organisation, external teams and case studies",
   slug: "crm-14-organizacion-y-casos",
   sequence_order: 50,
   lesson_order: 50,
