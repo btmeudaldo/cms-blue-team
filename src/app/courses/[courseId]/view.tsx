@@ -21,6 +21,7 @@ import {
 } from "@/features/learning/domain/slide-visibility";
 import { LessonVisibilityToggle } from "@/features/learning/components/lesson-visibility-toggle";
 import {
+  findCurrentModuleIndex,
   formatModuleDuration,
   groupLessonsByModule,
   isArchiveModule,
@@ -267,6 +268,10 @@ export async function renderStudentCourseDetailPage({
             </div>
           ) : (() => {
             const { hasModules, groups } = groupLessonsByModule(lessons);
+            const currentModuleIndex = findCurrentModuleIndex(
+              groups,
+              (index) => Boolean(summary.lessons[index]?.advanced),
+            );
 
             const renderLessonItem = (lesson: any, index: number) => {
               const {
@@ -491,27 +496,41 @@ export async function renderStudentCourseDetailPage({
                     );
                   }
 
+                  // Módulos plegables: solo se abre el del tema actual (primera lección pendiente).
                   return (
-                    <section
+                    <details
                       key={group.moduleTitle ?? `group-${groupIndex}`}
-                      className="space-y-3"
+                      open={groupIndex === currentModuleIndex ? true : undefined}
+                      className="group"
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/70 px-5 py-3.5">
-                        <div className="space-y-0.5">
-                          <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
-                            {group.moduleTitle ?? "Otros temas"}
-                          </h3>
-                          <p className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
-                            <span>
-                              {topicCount} {topicCount === 1 ? "tema" : "temas"}
-                            </span>
-                            {durationLabel && (
-                              <>
-                                <span>&middot;</span>
-                                <span>{durationLabel}</span>
-                              </>
-                            )}
-                          </p>
+                      <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/70 px-5 py-3.5 hover:border-[#1a80ff]/50 transition-colors">
+                        <div className="flex items-center gap-3">
+                          <svg
+                            className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform duration-200 group-open:rotate-90"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          >
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                          </svg>
+                          <div className="space-y-0.5">
+                            <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                              {group.moduleTitle ?? "Otros temas"}
+                            </h3>
+                            <p className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+                              <span>
+                                {topicCount} {topicCount === 1 ? "tema" : "temas"}
+                              </span>
+                              {durationLabel && (
+                                <>
+                                  <span>&middot;</span>
+                                  <span>{durationLabel}</span>
+                                </>
+                              )}
+                            </p>
+                          </div>
                         </div>
 
                         {!isAdmin && (
@@ -525,14 +544,14 @@ export async function renderStudentCourseDetailPage({
                             {completedCount}/{topicCount} completados
                           </span>
                         )}
-                      </div>
+                      </summary>
 
-                      <div className="space-y-4">
+                      <div className="space-y-4 mt-3">
                         {group.items.map(({ lesson, index }) =>
                           renderLessonItem(lesson, index),
                         )}
                       </div>
-                    </section>
+                    </details>
                   );
                 })}
               </div>

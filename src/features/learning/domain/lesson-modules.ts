@@ -49,6 +49,21 @@ export function isArchiveModule(moduleTitle?: string | null): boolean {
   return Boolean(moduleTitle && /^archivo\b/i.test(moduleTitle.trim()));
 }
 
+/**
+ * Índice del módulo «actual»: el que contiene la primera lección pendiente (`isDone(index)` falso).
+ * Los módulos de archivo no cuentan. Devuelve null si no queda ninguna lección pendiente.
+ */
+export function findCurrentModuleIndex<T>(
+  groups: LessonModuleGroup<T>[],
+  isDone: (index: number) => boolean,
+): number | null {
+  for (let g = 0; g < groups.length; g++) {
+    if (isArchiveModule(groups[g].moduleTitle)) continue;
+    if (groups[g].items.some(({ index }) => !isDone(index))) return g;
+  }
+  return null;
+}
+
 /** Formatea la duración agregada de un módulo; oculta duraciones simbólicas (< 60 s). */
 export function formatModuleDuration(totalSeconds: number): string | null {
   if (!Number.isFinite(totalSeconds) || totalSeconds < 60) {

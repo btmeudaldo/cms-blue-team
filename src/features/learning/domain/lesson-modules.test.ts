@@ -1,6 +1,24 @@
 import { describe, expect, it } from "vitest";
 
-import { formatModuleDuration, groupLessonsByModule, isArchiveModule } from "./lesson-modules";
+import { findCurrentModuleIndex, formatModuleDuration, groupLessonsByModule, isArchiveModule } from "./lesson-modules";
+
+describe("findCurrentModuleIndex", () => {
+  const { groups } = groupLessonsByModule([
+    { id: "1", module_title: "Archivo · Versión anterior" },
+    { id: "2", module_title: "Module 1" },
+    { id: "3", module_title: "Module 1" },
+    { id: "4", module_title: "Module 2" },
+  ]);
+
+  it("returns the module holding the first pending lesson, skipping archive modules", () => {
+    expect(findCurrentModuleIndex(groups, () => false)).toBe(1);
+    expect(findCurrentModuleIndex(groups, (i) => i <= 2)).toBe(2);
+  });
+
+  it("returns null when every lesson is done", () => {
+    expect(findCurrentModuleIndex(groups, () => true)).toBeNull();
+  });
+});
 
 describe("groupLessonsByModule", () => {
   it("keeps a single flat group when no lesson defines module_title", () => {

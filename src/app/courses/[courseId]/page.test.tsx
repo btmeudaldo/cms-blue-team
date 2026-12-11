@@ -39,6 +39,7 @@ const { mockState } = vi.hoisted(() => ({
     user: { id: "student-regular", email: "student@blueteam.com" },
     profile: { role: "student" },
     course: null as any,
+    progress: [] as any[],
   },
 }));
 mockState.course = baseCourse;
@@ -51,7 +52,7 @@ vi.mock("@/shared/lib/supabase/resilient", () => ({
     isDemo: false,
   }),
   getResilientCourseDetail: async () => mockState.course,
-  getResilientUserProgress: async () => [],
+  getResilientUserProgress: async () => mockState.progress,
   getResilientQuizzes: async () => [],
   getResilientQuizAttempts: async () => [],
   getResilientInPersonExams: async () => [],
@@ -63,6 +64,7 @@ afterEach(() => {
   mockState.user = { id: "student-regular", email: "student@blueteam.com" };
   mockState.profile = { role: "student" };
   mockState.course = baseCourse;
+  mockState.progress = [];
 });
 
 describe("StudentCourseDetailPage lesson accessibility", () => {
@@ -189,6 +191,30 @@ describe("StudentCourseDetailPage lesson accessibility", () => {
     expect(html.indexOf("SOP-02. Flow patterns")).toBeLessThan(
       html.indexOf("Módulo 2 · Situaciones Anormales y Emergencias"),
     );
+
+    // Módulos plegables: solo se abre el del tema actual (primera lección pendiente → módulo 1).
+    const detailsTags = html.match(/<details[^>]*>/g) ?? [];
+    expect(detailsTags).toEqual(['<details open="" class="group">', '<details class="group">']);
+  });
+
+  it("opens only the module holding the first pending lesson", async () => {
+    mockState.course = {
+      ...baseCourse,
+      lessons: [
+        { id: "a", slug: "a", title: "A", sequence_order: 1, min_seconds: 1, word_count: 1, module_title: "Module 1" },
+        { id: "b", slug: "b", title: "B", sequence_order: 2, min_seconds: 1, word_count: 1, module_title: "Module 2" },
+        { id: "c", slug: "c", title: "C", sequence_order: 3, min_seconds: 1, word_count: 1, module_title: "Module 3" },
+      ],
+    };
+    mockState.progress = [{ lesson_id: "a", elapsed_seconds: 10, is_completed: true, user_id: "student-regular" }];
+
+    const html = renderToStaticMarkup(
+      await StudentCourseDetailPage({ params: Promise.resolve({ courseId: "cessna-172-continental-diesel" }) }),
+    );
+
+    const blocks = html.split("<details").slice(1);
+    expect(blocks.map((b) => b.startsWith(' open=""'))).toEqual([false, true, false]);
+    expect(blocks[1]).toContain("Module 2");
   });
 
   it("renders archive modules collapsed by default inside <details>", async () => {
@@ -228,8 +254,9 @@ describe("StudentCourseDetailPage lesson accessibility", () => {
       }),
     );
 
-    expect(html).toContain("<details class=\"group\">");
-    expect(html).not.toContain("<details class=\"group\" open");
+    // El módulo 1 (tema actual) sale abierto; el archivo, cerrado.
+    const archiveBlock = html.split("<details").find((b) => b.includes("Archivo · Versión anterior"));
+    expect(archiveBlock?.startsWith(' class="group">')).toBe(true);
     expect(html).toContain("Archivo · Versión anterior (CTA / VAAF)");
     expect(html).toContain("Mostrar");
     expect(html).toContain("🔒 Oculta");
