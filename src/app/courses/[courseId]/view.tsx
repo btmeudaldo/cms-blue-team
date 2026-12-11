@@ -445,10 +445,10 @@ export async function renderStudentCourseDetailPage({
                   if (isArchiveModule(group.moduleTitle)) {
                     return (
                       <details
-                        key={group.moduleTitle ?? `group-${groupIndex}`}
+                        key={`${groupIndex}-${group.moduleTitle ?? "otros"}`}
                         className="group"
                       >
-                        <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/60 dark:bg-slate-900/50 px-5 py-3.5 hover:border-slate-400 dark:hover:border-slate-600 transition-colors">
+                        <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/60 dark:bg-slate-900/50 px-5 py-3.5 hover:border-slate-400 dark:hover:border-slate-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a80ff]">
                           <div className="flex items-center gap-3">
                             <svg
                               className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform duration-200 group-open:rotate-90"
@@ -456,6 +456,7 @@ export async function renderStudentCourseDetailPage({
                               viewBox="0 0 24 24"
                               stroke="currentColor"
                               strokeWidth={2.5}
+                              aria-hidden="true"
                             >
                               <path
                                 strokeLinecap="round"
@@ -499,11 +500,11 @@ export async function renderStudentCourseDetailPage({
                   // Módulos plegables: solo se abre el del tema actual (primera lección pendiente).
                   return (
                     <details
-                      key={group.moduleTitle ?? `group-${groupIndex}`}
+                      key={`${groupIndex}-${group.moduleTitle ?? "otros"}`}
                       open={groupIndex === currentModuleIndex ? true : undefined}
                       className="group"
                     >
-                      <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/70 px-5 py-3.5 hover:border-[#1a80ff]/50 transition-colors">
+                      <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/70 px-5 py-3.5 hover:border-[#1a80ff]/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a80ff]">
                         <div className="flex items-center gap-3">
                           <svg
                             className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform duration-200 group-open:rotate-90"

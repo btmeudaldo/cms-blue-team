@@ -9,6 +9,8 @@
  *   aplicables desde el 27-mar-2028), AMC1/GM1 ORO.GEN.110(c) y AMC1 ORO.GEN.110(c)&(e).
  * La MEL se trató en VAAF-T5; aquí solo se enlaza con el technical log y los defectos (M.A.403).
  * Sin vídeos: no se encontró ningún vídeo oficial corto sobre FTL u OCC (los de EASA son webinars de más de 30 min).
+ * 2.32–2.35: escenarios de ejemplo redactados por el curso (no son texto normativo; llevan aviso NOTE), añadidos tras la
+ * auditoría del 11-dic-2026 para el enfoque operativo de EOA. Pendientes de revisión del HT.
  */
 import { MCC_MODULES, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec } from "./slide-builder.ts";
 
@@ -57,7 +59,7 @@ const EOA_02_SLIDES: MccSlideSpec[] = [
     comment: "SLIDE EOA-02.2: FTL definitions - acclimatisation",
     eyebrow: EYEBROW,
     title: "2.2 FTL definitions: acclimatisation and reference time",
-    subtitle: "Regulation (EU) No 965/2012 · ORO.FTL.105 Definitions (1), (2), (28)",
+    subtitle: "Regulation (EU) No 965/2012 · ORO.FTL.105 Definitions (1), (2), (9), (28)",
     leftPct: 52,
     leftTitle: "(1) ‘ACCLIMATISED’",
     rightTitle: "TABLE 1",
@@ -186,7 +188,7 @@ const EOA_02_SLIDES: MccSlideSpec[] = [
     comment: "SLIDE EOA-02.5: FTL - the crew member and the FDP",
     eyebrow: EYEBROW,
     title: "2.5 The crew member and the flight duty period",
-    subtitle: "Regulation (EU) No 965/2012 · ORO.FTL.115 and ORO.FTL.205 (a)",
+    subtitle: "Regulation (EU) No 965/2012 · ORO.FTL.115 and ORO.FTL.205 (a), (b)(2) Table 3",
     leftPct: 50,
     leftTitle: "ORO.FTL.115 CREW MEMBER RESPONSIBILITIES",
     rightTitle: "ORO.FTL.205 FLIGHT DUTY PERIOD (FDP)",
@@ -366,7 +368,7 @@ const EOA_02_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE EOA-02.10: Standby, reserve and recovery rest",
+    comment: "SLIDE EOA-02.10: Standby and reserve",
     eyebrow: EYEBROW,
     title: "2.10 Standby and reserve",
     subtitle: "Regulation (EU) No 965/2012 · ORO.FTL.225 and ORO.FTL.230",
@@ -524,17 +526,12 @@ const EOA_02_SLIDES: MccSlideSpec[] = [
     leftPct: 40,
     leftTitle: "(a) OPERATIONAL FLIGHT PLAN",
     rightTitle: "(b) BEFORE THE FLIGHT IS COMMENCED",
-    sourceRef: reg965("Annex IV CAT.OP.MPA.175 (a)–(b); Annex III ORO.GEN.110 (i) | EOA (e)"),
+    sourceRef: reg965("Annex IV CAT.OP.MPA.175 (a)–(b) | EOA (e); ORO.GEN.110 (i): see EOA-01.3"),
     cards: [
       {
         heading: "CAT.OP.MPA.175 (a)",
         paragraph:
           "An operational flight plan shall be completed for each intended flight based on considerations of aircraft performance, other operating limitations and relevant expected conditions on the route to be followed and at the aerodromes/operating sites concerned.",
-      },
-      {
-        heading: "ORO.GEN.110 (i) — the operator",
-        paragraph:
-          "The operator shall specify flight planning procedures to provide for the safe conduct of the flight based on considerations of aircraft performance, other operating limitations and relevant expected conditions on the route to be followed and at the aerodromes or operating sites concerned. These procedures shall be included in the operations manual.",
       },
     ],
     rightCards: [
@@ -662,7 +659,7 @@ const EOA_02_SLIDES: MccSlideSpec[] = [
       {
         heading: "(iii) Individual fuel/energy scheme",
         paragraph:
-          "An individual fuel/energy scheme, which derives from a comparative analysis of the operator’s safety and operational data, applying scientific principles; the analysis is used to establish a fuel/energy scheme with a higher or equivalent level of safety to that of [...]",
+          "An individual fuel/energy scheme, which derives from a comparative analysis of the operator’s safety and operational data, applying scientific principles; the analysis is used to establish a fuel/energy scheme with a higher or equivalent level of safety to that of the basic fuel/energy scheme that ensures, in this order, a safe, effective, and efficient operation of the aircraft.",
       },
     ],
   },
@@ -1049,7 +1046,7 @@ const EOA_02_SLIDES: MccSlideSpec[] = [
     leftPct: 54,
     leftTitle: "ORO.GEN.315 OPERATIONAL PROCEDURES FOR GROUND HANDLING",
     rightTitle: "AMC1 ORO.GEN.315(b);(c) — INSTRUCTIONS AND PROCEDURES",
-    sourceRef: easaAmc("ORO.GEN.315 (a)–(d) (Regulation (EU) 2025/24); GM1 ORO.GEN.315 and AMC1 ORO.GEN.315(b);(c), applicable from 27 March 2028 | EOA (g)"),
+    sourceRef: easaAmc("ORO.GEN.315 (a)–(c) (Regulation (EU) 2025/24); GM1 ORO.GEN.315 and AMC1 ORO.GEN.315(b);(c), applicable from 27 March 2028 | EOA (g)"),
     cards: [
       {
         heading: "Self-handling or contracted",
@@ -1081,28 +1078,23 @@ const EOA_02_SLIDES: MccSlideSpec[] = [
     comment: "SLIDE EOA-02.29: Operational control",
     eyebrow: EYEBROW,
     title: "2.29 Operations control: operational control",
-    subtitle: "Regulation (EU) No 965/2012 · Annex I definitions · ORO.GEN.110(c) · AMC1 and GM1 ORO.GEN.110(c)",
+    subtitle: "Regulation (EU) No 965/2012 · Annex I definitions · AMC1 and GM1 ORO.GEN.110(c)",
     leftPct: 50,
-    leftTitle: "DEFINITION AND RULE",
-    rightTitle: "EASA AMC AND GM",
-    sourceRef: reg965("Annex I definition ‘operational control’; Annex III ORO.GEN.110 (c); EASA AMC1 ORO.GEN.110(c), GM1 ORO.GEN.110(c) | EOA (h)"),
+    leftTitle: "DEFINITION AND AMC",
+    rightTitle: "EASA GUIDANCE MATERIAL",
+    sourceRef: reg965("Annex I definition ‘operational control’; EASA AMC1 ORO.GEN.110(c), GM1 ORO.GEN.110(c) | EOA (h); ORO.GEN.110 (c): see EOA-01.2"),
     cards: [
       {
         heading: "‘Operational control’ (Annex I)",
         paragraph: "‘Operational control’ means the responsibility for the initiation, continuation, termination or diversion of a flight in the interest of safety;",
       },
       {
-        heading: "ORO.GEN.110 (c)",
-        paragraph:
-          "The operator shall establish and maintain a system for exercising operational control over any flight operated under the terms of its certificate, SPO authorisation or declaration.",
-      },
-    ],
-    rightCards: [
-      {
         heading: "AMC1 ORO.GEN.110(c) Operational control",
         paragraph:
           "The organisation and methods established to exercise operational control should be included in the operations manual and should cover at least a description of responsibilities concerning the initiation, continuation and termination or diversion of each flight.",
       },
+    ],
+    rightCards: [
       {
         heading: "GM1 ORO.GEN.110(c)",
         bullets: [
@@ -1147,29 +1139,30 @@ const EOA_02_SLIDES: MccSlideSpec[] = [
     eyebrow: EYEBROW,
     title: "2.31 Responsibilities and authority of the commander",
     subtitle: "Regulation (EU) No 965/2012 · Annex IV (Part-CAT) · CAT.GEN.MPA.105",
-    leftPct: 52,
+    leftPct: 50,
     leftTitle: "CAT.GEN.MPA.105 (a) THE COMMANDER, IN ADDITION TO COMPLYING WITH CAT.GEN.MPA.100, SHALL:",
-    rightTitle: "AUTHORITY AND EMERGENCIES",
+    rightTitle: "(a)(6)–(9) AND (b) EMERGENCY",
     sourceRef: reg965("Annex IV CAT.GEN.MPA.105 (a)(1)–(9), (b) | EOA (h)"),
     cards: [
       {
-        heading: "Responsibilities",
+        heading: "Responsibility, authority and passengers",
         bullets: [
           "(1) be responsible for the safety of all crew members, passengers and cargo on board, as soon as the commander arrives on board the aircraft, until the commander leaves the aircraft at the end of the flight;",
           "(2) be responsible for the operation and safety of the aircraft: (i) for aeroplanes, from the moment the aeroplane is first ready to move for the purpose of taxiing prior to take-off, until the moment it finally comes to rest at the end of the flight and the engine(s) used as primary propulsion unit(s) is(are) shut down;",
-          "(7) ensure that all passengers are briefed on the location of emergency exits and the location and use of relevant safety and emergency equipment;",
-          "(8) ensure that all operational procedures and checklists are complied with in accordance with the operations manual;",
-          "(9) not permit any crew member to perform any activity during critical phases of flight, except duties required for the safe operation of the aircraft;",
+          "(3) have authority to give all commands and take any appropriate actions for the purpose of securing the safety of the aircraft and of persons and/or property carried therein in accordance with 7.c of Annex IV to Regulation (EC) No 216/2008;",
+          "(4) have authority to disembark any person, or any part of the cargo, that may represent a potential hazard to the safety of the aircraft or its occupants;",
+          "(5) not allow a person to be carried in the aircraft who appears to be under the influence of alcohol or drugs to the extent that the safety of the aircraft or its occupants is likely to be endangered;",
         ],
       },
     ],
     rightCards: [
       {
-        heading: "Authority",
+        heading: "Passengers, procedures and critical phases",
         bullets: [
-          "(3) have authority to give all commands and take any appropriate actions for the purpose of securing the safety of the aircraft and of persons and/or property carried therein in accordance with 7.c of Annex IV to Regulation (EC) No 216/2008;",
-          "(4) have authority to disembark any person, or any part of the cargo, that may represent a potential hazard to the safety of the aircraft or its occupants;",
-          "(5) not allow a person to be carried in the aircraft who appears to be under the influence of alcohol or drugs to the extent that the safety of the aircraft or its occupants is likely to be endangered;",
+          "(6) have the right to refuse transportation of inadmissible passengers, deportees or persons in custody if their carriage increases the risk to the safety of the aircraft or its occupants;",
+          "(7) ensure that all passengers are briefed on the location of emergency exits and the location and use of relevant safety and emergency equipment;",
+          "(8) ensure that all operational procedures and checklists are complied with in accordance with the operations manual;",
+          "(9) not permit any crew member to perform any activity during critical phases of flight, except duties required for the safe operation of the aircraft;",
         ],
       },
       {
@@ -1180,11 +1173,163 @@ const EOA_02_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE EOA-02.32: Summary",
+    comment: "SLIDE EOA-02.32: Scenario - delay at an outstation and commander's discretion",
     eyebrow: EYEBROW,
-    title: "2.32 Summary: the airline around the flight deck",
-    subtitle: "EOA (d)–(h) · Annex 10 §2.2.4",
+    title: "2.32 Scenario 1: a delay at an outstation and the FDP",
+    subtitle: "Course example for discussion · based on ORO.FTL.205 (f), ORO.FTL.110 and CAT.GEN.MPA.100",
     leftPct: 50,
+    leftTitle: "SCENARIO (COURSE EXAMPLE)",
+    rightTitle: "DISCUSSION POINTS AND THE RULES",
+    sourceRef: reg965("Annex III ORO.FTL.110, ORO.FTL.205 (f); Annex IV CAT.GEN.MPA.100 | EOA (d), (h) · course scenario, pending HT review"),
+    cards: [
+      {
+        heading: "The situation",
+        paragraph:
+          "An A320 crew is on the last sector of a four-sector day. At the outstation, a ground equipment failure delays the departure. Crew control calls the flight deck: with the new estimated off-block time, the flight will land about 1 h 30 min beyond the planned maximum daily FDP. No reserve crew is available at that station.",
+      },
+      {
+        heading: "Questions for the crew",
+        bullets: [
+          "Who decides whether the flight operates, and on what basis?",
+          "What must the commander do before deciding?",
+          "Which reports follow, and who sends them?",
+          "What should the crew do if any member feels too fatigued to continue?",
+        ],
+      },
+    ],
+    rightCards: [
+      {
+        heading: "Points to discuss",
+        bullets: [
+          "Crew control and the OCC give information and options; under ORO.FTL.205 (f) the decision to extend the FDP is the commander’s, up to 2 h (3 h with an augmented crew).",
+          "The commander consults all crew members on their alertness levels first (ORO.FTL.205 (f)(3)).",
+          "The commander reports the discretion to the operator; above 1 h, the operator sends the report with its comments to the authority within 28 days (ORO.FTL.205 (f)(4)–(5)).",
+          "A crew member who is unfit through fatigue does not perform duties (CAT.GEN.MPA.100); the operator’s process for discretion is non-punitive (ORO.FTL.205 (f)(6)).",
+        ],
+      },
+    ],
+    alert: { level: "NOTE", text: "Course example written for discussion; it is not regulatory text. The operations manual of each operator sets the actual procedures." },
+  },
+  {
+    comment: "SLIDE EOA-02.33: Scenario - defect found during the pre-flight inspection",
+    eyebrow: EYEBROW,
+    title: "2.33 Scenario 2: a defect at the pre-flight inspection",
+    subtitle: "Course example for discussion · based on M.A.403, ORO.MLR.105 and CAT.GEN.MPA.105",
+    leftPct: 50,
+    leftTitle: "SCENARIO (COURSE EXAMPLE)",
+    rightTitle: "DISCUSSION POINTS AND THE RULES",
+    sourceRef: reg1321("Annex I (Part-M) M.A.403; Regulation (EU) No 965/2012 Annex III ORO.MLR.105 (e), Annex IV CAT.GEN.MPA.105 (a)(11), (12), (14) | EOA (f) · course scenario, pending HT review"),
+    cards: [
+      {
+        heading: "The situation",
+        paragraph:
+          "During the cockpit preparation, the crew finds a system fault message that was not in the technical log. Boarding has started and the slot time is in 25 minutes. The local engineer contacts the operator’s maintenance control, which checks whether the item can be deferred under the MEL.",
+      },
+      {
+        heading: "Questions for the crew",
+        bullets: [
+          "Who decides whether the defect can be deferred?",
+          "Who decides whether the aircraft is accepted for the flight?",
+          "What has to be recorded, and where?",
+          "What do the MEL operational procedures mean for this flight’s planning?",
+        ],
+      },
+    ],
+    rightCards: [
+      {
+        heading: "Points to discuss",
+        bullets: [
+          "Certifying staff decide, with the maintenance data, whether the defect hazards seriously the flight safety; this does not apply when the MEL is used (M.A.403 (b)).",
+          "The commander decides on acceptance of the aircraft with unserviceabilities in accordance with the MEL or CDL (CAT.GEN.MPA.105 (a)(11)).",
+          "A deferred defect is recorded in the technical log system and rectified within the MEL rectification interval (M.A.403 (c)–(d); ORO.MLR.105 (e)).",
+          "Operational restrictions from the MEL can change fuel, performance or dispatch: the OCC and the crew check them together, never under time pressure alone.",
+        ],
+      },
+    ],
+    alert: { level: "NOTE", text: "Course example written for discussion; it is not regulatory text. The operations manual of each operator sets the actual procedures." },
+  },
+  {
+    comment: "SLIDE EOA-02.34: Scenario - last minute change to the load",
+    eyebrow: EYEBROW,
+    title: "2.34 Scenario 3: a last minute change to the load",
+    subtitle: "Course example for discussion · based on CAT.POL.MAB.105 (c)–(d) and ORO.GEN.205",
+    leftPct: 50,
+    leftTitle: "SCENARIO (COURSE EXAMPLE)",
+    rightTitle: "DISCUSSION POINTS AND THE RULES",
+    sourceRef: reg965("Annex IV CAT.POL.MAB.105 (c)–(d); Annex III ORO.GEN.205 | EOA (g) · course scenario, pending HT review"),
+    cards: [
+      {
+        heading: "The situation",
+        paragraph:
+          "The loadsheet has been signed. Just before the doors close, the dispatcher of the contracted ground handling company reports eight more passengers from a connecting flight and 300 kg of additional hold baggage. The first officer is pilot flying for this sector.",
+      },
+      {
+        heading: "Questions for the crew",
+        bullets: [
+          "Where is the maximum last minute change defined?",
+          "What happens if the change is within the limit? And if it is above it?",
+          "Who signs what?",
+          "Which figures must the crew recheck before take-off?",
+        ],
+      },
+    ],
+    rightCards: [
+      {
+        heading: "Points to discuss",
+        bullets: [
+          "The operator specifies procedures for last minute changes, including the maximum change allowed in passenger numbers or hold load (CAT.POL.MAB.105 (d)(2)).",
+          "Within that maximum, the change is brought to the attention of the commander and entered in the flight planning documents (CAT.POL.MAB.105 (d)(1)).",
+          "Above it, new mass and balance documentation is prepared (CAT.POL.MAB.105 (d)(3)); the commander accepts it by hand signature or equivalent (CAT.POL.MAB.105 (c)).",
+          "The handling company is a contractor: its services must meet the operator’s requirements (ORO.GEN.205). The crew rechecks take-off mass, CG and take-off data.",
+        ],
+      },
+    ],
+    alert: { level: "NOTE", text: "Course example written for discussion; it is not regulatory text. The operations manual of each operator sets the actual procedures." },
+  },
+  {
+    comment: "SLIDE EOA-02.35: Scenario - weather at destination and the OCC",
+    eyebrow: EYEBROW,
+    title: "2.35 Scenario 4: destination weather, fuel and the OCC",
+    subtitle: "Course example for discussion · based on CAT.OP.MPA.185, AMC1 ORO.GEN.110(c) and CAT.GEN.MPA.105",
+    leftPct: 50,
+    leftTitle: "SCENARIO (COURSE EXAMPLE)",
+    rightTitle: "DISCUSSION POINTS AND THE RULES",
+    sourceRef: reg965("Annex IV CAT.OP.MPA.185, CAT.GEN.MPA.105; EASA AMC1 ORO.GEN.110(c) | EOA (e), (h) · course scenario, pending HT review"),
+    cards: [
+      {
+        heading: "The situation",
+        paragraph:
+          "In cruise, the OCC sends a message: thunderstorms are forecast over the destination at the estimated time of arrival, with holding delays of 30 to 40 minutes. The planned alternate is reporting good weather. The fuel on board is as planned, with no extra fuel.",
+      },
+      {
+        heading: "Questions for the crew",
+        bullets: [
+          "Who has the final decision to continue, hold or divert?",
+          "What information does the crew need, and from whom?",
+          "When does the commander declare ‘MINIMUM FUEL’?",
+          "How does the crew share the workload while planning a possible diversion?",
+        ],
+      },
+    ],
+    rightCards: [
+      {
+        heading: "Points to discuss",
+        bullets: [
+          "Operational control is the responsibility for the initiation, continuation, termination or diversion of a flight; the operations manual describes who does what (AMC1 ORO.GEN.110(c)).",
+          "The commander obtains delay information from a reliable source and keeps the fuel on board protected (CAT.OP.MPA.185 (a)–(b)).",
+          "‘MINIMUM FUEL’ is declared when the commander has committed to land at a specific aerodrome and any change to the clearance may result in landing below final reserve fuel (CAT.OP.MPA.185 (c)).",
+          "The OCC supports; the commander decides (CAT.GEN.MPA.105). The crew agrees a decision point early, with PF flying and PM managing the communication.",
+        ],
+      },
+    ],
+    alert: { level: "NOTE", text: "Course example written for discussion; it is not regulatory text. The operations manual of each operator sets the actual procedures." },
+  },
+  {
+    comment: "SLIDE EOA-02.36: Summary",
+    eyebrow: EYEBROW,
+    title: "2.36 Summary: the airline around the flight deck",
+    subtitle: "EOA (d)–(h) · Annex 10 §2.2.4",
+    leftPct: 42,
     leftTitle: "DEPARTMENTS AND THE RULES THAT LINK THEM TO FLIGHT OPERATIONS",
     rightTitle: "KEY NUMBERS",
     sourceRef: reg965("ORO.FTL.110–235, CAT.OP.MPA.175–185, ORO.GEN.205/315, ORO.GEN.110(c), CAT.GEN.MPA.105; Regulation (EU) No 1321/2014 M.A.201–403 | EOA (d)–(h) summary"),
@@ -1203,14 +1348,14 @@ const EOA_02_SLIDES: MccSlideSpec[] = [
     rightTable: {
       headers: ["Item", "Value"],
       rows: [
-        ["Duty hours", "60 h / 7 days · 110 h / 14 days · 190 h / 28 days"],
-        ["Flight time", "100 h / 28 days · 900 h / calendar year · 1 000 h / 12 months"],
-        ["Minimum rest at home base", "preceding duty period or 12 h"],
-        ["Minimum rest away from base", "preceding duty period or 10 h (8 h sleep opportunity)"],
-        ["Recurrent extended recovery rest", "36 h with 2 local nights, at most every 168 h"],
+        ["Duty hours", "60 h / any 7 consecutive days · 110 h / 14 consecutive days · 190 h / 28 consecutive days"],
+        ["Flight time", "100 h / any 28 consecutive days · 900 h / calendar year · 1 000 h / 12 consecutive calendar months"],
+        ["Minimum rest at home base", "preceding duty period or 12 h, whichever is greater"],
+        ["Minimum rest away from base", "preceding duty period or 10 h, whichever is greater (incl. 8 h sleep opportunity)"],
+        ["Recurrent extended recovery rest", "at least 36 h incl. 2 local nights; not more than 168 h between the end of one and the start of the next; 2 local days twice every month"],
         ["Commander’s discretion", "+2 h FDP (+3 h augmented); rest never below 10 h"],
         ["Report to the authority", "discretion above 1 h: within 28 days"],
-        ["Final reserve fuel (turbine)", "30 minutes at holding speed, 1 500 ft"],
+        ["Final reserve fuel (turbine)", "30 minutes at holding speed, 1 500 ft above aerodrome elevation, standard conditions"],
       ],
     },
   },

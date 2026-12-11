@@ -266,9 +266,11 @@ export function LessonPlayer({
     [currentSlideHtml],
   );
   // Narración en inglés de la diapositiva (MCC): se lee del HTML sin sanear, donde la puso buildMccSlide.
+  // En la pantalla final (después de la última diapositiva) no hay narración: el audio se para.
+  const isPastLastPage = currentPageIndex >= totalLessonPages;
   const slideNarration = useMemo(
-    () => (isMccCourse ? readSlideNarration(currentSlideHtml) : null),
-    [isMccCourse, currentSlideHtml],
+    () => (isMccCourse && !isPastLastPage ? readSlideNarration(currentSlideHtml) : null),
+    [isMccCourse, isPastLastPage, currentSlideHtml],
   );
   const narration = useSlideNarration(slideNarration?.url ?? null, slideNarration?.seconds ?? 0);
   const safeContentHtml = useMemo(
@@ -1250,11 +1252,11 @@ export function LessonPlayer({
             );
             return (
               <details
-                key={group.moduleTitle ?? `group-${groupIndex}`}
+                key={`${groupIndex}-${group.moduleTitle ?? "otros"}`}
                 open={hasCurrent ? true : undefined}
                 className="group"
               >
-                <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition-colors">
+                <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a80ff]">
                   <span className="truncate">
                     {group.moduleTitle} ({group.items.length})
                   </span>
@@ -1264,6 +1266,7 @@ export function LessonPlayer({
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                     strokeWidth={2.5}
+                    aria-hidden="true"
                   >
                     <path
                       strokeLinecap="round"
@@ -1285,11 +1288,11 @@ export function LessonPlayer({
           );
           return (
             <details
-              key={group.moduleTitle ?? `group-${groupIndex}`}
+              key={`${groupIndex}-${group.moduleTitle ?? "otros"}`}
               open={hasCurrentLesson ? true : undefined}
               className="group"
             >
-              <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition-colors">
+              <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a80ff]">
                 <span className="truncate">
                   {group.moduleTitle ?? "Otros temas"} ({group.items.length})
                 </span>

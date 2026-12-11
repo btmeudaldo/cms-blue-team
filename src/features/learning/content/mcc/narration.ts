@@ -38,22 +38,36 @@ export function speakableText(raw: string): string {
     .trim();
 }
 
-/** Código de la diapositiva (p. ej. "CRM-01.2" o "CRM-01.3b") a partir de su comentario. */
+/** Código de la diapositiva (p. ej. "CRM-01.2", "CRM-01.3b" o "VAAF-T1.4") a partir de su comentario. */
 export function mccSlideId(commentOrHtml: string): string | null {
-  return /SLIDE ([A-Z0-9]+-\d+\.\d+[a-z]?)/.exec(commentOrHtml)?.[1] ?? null;
+  return /SLIDE ([A-Z0-9]+-[A-Z]?\d+\.\d+[a-z]?)/.exec(commentOrHtml)?.[1] ?? null;
 }
+
+// En orden de aparición: bloques de texto, avisos (<span><strong>NOTE:</strong> …</span>) y encabezados de tarjeta
+// (<strong class="… block …">). Un encabezado que solo es una referencia, p. ej. "(a)", no se lee.
+const NARRATED_BLOCKS =
+  /<(h3|h4|p|li|th|td)\b[^>]*>([\s\S]*?)<\/\1>|<span><strong>(WARNING|CAUTION|NOTE):<\/strong>([\s\S]*?)<\/span>|<strong\b[^>]*\bblock\b[^>]*>([\s\S]*?)<\/strong>/g;
 
 export function isVideoSlideHtml(slideHtml: string): boolean {
   return /youtube-nocookie\.com/.test(slideHtml);
 }
 
-/** Texto en inglés que lee la voz para una diapositiva (cadena vacía en diapositivas de vídeo). */
+/**
+ * Texto en inglés que lee la voz para una diapositiva (cadena vacía en diapositivas de vídeo): encabezados de tarjeta,
+ * párrafos, viñetas, tablas y avisos, en el orden de la diapositiva.
+ */
 export function mccNarrationText(slideHtml: string): string {
   if (isVideoSlideHtml(slideHtml)) return "";
   const body = slideHtml.replace(/<!--[\s\S]*?-->/g, " ");
   const parts: string[] = [];
-  for (const m of body.matchAll(/<(h3|h4|p|li|th|td)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
-    const t = speakableText(m[2]);
+  for (const m of body.matchAll(NARRATED_BLOCKS)) {
+    let t: string;
+    if (m[1]) t = speakableText(m[2]);
+    else if (m[3]) t = `${m[3][0]}${m[3].slice(1).toLowerCase()}: ${speakableText(m[4])}`;
+    else {
+      t = speakableText(m[5]);
+      if (!/[A-Za-z]{3,}/.test(t)) continue;
+    }
     if (t) parts.push(/[.!?:;"”]$/.test(t) ? t : `${t}.`);
   }
   return parts.join(" ");

@@ -1305,13 +1305,37 @@ describe("MCC narration", () => {
     }
   });
 
-  it("reads the English body, not the Spanish title, and cleans editorial marks", () => {
+  it("reads the slide body, not the title, and cleans editorial marks", () => {
     const slide = byId.get("CRM-01.2")!;
     const text = mccNarrationText(slide);
     expect(text).toContain("The introduction of cockpit voice recorders");
-    expect(text).not.toContain("Origen y evolución");
+    expect(text).not.toContain(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(slide)![1].trim());
     expect(text).not.toContain("[...]");
     expect(speakableText("Climb to 5000ft at 250 kts, e.g. [the operator]")).toBe("Climb to 5000 feet at 250 knots, for example the operator");
+  });
+
+  it("reads card headings and alerts in slide order, but not bare references such as (a)", () => {
+    const html = buildMccSlide({
+      comment: "SLIDE TEST-01.1: test",
+      eyebrow: "E",
+      title: "1.1 Title",
+      subtitle: "S",
+      leftTitle: "L",
+      rightTitle: "R",
+      sourceRef: "Source: test",
+      cards: [
+        { heading: "Rest periods", paragraph: "Rest shall be adequate." },
+        { heading: "(a)", bullets: ["First item"] },
+      ],
+      alert: { level: "NOTE", text: "Course example only." },
+    });
+    expect(mccNarrationText(html)).toBe("Rest periods. Rest shall be adequate. First item. Note: Course example only.");
+  });
+
+  it("reads slide ids of every block, including VAAF-T lessons", () => {
+    expect(mccSlideId("<!-- SLIDE VAAF-T1.4: x -->")).toBe("VAAF-T1.4");
+    expect(mccSlideId("<!-- SLIDE CRM-01.3b: x -->")).toBe("CRM-01.3b");
+    expect(mccSlideId("<!-- SLIDE EOA-02.36: x -->")).toBe("EOA-02.36");
   });
 });
 

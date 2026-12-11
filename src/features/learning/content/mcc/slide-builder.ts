@@ -335,7 +335,8 @@ export function applyBlockPacing<T extends MccLesson>(lessons: T[], targetSecond
   const factor = Math.min(1, Math.max(0, (targetSeconds - totalVideo) / totalReading));
   return lessons.map((lesson, i) => {
     const reading = Math.max(0, lesson.min_seconds - videos[i]);
-    const paced = Math.max(60, Math.round((videos[i] + reading * factor) / 60) * 60);
+    // El redondeo al minuto nunca deja la lección por debajo de sus vídeos completos.
+    const paced = Math.max(60, Math.ceil(videos[i] / 60) * 60, Math.round((videos[i] + reading * factor) / 60) * 60);
     return { ...lesson, min_seconds: paced };
   });
 }

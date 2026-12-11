@@ -173,7 +173,10 @@ function isNotFoundError(err: unknown): boolean {
 
 /**
  * Una pestaña abierta antes de un despliegue conserva el cargador de JavaScript antiguo; al navegar pide
- * piezas del despliegue nuevo y falla con «x[e] is not a function» o «Loading chunk … failed».
+ * piezas del despliegue nuevo y falla con «x[e] is not a function» o «Loading chunk … failed». Con import()
+ * dinámico el mensaje depende del navegador: «Failed to fetch dynamically imported module» (Chrome), «error loading
+ * dynamically imported module» (Firefox) e «Importing a module script failed» (Safari). Safari añade a «x[e] is not
+ * a function» el detalle «(In 'x[e](…)', 'x[e]' is undefined)».
  */
 export function isStaleBuildError(err: unknown): boolean {
   const name = (err as { name?: string })?.name ?? "";
@@ -181,7 +184,10 @@ export function isStaleBuildError(err: unknown): boolean {
   return (
     name === "ChunkLoadError" ||
     /Loading (?:CSS )?chunk [\w-]+ failed/i.test(message) ||
-    /^\w{1,2}\[\w{1,2}\] is not a function$/.test(message)
+    /^\w{1,2}\[\w{1,2}\] is not a function(?:$|\.? \(In )/.test(message) ||
+    /Failed to fetch dynamically imported module|error loading dynamically imported module|Importing a module script failed/i.test(
+      message,
+    )
   );
 }
 

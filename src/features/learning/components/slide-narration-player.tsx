@@ -61,6 +61,8 @@ export function useSlideNarration(url: string | null, fallbackSeconds = 0) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState<AudioTime>({ src: "", current: 0, duration: 0 });
+  // Audio que no se pudo cargar (404, red): el reproductor se oculta para esa diapositiva.
+  const [failedSrc, setFailedSrc] = useState("");
   const auto = useSyncExternalStore(subscribePrefs, () => readStorage(STORAGE_AUTO) === "1", () => false);
   const speedIndex = useSyncExternalStore(subscribePrefs, readSpeedIndex, () => 0);
 
@@ -79,6 +81,10 @@ export function useSlideNarration(url: string | null, fallbackSeconds = 0) {
       audio.addEventListener("ended", () => setPlaying(false));
       audio.addEventListener("timeupdate", sync);
       audio.addEventListener("loadedmetadata", sync);
+      audio.addEventListener("error", () => {
+        setPlaying(false);
+        if (audio.src) setFailedSrc(audio.src);
+      });
       audioRef.current = audio;
     }
     return audioRef.current;
@@ -103,10 +109,21 @@ export function useSlideNarration(url: string | null, fallbackSeconds = 0) {
     if (readStorage(STORAGE_AUTO) === "1") audio.play().catch(() => setPlaying(false));
   }, [url, getAudio]);
 
-  useEffect(() => () => audioRef.current?.pause(), []);
+  // Al salir del visor: para el audio y libera la descarga en curso.
+  useEffect(
+    () => () => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+    },
+    [],
+  );
 
   // El tiempo guardado solo vale si es del audio actual (al cambiar de diapositiva vuelve a 0).
-  const isCurrentAudio = Boolean(url) && time.src === url;
+  const available = Boolean(url) && failedSrc !== url;
+  const isCurrentAudio = available && time.src === url;
   const current = isCurrentAudio ? time.current : 0;
   const duration = isCurrentAudio && time.duration > 0 ? time.duration : fallbackSeconds;
 
@@ -140,7 +157,7 @@ export function useSlideNarration(url: string | null, fallbackSeconds = 0) {
   }, []);
 
   return {
-    available: Boolean(url),
+    available,
     playing: isCurrentAudio && playing,
     current,
     duration,
@@ -181,14 +198,14 @@ function Controls({ narration, barClassName }: { narration: SlideNarration; barC
         <PlayIcon playing={playing} />
       </button>
       <div className={`flex min-w-0 flex-col justify-center leading-none ${barClassName}`}>
-        <span className="mb-0.5 text-[10px] font-bold uppercase text-slate-400 dark:text-slate-500">Narración</span>
+        <span className="mb-0.5 text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Narración</span>
         <input
           type="range"
           min={0}
           max={1000}
           value={progress}
           onChange={(e) => seek(Number(e.target.value) / 1000)}
-          className="h-3 w-full cursor-pointer accent-[#1a80ff]"
+          className="h-3 w-full cursor-pointer accent-[#1a80ff] dark:accent-sky-400 dark:[color-scheme:dark]"
           aria-label="Posición del audio"
         />
       </div>
@@ -263,10 +280,13 @@ export function NarrationFloatingButton({ narration }: { narration: SlideNarrati
       <Controls narration={narration} barClassName="w-24 flex-1" />
       <button
         type="button"
-        onClick={() => setOpen(false)}
+        onClick={() => {
+          if (narration.playing) narration.toggle();
+          setOpen(false);
+        }}
         className="h-[26px] w-[26px] shrink-0 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
-        aria-label="Plegar el reproductor"
-        title="Plegar el reproductor"
+        aria-label="Parar y plegar el reproductor"
+        title="Parar y plegar el reproductor"
       >
         ✕
       </button>

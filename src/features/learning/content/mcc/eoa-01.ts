@@ -10,8 +10,8 @@
  *   AMC1 y GM3 ORO.AOC.130 (versión aplicable hasta el 31-dic-2027, ED Decision 2021/005/R).
  * La cultura justa (Reg. 376/2014 art. 16(9)–(10)) y el sistema de gestión (ORO.GEN.200) ya están en CRM-14.13–14.14:
  * aquí se tratan la notificación obligatoria y voluntaria, la confidencialidad y la protección de la fuente.
- * Vídeos: UK CAA «Submitting a Mandatory Occurrence Report (MOR)» y EASA Together4Safety «The Importance of Occurrence
- * Reporting». Pendientes de aprobación del HT.
+ * Vídeo: EASA Together4Safety «The Importance of Occurrence Reporting», pendiente de aprobación del HT. El de UK CAA
+ * sobre el MOR se quitó tras la auditoría del 11-dic-2026 (sistema británico); no hay uno oficial UE corto equivalente.
  */
 import { MCC_MODULES, insertVideoSlides, joinSlides, mccLessonMinSeconds, type MccLesson, type MccSlideSpec, type MccVideoInsert } from "./slide-builder.ts";
 
@@ -173,8 +173,11 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     rightCards: [
       {
         heading: "(c) Supervision of personnel (ORO.AOC.135)",
-        paragraph:
+        bullets: [
+          "(1) The operator shall appoint a sufficient number of personnel supervisors, taking into account the structure of the operator’s organisation and the number of personnel employed.",
+          "(2) The duties and responsibilities of these supervisors shall be defined, and any other necessary arrangements shall be made to ensure that they can discharge their supervisory responsibilities.",
           "(3) The supervision of crew members and personnel involved in the operation shall be exercised by individuals with adequate experience and the skills to ensure the attainment of the standards specified in the operations manual.",
+        ],
       },
       {
         heading: "AMC1 ORO.AOC.135(a)",
@@ -210,6 +213,10 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
           "(b) Each flight crew member shall be periodically checked to demonstrate competence in carrying out normal, abnormal and emergency procedures.",
         ],
       },
+      {
+        heading: "ORO.FC.230 (a) Recurrent training and checking",
+        paragraph: "Each flight crew member shall complete recurrent training and checking relevant to the type or variant, and associated equipment of aircraft on which they operate.",
+      },
     ],
     rightCards: [
       {
@@ -227,7 +234,7 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "(d) Emergency and safety equipment training and checking",
         paragraph:
-          "Each flight crew member shall complete recurrent training and checking on the location and use of all emergency and safety equipment carried on board the aircraft. [...]",
+          "Each flight crew member shall complete recurrent training and checking on the location and use of all emergency and safety equipment carried on board the aircraft. The validity period of an emergency and safety equipment training and checking shall be 12 calendar months.",
       },
     ],
   },
@@ -288,6 +295,7 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
         heading: "General",
         bullets: [
           "(a) The operator shall establish an operations manual (OM) as specified under 8.b of Annex IV to Regulation (EC) No 216/2008.",
+          "(b) The content of the OM shall reflect the requirements set out in this Annex, in Annex IV (Part-CAT), Annex V (Part-SPA), Annex VI (Part-NCC), Annex VIII (Part-SPO) and Annex IX (Part-IAM), as applicable, and shall not contravene the conditions contained in the operations specifications to the air operator certificate (AOC), the SPO authorisation or the declaration and the list of specific approvals, as applicable.",
           "(c) The OM may be issued in separate parts.",
           "(d) All operations personnel shall have easy access to the portions of the OM that are relevant to their duties.",
           "(e) The OM shall be kept up to date. All personnel shall be made aware of the changes that are relevant to their duties.",
@@ -359,7 +367,7 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     leftPct: 50,
     leftTitle: "ARTICLE 4(1)",
     rightTitle: "(b) TECHNICAL CONDITIONS, MAINTENANCE AND REPAIR",
-    sourceRef: reg376("Article 4(1)(a)–(b) | EOA (b)"),
+    sourceRef: reg376("Article 4(1)(a)–(b), 4(5) | EOA (b)"),
     cards: [
       {
         heading: "Article 4(1)",
@@ -452,7 +460,7 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     sourceRef: reg376("Article 4(6)(a)–(c), (g) and 4(7) | EOA (b)"),
     cards: [
       {
-        heading: "Persons (extract)",
+        heading: "Persons (extract: points (d) to (f) omitted)",
         bullets: [
           "(a) the pilot in command, or, in cases where the pilot in command is unable to report the occurrence, any other crew member next in the chain of command of an aircraft registered in a Member State or an aircraft registered outside the Union but used by an operator for which a Member State ensures oversight of operations or an operator established in the Union;",
           "(b) a person engaged in designing, manufacturing, continuous airworthiness monitoring, maintaining or modifying an aircraft, or any equipment or part thereof, under the oversight of a Member State or of the Agency;",
@@ -465,7 +473,7 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
       {
         heading: "Through which system",
         paragraph:
-          "The following natural persons shall report the occurrences referred to in paragraph 1 through the system established in accordance with paragraph 2 by the organisation which employs, contracts or uses the services of the reporter or, failing that, through the system established in accordance with paragraph 3 by the Member State of establishment of their organisation, or by the State which issued, validated or converted the pilot's licence, or through the system established in accordance with paragraph 4 by the Agency:",
+          "The following natural persons shall report the occurrences referred to in paragraph 1 through the system established in accordance with paragraph 2 by the organisation which employs, contracts or uses the services of the reporter or, failing that, through the system established in accordance with paragraph 3 by the Member State of establishment of their organisation, or by the State which issued, validated or converted the pilot's licence, or through the system established in accordance with paragraph 4 by the Agency: [points (a), (b), (c) and (g) are listed opposite]",
       },
       {
         heading: "Time limit",
@@ -547,11 +555,11 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     comment: "SLIDE EOA-01.14: Protection of reporters and persons mentioned",
     eyebrow: EYEBROW,
     title: "1.14 Protection of reporters and of persons mentioned in reports",
-    subtitle: "Regulation (EU) No 376/2014 · Article 16(6), (7) and (11)",
+    subtitle: "Regulation (EU) No 376/2014 · Article 16(6), (7), (11) and (12)",
     leftPct: 50,
     leftTitle: "PROCEEDINGS",
     rightTitle: "INTERNAL RULES OF THE ORGANISATION",
-    sourceRef: reg376("Article 16(6), (7), (11) | EOA (b); Article 16(9)–(10): see CRM-14.14"),
+    sourceRef: reg376("Article 16(6), (7), (11), (12) | EOA (b); Article 16(9)–(10): see CRM-14.14"),
     cards: [
       {
         heading: "Article 16(6)",
@@ -582,14 +590,14 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE EOA-01.15: Collection, analysis and follow-up of occurrences",
+    comment: "SLIDE EOA-01.15: Collection and analysis of occurrences",
     eyebrow: EYEBROW,
-    title: "1.15 Collection, analysis and follow-up of occurrences",
-    subtitle: "Regulation (EU) No 376/2014 · Articles 6 and 13",
+    title: "1.15 Collection and analysis of occurrences",
+    subtitle: "Regulation (EU) No 376/2014 · Article 6(1) and Article 13(1), (3)",
     leftPct: 50,
     leftTitle: "ARTICLE 6 COLLECTION AND STORAGE OF INFORMATION",
-    rightTitle: "ARTICLE 13 OCCURRENCE ANALYSIS AND FOLLOW-UP",
-    sourceRef: reg376("Article 6(1), Article 13(1)–(4) | EOA (b)"),
+    rightTitle: "ARTICLE 13 OCCURRENCE ANALYSIS",
+    sourceRef: reg376("Article 6(1), Article 13(1), (3) | EOA (b)"),
     cards: [
       {
         heading: "Article 6(1)",
@@ -601,11 +609,6 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
         paragraph:
           "The handling of the reports shall be done with a view to preventing the use of information for purposes other than safety, and shall appropriately safeguard the confidentiality of the identity of the reporter and of the persons mentioned in occurrence reports, with a view to promoting a ‘just culture’.",
       },
-      {
-        heading: "Article 13(3)",
-        paragraph:
-          "Each organisation established in a Member State shall regularly provide its employees and contracted personnel with information concerning the analysis of, and follow-up on, occurrences for which preventive or corrective action is taken.",
-      },
     ],
     rightCards: [
       {
@@ -614,20 +617,40 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
           "Each organisation established in a Member State shall develop a process to analyse occurrences collected in accordance with Articles 4(2) and 5(1) in order to identify the safety hazards associated with identified occurrences or groups of occurrences. Based on that analysis, each organisation shall determine any appropriate corrective or preventive action, required to improve aviation safety.",
       },
       {
-        heading: "(2) Corrective or preventive action",
-        paragraph: "[The organisation] shall: (a) implement that action in a timely manner; and (b) establish a process to monitor the implementation and effectiveness of the action.",
-      },
-      {
-        heading: "(4) Transmission to the competent authority",
+        heading: "(3) Information to staff",
         paragraph:
-          "[...] it shall transmit to the competent authority of that Member State, within 30 days from the date of notification of the occurrence by the reporter: (a) the preliminary results of the analysis performed pursuant to paragraph 1, if any; and (b) any action to be taken pursuant to paragraph 2. The organisation shall report the final results of the analysis, where required, as soon as they are available and, in principle, no later than three months from the date of notification of the occurrence.",
+          "Each organisation established in a Member State shall regularly provide its employees and contracted personnel with information concerning the analysis of, and follow-up on, occurrences for which preventive or corrective action is taken.",
       },
     ],
   },
   {
-    comment: "SLIDE EOA-01.16: The commander, recorders and other reports",
+    comment: "SLIDE EOA-01.16: Follow-up of occurrences and transmission to the authority",
     eyebrow: EYEBROW,
-    title: "1.16 The commander: recorders and other reports",
+    title: "1.16 Follow-up and transmission to the authority",
+    subtitle: "Regulation (EU) No 376/2014 · Article 13(2) and (4)",
+    leftPct: 44,
+    leftTitle: "ARTICLE 13(2) CORRECTIVE OR PREVENTIVE ACTION",
+    rightTitle: "ARTICLE 13(4) TRANSMISSION TO THE COMPETENT AUTHORITY",
+    sourceRef: reg376("Article 13(2), (4) | EOA (b)"),
+    cards: [
+      {
+        heading: "(2) Corrective or preventive action",
+        paragraph:
+          "When, following the analysis referred to in paragraph 1, an organisation established in a Member State identifies any appropriate corrective or preventive action required to address actual or potential aviation safety deficiencies, it shall: (a) implement that action in a timely manner; and (b) establish a process to monitor the implementation and effectiveness of the action.",
+      },
+    ],
+    rightCards: [
+      {
+        heading: "(4) Within 30 days, final results in principle within 3 months",
+        paragraph:
+          "Where an organisation established in a Member State which is not covered by paragraph 5 identifies an actual or potential aviation safety risk as a result of its analysis of occurrences or group of occurrences reported pursuant to Articles 4(8) and 5(6), it shall transmit to the competent authority of that Member State, within 30 days from the date of notification of the occurrence by the reporter: (a) the preliminary results of the analysis performed pursuant to paragraph 1, if any; and (b) any action to be taken pursuant to paragraph 2. The organisation shall report the final results of the analysis, where required, as soon as they are available and, in principle, no later than three months from the date of notification of the occurrence.",
+      },
+    ],
+  },
+  {
+    comment: "SLIDE EOA-01.17: The commander, recorders and other reports",
+    eyebrow: EYEBROW,
+    title: "1.17 The commander: recorders and other reports",
     subtitle: "Regulation (EU) No 965/2012 · Annex IV (Part-CAT) · CAT.GEN.MPA.105",
     leftPct: 52,
     leftTitle: "CAT.GEN.MPA.105 (a)(10) THE COMMANDER SHALL ENSURE THAT:",
@@ -656,9 +679,9 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE EOA-01.17: Handling of flight recorder recordings",
+    comment: "SLIDE EOA-01.18: Handling of flight recorder recordings",
     eyebrow: EYEBROW,
-    title: "1.17 Flight recorder recordings: preservation, protection and use",
+    title: "1.18 Flight recorder recordings: preservation, protection and use",
     subtitle: "Regulation (EU) No 965/2012 · CAT.GEN.MPA.195",
     leftPct: 50,
     leftTitle: "PRESERVATION AND PRODUCTION",
@@ -690,9 +713,9 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE EOA-01.18: Flight data monitoring - the rule",
+    comment: "SLIDE EOA-01.19: Flight data monitoring - the rule",
     eyebrow: EYEBROW,
-    title: "1.18 Flight data monitoring: the rule",
+    title: "1.19 Flight data monitoring: the rule",
     subtitle: "Regulation (EU) No 965/2012 · ORO.AOC.130 and AMC1 ORO.AOC.130",
     leftPct: 48,
     leftTitle: "ORO.AOC.130 FLIGHT DATA MONITORING — AEROPLANES",
@@ -728,9 +751,9 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE EOA-01.19: FDM analysis techniques",
+    comment: "SLIDE EOA-01.20: FDM analysis techniques",
     eyebrow: EYEBROW,
-    title: "1.19 FDM analysis techniques",
+    title: "1.20 FDM analysis techniques",
     subtitle: "EASA · AMC1 ORO.AOC.130 (c)–(e)",
     leftPct: 52,
     leftTitle: "(c) FDM ANALYSIS TECHNIQUES SHOULD COMPRISE THE FOLLOWING:",
@@ -766,9 +789,9 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE EOA-01.20: FDM - the crew, accidents and data",
+    comment: "SLIDE EOA-01.21: FDM - the crew, accidents and data",
     eyebrow: EYEBROW,
-    title: "1.20 FDM: the crew, investigations and the data",
+    title: "1.21 FDM: the crew, investigations and the data",
     subtitle: "EASA · AMC1 ORO.AOC.130 (f)–(i)",
     leftPct: 50,
     leftTitle: "THE PILOT’S OBLIGATIONS",
@@ -800,9 +823,9 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE EOA-01.21: FDM - protecting crew identity",
+    comment: "SLIDE EOA-01.22: FDM - protecting crew identity",
     eyebrow: EYEBROW,
-    title: "1.21 FDM: protecting crew identity",
+    title: "1.22 FDM: protecting crew identity",
     subtitle: "EASA · AMC1 ORO.AOC.130 (j)–(k)",
     leftPct: 46,
     leftTitle: "(j) DATA ACCESS AND SECURITY POLICY",
@@ -837,9 +860,9 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     ],
   },
   {
-    comment: "SLIDE EOA-01.22: FDM - equipment and further guidance",
+    comment: "SLIDE EOA-01.23: FDM - equipment and further guidance",
     eyebrow: EYEBROW,
-    title: "1.22 FDM: equipment and further guidance",
+    title: "1.23 FDM: equipment and further guidance",
     subtitle: "EASA · AMC1 ORO.AOC.130 (l) and GM3 ORO.AOC.130",
     leftPct: 50,
     leftTitle: "(l) AIRBORNE SYSTEMS AND EQUIPMENT",
@@ -872,14 +895,14 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
     },
   },
   {
-    comment: "SLIDE EOA-01.23: Summary",
+    comment: "SLIDE EOA-01.24: Summary",
     eyebrow: EYEBROW,
-    title: "1.23 Summary: rules, reporting and flight data",
+    title: "1.24 Summary: rules, reporting and flight data",
     subtitle: "EOA (a)–(c) · Annex 10 §2.2.4",
     leftPct: 50,
     leftTitle: "WHERE EACH RULE COMES FROM",
     rightTitle: "KEY NUMBERS",
-    sourceRef: reg965("ORO.GEN.110, ORO.AOC.130, ORO.FC.230; Regulation (EU) No 376/2014 Article 4(7); Regulation (EU) No 1178/2011 FCL.735.A | EOA (a)–(c) summary"),
+    sourceRef: reg965("ORO.GEN.110, ORO.FC.105, ORO.FC.230, CAT.GEN.MPA.195, ORO.AOC.130; Regulation (EU) No 376/2014 Articles 4(7), 13(4); Regulation (EU) No 1178/2011 FCL.735.A | EOA (a)–(c) summary"),
     cards: [],
     table: {
       headers: ["Topic", "Rule"],
@@ -887,21 +910,24 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
         ["MCC course", "FCL.735.A (Part-FCL)"],
         ["Operator responsibilities", "ORO.GEN.110 (Part-ORO)"],
         ["Nominated persons", "ORO.AOC.135"],
+        ["Crew composition and the commander", "ORO.FC.100, ORO.FC.105"],
         ["Conversion and recurrent training", "ORO.FC.120, ORO.FC.130, ORO.FC.230"],
         ["Operations manual", "ORO.MLR.100 and AMC3 ORO.MLR.100"],
         ["Occurrence reporting", "ORO.GEN.160; Regulation (EU) No 376/2014"],
-        ["Commander and recorders", "CAT.GEN.MPA.105 (Part-CAT)"],
+        ["Commander and recorders", "CAT.GEN.MPA.105, CAT.GEN.MPA.195 (Part-CAT)"],
         ["Flight data monitoring", "ORO.AOC.130 and AMC1 ORO.AOC.130"],
       ],
     },
     rightTable: {
       headers: ["Item", "Value"],
       rows: [
-        ["MCC course (FCL.735.A)", "25 h theory + 20 h practical, within 6 months"],
+        ["MCC course (FCL.735.A)", "at least 25 h theory + 20 h practical (reductions apply), within 6 months"],
+        ["Aerodrome / route knowledge", "at least once within 12 / 36 calendar months"],
         ["Operator proficiency check", "6 calendar months"],
         ["Line check", "12 calendar months"],
         ["Mandatory occurrence report", "within 72 hours"],
-        ["Analysis to the authority", "preliminary within 30 days, final within 3 months"],
+        ["Analysis to the authority (risk identified)", "preliminary within 30 days; final in principle within 3 months"],
+        ["Flight recorder data after an accident", "preserved 60 days or as directed"],
         ["FDM programme", "aeroplanes above 27 000 kg MCTOM"],
       ],
     },
@@ -910,12 +936,6 @@ const EOA_01_BASE_SLIDES: MccSlideSpec[] = [
 
 /** Vídeos públicos (youtube-nocookie), comprobados el 11-dic-2026: insertables y sin restricciones. */
 const EOA_01_VIDEOS: MccVideoInsert[] = [
-  {
-    after: "1.11",
-    suffix: "b",
-    title: "Video: submitting a mandatory occurrence report",
-    video: { youtubeId: "AWTXI97CSqg", title: "Submitting a Mandatory Occurrence Report (MOR)", channel: "UK Civil Aviation Authority", durationSeconds: 241 },
-  },
   {
     after: "1.14",
     suffix: "b",

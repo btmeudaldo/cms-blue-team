@@ -251,7 +251,8 @@ async function upsertLessons(lessons) {
           if (isSlidePrivate(slideText)) return slideText;
           if (/<div[^>]*class=["'][^"']*lesson-slide-container/i.test(slideText)) {
             return slideText.replace(
-              /(<div[^>]*class=["'][^"']*lesson-slide-container[^"']*)/i,
+              // Detrás de la comilla de cierre de class: antes quedaba dentro del valor de class.
+              /(<div[^>]*class=["'][^"']*lesson-slide-container[^"']*["'])/i,
               '$1 data-slide-visibility="private"'
             );
           }
